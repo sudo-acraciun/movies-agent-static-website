@@ -56,6 +56,8 @@ export const CHANGELOG: ChangelogWeek[] = [
       'Reminders to come back no longer arrive in a week when you rated titles or ticked episodes',
       'Your profile backdrop can now come from any film or show, not only ones you have watched, and your profile shows the exact picture you picked',
       'Streaming lists for smaller services such as Crunchyroll now show far more of what they carry',
+      'Share a list with several watch groups at once, and choose for each group whether it can only view the list or also add and remove titles',
+      'A list your groups can only view stays on your profile for friends, and anyone in those groups can copy it into a list of their own',
     ],
   },
   {
