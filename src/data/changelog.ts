@@ -58,6 +58,8 @@ export const CHANGELOG: ChangelogWeek[] = [
       'Streaming lists for smaller services such as Crunchyroll now show far more of what they carry',
       'Share a list with several watch groups at once, and choose for each group whether it can only view the list or also add and remove titles',
       'A list your groups can only view stays on your profile for friends, and anyone in those groups can copy it into a list of their own',
+      'Deleting a title\'s only rating from its history clears its stars and watched state right away',
+      'Social keeps your place: activity elsewhere no longer moves the feed while you are scrolled down',
     ],
   },
   {
