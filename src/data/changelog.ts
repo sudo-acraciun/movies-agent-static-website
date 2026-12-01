@@ -24,6 +24,12 @@ export type ChangelogWeek = {
 
 export const CHANGELOG: ChangelogWeek[] = [
   {
+    week: '30 November 2026',
+    entries: [
+      'Choose the poster you see for any title: tap Poster on a title\'s page, or Change posters on your Favorites. Your pick shows everywhere you see that title, and friends see it on your Favorites',
+    ],
+  },
+  {
     week: '23 November 2026',
     entries: [
       'Rating, marking watched and managing lists stay quick however large your lists are',
