@@ -6,7 +6,8 @@
 // likewise.
 //
 // A social platform counts only through utm_source, which our own profile and
-// post links carry; an engine also counts through the referrer.
+// post links carry; an engine also counts through the referrer. Instagram
+// rewrites the bio link to its own utm_source=ig, so "ig" counts as instagram.
 //
 // Landing page only, on purpose: nothing is written to cookies or storage
 // (same rule as Analytics.astro), so a visitor who moves to a second page
@@ -26,6 +27,7 @@
     var SOCIAL = ['instagram', 'tiktok', 'youtube', 'x'];
     var source = null;
     var tagged = new URLSearchParams(window.location.search).get('utm_source');
+    if (tagged === 'ig') tagged = 'instagram';
     if (tagged && ENGINES.concat(SOCIAL).indexOf(tagged) !== -1) source = tagged;
     if (!source && document.referrer) {
       try {
