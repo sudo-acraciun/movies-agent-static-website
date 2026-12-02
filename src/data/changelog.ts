@@ -27,6 +27,8 @@ export const CHANGELOG: ChangelogWeek[] = [
     week: '30 November 2026',
     entries: [
       'Choose the poster you see for any title: tap Poster on a title\'s page, or Change posters on your Favorites. Your pick shows everywhere you see that title, and friends see it on your Favorites',
+      'Last rated on your profile now moves only when you rate a new watch or log a rewatch, not when you change a score you already gave',
+      'A show\'s cast now leads with the people who appear in the most episodes',
     ],
   },
   {
