@@ -39,6 +39,24 @@ import { SITE } from '../data/site';
   <script is:inline>
     var params = new URLSearchParams(window.location.search);
     var target = null;
+    // The Play badge already carries the site's URL-encoded referrer
+    // (SITE.playUrl, referrer kept last). Appending the invite inside that
+    // same URL-encoded referrer value hands it to the Play Install Referrer
+    // API, so a recipient WITHOUT the app gets the invite back on first
+    // launch instead of having to find this link again. The suffix decodes
+    // to "&utm_medium=<medium>&code=<code>" inside the referrer string. The
+    // App Store has no referrer to carry the code; its campaign at least
+    // counts the install under the same medium.
+    function carryToStores(medium, code) {
+      var playBadge = document.querySelector('a.badge-play');
+      if (playBadge) {
+        playBadge.href += '%26utm_medium%3D' + medium + '%26code%3D' + code;
+      }
+      var appleBadge = document.querySelector('a.badge-apple');
+      if (appleBadge) {
+        appleBadge.href = appleBadge.href.replace('ct=website', 'ct=' + medium);
+      }
+    }
     // First match wins. An invite link carries exactly one of these; if a
     // hand-edited URL carries more, one target still has to be chosen, and a
     // fixed order is the only choice that behaves the same way every time.
@@ -47,24 +65,14 @@ import { SITE } from '../data/site';
       // source=link tells the app which path carried the code (attribution,
       // item 102); the app's install-referrer path sends its own value.
       target = 'moviesagentapp://friend/accept?code=' + friendCode + '&source=link';
-      // The Play badge already carries the site's URL-encoded referrer
-      // (SITE.playUrl, referrer kept last). Appending the invite code inside that same
-      // URL-encoded referrer value hands it to the Play Install Referrer API,
-      // so a recipient WITHOUT the app gets the invite back on first launch
-      // instead of having to find this link again. The suffix decodes to
-      // "&utm_medium=invite&code=<code>" inside the referrer string.
-      var playBadge = document.querySelector('a.badge-play');
-      if (playBadge) {
-        playBadge.href += '%26utm_medium%3Dinvite%26code%3D' + friendCode;
-      }
-      // The App Store has no referrer to carry the code; its campaign at
-      // least counts the install as an invite.
-      var appleBadge = document.querySelector('a.badge-apple');
-      if (appleBadge) {
-        appleBadge.href = appleBadge.href.replace('ct=website', 'ct=invite');
-      }
+      carryToStores('invite', friendCode);
     } else if (params.has('household')) {
-      target = 'moviesagentapp://household/join?code=' + encodeURIComponent(params.get('household'));
+      var groupCode = encodeURIComponent(params.get('household'));
+      target = 'moviesagentapp://household/join?code=' + groupCode;
+      // A medium of its own: app builds read utm_medium=invite as a friend
+      // code and would open a group code on the friend screen. Builds that
+      // do not know group_invite ignore it.
+      carryToStores('group_invite', groupCode);
     } else if (params.has('householdInvite')) {
       target =
         'moviesagentapp://household/invite?id=' + encodeURIComponent(params.get('householdInvite'));
