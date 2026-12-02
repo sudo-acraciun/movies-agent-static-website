@@ -89,6 +89,8 @@ export type Roundup = PageDates & {
    * is the job a tracker app is for.
    */
   linksWatchOrders?: boolean;
+  /** Optional cross-type link, rendered on the browse line at the foot of the page. */
+  related?: { href: string; label: string };
 };
 
 /**
@@ -111,7 +113,8 @@ export const ROUNDUPS: Roundup[] = [
     h1: 'Best apps to decide what to watch together in 2026 (we compared 4)',
     query: 'app to decide what to watch together with my partner',
     published: '2026-09-01',
-    modified: '2026-11-26',
+    modified: '2026-12-02',
+    related: { href: '/what-to-watch-together', label: 'how to decide what to watch together' },
     intro: [
       'The problem is never a shortage of films. It is that two people want different ones, and the evening drains away in the menus before either of them presses play. A few apps exist just for this, and they solve it in genuinely different ways: some match your tastes, some let you swipe until you both land on the same title, and some just keep one shared list so the argument never starts.',
       'This page compares the four worth knowing, by the one thing that matters here: getting two sets of taste to a single title, tonight, without a fight. Each entry says who it is for and where it falls short.',
@@ -148,8 +151,8 @@ export const ROUNDUPS: Roundup[] = [
         name: 'TasteRay',
         bestFor: 'a fast, reasoned single pick for two',
         blurb: [
-          'TasteRay is a recommendation concierge that returns a short shortlist with an explanation of why each title fits, and it has a mode for two people. It is strongest when you want a quick, well-argued suggestion rather than a library to maintain.',
-          'It is a discovery tool, not a tracker, so it does not keep a record of what you have watched together. For a couple who just want tonight solved and nothing filed afterwards, that focus is a feature.',
+          'TasteRay is a recommendation concierge that returns a short shortlist with an explanation of why each title fits, and it has a mode for two people. It is strongest when you want a quick, well-argued suggestion.',
+          'It now keeps a library of what you watch as well, and you can link two accounts so it balances both your tastes and sends the whole pick thread in one link.',
         ],
         pros: [
           'Explains the reasoning behind each pick, which helps two people agree',
@@ -157,7 +160,7 @@ export const ROUNDUPS: Roundup[] = [
           'Fast: a shortlist in about a minute',
         ],
         cons: [
-          'Not a tracker: it does not log what you watch or keep a shared history',
+          'Paid plans are priced only inside the app',
           'Recommendation quality depends on how much taste you feed it first',
         ],
       },
@@ -167,7 +170,7 @@ export const ROUNDUPS: Roundup[] = [
         bestFor: 'mixed phones or a group bigger than two',
         blurb: [
           'MatchWatch has apps for iPhone and Android and also runs in any phone’s browser, and it supports groups of up to six as well as couples. That makes it the pragmatic choice when the two of you are on different phones or a few friends are joining.',
-          'Everyone swipes on their own phone and a title matches when everyone says yes, and the group shares a watchlist it can all add to. It is free, with no ads and no swipe limits.',
+          'Everyone swipes on their own phone and a title becomes a match when the group agrees on it, and the group shares a watchlist it can all add to. It is free, with no ads and no swipe limits.',
         ],
         pros: [
           'Apps for iPhone and Android, or the browser with nothing to install',
@@ -200,7 +203,7 @@ export const ROUNDUPS: Roundup[] = [
     table: [
       {
         feature: 'What you share with the others',
-        cells: ['Watch groups: chat and shared lists', 'Nothing: one person chats with the AI', 'Swipe matches and a shared watchlist, up to six'],
+        cells: ['Watch groups: chat and shared lists', 'Linked accounts and a shareable pick thread', 'Swipe matches and a shared watchlist, up to six'],
       },
       {
         feature: 'Swipe-to-match',
@@ -212,7 +215,7 @@ export const ROUNDUPS: Roundup[] = [
       },
       {
         feature: 'Tracks what you have watched',
-        cells: ['Yes, films and TV', 'No', 'No'],
+        cells: ['Yes, films and TV', 'Yes, a library', 'No'],
       },
       {
         feature: 'Platform',
@@ -220,11 +223,11 @@ export const ROUNDUPS: Roundup[] = [
       },
       {
         feature: 'Price',
-        cells: ['Free, no ads', 'Free', 'Free'],
+        cells: ['Free, no ads', 'Free plus paid plans', 'Free'],
       },
     ],
     verdict: [
-      'If the two of you want the decision to last past tonight, and you would use a list you both add to and a chat to settle it, I Like Movies is the best fit because it keeps the decision in a list you both build, rather than a single pick. If you want a fast, well-argued suggestion and nothing to file afterwards, TasteRay is excellent. If the swiping is the fun part, or you are on different phones or in a group, MatchWatch.',
+      'If the two of you want the decision to last past tonight, and you would use a list you both add to and a chat to settle it, I Like Movies is the best fit because it keeps the decision in a list you both build, rather than a single pick. If you want a fast, well-argued suggestion for the two of you, TasteRay is excellent. If the swiping is the fun part, or you are on different phones or in a group, MatchWatch.',
       'None of them replaces the five-minute conversation, but each one shortens it, and the right choice depends on whether you want a tool for tonight or a habit for every night.',
     ],
     faqs: [
@@ -262,7 +265,7 @@ export const ROUNDUPS: Roundup[] = [
     h1: 'Best AI movie recommendation apps in 2026 (we compared 5)',
     query: 'Is there an AI app that recommends movies based on my taste?',
     published: '2026-09-01',
-    modified: '2026-09-14',
+    modified: '2026-12-02',
     intro: [
       'Every app claims AI now, so the useful question is not whether an app uses it but what it uses it on. The ones worth your time learn from what you actually watch and rate, understand a request in plain language, and only suggest things you can watch tonight, rather than reshuffling a popularity chart everyone else sees too.',
       'This page compares the five that do AI recommendation seriously, by how well they learn your taste and how actionable the answer is.',
@@ -300,7 +303,7 @@ export const ROUNDUPS: Roundup[] = [
         bestFor: 'one decisive pick for tonight',
         blurb: [
           'Movik is a purpose-built AI recommender that learns from a few swipes and your ratings, then commits to a single film for tonight with a reason it fits, and lets you refine conversationally ("warmer", "more obscure"). It is sharp and focused when you want one answer, not a list.',
-          'It is very new with a small user base, and it learns from a short session rather than a long history, so give it a little to work with.',
+          'It is very new with a small user base. It now keeps a diary of the films you rate, and the more you rate, the sharper its picks, so give it a little to work with.',
         ],
         pros: [
           'Commits to one pick with a clear reason',
@@ -318,7 +321,7 @@ export const ROUNDUPS: Roundup[] = [
         bestFor: 'a reasoned shortlist that explains itself',
         blurb: [
           'TasteRay is a recommendation concierge that returns up to three picks and explains the reasoning behind each, mood and subscription aware, on iPhone, Android and the web. Its natural-language understanding is genuinely strong for nuanced asks.',
-          'It keeps no watch history of its own, so it is a discovery tool rather than a record of what you have seen.',
+          'It now keeps a library as well, with a shelf for what you finished, TV episode progress and an automatic nightly sync from Letterboxd, IMDb or Filmweb, and it covers books and games alongside film and TV.',
         ],
         pros: [
           'Explains why each title fits',
@@ -326,7 +329,7 @@ export const ROUNDUPS: Roundup[] = [
           'Handles nuanced, mood-based requests well',
         ],
         cons: [
-          'Keeps no watch history of its own',
+          'Paid plans are priced only inside the app',
           'Recommendations lean on how much taste you feed it',
         ],
       },
@@ -377,7 +380,7 @@ export const ROUNDUPS: Roundup[] = [
       },
       {
         feature: 'Knows what you have already seen',
-        cells: ['Yes, tracks it', 'No', 'No', 'Yes, from your ratings'],
+        cells: ['Yes, tracks it', 'Keeps a diary', 'Keeps a library', 'Yes, from your ratings'],
       },
       {
         feature: 'Shows where to stream',
@@ -385,15 +388,15 @@ export const ROUNDUPS: Roundup[] = [
       },
       {
         feature: 'Also a full tracker',
-        cells: ['Yes, films and TV', 'No', 'No', 'Ratings only'],
+        cells: ['Yes, films and TV', 'No', 'Library and TV progress', 'Ratings only'],
       },
       {
         feature: 'Price',
-        cells: ['Free, no ads', 'Free plus paid tier', 'Free', 'Free'],
+        cells: ['Free, no ads', 'Free plus paid tier', 'Free plus paid plans', 'Free'],
       },
     ],
     verdict: [
-      'If you want AI recommendations drawn from a library you actually keep, and only for things you can watch now and have not already seen, I Like Movies fits best because the assistant has your real history to work from. If you want a standalone recommender with nothing to maintain, Movik gives one decisive pick and TasteRay a reasoned shortlist, and both are excellent at it. MovieLens rewards anyone willing to rate enough to feed it.',
+      'If you want AI recommendations drawn from a library you actually keep, and only for things you can watch now and have not already seen, I Like Movies fits best because the assistant has your real history to work from. If you want a recommender first and a record second, Movik gives one decisive pick and TasteRay a reasoned shortlist, and both are excellent at it. MovieLens rewards anyone willing to rate enough to feed it.',
       'One honest note: a general chatbot answers a one-off "something like this but lighter" about as well as any of these. The apps earn their place when the recommendation has to know your history and your streaming services, which a chatbot does not.',
     ],
     faqs: [
@@ -418,7 +421,7 @@ export const ROUNDUPS: Roundup[] = [
       {
         q: 'Are these AI movie apps free?',
         a: [
-          'Mostly, with caveats. I Like Movies, MovieLens and Taste.io are free to use; TasteRay has a free tier; Movik is free to download but puts its full features behind a paid tier. Check each listing, since free tiers and paywalls change.',
+          'Mostly, with caveats. I Like Movies and MovieLens are free to use; Taste.io is free with a small paid Premium; TasteRay and Movik are free to download with paid plans for more. Check each listing, since free tiers and paywalls change.',
         ],
       },
     ],
@@ -1075,6 +1078,7 @@ export const ROUNDUPS: Roundup[] = [
     query: 'shared household watchlist app',
     published: '2026-09-01',
     modified: '2026-11-17',
+    related: { href: '/what-to-watch-together', label: 'how to decide what to watch together' },
     intro: [
       'Two people, two watchlists, and a film nobody can remember saving. The fix is a list everyone in the house can add to, live, without passing a phone around. Apps get there in different ways: a group with its own shared list, a collaborative list you invite people to, or one media server everyone signs in to.',
       'This page compares the four worth knowing, and is honest about what each one shares and what stays personal.',
@@ -1217,7 +1221,8 @@ export const ROUNDUPS: Roundup[] = [
     h1: 'Best apps to help you decide what to watch in 2026 (we compared 4)',
     query: 'apps to decide what to watch',
     published: '2026-09-01',
-    modified: '2026-11-26',
+    modified: '2026-12-02',
+    related: { href: '/what-to-watch-together', label: 'how to decide what to watch together' },
     intro: [
       'The modern problem is not finding something to watch, it is choosing, alone or with someone, before the evening drains away in the menus. Apps attack it three ways: a smart shortlist built from your taste, a shared list for deciding with someone, or a filter down to what you can actually stream tonight.',
       'This page compares the four worth knowing, by how quickly they get you from open to playing.',
@@ -1253,14 +1258,14 @@ export const ROUNDUPS: Roundup[] = [
         name: 'TasteRay',
         bestFor: 'a fast, reasoned shortlist',
         blurb: [
-          'TasteRay returns up to three picks with the reasoning behind each, mood and subscription aware, on iPhone, Android and the web. It is excellent when you want a quick, well-argued answer and nothing to maintain afterwards.',
+          'TasteRay returns up to three picks with the reasoning behind each, mood and subscription aware, on iPhone, Android and the web. It is excellent when you want a quick, well-argued answer.',
         ],
         pros: [
           'Explains its picks; fast',
           'Cross-platform, including web',
         ],
         cons: [
-          'Keeps no record of what you decided',
+          'Paid plans are priced only inside the app',
         ],
       },
       {
@@ -1306,7 +1311,7 @@ export const ROUNDUPS: Roundup[] = [
       },
       {
         feature: 'Helps two people decide',
-        cells: ['Yes, watch groups', 'Somewhat', 'Group mode', 'No'],
+        cells: ['Yes, watch groups', 'Yes, linked partner accounts', 'Group mode', 'No'],
       },
       {
         feature: 'Shows where to stream',
@@ -1314,11 +1319,11 @@ export const ROUNDUPS: Roundup[] = [
       },
       {
         feature: 'Keeps a record afterwards',
-        cells: ['Yes', 'No', 'No', 'No'],
+        cells: ['Yes', 'Yes, a library', 'A diary of what you rate', 'A Seen list'],
       },
       {
         feature: 'Price',
-        cells: ['Free, no ads', 'Free', 'Free plus paid tier', 'Free'],
+        cells: ['Free, no ads', 'Free plus paid plans', 'Free plus paid tier', 'Free plus paid Pro'],
       },
     ],
     verdict: [
@@ -1346,7 +1351,7 @@ export const ROUNDUPS: Roundup[] = [
       {
         q: 'Are these apps free?',
         a: [
-          'All four have a free way to decide what to watch. I Like Movies, TasteRay and JustWatch are free to use, and Movik is free to download with a paid tier for its full features. Check each listing, since free tiers change.',
+          'All four have a free way to decide what to watch. I Like Movies is free to use; TasteRay, Movik and JustWatch are free to download with paid plans for more. Check each listing, since free tiers change.',
         ],
       },
     ],
@@ -1854,7 +1859,8 @@ export const ROUNDUPS: Roundup[] = [
     h1: 'Best apps to pick a movie together tonight in 2026 (we compared 5)',
     query: 'app to pick a movie with friends or family',
     published: '2026-11-17',
-    modified: '2026-11-26',
+    modified: '2026-12-02',
+    related: { href: '/what-to-watch-together', label: 'how to decide what to watch together' },
     intro: [
       'Friday night, four people, four phones, and forty minutes of “I don’t mind, you pick”. Picking a film together gets harder the more of you there are, whether it is your partner, the family, your flatmates or friends over. A few apps are built for exactly this moment, and they work in different ways: everyone swipes until you match, one person asks a recommender for the group, or the group keeps a shared list and a chat so the decision builds on last time.',
       'This page compares five, by the one thing that matters here: getting a group of different tastes to one title tonight.',
@@ -1908,7 +1914,7 @@ export const ROUNDUPS: Roundup[] = [
         name: 'MatchWatch',
         bestFor: 'a group of up to six, with nothing to install',
         blurb: [
-          'MatchWatch runs on iPhone, Android or in any phone’s browser: everyone swipes on their own phone, and a title matches when everyone agrees. It handles groups of up to six and is free, with streaming availability for the United States, the United Kingdom, Australia and New Zealand.',
+          'MatchWatch runs on iPhone, Android or in any phone’s browser: everyone swipes on their own phone, and a title becomes a match when the group agrees on it. It handles groups of up to six and is free, with streaming availability for the United States, the United Kingdom, Australia and New Zealand.',
           'The group also shares a watchlist everyone can add to.',
         ],
         pros: [
@@ -1925,16 +1931,16 @@ export const ROUNDUPS: Roundup[] = [
         name: 'TasteRay',
         bestFor: 'one person asking for the whole group',
         blurb: [
-          'TasteRay is a recommendation chat: describe everyone’s taste to it and it finds the overlap, with where to watch on your services. One person does the asking, in the app, on the web or on WhatsApp.',
-          'It suits a group where one person is happy to steer; nobody else needs to install anything, and saves are personal rather than shared.',
+          'TasteRay is a recommendation chat that picks for the people you watch with: link two accounts to balance both tastes, or keep profiles for family and friends, and it finds the overlap, with where to watch on your services. One person does the asking, in the app, on the web or on WhatsApp.',
+          'It suits a group where one person is happy to steer: nobody else needs to install anything, and the whole pick thread goes to the others in one link.',
         ],
         pros: [
           'Explains why each pick fits',
           'iPhone, Android, web and WhatsApp',
         ],
         cons: [
-          'One person describes everyone’s taste; the others do not vote',
-          'Saves are personal, not shared',
+          'One person asks for everyone; the others do not vote',
+          'Paid plans are priced only inside the app',
         ],
       },
       {
@@ -1959,7 +1965,7 @@ export const ROUNDUPS: Roundup[] = [
     table: [
       {
         feature: 'How it picks',
-        cells: ['Assistant picks from everyone’s shared taste', 'Everyone swipes; shared yeses show', 'Everyone swipes; all must agree', 'One person describes everyone’s taste'],
+        cells: ['Assistant picks from everyone’s shared taste', 'Everyone swipes; shared yeses show', 'Everyone swipes; the group agrees', 'One person asks, from linked or saved profiles'],
       },
       {
         feature: 'Group size',
@@ -1967,7 +1973,7 @@ export const ROUNDUPS: Roundup[] = [
       },
       {
         feature: 'Kept for next time',
-        cells: ['The group’s Watch next list', 'Liked lists you can compare', 'A shared watchlist', 'Personal saves'],
+        cells: ['The group’s Watch next list', 'Liked lists you can compare', 'A shared watchlist', 'A library and lists'],
       },
       {
         feature: 'Streaming by country',
@@ -1979,7 +1985,7 @@ export const ROUNDUPS: Roundup[] = [
       },
       {
         feature: 'Price',
-        cells: ['Free, no ads', 'Free for 15 swipes a day, paid plans', 'Free', 'Free for now'],
+        cells: ['Free, no ads', 'Free for 15 swipes a day, paid plans', 'Free', 'Free plus paid plans'],
       },
     ],
     verdict: [
@@ -2007,7 +2013,7 @@ export const ROUNDUPS: Roundup[] = [
       {
         q: 'Are these apps free?',
         a: [
-          'I Like Movies and MatchWatch are free. ReelMatch is free for 15 swipes a day, with paid plans for more, TasteRay is currently free, and JustWatch is free with an optional paid tier.',
+          'I Like Movies and MatchWatch are free. ReelMatch is free for 15 swipes a day, with paid plans for more, TasteRay is free with paid plans, and JustWatch is free with an optional paid tier.',
         ],
       },
     ],

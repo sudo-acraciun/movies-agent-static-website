@@ -133,7 +133,8 @@ export type Feature = {
   /**
    * Optional contextual link rendered after the bullets. This is how a
    * homepage section points into the content network without a nav entry:
-   * only the discover block carries one today, into /guides.
+   * the discover block links /guides, the watch-group block the guide on
+   * deciding what to watch together.
    */
   link?: { href: string; text: string };
   screenshotAlt: string;
@@ -223,6 +224,7 @@ export const FEATURES: Feature[] = [
       'A group chat to settle it, and an assistant pick that suits the whole group',
       'Be in several groups at once, and invite friends or send a join link',
     ],
+    link: { href: '/what-to-watch-together', text: 'How to decide what to watch together, with or without an app' },
     screenshotAlt:
       'A watch group called Family in I Like Movies, with its four members, a button that opens the group chat and the group’s Watch next list',
   },

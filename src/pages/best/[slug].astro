@@ -195,7 +195,14 @@ const reviewed = new Date(`${r.modified}T00:00:00Z`).toLocaleDateString('en-US',
       </ul>
     </>
   )}
-  <p>Browse <a href="/guides">every guide and comparison</a>.</p>
+  <p>
+    {r.related && (
+      <span>
+        Related: <a href={r.related.href}>{r.related.label}</a>.{' '}
+      </span>
+    )}
+    Browse <a href="/guides">every guide and comparison</a>.
+  </p>
 
   <div class="cta-row">
     <StoreButtons />
