@@ -68,7 +68,7 @@ export const SITE = {
   metaDescription:
     'I Like Movies is a free movie and TV app for iPhone and Android. AI picks from your ratings, watch groups for your partner, family or friends, no ads.',
 
-  tagline: 'Everything you have watched. Everything you are going to.',
+  tagline: 'Find what to watch. Decide it together.',
 
   // Both store URLs.
   //
@@ -145,9 +145,11 @@ export type Feature = {
 // be a second place for an asset reference to rot. Copy lives in this module,
 // assets live with the page that renders them.
 
-// Five blocks. Discovery, the assistant, friends and watch groups are the
-// positioning, in its order; Streaming is an added section that sits before
-// watch groups, so the positioning blocks keep their wording and order.
+// Five blocks. The assistant and watch groups lead, the two jobs the hero
+// names (owner 2026-12-02: the identity questions answer engines ask are
+// "an AI app that recommends from my taste" and "an app to decide what to
+// watch together"). Discovery and friends follow; Streaming is an added
+// section and stays last. Each block keeps its own wording.
 //
 // Friends and watch groups are separate sections rather than one "Together"
 // block because they are opposite motions. A watch group is inward facing,
@@ -157,6 +159,38 @@ export type Feature = {
 // There is no tracking block. Its substance lives in CAPABILITIES below, so
 // the page stays short without losing the words the category is searched by.
 export const FEATURES: Feature[] = [
+  {
+    id: 'assistant',
+    title: 'Describe the night. Get the film.',
+    body: 'Search needs a title. Conversation does not. Ask for something short and funny for a Tuesday, or the one with the submarine and the cook, and the AI assistant comes back with real titles you can stream tonight.',
+    bullets: [
+      'Ask in plain language, by mood, plot fragment, or half-remembered scene',
+      'Answers know your history, so nothing you have already seen comes back',
+      'Send a voice message or a photo of a list and it reads the titles for you',
+    ],
+    screenshotAlt:
+      'The AI chat assistant in I Like Movies answering a request for a film recommendation with real titles',
+  },
+  {
+    id: 'household',
+    // "Shared watchlist" is deliberate. It was "One shelf for the whole
+    // sofa", which is a nicer line and says nothing a search engine can use.
+    // "shared watchlist app" is a real query with real intent, and headings
+    // carry more weight than body copy, so the noun belongs in the H2 rather
+    // than three sentences below it. Every watch group's Watch next list is
+    // that shared watchlist; each person's own Watchlist stays theirs.
+    title: 'A shared watchlist for every group you watch with.',
+    body: 'Two people, two watchlists, and a half-finished series nobody can agree on. Make a watch group for each circle you watch with: your partner, your family, your flatmates, your friends. What one of you adds to the group’s lists is there for everyone, and your own watchlist, ratings and history stay yours.',
+    bullets: [
+      'Every group starts with its own Watch next list, where everyone can add and remove titles',
+      'Make more lists from the group’s page, or share ones you already have',
+      'A group chat to settle it, and an assistant pick that suits the whole group',
+      'Be in several groups at once, and invite friends or send a join link',
+    ],
+    link: { href: '/what-to-watch-together', text: 'How to decide what to watch together, with or without an app' },
+    screenshotAlt:
+      'A watch group called Family in I Like Movies, with its four members, a button that opens the group chat and the group’s Watch next list',
+  },
   {
     id: 'discover',
     title: 'Stop scrolling. Start watching.',
@@ -169,18 +203,6 @@ export const FEATURES: Feature[] = [
     link: { href: '/guides', text: 'Browse the free watch order and comparison guides' },
     screenshotAlt:
       "The I Like Movies discover screen showing AI-generated movie collections built from the viewer's own ratings",
-  },
-  {
-    id: 'assistant',
-    title: 'Describe the night. Get the film.',
-    body: 'Search needs a title. Conversation does not. Ask for something short and funny for a Tuesday, or the one with the submarine and the cook, and the AI assistant comes back with real titles you can stream tonight.',
-    bullets: [
-      'Ask in plain language, by mood, plot fragment, or half-remembered scene',
-      'Answers know your history, so nothing you have already seen comes back',
-      'Send a voice message or a photo of a list and it reads the titles for you',
-    ],
-    screenshotAlt:
-      'The AI chat assistant in I Like Movies answering a request for a film recommendation with real titles',
   },
   {
     id: 'friends',
@@ -207,26 +229,6 @@ export const FEATURES: Feature[] = [
     ],
     screenshotAlt:
       'The Streaming tab in I Like Movies search, browsing the best films on one streaming service sorted by IMDb rating',
-  },
-  {
-    id: 'household',
-    // "Shared watchlist" is deliberate. It was "One shelf for the whole
-    // sofa", which is a nicer line and says nothing a search engine can use.
-    // "shared watchlist app" is a real query with real intent, and headings
-    // carry more weight than body copy, so the noun belongs in the H2 rather
-    // than three sentences below it. Every watch group's Watch next list is
-    // that shared watchlist; each person's own Watchlist stays theirs.
-    title: 'A shared watchlist for every group you watch with.',
-    body: 'Two people, two watchlists, and a half-finished series nobody can agree on. Make a watch group for each circle you watch with: your partner, your family, your flatmates, your friends. What one of you adds to the group’s lists is there for everyone, and your own watchlist, ratings and history stay yours.',
-    bullets: [
-      'Every group starts with its own Watch next list, where everyone can add and remove titles',
-      'Make more lists from the group’s page, or share ones you already have',
-      'A group chat to settle it, and an assistant pick that suits the whole group',
-      'Be in several groups at once, and invite friends or send a join link',
-    ],
-    link: { href: '/what-to-watch-together', text: 'How to decide what to watch together, with or without an app' },
-    screenshotAlt:
-      'A watch group called Family in I Like Movies, with its four members, a button that opens the group chat and the group’s Watch next list',
   },
 ];
 

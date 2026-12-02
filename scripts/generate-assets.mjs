@@ -62,14 +62,14 @@ const ogSvg = `
         font-size="40" font-weight="700" letter-spacing="-0.5">I Like Movies</text>
 
   <text x="84" y="330" fill="#FFFFFF" font-family="Segoe UI, Helvetica, Arial, sans-serif"
-        font-size="74" font-weight="800" letter-spacing="-2.5">Everything you have watched.</text>
+        font-size="74" font-weight="800" letter-spacing="-2.5">Find what to watch.</text>
   <text x="84" y="418" fill="#F5C518" font-family="Segoe UI, Helvetica, Arial, sans-serif"
-        font-size="74" font-weight="800" letter-spacing="-2.5">Everything you are going to.</text>
+        font-size="74" font-weight="800" letter-spacing="-2.5">Decide it together.</text>
 
   <rect x="84" y="466" width="180" height="6" rx="3" fill="url(#rule)"/>
 
   <text x="84" y="546" fill="#94A3B8" font-family="Segoe UI, Helvetica, Arial, sans-serif"
-        font-size="31" font-weight="500">Find what to watch, together. Free on iPhone and Android.</text>
+        font-size="31" font-weight="500">An assistant that knows your taste. Free on iPhone and Android.</text>
 </svg>`;
 
 async function main() {

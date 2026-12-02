@@ -67,6 +67,8 @@ export const organizationNode = {
   name: SITE.name,
   url: SITE.url,
   logo: LOGO,
+  description:
+    'I Like Movies makes a free movie and TV app for iPhone and Android, with an assistant that recommends from your own taste and watch groups for deciding what to watch together.',
   email: SITE.supportEmail,
   address: {
     '@type': 'PostalAddress',
@@ -88,7 +90,7 @@ export const mobileApplicationNode = {
   '@id': ENTITY_IDS.app,
   name: SITE.name,
   applicationCategory: 'EntertainmentApplication',
-  applicationSubCategory: 'Movie and TV discovery and tracking',
+  applicationSubCategory: 'Movie and TV recommendations and deciding what to watch together',
   operatingSystem: 'Android, iOS',
   url: SITE.url,
   downloadUrl: [SITE.playUrl, SITE.appStoreUrl],

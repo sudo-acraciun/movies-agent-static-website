@@ -22,15 +22,15 @@ const { feature, screenshot, flipped = false } = Astro.props;
 {/*
   aria-labelledby is what turns this from a plain <section> into a landmark.
   An unnamed section is not exposed as a region at all, so before this the
-  four feature blocks were invisible to landmark navigation and a screen
+  five feature blocks were invisible to landmark navigation and a screen
   reader user could only find them by hunting through the headings.
 
   tabindex="0" puts the section in the Tab order. Non-interactive containers
   are not usually focusable, and the objection to it is fair: a stop that
   does nothing is noise. This one is not nothing. Every one of these sections
-  is a paragraph, three bullets and a screenshot with no control anywhere in
+  is a paragraph, a few bullets and a screenshot with no control anywhere in
   it, so a keyboard-only visitor previously went from the hero button
-  straight past all four of them into the FAQ. With a name attached, the stop
+  straight past all five of them into the FAQ. With a name attached, the stop
   announces "region, <heading>", which is the point of it.
 */}
 <section
