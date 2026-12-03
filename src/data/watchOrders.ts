@@ -3839,3 +3839,29 @@ export const WATCH_ORDERS: WatchOrder[] = [
     ],
   },
 ];
+
+/**
+ * The watch orders every watch-order page links under "More watch orders", in
+ * this order; the other pages are one click away on /watch-orders. Each page
+ * shows the first MORE_ORDERS_SHOWN (WatchOrderPage.astro) entries that are
+ * neither itself nor already in its `related` links, so a list one longer than
+ * that shows its last slug only on pages that are themselves in the list.
+ * The pages with the most Search Console impressions near page one lead, since
+ * links from every sibling help them most; the biggest franchises and series
+ * fill the rest.
+ */
+export const MAIN_WATCH_ORDERS: string[] = [
+  'james-bond-watch-order',
+  'x-men-watch-order',
+  'fast-and-furious-watch-order',
+  'john-wick-watch-order',
+  'one-piece-watch-order',
+  'marvel-watch-order',
+  'star-wars-watch-order',
+  'harry-potter-watch-order',
+  'lord-of-the-rings-watch-order',
+  'dune-watch-order',
+  'game-of-thrones-watch-order',
+  'stranger-things-watch-order',
+  'mission-impossible-watch-order',
+];
