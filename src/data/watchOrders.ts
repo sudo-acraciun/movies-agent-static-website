@@ -54,6 +54,8 @@ export type WatchOrder = PageDates & {
   heroPosition?: string;
   /** True only where the app actually ships a curated track. */
   hasAppTrack: boolean;
+  /** Optional links to related pages (e.g. a release-week list), above "More watch orders". */
+  related?: { href: string; label: string }[];
   faqs: { q: string; a: string[] }[];
 };
 
@@ -61,7 +63,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
   {
     slug: 'marvel-watch-order',
     published: '2026-08-18',
-    modified: '2026-11-25',
+    modified: '2026-12-03',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/9BBTo63ANSmhC4e6r62OJFuK2GL.jpg',
     heroPosition: 'center 35%',
     franchise: 'Marvel Cinematic Universe',
@@ -134,6 +136,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
           { title: 'Marvel Zombies', year: 2025, tmdbId: 138505, posterPath: 'https://image.tmdb.org/t/p/w342/mwKj9ERGFXsWot0nXgQ5yMQf9I7.jpg', kind: 'series', note: 'animated, alternate universe' },
           { title: 'Wonder Man', year: 2026, tmdbId: 198178, posterPath: 'https://image.tmdb.org/t/p/w342/6yy9nQlFt2l6UVWzrfhszFCaZ5C.jpg', kind: 'series' },
           { title: 'Spider-Man: Brand New Day', year: 2026, tmdbId: 969681, posterPath: 'https://image.tmdb.org/t/p/w342/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg', kind: 'film' },
+          { title: 'Avengers: Doomsday', year: 2026, tmdbId: 1003596, posterPath: 'https://image.tmdb.org/t/p/w342/sLYCyO58UvBuBtbHTQjPCCgJ4dG.jpg', kind: 'film', note: 'in cinemas December 2026' },
         ],
       },
       {
@@ -205,6 +208,12 @@ export const WATCH_ORDERS: WatchOrder[] = [
       },
     ],
     hasAppTrack: true,
+    related: [
+      {
+        href: '/list/dune-or-avengers-what-to-rewatch',
+        label: 'Dune or Avengers: what to rewatch before December 18',
+      },
+    ],
     faqs: [
       {
         q: 'What should I watch before Avengers: Doomsday?',
@@ -488,7 +497,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
   {
     slug: 'dune-watch-order',
     published: '2026-08-18',
-    modified: '2026-11-25',
+    modified: '2026-12-03',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/zRKQW58MBEY078AxkHxEJzUskCl.jpg',
     heroPosition: 'center 30%',
     franchise: 'Dune',
@@ -532,6 +541,12 @@ export const WATCH_ORDERS: WatchOrder[] = [
       },
     ],
     hasAppTrack: true,
+    related: [
+      {
+        href: '/list/dune-or-avengers-what-to-rewatch',
+        label: 'Dune or Avengers: what to rewatch before December 18',
+      },
+    ],
     faqs: [
       {
         q: 'Do I need to watch the 1984 Dune before the new movies?',

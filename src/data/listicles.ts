@@ -64,12 +64,195 @@ export type Listicle = PageDates & {
   heroPosition?: string;
   /** One paragraph on where the app genuinely helps, rendered before the FAQ. */
   appNote: string;
-  /** Optional cross-type link, rendered on the browse line under "More lists". */
-  related?: { href: string; label: string };
+  /**
+   * Optional cross-type links. One renders inline on the browse line under
+   * "More lists"; two or more render as a labelled bullet list.
+   */
+  related?: { href: string; label: string }[];
   faqs: { q: string; a: string[] }[];
 };
 
 export const LISTICLES: Listicle[] = [
+  {
+    // Release-week list for December 18. The run-up lists proper live on the
+    // Dune and Marvel watch-order pages; this one answers "which, and the
+    // shortest rewatch". Hero: Avengers: Doomsday key art (owner pick).
+    slug: 'dune-or-avengers-what-to-rewatch',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/6KDDoTq8Vq3HuQHULzuvPiCJbMI.jpg',
+    heroPosition: 'center 18%',
+    title: 'Dune: Part Three or Avengers: Doomsday? What to rewatch first',
+    metaDescription:
+      'Dune: Part Three and Avengers: Doomsday both open on December 18. What each one is, which has the IMAX screens, and the six titles to rewatch before each.',
+    h1: 'Dune or Avengers: what to rewatch before December 18',
+    intro: [
+      'December 18 brings two of the most awaited films of the year on the same day. Dune: Part Three is Denis Villeneuve adapting Frank Herbert\'s Dune Messiah, set years after Part Two, with Timothée Chalamet, Zendaya, Florence Pugh and Anya Taylor-Joy. Avengers: Doomsday is the Russo brothers\' return to Marvel, with Robert Downey Jr. as Doctor Doom and heroes from the Avengers, the Fantastic Four and the X-Men.',
+      'If the screen decides it for you: in the United States, Dune: Part Three has the IMAX screens, and Avengers: Doomsday plays in IMAX only outside the US. If time decides it: the Dune rewatch is two films, about five and a half hours, and the Doomsday one is a long weekend. Below are six titles for each in release order; for Dune, the first two are the essentials. The IMDb rating beside each title is as of December 3, 2026.',
+    ],
+    ranked: false,
+    listHeading: 'The rewatch, title by title',
+    items: [
+      {
+        group: 'Before Dune: Part Three',
+        title: 'Dune',
+        year: 2021,
+        tmdbId: 438631,
+        imdbRating: 8.0,
+        posterPath: 'https://image.tmdb.org/t/p/w342/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg',
+        blurb: 'Essential. House Atreides takes over the desert planet Arrakis and is betrayed; Villeneuve\'s first half of the novel, 155 minutes.',
+      },
+      {
+        group: 'Before Dune: Part Three',
+        title: 'Dune: Part Two',
+        year: 2024,
+        tmdbId: 693134,
+        imdbRating: 8.4,
+        posterPath: 'https://image.tmdb.org/t/p/w342/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg',
+        blurb: 'Essential. Paul joins the Fremen, takes his revenge and claims the throne, and Part Three deals with the cost of that ending. 167 minutes.',
+      },
+      {
+        group: 'Before Dune: Part Three',
+        title: 'Dune: Prophecy',
+        year: 2024,
+        tmdbId: 90228,
+        imdbRating: 7.3,
+        posterPath: 'https://image.tmdb.org/t/p/w342/oWVohNsxkxA3u92EzRo8fTuXIS0.jpg',
+        blurb: 'For more time. An HBO series set 10,000 years before Paul, on how the Bene Gesserit sisterhood began; background, not required.',
+      },
+      {
+        group: 'Before Dune: Part Three',
+        title: 'Dune',
+        year: 1984,
+        tmdbId: 841,
+        imdbRating: 6.2,
+        posterPath: 'https://image.tmdb.org/t/p/w342/4kJmUCE7mkVJjXa7A0g2rY4IGTm.jpg',
+        blurb: 'For more time. David Lynch\'s adaptation of the whole first novel in one strange, compressed film; history rather than homework.',
+      },
+      {
+        group: 'Before Dune: Part Three',
+        title: 'Frank Herbert\'s Dune',
+        year: 2000,
+        tmdbId: 19566,
+        imdbRating: 6.9,
+        posterPath: 'https://image.tmdb.org/t/p/w342/iIf5XeuuBKPtG6H7MfWLirbJGrQ.jpg',
+        blurb: 'For more time. The three-part Syfy miniseries that tells the first novel at its own pace.',
+      },
+      {
+        group: 'Before Dune: Part Three',
+        title: 'Jodorowsky\'s Dune',
+        year: 2013,
+        tmdbId: 191720,
+        imdbRating: 8.0,
+        posterPath: 'https://image.tmdb.org/t/p/w342/maxjevZcGbfrp55XRk4gcZGeJVd.jpg',
+        blurb: 'For the curious. Frank Pavich\'s documentary about Alejandro Jodorowsky\'s Dune, the 1970s adaptation planned in detail and never made.',
+      },
+      {
+        group: 'Before Avengers: Doomsday',
+        title: 'Avengers: Endgame',
+        year: 2019,
+        tmdbId: 299534,
+        imdbRating: 8.4,
+        posterPath: 'https://image.tmdb.org/t/p/w342/ulzhLuWrPK07P1YkdWQLZnQh1JL.jpg',
+        blurb: 'Where the original Avengers story ends, and the last Avengers film Robert Downey Jr. made before returning as Doctor Doom.',
+      },
+      {
+        group: 'Before Avengers: Doomsday',
+        title: 'Loki',
+        year: 2021,
+        tmdbId: 84958,
+        imdbRating: 8.2,
+        posterPath: 'https://image.tmdb.org/t/p/w342/kEl2t3OhXc3Zb9FBh1AuYzRTgZp.jpg',
+        blurb: 'Both seasons. The series that sets out how the multiverse works, and Doomsday brings heroes from three universes together.',
+      },
+      {
+        group: 'Before Avengers: Doomsday',
+        title: 'Spider-Man: No Way Home',
+        year: 2021,
+        tmdbId: 634649,
+        imdbRating: 8.1,
+        posterPath: 'https://image.tmdb.org/t/p/w342/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg',
+        blurb: 'A spell goes wrong and visitors from other universes reach Peter Parker\'s; the clearest picture of what crossing universes does in the MCU.',
+      },
+      {
+        group: 'Before Avengers: Doomsday',
+        title: 'Deadpool & Wolverine',
+        year: 2024,
+        tmdbId: 533535,
+        imdbRating: 7.5,
+        posterPath: 'https://image.tmdb.org/t/p/w342/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg',
+        blurb: 'Deadpool drags a Wolverine from another universe into a rescue mission; the film that brings Channing Tatum\'s Gambit into the MCU.',
+      },
+      {
+        group: 'Before Avengers: Doomsday',
+        title: 'Thunderbolts*',
+        year: 2025,
+        tmdbId: 986056,
+        imdbRating: 7.1,
+        posterPath: 'https://image.tmdb.org/t/p/w342/hqcexYHbiTBfDIdDWxrxPtVndBX.jpg',
+        blurb: 'Florence Pugh\'s Yelena Belova leads a team of misfit antiheroes; she and Wyatt Russell\'s John Walker are both in the Doomsday cast.',
+      },
+      {
+        group: 'Before Avengers: Doomsday',
+        title: 'The Fantastic Four: First Steps',
+        year: 2025,
+        tmdbId: 617126,
+        imdbRating: 6.8,
+        posterPath: 'https://image.tmdb.org/t/p/w342/nf5qaSEvyYSNeFH0YhSs5EsBLX9.jpg',
+        blurb: 'Marvel\'s first family on their own retro-future Earth; Pedro Pascal, Vanessa Kirby and Ebon Moss-Bachrach are all back in Doomsday.',
+      },
+    ],
+    appNote:
+      'Both films are in I Like Movies, the free iPhone and Android app behind this page: put them on your watchlist and the app can tell you the day they open in cinemas in your country, while the Dune and Marvel tracks keep your place through the rewatch.',
+    related: [
+      {
+        href: '/dune-watch-order',
+        label: 'The full Dune watch order',
+      },
+      {
+        href: '/marvel-watch-order',
+        label: 'The full Marvel watch order, with the Disney+ countdown list',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Should I see Dune: Part Three or Avengers: Doomsday first?',
+        a: [
+          'If you only have time to rewatch one story, Dune asks less: two films, about five and a half hours. If you want IMAX in the United States, Dune: Part Three has those screens. If you have kept up with Marvel since Endgame, Doomsday is where those threads meet.',
+        ],
+      },
+      {
+        q: 'How long does it take to rewatch the Dune films?',
+        a: [
+          'Dune (2021) runs 155 minutes and Dune: Part Two 167, so 5 hours 22 minutes for both, easy over one weekend.',
+        ],
+      },
+      {
+        q: 'Do I need to watch Dune: Prophecy before Dune: Part Three?',
+        a: [
+          'No. It is set thousands of years before Paul\'s story and adds background on the Bene Gesserit, but Part Three follows on from Part Two.',
+        ],
+      },
+      {
+        q: 'Should I watch Children of Dune before Part Three?',
+        a: [
+          'Not if you want to avoid spoilers. The 2003 miniseries adapts Dune Messiah, the novel Part Three is based on, so it tells you the story in advance.',
+        ],
+      },
+      {
+        q: 'Which X-Men films should I watch before Avengers: Doomsday?',
+        a: [
+          'X-Men (2000) and X2 (2003) are the two in the Disney+ countdown collection, and Patrick Stewart, Ian McKellen, James Marsden, Rebecca Romijn, Alan Cumming and Kelsey Grammer are all in the Doomsday cast. The full countdown list is on our Marvel watch order page.',
+        ],
+      },
+      {
+        q: 'Which one is showing in IMAX?',
+        a: [
+          'In the United States, Dune: Part Three has the IMAX screens. Avengers: Doomsday plays in IMAX outside the US.',
+        ],
+      },
+    ],
+  },
   {
     // Grouped by who is watching (unranked, no TMDB scores, so no sort
     // controls); the hero is Home Alone's key art (owner pick).
@@ -254,10 +437,12 @@ export const LISTICLES: Listicle[] = [
     ],
     appNote:
       'If the room still cannot agree, that is what I Like Movies, the free iPhone and Android app behind this page, is built for: start a watch group with the people you are watching with, put the candidates on the group\'s Watch next list, and ask the assistant to pick one for the whole group.',
-    related: {
-      href: '/what-to-watch-together',
-      label: 'how to decide what to watch together without losing the evening',
-    },
+    related: [
+      {
+        href: '/what-to-watch-together',
+        label: 'how to decide what to watch together without losing the evening',
+      },
+    ],
     faqs: [
       {
         q: 'What is the best Christmas movie to watch with the family?',
@@ -483,10 +668,12 @@ export const LISTICLES: Listicle[] = [
     ],
     appNote:
       'His whole filmography is one search away in I Like Movies, the free iPhone and Android app behind this page: tick the films you have already seen, put the rest on your watchlist, and if you choose films with someone, add one to your watch group\'s Watch next list.',
-    related: {
-      href: '/list/christopher-nolan-films-ranked',
-      label: 'every Christopher Nolan film, ranked; Caine is in seven of them',
-    },
+    related: [
+      {
+        href: '/list/christopher-nolan-films-ranked',
+        label: 'every Christopher Nolan film, ranked; Caine is in seven of them',
+      },
+    ],
     faqs: [
       {
         q: 'When did Michael Caine die?',
@@ -714,10 +901,12 @@ export const LISTICLES: Listicle[] = [
     ],
     appNote:
       'Turning a list like this into an October project is exactly what I Like Movies, the free iPhone and Android app behind this page, is built for: keep the ones you have not seen on your watchlist, rate each film as you go, and see where it is streaming in your country before you press play.',
-    related: {
-      href: '/themes/horror-movie-marathon',
-      label: 'the Horror Marathon weekly theme, the same 21 films with cast and directors',
-    },
+    related: [
+      {
+        href: '/themes/horror-movie-marathon',
+        label: 'the Horror Marathon weekly theme, the same 21 films with cast and directors',
+      },
+    ],
     faqs: [
       {
         q: 'How is this list ranked?',
@@ -1362,10 +1551,12 @@ export const LISTICLES: Listicle[] = [
     ],
     appNote:
       'Nights like this are what the watchlist in I Like Movies, the free iPhone and Android app behind this page, is for: save the ones that appeal now, and when the tired evening arrives the shortlist is already made, with streaming availability for your country shown per title.',
-    related: {
-      href: '/what-to-watch-together',
-      label: 'how to decide what to watch together',
-    },
+    related: [
+      {
+        href: '/what-to-watch-together',
+        label: 'how to decide what to watch together',
+      },
+    ],
     faqs: [
       {
         q: 'How is this list ranked?',

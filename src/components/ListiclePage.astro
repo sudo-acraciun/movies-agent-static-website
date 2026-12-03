@@ -22,6 +22,7 @@ const others = LISTICLES.filter((o) => o.slug !== l.slug);
 // buttons only re-order the DOM client-side. They render only when every
 // item carries a score, so a scoreless list stays a plain static list.
 const sortable = l.items.every((item) => item.tmdbScore != null);
+const related = l.related ?? [];
 
 // Consecutive items sharing a `group` become one headed grid; a list with no
 // groups is a single unnamed group, so it renders exactly as before.
@@ -213,10 +214,22 @@ const jsonLd = [
       </ul>
     </>
   )}
+  {related.length > 1 && (
+    <>
+      <p class="more-lists-label">Related</p>
+      <ul class="more-lists">
+        {related.map((r) => (
+          <li>
+            <a href={r.href}>{r.label}</a>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
   <p>
-    {l.related && (
+    {related.length === 1 && (
       <span>
-        Related: <a href={l.related.href}>{l.related.label}</a>.{' '}
+        Related: <a href={related[0].href}>{related[0].label}</a>.{' '}
       </span>
     )}
     Or browse <a href="/guides">every guide, watch order and comparison</a>.
