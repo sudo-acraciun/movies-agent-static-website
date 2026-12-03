@@ -30,6 +30,12 @@ export type ListEntry = {
    * the as-of date stated in the intro. Display only: it never ranks or sorts.
    */
   imdbRating?: number;
+  /**
+   * Heading of the group this film belongs to on an unranked, scoreless list
+   * (e.g. who you watch with). Consecutive items sharing a group render as one
+   * headed grid; the sort controls handle a single grid, so never on a scored list.
+   */
+  group?: string;
   /** TMDB-verified runtime, rendered as a chip where the length IS the point. */
   runtimeMin?: number;
   /** One specific sentence. What this film is, not that it is good. */
@@ -64,6 +70,227 @@ export type Listicle = PageDates & {
 };
 
 export const LISTICLES: Listicle[] = [
+  {
+    // Grouped by who is watching (unranked, no TMDB scores, so no sort
+    // controls); the hero is Home Alone's key art (owner pick).
+    slug: 'christmas-movies-to-watch-together',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/en9bAOhdPXZJfx2xTf1WL5d1T5v.jpg',
+    heroPosition: 'center 20%',
+    title: 'Christmas movies to watch together: 18 picks for family, couples and friends',
+    metaDescription:
+      'Eighteen Christmas movies to watch together, six for the family, six for two and six for friends, from Home Alone and Klaus to Love Actually and Die Hard.',
+    h1: 'Christmas movies to watch together',
+    intro: [
+      'The hardest part of a Christmas film night is rarely the film. It is the choosing: the scrolling, the vetoes, the one person who has seen everything. This list does some of that work by asking first who is on the sofa.',
+      'There are 18 films in three groups of six: for the family, all ages included; for two; and for a room of friends. Inside each group they run oldest first. The IMDb rating beside each title is as of December 3, 2026, a guide rather than a verdict.',
+    ],
+    ranked: false,
+    listHeading: 'The films, by who is watching',
+    items: [
+      {
+        group: 'With the family',
+        title: 'It\'s a Wonderful Life',
+        year: 1946,
+        tmdbId: 1585,
+        imdbRating: 8.6,
+        posterPath: 'https://image.tmdb.org/t/p/w342/bSqt9rhDZx1Q7UZ86dBPKdNomp2.jpg',
+        blurb: 'On Christmas Eve a despairing small-town banker is shown by an angel what his town would have been without him; Frank Capra and James Stewart.',
+      },
+      {
+        group: 'With the family',
+        title: 'Home Alone',
+        year: 1990,
+        tmdbId: 771,
+        imdbRating: 7.8,
+        posterPath: 'https://image.tmdb.org/t/p/w342/onTSipZ8R3bliBdKfPtsDuHTdlL.jpg',
+        blurb: 'An eight-year-old left behind when his family flies to Paris for Christmas defends the house against two burglars with paint cans, a blowtorch and an iron.',
+      },
+      {
+        group: 'With the family',
+        title: 'The Muppet Christmas Carol',
+        year: 1992,
+        tmdbId: 10437,
+        imdbRating: 7.8,
+        posterPath: 'https://image.tmdb.org/t/p/w342/ssrV29QSVVJuemBHho0Qx7pFYak.jpg',
+        blurb: 'Dickens with Kermit as Bob Cratchit and Gonzo as the narrator, and Michael Caine playing Scrooge completely straight.',
+      },
+      {
+        group: 'With the family',
+        title: 'The Nightmare Before Christmas',
+        year: 1993,
+        tmdbId: 9479,
+        imdbRating: 7.9,
+        posterPath: 'https://image.tmdb.org/t/p/w342/oQffRNjK8e19rF7xVYEN8ew0j7b.jpg',
+        blurb: 'The king of Halloween Town discovers Christmas and decides to run it himself; stop-motion with Danny Elfman\'s songs, a film for both holidays.',
+      },
+      {
+        group: 'With the family',
+        title: 'Elf',
+        year: 2003,
+        tmdbId: 10719,
+        imdbRating: 7.1,
+        posterPath: 'https://image.tmdb.org/t/p/w342/oOleziEempUPu96jkGs0Pj6tKxj.jpg',
+        blurb: 'A human raised by elves at the North Pole goes to New York to find his father; Will Ferrell at full sincerity.',
+      },
+      {
+        group: 'With the family',
+        title: 'Klaus',
+        year: 2019,
+        tmdbId: 508965,
+        imdbRating: 8.2,
+        posterPath: 'https://image.tmdb.org/t/p/w342/q125RHUDgR4gjwh1QkfYuJLYkL.jpg',
+        blurb: 'A spoiled postman sent to a frozen island town befriends a reclusive toymaker, and the Santa story begins; hand-drawn animation lit like a painting.',
+      },
+      {
+        group: 'With a partner',
+        title: 'The Shop Around the Corner',
+        year: 1940,
+        tmdbId: 20334,
+        imdbRating: 8.0,
+        posterPath: 'https://image.tmdb.org/t/p/w342/dZ1aEzGYRiqJwPfjS6VL7wUkHmF.jpg',
+        blurb: 'Two clerks in a Budapest gift shop cannot stand each other, not knowing they are each other\'s anonymous pen pals; the Lubitsch film You\'ve Got Mail remade.',
+      },
+      {
+        group: 'With a partner',
+        title: 'The Apartment',
+        year: 1960,
+        tmdbId: 284,
+        imdbRating: 8.3,
+        posterPath: 'https://image.tmdb.org/t/p/w342/hhSRt1KKfRT0yEhEtRW3qp31JFU.jpg',
+        blurb: 'An insurance clerk lends his flat to his bosses for their affairs and falls for the elevator operator one of them is seeing; Billy Wilder between Christmas and New Year.',
+      },
+      {
+        group: 'With a partner',
+        title: 'While You Were Sleeping',
+        year: 1995,
+        tmdbId: 2064,
+        imdbRating: 6.8,
+        posterPath: 'https://image.tmdb.org/t/p/w342/qNGO3ETcNwlWqK2kNRpbJSJRlos.jpg',
+        blurb: 'A lonely Chicago transit worker saves a stranger at Christmas and, while he lies in a coma, his family mistakes her for his fiancée.',
+      },
+      {
+        group: 'With a partner',
+        title: 'Love Actually',
+        year: 2003,
+        tmdbId: 508,
+        imdbRating: 7.5,
+        posterPath: 'https://image.tmdb.org/t/p/w342/7QPeVsr9rcFU9Gl90yg0gTOTpVv.jpg',
+        blurb: 'A run of linked London love stories in the five weeks before Christmas, from a new prime minister to a widower and his stepson.',
+      },
+      {
+        group: 'With a partner',
+        title: 'The Holiday',
+        year: 2006,
+        tmdbId: 1581,
+        imdbRating: 7.0,
+        posterPath: 'https://image.tmdb.org/t/p/w342/h1ITOpvJN3Tw4Sy60w2QTfYMvdd.jpg',
+        blurb: 'Two women, one in Surrey and one in Los Angeles, swap houses for Christmas to escape their love lives and walk into new ones.',
+      },
+      {
+        group: 'With a partner',
+        title: 'Carol',
+        year: 2015,
+        tmdbId: 258480,
+        imdbRating: 7.3,
+        posterPath: 'https://image.tmdb.org/t/p/w342/cJeled7EyPdur6TnCA5GYg0UVna.jpg',
+        blurb: 'A young shop clerk and an elegant older woman meet over a Christmas toy counter in 1950s New York; Todd Haynes, from Patricia Highsmith.',
+      },
+      {
+        group: 'With friends',
+        title: 'Trading Places',
+        year: 1983,
+        tmdbId: 1621,
+        imdbRating: 7.5,
+        posterPath: 'https://image.tmdb.org/t/p/w342/8mBuLCOcpWnmYtZc4aqtvDXslv6.jpg',
+        blurb: 'Two rich brothers swap a commodities broker and a street hustler on a one-dollar bet over Christmas; Eddie Murphy and Dan Aykroyd.',
+      },
+      {
+        group: 'With friends',
+        title: 'Gremlins',
+        year: 1984,
+        tmdbId: 927,
+        imdbRating: 7.3,
+        posterPath: 'https://image.tmdb.org/t/p/w342/6m0F7fsXjQvUbCZrPWcJNrjvIui.jpg',
+        blurb: 'A boy\'s Christmas present comes with three rules, and breaking them sets a horde loose on his small town; Joe Dante\'s horror comedy.',
+      },
+      {
+        group: 'With friends',
+        title: 'Die Hard',
+        year: 1988,
+        tmdbId: 562,
+        imdbRating: 8.2,
+        posterPath: 'https://image.tmdb.org/t/p/w342/7Bjd8kfmDSOzpmhySpEhkUyK2oH.jpg',
+        blurb: 'A New York cop visiting his estranged wife on Christmas Eve is all that stands between a gang of thieves and the hostages in a Los Angeles tower.',
+      },
+      {
+        group: 'With friends',
+        title: 'National Lampoon\'s Christmas Vacation',
+        year: 1989,
+        tmdbId: 5825,
+        imdbRating: 7.5,
+        posterPath: 'https://image.tmdb.org/t/p/w342/oat42hUw8XzKYUmfy0YLAxYd484.jpg',
+        blurb: 'Clark Griswold wants the perfect family Christmas, and the lights, the relatives and the turkey have other plans.',
+      },
+      {
+        group: 'With friends',
+        title: 'Tokyo Godfathers',
+        year: 2003,
+        tmdbId: 13398,
+        imdbRating: 7.8,
+        posterPath: 'https://image.tmdb.org/t/p/w342/sPC66btzQlzuRdPKiSDYZ5Hvxgc.jpg',
+        blurb: 'Three homeless friends find an abandoned baby on Christmas Eve in Tokyo and set out to return her; Satoshi Kon\'s anime of chance meetings.',
+      },
+      {
+        group: 'With friends',
+        title: 'The Holdovers',
+        year: 2023,
+        tmdbId: 840430,
+        imdbRating: 7.9,
+        posterPath: 'https://image.tmdb.org/t/p/w342/VHSzNBTwxV8vh7wylo7O9CLdac.jpg',
+        blurb: 'A grumpy teacher, a student nobody came for and the school cook are stuck together at a New England boarding school over Christmas 1970.',
+      },
+    ],
+    appNote:
+      'If the room still cannot agree, that is what I Like Movies, the free iPhone and Android app behind this page, is built for: start a watch group with the people you are watching with, put the candidates on the group\'s Watch next list, and ask the assistant to pick one for the whole group.',
+    related: {
+      href: '/what-to-watch-together',
+      label: 'how to decide what to watch together without losing the evening',
+    },
+    faqs: [
+      {
+        q: 'What is the best Christmas movie to watch with the family?',
+        a: [
+          'By IMDb rating, It\'s a Wonderful Life (8.6) leads the family picks here, and Klaus (8.2) is the highest of the recent ones. For younger children, Klaus, Elf and The Muppet Christmas Carol are the gentlest places to start.',
+        ],
+      },
+      {
+        q: 'What are good Christmas movies for couples?',
+        a: [
+          'The Shop Around the Corner and The Apartment for the classics, Love Actually and The Holiday for something lighter, and Carol for a love story that takes Christmas more seriously.',
+        ],
+      },
+      {
+        q: 'Is Die Hard a Christmas movie?',
+        a: [
+          'It takes place on Christmas Eve, at an office Christmas party, and ends to Let It Snow, which is enough for most people who watch it every December. It sits in the friends group here because it settles that argument by being watched.',
+        ],
+      },
+      {
+        q: 'How do you choose a Christmas movie when everyone wants something different?',
+        a: [
+          'Decide who is watching first, then shortlist three and let one person choose. In the I Like Movies app, a watch group keeps that shortlist on its Watch next list and the assistant can pick one for the whole group.',
+        ],
+      },
+      {
+        q: 'Does I Like Movies have Christmas themes?',
+        a: [
+          'Yes. The app\'s weekly theme on December 17 is Non-Hollywood Christmas, from Tokyo Godfathers to In Bruges, and on December 24 it is Christmas Classics, led by It\'s a Wonderful Life. Each is 21 films you can track in the app.',
+        ],
+      },
+    ],
+  },
   {
     // A tribute, so career order and no TMDB scores: they would switch on the
     // sort buttons, whose default "By score" would mislabel this order. The
