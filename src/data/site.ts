@@ -94,6 +94,11 @@ export const SITE = {
   // the page scripts swap ct=website for share / invite / the AI engine /
   // the social platform.
   appStoreUrl: 'https://apps.apple.com/app/apple-store/id6805131346?pt=129360551&ct=website&mt=8' as string | null,
+  // iOS Safari's Smart App Banner (the apple-itunes-app meta tag). Its own
+  // campaign, ct=smart-banner, so App Store Connect counts banner installs
+  // apart from the store buttons; Apple reads the tokens from affiliate-data.
+  // A banner tap never reaches the page, so PostHog does not see it.
+  appStoreBanner: 'app-id=6805131346, affiliate-data=pt=129360551&ct=smart-banner' as string | null,
 
   // Root-relative, and on this domain since the migration off
   // sudo-acraciun.github.io/movienight. That host still serves the documents
