@@ -76,6 +76,233 @@ export type Listicle = PageDates & {
 
 export const LISTICLES: Listicle[] = [
   {
+    // Event page for New Year's Eve: only films where the night drives the
+    // story. Hero: Jack Lemmon and Shirley MacLaine in The Apartment (owner pick).
+    slug: 'new-years-eve-movies',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/vRTKNKNWLZ22fAgPa5kY8wT2b1F.jpg',
+    heroPosition: 'center 4%',
+    title: 'New Year\'s Eve movies: 18 films set on the last night of the year',
+    metaDescription:
+      'Eighteen New Year\'s Eve movies for romance, a party with friends or a darker countdown, from When Harry Met Sally and The Apartment to Strange Days and The Godfather Part II.',
+    h1: 'New Year\'s Eve movies to watch before midnight',
+    intro: [
+      'New Year\'s Eve is the one night of the year built around a deadline. Films love it for that: a countdown, a kiss that has to happen by midnight, a party where everything left unsaid all year finally comes out.',
+      'These 18 films all turn on that night, in three groups of six: romance, a party with friends, and the darker side of the countdown. Inside each group they run oldest first. The IMDb rating beside each title is as of December 3, 2026.',
+    ],
+    ranked: false,
+    listHeading: 'The films, by the kind of night',
+    items: [
+      {
+        group: 'Romance at midnight',
+        title: 'Holiday',
+        year: 1938,
+        tmdbId: 16274,
+        imdbRating: 7.7,
+        posterPath: 'https://image.tmdb.org/t/p/w342/vTswoixIge9o84NLlWGaWl5lrHO.jpg',
+        blurb: 'Cary Grant is engaged into a rich family and falls for the wrong sister, Katharine Hepburn, at her New Year\'s Eve party; George Cukor\'s screwball romance.',
+      },
+      {
+        group: 'Romance at midnight',
+        title: 'The Apartment',
+        year: 1960,
+        tmdbId: 284,
+        imdbRating: 8.3,
+        posterPath: 'https://image.tmdb.org/t/p/w342/hhSRt1KKfRT0yEhEtRW3qp31JFU.jpg',
+        blurb: 'An insurance clerk and the elevator operator his boss is seeing; Billy Wilder runs it from Christmas to New Year\'s Eve, when she leaves a party and runs to his door.',
+      },
+      {
+        group: 'Romance at midnight',
+        title: 'When Harry Met Sally...',
+        year: 1989,
+        tmdbId: 639,
+        imdbRating: 7.7,
+        posterPath: 'https://image.tmdb.org/t/p/w342/rFOiFUhTMtDetqCGClC9PIgnC1P.jpg',
+        blurb: 'Twelve years of friendship and arguing end at a New Year\'s Eve party, with Billy Crystal\'s speech about why he loves Meg Ryan\'s Sally.',
+      },
+      {
+        group: 'Romance at midnight',
+        title: 'Bridget Jones\'s Diary',
+        year: 2001,
+        tmdbId: 634,
+        imdbRating: 6.8,
+        posterPath: 'https://image.tmdb.org/t/p/w342/olMTi7uCaec9Yr3Ar07D2SIja1G.jpg',
+        blurb: 'Opens at a New Year\'s Day turkey curry buffet and a list of resolutions, then follows a year of her diary; Renée Zellweger, Colin Firth and Hugh Grant.',
+      },
+      {
+        group: 'Romance at midnight',
+        title: 'In Search of a Midnight Kiss',
+        year: 2007,
+        tmdbId: 13120,
+        imdbRating: 7.2,
+        posterPath: 'https://image.tmdb.org/t/p/w342/8CXdyfDOrYo9rQAL21OfSlOKVpC.jpg',
+        blurb: 'A heartbroken writer finds a stranger to kiss at midnight through an online ad and walks Los Angeles with her all night; small, black-and-white and much loved by the few who found it.',
+      },
+      {
+        group: 'Romance at midnight',
+        title: 'About Time',
+        year: 2013,
+        tmdbId: 122906,
+        imdbRating: 7.8,
+        posterPath: 'https://image.tmdb.org/t/p/w342/ls6zswrOZVhCXQBh96DlbnLBajM.jpg',
+        blurb: 'A young man learns he can travel back in time, and the first thing he redoes is a botched New Year\'s Eve kiss; Richard Curtis, with Rachel McAdams and Bill Nighy.',
+      },
+      {
+        group: 'A party with friends',
+        title: 'Diner',
+        year: 1982,
+        tmdbId: 13776,
+        imdbRating: 7.0,
+        posterPath: 'https://image.tmdb.org/t/p/w342/2vKIdZ6JkFIzcQeaHg3xtdvOyRO.jpg',
+        blurb: 'Friends in Baltimore in the last week of 1959, talking all night at their diner on the way to a New Year\'s Eve wedding; Barry Levinson\'s first film.',
+      },
+      {
+        group: 'A party with friends',
+        title: 'Ghostbusters II',
+        year: 1989,
+        tmdbId: 2978,
+        imdbRating: 6.6,
+        posterPath: 'https://image.tmdb.org/t/p/w342/iUZPi31KDP0n5ycpycEsvl51BdV.jpg',
+        blurb: 'The team gets back together to stop a river of slime and a tyrant in a painting from taking over New York on New Year\'s Eve.',
+      },
+      {
+        group: 'A party with friends',
+        title: 'Peter\'s Friends',
+        year: 1992,
+        tmdbId: 11790,
+        imdbRating: 7.0,
+        posterPath: 'https://image.tmdb.org/t/p/w342/8ly4EB83JlOkjBD6wOTU0ReXMQN.jpg',
+        blurb: 'University friends reunite at a country house over New Year, ten years after graduation; Kenneth Branagh, Stephen Fry and Emma Thompson.',
+      },
+      {
+        group: 'A party with friends',
+        title: 'The Hudsucker Proxy',
+        year: 1994,
+        tmdbId: 11934,
+        imdbRating: 7.2,
+        posterPath: 'https://image.tmdb.org/t/p/w342/bp5Kg9iT9oSXsECgDkNJVqvIrxX.jpg',
+        blurb: 'A mailroom clerk is made company president as a stock scam and invents the hula hoop; the Coen brothers\' screwball comedy ends at midnight on New Year\'s Eve 1958.',
+      },
+      {
+        group: 'A party with friends',
+        title: 'Four Rooms',
+        year: 1995,
+        tmdbId: 5,
+        imdbRating: 6.7,
+        posterPath: 'https://image.tmdb.org/t/p/w342/75aHn1NOYXh4M7L5shoeQ6NGykP.jpg',
+        blurb: 'Tim Roth as a bellhop on his first New Year\'s Eve shift in a Los Angeles hotel, in four stories from four directors, Quentin Tarantino and Robert Rodriguez among them.',
+      },
+      {
+        group: 'A party with friends',
+        title: '200 Cigarettes',
+        year: 1999,
+        tmdbId: 15256,
+        imdbRating: 6.0,
+        posterPath: 'https://image.tmdb.org/t/p/w342/ssbx2Mk5ZCJWpXALuP2AdG0GFIT.jpg',
+        blurb: 'Twenty-somethings cross New York\'s East Village on New Year\'s Eve 1981 on the way to the same party, Paul Rudd, Kate Hudson and Christina Ricci among them.',
+      },
+      {
+        group: 'When the night turns dark',
+        title: 'The Phantom Carriage',
+        year: 1921,
+        tmdbId: 58129,
+        imdbRating: 8.0,
+        posterPath: 'https://image.tmdb.org/t/p/w342/yGNekNFaI4SeyDO8C0BkRXM6Byu.jpg',
+        blurb: 'A Swedish silent classic built on a legend: the last person to die on New Year\'s Eve must drive Death\'s carriage for the coming year.',
+      },
+      {
+        group: 'When the night turns dark',
+        title: 'The Poseidon Adventure',
+        year: 1972,
+        tmdbId: 551,
+        imdbRating: 7.1,
+        posterPath: 'https://image.tmdb.org/t/p/w342/rKLuf43xJyLZ0eg57yKKXomMEr1.jpg',
+        blurb: 'A tidal wave turns an ocean liner upside down during its New Year\'s Eve party, and a handful of passengers climb up through the hull to escape.',
+      },
+      {
+        group: 'When the night turns dark',
+        title: 'The Godfather Part II',
+        year: 1974,
+        tmdbId: 240,
+        imdbRating: 9.0,
+        posterPath: 'https://image.tmdb.org/t/p/w342/8a1lJs7mFyGhGhZZDT1azJUoQiZ.jpg',
+        blurb: 'Coppola\'s sequel turns on a New Year\'s Eve party in Havana in 1958, the night the government falls and Michael learns who betrayed him.',
+      },
+      {
+        group: 'When the night turns dark',
+        title: 'Strange Days',
+        year: 1995,
+        tmdbId: 281,
+        imdbRating: 7.2,
+        posterPath: 'https://image.tmdb.org/t/p/w342/rY5BrDRcYAKE0BYmmT66YG6Uy5Q.jpg',
+        blurb: 'Kathryn Bigelow\'s thriller about a dealer in recorded memories, set in Los Angeles over the last two days of 1999.',
+      },
+      {
+        group: 'When the night turns dark',
+        title: 'Boogie Nights',
+        year: 1997,
+        tmdbId: 4995,
+        imdbRating: 7.9,
+        posterPath: 'https://image.tmdb.org/t/p/w342/wnE24UPCPQsQnbBOu4zVE2qaDNm.jpg',
+        blurb: 'Paul Thomas Anderson\'s story of the 1970s adult film business, which turns at a New Year\'s Eve party as 1979 becomes 1980.',
+      },
+      {
+        group: 'When the night turns dark',
+        title: 'Happy New Year, Colin Burstead',
+        year: 2018,
+        tmdbId: 497863,
+        imdbRating: 6.4,
+        posterPath: 'https://image.tmdb.org/t/p/w342/l1RtxOgL3AKb6NY61nWlewmyqpP.jpg',
+        blurb: 'Ben Wheatley\'s family drama about a New Year\'s Eve party in a rented country house, and the estranged brother who turns up.',
+      },
+    ],
+    appNote:
+      'Hosting on the night? In I Like Movies, the free iPhone and Android app behind this page, put the shortlist on your watch group\'s Watch next list and ask the assistant to pick one for the whole room.',
+    related: [
+      {
+        href: '/list/christmas-movies-to-watch-together',
+        label: 'Christmas movies to watch together',
+      },
+      {
+        href: '/what-to-watch-together',
+        label: 'How to decide what to watch together without losing the evening',
+      },
+    ],
+    faqs: [
+      {
+        q: 'What is the best New Year\'s Eve movie?',
+        a: [
+          'By IMDb rating, The Godfather Part II (9.0) has the most famous New Year\'s Eve scene. Of the films set almost entirely on that night, The Phantom Carriage (8.0) is the highest rated.',
+        ],
+      },
+      {
+        q: 'What is the most romantic New Year\'s Eve movie?',
+        a: [
+          'When Harry Met Sally..., for the speech at the party. The Apartment and Holiday are the classics that end on the same night, and In Search of a Midnight Kiss is the small one people keep discovering.',
+        ],
+      },
+      {
+        q: 'What movie should I put on at a New Year\'s Eve party?',
+        a: [
+          'Something that survives being talked over: Ghostbusters II, Four Rooms or The Hudsucker Proxy. If the room wants a classic, The Poseidon Adventure is a New Year\'s Eve party that goes very wrong.',
+        ],
+      },
+      {
+        q: 'Which movies take place entirely on New Year\'s Eve?',
+        a: [
+          'Of the films here, In Search of a Midnight Kiss, 200 Cigarettes, Four Rooms and Happy New Year, Colin Burstead all happen on that one night, and The Phantom Carriage is told on it through flashbacks. Strange Days covers the last two days of 1999.',
+        ],
+      },
+      {
+        q: 'Does I Like Movies have a New Year theme?',
+        a: [
+          'Yes. The app\'s weekly theme on December 31 is Coming-of-Age, a fresh start told through 21 films about growing up, led by Boyhood.',
+        ],
+      },
+    ],
+  },
+  {
     // Event page for the Bond casting (Nov 16, 2026). Three groups, release
     // order inside each. Hero: the announcement still from TMDB's Untitled
     // James Bond Film (owner pick); portrait-shaped, so it needs heroTall.
