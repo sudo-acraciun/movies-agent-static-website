@@ -1,0 +1,78 @@
+---
+// The card grid of the hub (/guides) and the index pages (/best, /vs, /list,
+// /watch-orders). One component so every hub reads as one system and a style
+// change lands everywhere at once.
+interface Props {
+  items: { href: string; name: string; blurb: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="hub-list">
+  {
+    items.map((item) => (
+      <li>
+        <a href={item.href}>{item.name}</a>
+        <p>{item.blurb}</p>
+      </li>
+    ))
+  }
+</ul>
+
+<style is:global>
+  /* Prefixed .article like the layout's own rules. The cards mirror the
+     homepage capabilities grid (same border, radius and hover treatment) so
+     the pages read as one system; the article wrap is 760px, so the matrix
+     resolves to two columns here. */
+  .article .hub-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+
+  .article .hub-list li {
+    /* position: relative anchors the stretched link below, which is what
+       makes the WHOLE card the click target rather than just the title. */
+    position: relative;
+    border: 1px solid var(--ink-border);
+    border-radius: var(--radius);
+    background: var(--card);
+    padding: 20px 22px;
+    margin: 0;
+    transition:
+      border-color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .article .hub-list li:hover {
+    border-color: rgba(245, 197, 24, 0.4);
+    transform: translateY(-3px);
+  }
+
+  /* Card titles are gold like headings, not blue like prose links: the whole
+     card is the click target, so the title reads as a heading, not a link. */
+  .article .hub-list a {
+    font-weight: 700;
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  /* Stretched link: the anchor's hit area expands to cover its card, so the
+     card is clickable everywhere and the cursor says so. */
+  .article .hub-list a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+  }
+
+  .article .hub-list p {
+    margin: 8px 0 0;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+  }
+</style>

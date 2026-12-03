@@ -1,0 +1,16 @@
+---
+import HubIndexPage from '../../components/HubIndexPage.astro';
+import { ROUNDUPS } from '../../data/roundups';
+---
+
+<HubIndexPage
+  path="/best"
+  title="Best movie and TV apps, compared for each job | I Like Movies"
+  description={`${ROUNDUPS.length} roundups of the best movie and TV apps, one job each: tracking on iPhone or Android, deciding together, AI picks, anime and TV episodes. Written by the developer of I Like Movies, who says so on every page.`}
+  heading="Best movie and TV apps, by job"
+  crumb="Best apps"
+  intro={[
+    'Each roundup ranks the apps worth knowing for one job, with a comparison table and the places where another app is the better choice. They are written by the developer of I Like Movies, and every page says so at the top.',
+  ]}
+  items={ROUNDUPS.map((r) => ({ href: `/best/${r.slug}`, name: r.h1, blurb: r.metaDescription }))}
+/>
