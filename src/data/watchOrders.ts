@@ -2540,6 +2540,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     ],
     hasAppTrack: true,
     related: [
+      { href: '/dcu-watch-order', label: 'DCU watch order, the universe that replaced it' },
       { href: '/list/robert-pattinson-movies', label: 'Robert Pattinson, the next Bond: where to start with his films' },
     ],
     faqs: [
@@ -2564,7 +2565,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
       {
         q: 'Is the DCEU over?',
         a: [
-          'Yes. Aquaman and the Lost Kingdom (2023) was its last film. DC Studios, led by James Gunn and Peter Safran, started a new DC Universe with Creature Commandos (2024) and Superman (2025).',
+          'Yes. Aquaman and the Lost Kingdom (2023) was its last film. DC Studios, then led by James Gunn and Peter Safran, started a new DC Universe with Creature Commandos (2024) and Superman (2025).',
         ],
       },
     ],
@@ -2986,6 +2987,300 @@ export const WATCH_ORDERS: WatchOrder[] = [
         q: 'Is Clarice connected to The Silence of the Lambs?',
         a: [
           'Yes. The 2021 CBS series follows Clarice Starling a year after The Silence of the Lambs. Hannibal Lecter does not appear, because the rights to the character sat elsewhere, and it ran for one season.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'dcu-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/g62G6aBcAcJv3ClCKmJgmHarHvq.jpg',
+    heroPosition: 'center 8%',
+    franchise: 'DCU',
+    title: 'DCU watch order: every DC Universe film and series in order, from Creature Commandos to Clayface',
+    metaDescription:
+      'Every film and series in the new DC Universe in order, from Creature Commandos and Superman to Supergirl, Lanterns and Clayface, with where Peacemaker fits.',
+    h1: 'DCU watch order',
+    intro: [
+      'The new DC Universe, a fresh continuity separate from the DCEU: three films so far, Superman (2025), Supergirl (2026) and Clayface (2026), and three series, Creature Commandos (2024), Peacemaker and Lanterns (2026). DC Studios began it under James Gunn and Peter Safran; Jeremy Latcham has led the studio since December 2026.',
+      'Release order is the way to watch. Peacemaker started in 2022 in the old DCEU, and its second season (2025) belongs to the new universe, picking up after Superman.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How everything came out, with Peacemaker at the year its first season aired.',
+        items: [
+          { title: 'Peacemaker', year: 2022, tmdbId: 110492, posterPath: 'https://image.tmdb.org/t/p/w342/yb4F1Oocq8GfQt6iIuAgYEBokhG.jpg', kind: 'series', note: 'season 2 (2025) is the DCU season' },
+          { title: 'Creature Commandos', year: 2024, tmdbId: 219543, posterPath: 'https://image.tmdb.org/t/p/w342/bB3G6Ug1jfsOUptb0RJsqrgMVta.jpg', kind: 'series', note: 'animated; the first DCU story' },
+          { title: 'Superman', year: 2025, tmdbId: 1061474, posterPath: 'https://image.tmdb.org/t/p/w342/ombsmhYUqR4qqOLOxAyr5V8hbyv.jpg', kind: 'film' },
+          { title: 'Supergirl', year: 2026, tmdbId: 1081003, posterPath: 'https://image.tmdb.org/t/p/w342/uhzRnTW4DM13UQBvZP3eVNzQTuz.jpg', kind: 'film' },
+          { title: 'Lanterns', year: 2026, tmdbId: 95350, posterPath: 'https://image.tmdb.org/t/p/w342/rb94rKVIzLyfWufIN7WqLvadBDH.jpg', kind: 'series', note: 'Green Lantern series' },
+          { title: 'Clayface', year: 2026, tmdbId: 1400940, posterPath: 'https://image.tmdb.org/t/p/w342/9l1NuFjel2j89hiuiJbsxfblqjy.jpg', kind: 'film', note: 'made as DCU; a later report says DC may file it as Elseworlds' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    related: [
+      { href: '/dceu-watch-order', label: 'DCEU movies in order, the universe before this one' },
+    ],
+    faqs: [
+      {
+        q: 'What is the DCU watch order?',
+        a: [
+          'In release order: Creature Commandos (2024), Superman (2025), Peacemaker season 2 (2025), Supergirl (2026), Lanterns (2026) and Clayface (2026).',
+        ],
+      },
+      {
+        q: 'Do I need to watch the DCEU before the DCU?',
+        a: [
+          'No. The DC Universe is a new continuity with its own Superman, and Superman (2025) is the natural place to start. Only Peacemaker carries over from the old DCEU, and its second season catches you up.',
+        ],
+      },
+      {
+        q: 'Is Clayface part of the DCU?',
+        a: [
+          'It was made as part of the DCU, and James Gunn said it is set in the same universe. After the leadership change at DC Studios in late 2026, a report said the studio may now file it as Elseworlds; DC has not confirmed that.',
+        ],
+      },
+      {
+        q: 'What is the next DCU movie?',
+        a: [
+          'Man of Tomorrow, the sequel to Superman, written and directed by James Gunn, is due in cinemas on July 9, 2027.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'stranger-things-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/kiFJZHRyTV207BhLRtUu3sAsJKh.jpg',
+    heroPosition: 'center 14%',
+    franchise: 'Stranger Things',
+    title: 'Stranger Things watch order: the series and Tales from \'85, with every season\'s year',
+    metaDescription:
+      'How to watch Stranger Things in order: all five seasons, set from 1983 to 1987, and where the animated Tales from \'85 fits between seasons 2 and 3.',
+    h1: 'Stranger Things watch order',
+    intro: [
+      'Stranger Things ran for five seasons on Netflix, from 2016 to 2025, following a group of friends in Hawkins, Indiana, from 1983 to 1987. Stranger Things: Tales from \'85 (2026) is an animated series with the same characters.',
+      'Watch the main series in order. Tales from \'85 is set in the winter between seasons 2 and 3, so it fits after season 2, though it is just as easy to save for the end.',
+    ],
+    sections: [
+      {
+        heading: 'In order',
+        blurb: 'The series first. Tales from \'85 slots in after season 2 if you want it in story order.',
+        items: [
+          { title: 'Stranger Things', year: 2016, tmdbId: 66732, posterPath: 'https://image.tmdb.org/t/p/w342/uOOtwVbSr4QDjAGIifLDwpb2Pdl.jpg', kind: 'series', note: 'five seasons, set from 1983 to 1987' },
+          { title: 'Stranger Things: Tales from \'85', year: 2026, tmdbId: 224263, posterPath: 'https://image.tmdb.org/t/p/w342/xyVpiSZNA2fYJUuuagkqiSHJqjr.jpg', kind: 'series', note: 'animated; set between seasons 2 and 3' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What order should I watch Stranger Things in?',
+        a: [
+          'All five seasons of Stranger Things in order, from 2016 to 2025. The animated Tales from \'85 is set between seasons 2 and 3, so watch it after season 2 or once the series is done.',
+        ],
+      },
+      {
+        q: 'What year is each season of Stranger Things set in?',
+        a: [
+          'Season 1 in 1983, season 2 in 1984, season 3 in the summer of 1985, season 4 in 1986 and season 5 in the fall of 1987.',
+        ],
+      },
+      {
+        q: 'Is Stranger Things over?',
+        a: [
+          'Yes. The fifth and final season ended on December 31, 2025. The animated Tales from \'85 continues with the same characters, and its second season premiered in September 2026.',
+        ],
+      },
+      {
+        q: 'Do I need to watch Tales from \'85?',
+        a: [
+          'No. It is an animated side story with the same kids, set in the winter of 1985, and the main series does not depend on it.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'the-boys-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/bI37vIHSH7o4IVkq37P8cfxQGMx.jpg',
+    heroPosition: 'center 4%',
+    franchise: 'The Boys',
+    title: 'The Boys watch order: The Boys, Gen V and Diabolical, and when to watch each',
+    metaDescription:
+      'How to watch The Boys and its spinoffs in order: all five seasons of The Boys, when to fit in the two seasons of Gen V, and where the animated Diabolical belongs.',
+    h1: 'The Boys watch order',
+    intro: [
+      'Three Prime Video series in the world of Vought, the company that turns superheroes into a business: The Boys (2019 to 2026, five seasons), the college spinoff Gen V (2023 to 2025, two seasons) and the animated anthology The Boys Presents: Diabolical (2022).',
+      'Gen V runs alongside The Boys: its first season fits between The Boys seasons 3 and 4, and its second season between seasons 4 and 5. Diabolical is mostly separate, but its finale is canon.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How the three shows came out, each at the year it first aired.',
+        items: [
+          { title: 'The Boys', year: 2019, tmdbId: 76479, posterPath: 'https://image.tmdb.org/t/p/w342/in1R2dDc421JxsoRWaIIAqVI2KE.jpg', kind: 'series', note: 'five seasons' },
+          { title: 'The Boys Presents: Diabolical', year: 2022, tmdbId: 152483, posterPath: 'https://image.tmdb.org/t/p/w342/kZKfZWwFOAicgoKS2IO7oM1GuHZ.jpg', kind: 'series', note: 'animated anthology; the finale is canon' },
+          { title: 'Gen V', year: 2023, tmdbId: 205715, posterPath: 'https://image.tmdb.org/t/p/w342/tEv842Nd5uMSavURG4aQO1pNtst.jpg', kind: 'series', note: 'two seasons; runs alongside The Boys' },
+        ],
+      },
+      {
+        heading: 'Watch order',
+        blurb: 'The Boys first, with Gen V slotted in by season and Diabolical whenever you like.',
+        items: [
+          { title: 'The Boys', year: 2019, tmdbId: 76479, posterPath: 'https://image.tmdb.org/t/p/w342/in1R2dDc421JxsoRWaIIAqVI2KE.jpg', kind: 'series', note: 'seasons 1 to 3, then Gen V season 1' },
+          { title: 'Gen V', year: 2023, tmdbId: 205715, posterPath: 'https://image.tmdb.org/t/p/w342/tEv842Nd5uMSavURG4aQO1pNtst.jpg', kind: 'series', note: 'season 1 after The Boys season 3, season 2 after season 4' },
+          { title: 'The Boys Presents: Diabolical', year: 2022, tmdbId: 152483, posterPath: 'https://image.tmdb.org/t/p/w342/kZKfZWwFOAicgoKS2IO7oM1GuHZ.jpg', kind: 'series', note: 'any time; the finale is Homelander\'s first mission' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What order should I watch The Boys and Gen V in?',
+        a: [
+          'The Boys seasons 1 to 3, then Gen V season 1, then The Boys season 4, then Gen V season 2, then The Boys season 5. Diabolical can go anywhere.',
+        ],
+      },
+      {
+        q: 'Do I need to watch Gen V?',
+        a: [
+          'Not to follow The Boys, but it helps: characters and events from Gen V carry into The Boys\' later seasons.',
+        ],
+      },
+      {
+        q: 'Is Diabolical canon?',
+        a: [
+          'Mostly not: it is an anthology of animated shorts, several of them outside the show\'s continuity. Showrunner Eric Kripke has confirmed that the finale, One Plus One Equals Two, about Homelander\'s first mission, is canon.',
+        ],
+      },
+      {
+        q: 'Is there more of The Boys coming?',
+        a: [
+          'The Boys ended with its fifth season in 2026. The prequel Vought Rising, set in the 1950s with Jensen Ackles and Aya Cash, is due on Prime Video in 2027.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'peaky-blinders-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/wiE9doxiLwq3WCGamDIOb2PqBqc.jpg',
+    heroPosition: 'center 20%',
+    franchise: 'Peaky Blinders',
+    title: 'Peaky Blinders watch order: the six seasons and The Immortal Man',
+    metaDescription:
+      'How to watch Peaky Blinders in order: the six seasons, set from 1919 to the early 1930s, then the film Peaky Blinders: The Immortal Man, set during the Second World War.',
+    h1: 'Peaky Blinders watch order',
+    intro: [
+      'Steven Knight\'s Birmingham crime saga: Peaky Blinders (2013 to 2022, six seasons), with Cillian Murphy as Tommy Shelby, followed by the Netflix film Peaky Blinders: The Immortal Man (2026), which returns to the Shelbys during the Second World War.',
+      'There is one order: the six seasons, then the film. A sequel series set in 1950s Birmingham, ten years after the film, has been ordered.',
+    ],
+    sections: [
+      {
+        heading: 'In order',
+        blurb: 'The series, then the film that follows it.',
+        items: [
+          { title: 'Peaky Blinders', year: 2013, tmdbId: 60574, posterPath: 'https://image.tmdb.org/t/p/w342/vUUqzWa2LnHIVqkaKVlVGkVcZIW.jpg', kind: 'series', note: 'six seasons, set from 1919 to the early 1930s' },
+          { title: 'Peaky Blinders: The Immortal Man', year: 2026, tmdbId: 875828, posterPath: 'https://image.tmdb.org/t/p/w342/gRMalasZEzsZi4w2VFuYusfSfqf.jpg', kind: 'film', note: 'set during the Second World War' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What order should I watch Peaky Blinders in?',
+        a: [
+          'The six seasons of Peaky Blinders (2013 to 2022), then the film Peaky Blinders: The Immortal Man (2026). The film picks up the story years after the last season.',
+        ],
+      },
+      {
+        q: 'Do I need to watch the series before The Immortal Man?',
+        a: [
+          'Ideally, yes. The film continues Tommy Shelby\'s story from the end of season 6 and assumes you know the family.',
+        ],
+      },
+      {
+        q: 'When is The Immortal Man set?',
+        a: [
+          'During the Second World War, in the 1940s, when Tommy Shelby is drawn back to Birmingham.',
+        ],
+      },
+      {
+        q: 'Will there be more Peaky Blinders?',
+        a: [
+          'Yes. Netflix and the BBC have ordered a sequel series of two six-episode seasons, set in Birmingham in 1953, ten years after the film. It has no release date yet.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'dexter-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/aSGSxGMTP893DPMCvMl9AdnEICE.jpg',
+    heroPosition: 'center 28%',
+    franchise: 'Dexter',
+    title: 'Dexter watch order: Dexter, New Blood, Original Sin and Resurrection, by release and by story',
+    metaDescription:
+      'How to watch every Dexter series in order, from Dexter (2006) to Dexter: Resurrection, with the prequel Original Sin placed in story order.',
+    h1: 'Dexter watch order',
+    intro: [
+      'Four series about Dexter Morgan, the Miami forensics expert who is secretly a serial killer: Dexter (2006 to 2013, eight seasons), Dexter: New Blood (2021), the prequel Dexter: Original Sin (2024) and Dexter: Resurrection (from 2025). Michael C. Hall plays Dexter throughout, and voices the young Dexter\'s inner thoughts in the prequel.',
+      'Release order is the usual first watch. Story order moves Original Sin, set in 1991, to the start.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How the four series came out. The natural first watch.',
+        items: [
+          { title: 'Dexter', year: 2006, tmdbId: 1405, posterPath: 'https://image.tmdb.org/t/p/w342/i8ORB1biusVy703lGxUi5Rle6zA.jpg', kind: 'series', note: 'eight seasons' },
+          { title: 'Dexter: New Blood', year: 2021, tmdbId: 131927, posterPath: 'https://image.tmdb.org/t/p/w342/9EBKgrFIsCFSV1RZKWhYUdbtGiv.jpg', kind: 'series', note: 'ten years later' },
+          { title: 'Dexter: Original Sin', year: 2024, tmdbId: 219937, posterPath: 'https://image.tmdb.org/t/p/w342/jmbtI8hhNkw5Hpksr34x3gCCmjS.jpg', kind: 'series', note: 'prequel set in 1991' },
+          { title: 'Dexter: Resurrection', year: 2025, tmdbId: 259909, posterPath: 'https://image.tmdb.org/t/p/w342/o2Oyi3boT100bY5kCP4MBiTeetO.jpg', kind: 'series', note: 'picks up after New Blood' },
+        ],
+      },
+      {
+        heading: 'Chronological (story) order',
+        blurb: 'Dexter\'s own timeline, starting with the young Dexter in 1991.',
+        items: [
+          { title: 'Dexter: Original Sin', year: 2024, tmdbId: 219937, posterPath: 'https://image.tmdb.org/t/p/w342/jmbtI8hhNkw5Hpksr34x3gCCmjS.jpg', kind: 'series', note: 'set in 1991' },
+          { title: 'Dexter', year: 2006, tmdbId: 1405, posterPath: 'https://image.tmdb.org/t/p/w342/i8ORB1biusVy703lGxUi5Rle6zA.jpg', kind: 'series' },
+          { title: 'Dexter: New Blood', year: 2021, tmdbId: 131927, posterPath: 'https://image.tmdb.org/t/p/w342/9EBKgrFIsCFSV1RZKWhYUdbtGiv.jpg', kind: 'series' },
+          { title: 'Dexter: Resurrection', year: 2025, tmdbId: 259909, posterPath: 'https://image.tmdb.org/t/p/w342/o2Oyi3boT100bY5kCP4MBiTeetO.jpg', kind: 'series' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What order should I watch Dexter in?',
+        a: [
+          'In release order: Dexter (2006), Dexter: New Blood (2021), Dexter: Original Sin (2024) and Dexter: Resurrection (2025). In story order, Original Sin comes first.',
+        ],
+      },
+      {
+        q: 'Should I watch Dexter: Original Sin first?',
+        a: [
+          'You can, but it was made for viewers who know Dexter: it shows how the young Dexter became the killer of the original series, and much of it plays on what you already know.',
+        ],
+      },
+      {
+        q: 'Do I need to watch New Blood before Resurrection?',
+        a: [
+          'Yes. Dexter: Resurrection picks up from the end of New Blood, so watch it first.',
+        ],
+      },
+      {
+        q: 'Is there more Dexter coming?',
+        a: [
+          'Dexter: Resurrection\'s second season premiered on Paramount+ on October 30, 2026. Original Sin was canceled after one season.',
         ],
       },
     ],
