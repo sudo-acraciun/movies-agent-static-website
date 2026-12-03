@@ -1162,7 +1162,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
   {
     slug: 'james-bond-watch-order',
     published: '2026-10-18',
-    modified: '2026-10-18',
+    modified: '2026-12-03',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/wkA622CCN2X0uwpgqYEOnUYEDf5.jpg',
     heroPosition: 'center 20%',
     franchise: 'James Bond',
@@ -1173,6 +1173,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     intro: [
       "Twenty-five official films across six decades, made by Eon Productions and led by six actors: Sean Connery, George Lazenby, Roger Moore, Timothy Dalton, Pierce Brosnan and Daniel Craig. Release order is the only order: the films swap actors without restarting the story, until Casino Royale (2006) begins again with Bond's first mission as 007.",
       'From Casino Royale to No Time to Die, the five Craig films tell one connected story, so watch those in sequence. The earlier films mostly stand alone, and skipping around them costs very little.',
+      'The next Bond is Robert Pattinson, announced by Amazon MGM Studios on November 16, 2026, with Denis Villeneuve directing. The film has no title or release date yet.',
     ],
     sections: [
       {
@@ -1248,6 +1249,12 @@ export const WATCH_ORDERS: WatchOrder[] = [
       },
     ],
     hasAppTrack: true,
+    related: [
+      {
+        href: '/list/robert-pattinson-movies',
+        label: 'Robert Pattinson, the next Bond: where to start with his films',
+      },
+    ],
     faqs: [
       {
         q: 'What is the order of the James Bond movies?',
@@ -1270,13 +1277,19 @@ export const WATCH_ORDERS: WatchOrder[] = [
       {
         q: 'How many actors have played James Bond?',
         a: [
-          'Six in the official films: Sean Connery (six films), George Lazenby (one), Roger Moore (seven), Timothy Dalton (two), Pierce Brosnan (four) and Daniel Craig (five). David Niven played him in the unofficial 1967 Casino Royale.',
+          'Six so far in the official films: Sean Connery (six films), George Lazenby (one), Roger Moore (seven), Timothy Dalton (two), Pierce Brosnan (four) and Daniel Craig (five). Robert Pattinson, announced on November 16, 2026, will be the seventh. David Niven played him in the unofficial 1967 Casino Royale.',
+        ],
+      },
+      {
+        q: 'Who is the next James Bond?',
+        a: [
+          'Robert Pattinson. Amazon MGM Studios announced him on November 16, 2026, succeeding Daniel Craig, with Denis Villeneuve directing. He is best known for The Batman, Tenet, Good Time and the Twilight films.',
         ],
       },
       {
         q: 'When is the next James Bond movie?',
         a: [
-          'A new film has been announced with Denis Villeneuve directing, but it has no confirmed release date. This page will add it when it has one.',
+          'There is no date yet. Robert Pattinson plays Bond and Denis Villeneuve directs, but the film has no title or confirmed release date. This page will add it when it has one.',
         ],
       },
     ],

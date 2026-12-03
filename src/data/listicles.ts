@@ -62,6 +62,8 @@ export type Listicle = PageDates & {
   /** CSS object-position for the hero crop (e.g. 'center 20%'), judged per
    *  image: one film's backdrop frames its subject differently from another's. */
   heroPosition?: string;
+  /** Taller hero band on wide screens, for portrait-shaped stills (ArticleLayout heroTall). */
+  heroTall?: boolean;
   /** One paragraph on where the app genuinely helps, rendered before the FAQ. */
   appNote: string;
   /**
@@ -73,6 +75,241 @@ export type Listicle = PageDates & {
 };
 
 export const LISTICLES: Listicle[] = [
+  {
+    // Event page for the Bond casting (Nov 16, 2026). Three groups, release
+    // order inside each. Hero: the announcement still from TMDB's Untitled
+    // James Bond Film (owner pick); portrait-shaped, so it needs heroTall.
+    slug: 'robert-pattinson-movies',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/sqhvdEsWHrTcO5XURlCJcSBMMBZ.jpg',
+    heroPosition: 'center 10%',
+    heroTall: true,
+    title: 'Robert Pattinson movies: where to start with the next James Bond',
+    metaDescription:
+      'Robert Pattinson is the next James Bond. Eighteen of his films to watch first, from Twilight and The Batman to Good Time and The Lighthouse, plus Dune: Part Three.',
+    h1: 'Robert Pattinson, the next Bond: where to start with his films',
+    intro: [
+      'On November 16, 2026, Amazon MGM Studios named Robert Pattinson as the new James Bond, succeeding Daniel Craig, with Denis Villeneuve directing. The film has no title or release date yet. You can see him sooner: he plays Scytale in Dune: Part Three, in cinemas from December 18.',
+      'He has had two careers in one. The first was the big franchises, from Harry Potter to Twilight. The second, after Twilight, was a run of one-of-a-kind films with directors such as the Safdie brothers, Claire Denis and Robert Eggers. Six of each are here, plus six hidden gems most people missed, in release order inside each group. The IMDb rating beside each title is as of December 3, 2026.',
+    ],
+    ranked: false,
+    listHeading: 'His films, in three groups',
+    items: [
+      {
+        group: 'The big films',
+        title: 'Harry Potter and the Goblet of Fire',
+        year: 2005,
+        tmdbId: 674,
+        imdbRating: 7.7,
+        posterPath: 'https://image.tmdb.org/t/p/w342/fECBtHlr0RB3foNHDiCBXeg9Bv9.jpg',
+        blurb: 'As Cedric Diggory, the Hogwarts champion in the Triwizard Tournament; the first time most of the world saw him.',
+      },
+      {
+        group: 'The big films',
+        title: 'Twilight',
+        year: 2008,
+        tmdbId: 8966,
+        imdbRating: 5.4,
+        posterPath: 'https://image.tmdb.org/t/p/w342/3Gkb6jm6962ADUPaCBqzz9CTbn9.jpg',
+        blurb: 'As Edward Cullen, a 108-year-old vampire in a small Pacific Northwest town; the role that made him famous overnight, and the one the second group answers.',
+      },
+      {
+        group: 'The big films',
+        title: 'Tenet',
+        year: 2020,
+        tmdbId: 577922,
+        imdbRating: 7.3,
+        posterPath: 'https://image.tmdb.org/t/p/w342/rrKH3VhHssGTCfPuaEQkxvEoElv.jpg',
+        blurb: 'As Neil, the calm, well-dressed partner in Christopher Nolan\'s time-inverting spy film; the closest thing here to a Bond audition.',
+      },
+      {
+        group: 'The big films',
+        title: 'The Batman',
+        year: 2022,
+        tmdbId: 414906,
+        imdbRating: 7.8,
+        posterPath: 'https://image.tmdb.org/t/p/w342/74xTEgt7R36Fpooo50r9T25onhq.jpg',
+        blurb: 'Matt Reeves\'s detective story, with Pattinson as a young, brooding Bruce Wayne in his second year as Batman.',
+      },
+      {
+        group: 'The big films',
+        title: 'Mickey 17',
+        year: 2025,
+        tmdbId: 696506,
+        imdbRating: 6.7,
+        posterPath: 'https://image.tmdb.org/t/p/w342/edKpE9B5qN3e559OuMCLZdW1iBZ.jpg',
+        blurb: 'Bong Joon Ho\'s satire about a worker who is printed again each time he dies on the job; Pattinson plays two Mickeys at once.',
+      },
+      {
+        group: 'The big films',
+        title: 'The Odyssey',
+        year: 2026,
+        tmdbId: 1368337,
+        imdbRating: 8.3,
+        posterPath: 'https://image.tmdb.org/t/p/w342/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg',
+        blurb: 'Christopher Nolan\'s Homer epic, with Pattinson as Antinous, the leader of the suitors waiting in Odysseus\'s house.',
+      },
+      {
+        group: 'The one-of-a-kind films',
+        title: 'The Lost City of Z',
+        year: 2017,
+        tmdbId: 314095,
+        imdbRating: 6.6,
+        posterPath: 'https://image.tmdb.org/t/p/w342/8SxHVNk6tqXYwygmDzz1YuJEm2J.jpg',
+        blurb: 'James Gray\'s true story of an explorer searching the Amazon in the 1920s, with Pattinson under a heavy beard as his aide, Henry Costin.',
+      },
+      {
+        group: 'The one-of-a-kind films',
+        title: 'Good Time',
+        year: 2017,
+        tmdbId: 429200,
+        imdbRating: 7.3,
+        posterPath: 'https://image.tmdb.org/t/p/w342/yE1c9hj5Hf8a9KplAdRdhADqUro.jpg',
+        blurb: 'The Safdie brothers\' all-night chase through New York, with Pattinson as a small-time crook trying to get his brother out of jail.',
+      },
+      {
+        group: 'The one-of-a-kind films',
+        title: 'High Life',
+        year: 2018,
+        tmdbId: 376865,
+        imdbRating: 5.7,
+        posterPath: 'https://image.tmdb.org/t/p/w342/wElOvH7H6sLElsTOLu1MY6oWRUx.jpg',
+        blurb: 'Claire Denis\'s quiet, unsettling space film about death-row inmates on a mission with no return, with Pattinson as a father raising a baby on board.',
+      },
+      {
+        group: 'The one-of-a-kind films',
+        title: 'The King',
+        year: 2019,
+        tmdbId: 504949,
+        imdbRating: 7.3,
+        posterPath: 'https://image.tmdb.org/t/p/w342/8u0QBGUbZcBW59VEAdmeFl9g98N.jpg',
+        blurb: 'David Michôd\'s Henry V, with Timothée Chalamet as the king and Pattinson as the mocking French Dauphin.',
+      },
+      {
+        group: 'The one-of-a-kind films',
+        title: 'The Lighthouse',
+        year: 2019,
+        tmdbId: 503919,
+        imdbRating: 7.3,
+        posterPath: 'https://image.tmdb.org/t/p/w342/dwXmOYJVM1VIkkSXHY5zYSaLJLC.jpg',
+        blurb: 'Robert Eggers\'s black-and-white two-hander about two lighthouse keepers losing their minds on a New England island in the 1890s, opposite Willem Dafoe.',
+      },
+      {
+        group: 'The one-of-a-kind films',
+        title: 'The Devil All the Time',
+        year: 2020,
+        tmdbId: 499932,
+        imdbRating: 7.1,
+        posterPath: 'https://image.tmdb.org/t/p/w342/bVL7LGq528h3KzeNI90HOVbV5uW.jpg',
+        blurb: 'A Southern Gothic story of violence in backwoods Ohio and West Virginia, with Pattinson as a predatory preacher.',
+      },
+      {
+        group: 'Hidden gems',
+        title: 'Little Ashes',
+        year: 2008,
+        tmdbId: 31299,
+        imdbRating: 6.3,
+        posterPath: 'https://image.tmdb.org/t/p/w342/kXl85gEU0Cs4MrSBbcyZkJQgdGT.jpg',
+        blurb: 'As a young Salvador Dalí in 1920s Madrid, in a story of his friendship with the poet Federico García Lorca; made the same year as Twilight.',
+      },
+      {
+        group: 'Hidden gems',
+        title: 'Remember Me',
+        year: 2010,
+        tmdbId: 23169,
+        imdbRating: 7.1,
+        posterPath: 'https://image.tmdb.org/t/p/w342/j7umuMiLCHvWT7wYhFKJOTFSokF.jpg',
+        blurb: 'A New York love story about a grieving young man and a woman he first asks out on a dare, with an ending people still argue about.',
+      },
+      {
+        group: 'Hidden gems',
+        title: 'Cosmopolis',
+        year: 2012,
+        tmdbId: 49014,
+        imdbRating: 5.1,
+        posterPath: 'https://image.tmdb.org/t/p/w342/kXoaAmh0kkcAqW0ikafWEvqVezJ.jpg',
+        blurb: 'David Cronenberg\'s day in the life of a 28-year-old billionaire crossing Manhattan by limousine for a haircut while his fortune collapses.',
+      },
+      {
+        group: 'Hidden gems',
+        title: 'The Rover',
+        year: 2014,
+        tmdbId: 157845,
+        imdbRating: 6.4,
+        posterPath: 'https://image.tmdb.org/t/p/w342/734OOkr69mt8lyPk8iw3TwgQ90R.jpg',
+        blurb: 'David Michôd\'s bleak outback thriller set after an economic collapse, with Pattinson as a wounded young American his brother\'s gang left behind.',
+      },
+      {
+        group: 'Hidden gems',
+        title: 'Life',
+        year: 2015,
+        tmdbId: 300153,
+        imdbRating: 6.1,
+        posterPath: 'https://image.tmdb.org/t/p/w342/aT6joQI1aOHDFvQst7gFJkIhN6N.jpg',
+        blurb: 'As Dennis Stock, the Magnum photographer who took the famous 1955 pictures of James Dean (Dane DeHaan); Anton Corbijn directs.',
+      },
+      {
+        group: 'Hidden gems',
+        title: 'Damsel',
+        year: 2018,
+        tmdbId: 414018,
+        imdbRating: 5.5,
+        posterPath: 'https://image.tmdb.org/t/p/w342/dNZxjsJwmKorpPvd0kquJffYROr.jpg',
+        blurb: 'The Zellner brothers\' comic western about a pioneer crossing the frontier to rescue the woman he plans to marry, with Mia Wasikowska.',
+      },
+    ],
+    appNote:
+      'Follow Robert Pattinson in I Like Movies, the free iPhone and Android app behind this page: his whole filmography is on his page in the app, so you can tick what you have seen and put the rest, Dune: Part Three included, on your watchlist.',
+    related: [
+      {
+        href: '/james-bond-watch-order',
+        label: 'Every James Bond film in order',
+      },
+      {
+        href: '/list/dune-or-avengers-what-to-rewatch',
+        label: 'Dune or Avengers: what to rewatch before December 18',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Where should I start with Robert Pattinson\'s movies?',
+        a: [
+          'With The Batman for the big screen and Good Time for what he does in a small film. If you want something unlike anything else, The Lighthouse is the one people remember.',
+        ],
+      },
+      {
+        q: 'What is Robert Pattinson\'s best movie?',
+        a: [
+          'By IMDb rating, The Odyssey (8.3) leads the films here, followed by The Batman (7.8) and Harry Potter and the Goblet of Fire (7.7). Among the films he leads, The Batman is the highest rated.',
+        ],
+      },
+      {
+        q: 'What are the underrated Robert Pattinson movies?',
+        a: [
+          'The six hidden gems here: Little Ashes, where he plays a young Salvador Dalí; Remember Me; Cosmopolis; The Rover; Life, as the photographer Dennis Stock; and the western Damsel. None was a hit, and each shows a side of him the big films do not.',
+        ],
+      },
+      {
+        q: 'Is Robert Pattinson in Dune: Part Three?',
+        a: [
+          'Yes. He plays Scytale, a shape-shifting Face Dancer from the novel Dune Messiah, and the film opens on December 18, 2026.',
+        ],
+      },
+      {
+        q: 'When is Robert Pattinson\'s James Bond film coming out?',
+        a: [
+          'There is no date yet. Amazon MGM Studios announced him as Bond on November 16, 2026, with Denis Villeneuve directing, and the film has no title so far.',
+        ],
+      },
+      {
+        q: 'Will Robert Pattinson play Batman again?',
+        a: [
+          'Yes. Matt Reeves is making a sequel, The Batman: Part II, with Pattinson back as Bruce Wayne.',
+        ],
+      },
+    ],
+  },
   {
     // Release-week list for December 18. The run-up lists proper live on the
     // Dune and Marvel watch-order pages; this one answers "which, and the
