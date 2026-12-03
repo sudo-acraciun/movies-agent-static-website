@@ -25,6 +25,11 @@ export type ListEntry = {
    * render when the whole list carries it.
    */
   tmdbScore?: number;
+  /**
+   * IMDb rating (one decimal) from IMDb's own daily `title.ratings.tsv.gz`, at
+   * the as-of date stated in the intro. Display only: it never ranks or sorts.
+   */
+  imdbRating?: number;
   /** TMDB-verified runtime, rendered as a chip where the length IS the point. */
   runtimeMin?: number;
   /** One specific sentence. What this film is, not that it is good. */
@@ -59,6 +64,241 @@ export type Listicle = PageDates & {
 };
 
 export const LISTICLES: Listicle[] = [
+  {
+    // A tribute, so career order and no TMDB scores: they would switch on the
+    // sort buttons, whose default "By score" would mislabel this order. The
+    // hero is Alfred at the cafe in The Dark Knight Rises' ending (owner pick),
+    // a film outside the 21; The Dark Knight's entry covers the trilogy.
+    slug: 'michael-caine-movies',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/nnxAVMyrmofIYLaFL6OtnzBRons.jpg',
+    heroPosition: 'center 28%',
+    title: 'Michael Caine movies: 21 films to remember him by',
+    metaDescription:
+      'Michael Caine died on December 1, 2026, aged 93. Twenty-one of his films in the order he made them, from Zulu and Get Carter to Alfred and his last film.',
+    h1: 'Michael Caine: 21 films to remember him by',
+    intro: [
+      'Michael Caine died in London on December 1, 2026, at the age of 93. Born Maurice Micklewhite in Rotherhithe, south London, in 1933, he made around 160 films between the 1950s and 2023, won two Academy Awards, for Hannah and Her Sisters and The Cider House Rules, and retired after The Great Escaper.',
+      'This is not a ranking. It is 21 of his films in the order he made them, chosen to show the range of one working life: the spy in heavy glasses and the London gangster of the 1960s and 1970s, the two Oscar roles, a Scrooge played straight among the Muppets, and the quiet conscience he brought to Christopher Nolan\'s films. If you are new to him, The Italian Job and Get Carter show the two sides of his early fame. The IMDb rating beside each title is as of December 3, 2026.',
+    ],
+    ranked: false,
+    listHeading: 'His films, in the order he made them',
+    items: [
+      {
+        title: 'Zulu',
+        year: 1964,
+        tmdbId: 14433,
+        imdbRating: 7.7,
+        posterPath: 'https://image.tmdb.org/t/p/w342/9V7tl1kIb67ZPRRNlUdy3JvqEiA.jpg',
+        blurb: 'His breakthrough, as Lieutenant Bromhead, a stiff upper-class officer defending the mission station at Rorke\'s Drift in 1879.',
+      },
+      {
+        title: 'The Ipcress File',
+        year: 1965,
+        tmdbId: 15247,
+        imdbRating: 7.1,
+        posterPath: 'https://image.tmdb.org/t/p/w342/iCNRK7NVhBvNpiyMRmCpTBFNoLO.jpg',
+        blurb: 'As Harry Palmer, a bespectacled working-class spy who cooks for himself and talks back to his superiors; the anti-Bond of the 1960s.',
+      },
+      {
+        title: 'Alfie',
+        year: 1966,
+        tmdbId: 15598,
+        imdbRating: 7.0,
+        posterPath: 'https://image.tmdb.org/t/p/w342/tPUqgfGMkZazRZ1UO41j2Fiib5C.jpg',
+        blurb: 'A London womaniser talks straight to the camera about his conquests until their cost catches up with him.',
+      },
+      {
+        title: 'The Italian Job',
+        year: 1969,
+        tmdbId: 10536,
+        imdbRating: 7.2,
+        posterPath: 'https://image.tmdb.org/t/p/w342/8NOw3HPHkcBndJW2K6ofbcSb7WD.jpg',
+        blurb: 'Charlie Croker plans a gold robbery in Turin built around three Mini Coopers, and the film ends on a cliff edge, literally.',
+      },
+      {
+        title: 'Get Carter',
+        year: 1971,
+        tmdbId: 1485,
+        imdbRating: 7.3,
+        posterPath: 'https://image.tmdb.org/t/p/w342/3AytAYzJuPmS4Wo8X3jcsaN4oM3.jpg',
+        blurb: 'A London gangster goes home to Newcastle to find out who killed his brother; cold, grey and unforgiving British crime.',
+      },
+      {
+        title: 'Sleuth',
+        year: 1972,
+        tmdbId: 993,
+        imdbRating: 7.9,
+        posterPath: 'https://image.tmdb.org/t/p/w342/jAREYLUnYGwPjbQr0vs1s38QLkH.jpg',
+        blurb: 'A two-hander with Laurence Olivier: a writer of detective stories invites his wife\'s lover to his country house, and the games begin.',
+      },
+      {
+        title: 'The Man Who Would Be King',
+        year: 1975,
+        tmdbId: 983,
+        imdbRating: 7.7,
+        posterPath: 'https://image.tmdb.org/t/p/w342/1FCpHiZSez9iaLpDmvyrNt9lBua.jpg',
+        blurb: 'Caine and Sean Connery as two former British soldiers who set out to make themselves kings in remote Kafiristan; John Huston\'s adventure from Kipling.',
+      },
+      {
+        title: 'Escape to Victory',
+        year: 1981,
+        tmdbId: 17360,
+        imdbRating: 6.7,
+        posterPath: 'https://image.tmdb.org/t/p/w342/3j6H0dnbvjNXLK1l9nKguXw5vvO.jpg',
+        blurb: 'Allied prisoners of war agree to play a propaganda football match in occupied Paris, with Pelé on their side and an escape planned for half time.',
+      },
+      {
+        title: 'Educating Rita',
+        year: 1983,
+        tmdbId: 38291,
+        imdbRating: 7.2,
+        posterPath: 'https://image.tmdb.org/t/p/w342/xwxgiRzw2zxzWNIYp98faJ0rUy5.jpg',
+        blurb: 'A worn-out, hard-drinking literature tutor takes on a hairdresser (Julie Walters) who wants an education, and both are changed by it.',
+      },
+      {
+        title: 'Hannah and Her Sisters',
+        year: 1986,
+        tmdbId: 5143,
+        imdbRating: 7.8,
+        posterPath: 'https://image.tmdb.org/t/p/w342/gARgIRb2QFRFVrsziwWE389u1pK.jpg',
+        blurb: 'Woody Allen\'s family portrait between three Thanksgivings; Caine plays a husband in love with his wife\'s sister, the role of his first Oscar.',
+      },
+      {
+        title: 'The Muppet Christmas Carol',
+        year: 1992,
+        tmdbId: 10437,
+        imdbRating: 7.8,
+        posterPath: 'https://image.tmdb.org/t/p/w342/ssrV29QSVVJuemBHho0Qx7pFYak.jpg',
+        blurb: 'Caine plays Ebenezer Scrooge with complete seriousness opposite Kermit as Bob Cratchit and Gonzo as Dickens himself; a family Christmas staple.',
+      },
+      {
+        title: 'Little Voice',
+        year: 1998,
+        tmdbId: 8545,
+        imdbRating: 7.0,
+        posterPath: 'https://image.tmdb.org/t/p/w342/7VxdMxSa3BEAvGl5nLvsgpBwrZH.jpg',
+        blurb: 'As Ray Say, a seedy small-time agent who hears a shy young woman (Jane Horrocks) sing like Judy Garland and sees his last chance.',
+      },
+      {
+        title: 'The Cider House Rules',
+        year: 1999,
+        tmdbId: 1715,
+        imdbRating: 7.4,
+        posterPath: 'https://image.tmdb.org/t/p/w342/qAECAgqjSFRVZzEEGbFAZqZNiDh.jpg',
+        blurb: 'As Dr. Wilbur Larch, the head of a Maine orphanage who raises Tobey Maguire\'s Homer as his successor; the role of his second Oscar.',
+      },
+      {
+        title: 'The Quiet American',
+        year: 2002,
+        tmdbId: 8198,
+        imdbRating: 7.0,
+        posterPath: 'https://image.tmdb.org/t/p/w342/nLooNNrvzpf49G7HsB9siQT4036.jpg',
+        blurb: 'A weary British reporter in 1950s Saigon, caught between his Vietnamese lover and a young American with plans for the country; from Graham Greene.',
+      },
+      {
+        title: 'Children of Men',
+        year: 2006,
+        tmdbId: 9693,
+        imdbRating: 7.9,
+        posterPath: 'https://image.tmdb.org/t/p/w342/k9IAS4TehZFcKi4HVByxZNPfqex.jpg',
+        blurb: 'Jasper, an old idealist hiding in the woods, keeps his friend (Clive Owen) laughing in a world where no child has been born for 18 years.',
+      },
+      {
+        title: 'The Prestige',
+        year: 2006,
+        tmdbId: 1124,
+        imdbRating: 8.5,
+        posterPath: 'https://image.tmdb.org/t/p/w342/Ag2B2KHKQPukjH7WutmgnnSNurZ.jpg',
+        blurb: 'As Cutter, the stage engineer who explains that every magic trick has three acts, in Nolan\'s story of two rival magicians.',
+      },
+      {
+        title: 'The Dark Knight',
+        year: 2008,
+        tmdbId: 155,
+        imdbRating: 9.1,
+        posterPath: 'https://image.tmdb.org/t/p/w342/qJ2tW6WMUDux911r6m7haRef0WH.jpg',
+        blurb: 'Alfred, the butler who is also Bruce Wayne\'s conscience across Nolan\'s three Batman films; this middle one holds his story of the bandit in Burma.',
+      },
+      {
+        title: 'Inception',
+        year: 2010,
+        tmdbId: 27205,
+        imdbRating: 8.8,
+        posterPath: 'https://image.tmdb.org/t/p/w342/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg',
+        blurb: 'A short role as the architecture professor who sends a new dream builder (Elliot Page) to his son-in-law\'s team.',
+      },
+      {
+        title: 'Interstellar',
+        year: 2014,
+        tmdbId: 157336,
+        imdbRating: 8.7,
+        posterPath: 'https://image.tmdb.org/t/p/w342/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg',
+        blurb: 'Professor Brand, the NASA scientist whose plan sends the crew through the wormhole, reciting Dylan Thomas as they go.',
+      },
+      {
+        title: 'Youth',
+        year: 2015,
+        tmdbId: 310593,
+        imdbRating: 7.3,
+        posterPath: 'https://image.tmdb.org/t/p/w342/ceRN51oeadmccAvqvDxpnnNRcLU.jpg',
+        blurb: 'A retired composer on holiday in a Swiss spa hotel with his oldest friend (Harvey Keitel), refusing every request to conduct one last time.',
+      },
+      {
+        title: 'The Great Escaper',
+        year: 2023,
+        tmdbId: 944194,
+        imdbRating: 7.0,
+        posterPath: 'https://image.tmdb.org/t/p/w342/50rOFWgFUsCw3zfwSKXcdglh3Ji.jpg',
+        blurb: 'His last film: the true story of a D-Day veteran who slipped out of his care home to reach the D-Day anniversary in Normandy, opposite Glenda Jackson.',
+      },
+    ],
+    appNote:
+      'His whole filmography is one search away in I Like Movies, the free iPhone and Android app behind this page: tick the films you have already seen, put the rest on your watchlist, and if you choose films with someone, add one to your watch group\'s Watch next list.',
+    related: {
+      href: '/list/christopher-nolan-films-ranked',
+      label: 'every Christopher Nolan film, ranked; Caine is in seven of them',
+    },
+    faqs: [
+      {
+        q: 'When did Michael Caine die?',
+        a: [
+          'Michael Caine died in London on December 1, 2026, at the age of 93. His family announced his death; no cause was given in the announcement.',
+        ],
+      },
+      {
+        q: 'How many Oscars did Michael Caine win?',
+        a: [
+          'Two, both for Best Supporting Actor: for Hannah and Her Sisters (1986) and for The Cider House Rules (1999).',
+        ],
+      },
+      {
+        q: 'What was Michael Caine\'s last film?',
+        a: [
+          'The Great Escaper (2023), in which he played Bernard Jordan, a D-Day veteran who left his care home to go back to Normandy. He announced his retirement from acting the same year, at 90.',
+        ],
+      },
+      {
+        q: 'Where should I start with Michael Caine\'s movies?',
+        a: [
+          'With the two sides of his early fame: The Italian Job for the charm and Get Carter for the menace. After those, Educating Rita shows what he did with a quieter part, and The Dark Knight is the role a younger audience knows him for.',
+        ],
+      },
+      {
+        q: 'Who did Michael Caine play in the Batman films?',
+        a: [
+          'Alfred Pennyworth, Bruce Wayne\'s butler, in all three of Christopher Nolan\'s Batman films: Batman Begins (2005), The Dark Knight (2008) and The Dark Knight Rises (2012).',
+        ],
+      },
+      {
+        q: 'How many films did Michael Caine make with Christopher Nolan?',
+        a: [
+          'Seven on screen: Batman Begins, The Prestige, The Dark Knight, Inception, The Dark Knight Rises, Interstellar and Tenet. He is also an uncredited voice on the radio in Dunkirk.',
+        ],
+      },
+    ],
+  },
   {
     slug: 'best-horror-movies-hooptober',
     published: '2026-09-07',

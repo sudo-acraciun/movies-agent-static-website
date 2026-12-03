@@ -109,7 +109,15 @@ const jsonLd = [
               )}
             </div>
             <div class="card-info">
-              <span class="card-title">{item.title}</span>
+              <span class="card-title-row">
+                <span class="card-title">{item.title}</span>
+                {item.imdbRating != null && (
+                  <span class="imdb">
+                    <span class="imdb-badge">IMDb</span>
+                    {item.imdbRating.toFixed(1)}
+                  </span>
+                )}
+              </span>
               <span class="card-year">{item.year}</span>
               <span class="card-meta">
                 {item.tmdbScore != null && <span class="score-chip">★ {item.tmdbScore.toFixed(1)}</span>}
@@ -136,7 +144,15 @@ const jsonLd = [
               )}
             </div>
             <div class="card-info">
-              <span class="card-title">{item.title}</span>
+              <span class="card-title-row">
+                <span class="card-title">{item.title}</span>
+                {item.imdbRating != null && (
+                  <span class="imdb">
+                    <span class="imdb-badge">IMDb</span>
+                    {item.imdbRating.toFixed(1)}
+                  </span>
+                )}
+              </span>
               <span class="card-year">{item.year}</span>
               <span class="card-meta">
                 {item.tmdbScore != null && <span class="score-chip">★ {item.tmdbScore.toFixed(1)}</span>}
@@ -222,6 +238,23 @@ const jsonLd = [
     font-size: 0.72rem;
     letter-spacing: 0.04em;
     color: var(--text-secondary);
+  }
+
+  /* IMDb rating on the title's own line, right-aligned: the title gives up
+     width and keeps its one-line ellipsis, the rating never wraps or clips. */
+  .article .poster-card .card-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .article .poster-card .card-title-row .card-title {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .article .poster-card .card-title-row .imdb {
+    flex-shrink: 0;
   }
 
   .article .more-lists-label {
