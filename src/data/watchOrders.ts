@@ -2289,4 +2289,355 @@ export const WATCH_ORDERS: WatchOrder[] = [
       },
     ],
   },
+  {
+    slug: 'back-to-the-future-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/qskzmLTbarKnXDbo2HRj4NJ3vcW.jpg',
+    heroPosition: 'center 25%',
+    franchise: 'Back to the Future',
+    title: 'Back to the Future movies in order: the trilogy, and where each film travels',
+    metaDescription:
+      'The three Back to the Future films in order, from 1985 to 1990, with the years Marty and Doc travel to in each one.',
+    h1: 'Back to the Future movies in order',
+    intro: [
+      'Three films directed by Robert Zemeckis and written with Bob Gale, released from 1985 to 1990, with Michael J. Fox as Marty McFly and Christopher Lloyd as Doc Brown.',
+      'Release order is the only order: each film picks up where the last one ends. Part II, which jumps to 2015, and Part III, set in 1885, were filmed back to back.',
+    ],
+    sections: [
+      {
+        heading: 'In order',
+        blurb: 'Release order is story order, and each film starts the moment the one before it stops.',
+        items: [
+          { title: 'Back to the Future', year: 1985, tmdbId: 105, posterPath: 'https://image.tmdb.org/t/p/w342/vN5B5WgYscRGcQpVhHl6p9DDTP0.jpg', kind: 'film', note: 'from 1985 back to 1955' },
+          { title: 'Back to the Future Part II', year: 1989, tmdbId: 165, posterPath: 'https://image.tmdb.org/t/p/w342/hQq8xZe5uLjFzSBt4LanNP7SQjl.jpg', kind: 'film', note: 'to 2015, then back to 1955' },
+          { title: 'Back to the Future Part III', year: 1990, tmdbId: 196, posterPath: 'https://image.tmdb.org/t/p/w342/crzoVQnMzIrRfHtQw0tLBirNfVg.jpg', kind: 'film', note: 'to 1885' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What is the order of the Back to the Future movies?',
+        a: [
+          'Back to the Future (1985), Back to the Future Part II (1989) and Back to the Future Part III (1990). Each film continues straight from the end of the one before.',
+        ],
+      },
+      {
+        q: 'Are Back to the Future Part II and Part III one story?',
+        a: [
+          'In effect, yes. They were filmed back to back and released six months apart, in November 1989 and May 1990, and Part II ends on a cliffhanger that Part III picks up.',
+        ],
+      },
+      {
+        q: 'What date does Marty travel to in Back to the Future Part II?',
+        a: [
+          'October 21, 2015. Doc takes Marty and Jennifer thirty years into the future to deal with their children, and the trip changes 1985 in ways that send them back to 1955.',
+        ],
+      },
+      {
+        q: 'Will there be a Back to the Future 4?',
+        a: [
+          'No fourth film has been made or announced, and the films\' creators, Robert Zemeckis and Bob Gale, have long said they do not want one.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'matrix-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/ncEsesgOJDNrTUED89hYbA117wo.jpg',
+    heroPosition: 'center 5%',
+    franchise: 'The Matrix',
+    title: 'The Matrix movies in order: all four films, from The Matrix to Resurrections',
+    metaDescription:
+      'The four Matrix films in order, from The Matrix (1999) to The Matrix Resurrections (2021), with where The Animatrix fits and what is known about a fifth film.',
+    h1: 'The Matrix movies in order',
+    intro: [
+      'Four films starring Keanu Reeves as Neo, from The Matrix (1999) to The Matrix Resurrections (2021). Lana and Lilly Wachowski wrote and directed the first three; Lana Wachowski directed Resurrections on her own.',
+      'Release order is story order. Reloaded and Revolutions came out six months apart in 2003 and tell one story, and Resurrections returns to Neo and Trinity years later.',
+    ],
+    sections: [
+      {
+        heading: 'In order',
+        blurb: 'Release order is story order. Watch Reloaded and Revolutions together: they are two halves of one story.',
+        items: [
+          { title: 'The Matrix', year: 1999, tmdbId: 603, posterPath: 'https://image.tmdb.org/t/p/w342/dXNAPwY7VrqMAo51EKhhCJfaGb5.jpg', kind: 'film' },
+          { title: 'The Matrix Reloaded', year: 2003, tmdbId: 604, posterPath: 'https://image.tmdb.org/t/p/w342/8xEVAe84zlL9rkfYT6dZXero4KK.jpg', kind: 'film', note: 'first half of one story with Revolutions' },
+          { title: 'The Matrix Revolutions', year: 2003, tmdbId: 605, posterPath: 'https://image.tmdb.org/t/p/w342/qEWiBXJGXK28jGBAm8oFKKTB0WD.jpg', kind: 'film', note: 'ends the original trilogy' },
+          { title: 'The Matrix Resurrections', year: 2021, tmdbId: 624860, posterPath: 'https://image.tmdb.org/t/p/w342/8c4a8kE7PizaGQQnditMmI1xbRp.jpg', kind: 'film', note: 'returns to Neo and Trinity years later' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What is the order of the Matrix movies?',
+        a: [
+          'The Matrix (1999), The Matrix Reloaded (2003), The Matrix Revolutions (2003) and The Matrix Resurrections (2021). Release order and story order are the same.',
+        ],
+      },
+      {
+        q: 'Do I need to watch The Animatrix?',
+        a: [
+          'No, but it fills in the world. It is a 2003 collection of nine animated short films: one of them, Final Flight of the Osiris, leads straight into The Matrix Reloaded, and the two parts of The Second Renaissance tell how the war with the machines began.',
+        ],
+      },
+      {
+        q: 'Is The Matrix Resurrections a sequel or a reboot?',
+        a: [
+          'A sequel. It continues the story of Neo and Trinity after The Matrix Revolutions, with Keanu Reeves and Carrie-Anne Moss returning.',
+        ],
+      },
+      {
+        q: 'Will there be a Matrix 5?',
+        a: [
+          'A fifth film was announced in 2024, with Drew Goddard writing and directing, but it has no release date. This page will add it when it is confirmed.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'mad-max-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/gqrnQA6Xppdl8vIb2eJc58VC1tW.jpg',
+    heroPosition: 'center 22%',
+    franchise: 'Mad Max',
+    title: 'Mad Max movies in order: release order and story order, from Mad Max to Furiosa',
+    metaDescription:
+      'The five Mad Max films in order, from Mad Max (1979) to Furiosa: A Mad Max Saga (2024), in release order and in story order, with Furiosa placed before Fury Road.',
+    h1: 'Mad Max movies in order',
+    intro: [
+      'Five films by George Miller, from Mad Max (1979) to Furiosa: A Mad Max Saga (2024). Mel Gibson plays Max in the first three and Tom Hardy in Fury Road; Furiosa follows Anya Taylor-Joy as the young Furiosa, the character Charlize Theron plays in Fury Road.',
+      'Miller treats the films as loosely connected legends rather than one strict timeline. Release order is the natural first watch; story order moves Furiosa, which covers the years before Fury Road, just ahead of it.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How the films came out. The natural first watch.',
+        items: [
+          { title: 'Mad Max', year: 1979, tmdbId: 9659, posterPath: 'https://image.tmdb.org/t/p/w342/5LrI4GiCSrChgkdskVZiwv643Kg.jpg', kind: 'film' },
+          { title: 'Mad Max 2', year: 1981, tmdbId: 8810, posterPath: 'https://image.tmdb.org/t/p/w342/l1KVEhkGDpWRzQ0VqIhZqDDuOim.jpg', kind: 'film', note: 'known as The Road Warrior in the US' },
+          { title: 'Mad Max Beyond Thunderdome', year: 1985, tmdbId: 9355, posterPath: 'https://image.tmdb.org/t/p/w342/jJlxcEVVUHnrUeEkQ0077VeHQpb.jpg', kind: 'film' },
+          { title: 'Mad Max: Fury Road', year: 2015, tmdbId: 76341, posterPath: 'https://image.tmdb.org/t/p/w342/ulcAi4dKpAjHwYGS08vNyx9H6I9.jpg', kind: 'film', note: 'Tom Hardy takes over as Max' },
+          { title: 'Furiosa: A Mad Max Saga', year: 2024, tmdbId: 786892, posterPath: 'https://image.tmdb.org/t/p/w342/iADOJ8Zymht2JPMoy3R7xceZprc.jpg', kind: 'film', note: 'prequel to Fury Road' },
+        ],
+      },
+      {
+        heading: 'Chronological (story) order',
+        blurb: 'The same five films with Furiosa moved ahead of the film it leads into.',
+        items: [
+          { title: 'Mad Max', year: 1979, tmdbId: 9659, posterPath: 'https://image.tmdb.org/t/p/w342/5LrI4GiCSrChgkdskVZiwv643Kg.jpg', kind: 'film' },
+          { title: 'Mad Max 2', year: 1981, tmdbId: 8810, posterPath: 'https://image.tmdb.org/t/p/w342/l1KVEhkGDpWRzQ0VqIhZqDDuOim.jpg', kind: 'film' },
+          { title: 'Mad Max Beyond Thunderdome', year: 1985, tmdbId: 9355, posterPath: 'https://image.tmdb.org/t/p/w342/jJlxcEVVUHnrUeEkQ0077VeHQpb.jpg', kind: 'film' },
+          { title: 'Furiosa: A Mad Max Saga', year: 2024, tmdbId: 786892, posterPath: 'https://image.tmdb.org/t/p/w342/iADOJ8Zymht2JPMoy3R7xceZprc.jpg', kind: 'film', note: 'the years before Fury Road' },
+          { title: 'Mad Max: Fury Road', year: 2015, tmdbId: 76341, posterPath: 'https://image.tmdb.org/t/p/w342/ulcAi4dKpAjHwYGS08vNyx9H6I9.jpg', kind: 'film' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What is the order of the Mad Max movies?',
+        a: [
+          'In release order: Mad Max (1979), Mad Max 2 (1981), Mad Max Beyond Thunderdome (1985), Mad Max: Fury Road (2015) and Furiosa: A Mad Max Saga (2024). In story order, Furiosa comes just before Fury Road.',
+        ],
+      },
+      {
+        q: 'Is Mad Max 2 the same film as The Road Warrior?',
+        a: [
+          'Yes. Mad Max 2 was released in the United States as The Road Warrior, because the first film was little known there at the time. It is the same film.',
+        ],
+      },
+      {
+        q: 'Do I need to watch the old Mad Max films before Fury Road?',
+        a: [
+          'No. Fury Road stands on its own, with Tom Hardy as Max, and Furiosa is its direct prequel. The Mel Gibson films show where the character began.',
+        ],
+      },
+      {
+        q: 'Will there be another Mad Max movie?',
+        a: [
+          'George Miller has developed another film, Mad Max: The Wasteland, but it has no release date. This page will add it when it is confirmed.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'dceu-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/mX3WOJPBzzl4kj4xU5lL7qfD6C3.jpg',
+    heroPosition: 'center 15%',
+    franchise: 'DCEU',
+    title: 'DCEU movies in order: every DC Extended Universe film, by release and by story',
+    metaDescription:
+      'Every DC Extended Universe film in order, from Man of Steel (2013) to Aquaman and the Lost Kingdom (2023), with Peacemaker, Zack Snyder\'s Justice League and where The Batman fits.',
+    h1: 'DCEU movies in order',
+    intro: [
+      'Fifteen films from Man of Steel (2013) to Aquaman and the Lost Kingdom (2023), plus Zack Snyder\'s Justice League (2021) and the series Peacemaker (2022). This shared universe began with Henry Cavill\'s Superman and ended in 2023, when DC Studios started a new DC Universe under James Gunn and Peter Safran.',
+      'The Batman (2022) is in the app\'s DC track but is not part of this universe: Matt Reeves made it as a separate story, with Robert Pattinson. Story order moves the two Wonder Woman films, set in 1918 and 1984, to the front.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How everything came out, The Batman included, marked as the separate story it is.',
+        items: [
+          { title: 'Man of Steel', year: 2013, tmdbId: 49521, posterPath: 'https://image.tmdb.org/t/p/w342/8GFtkImmK0K1VaUChR0n9O61CFU.jpg', kind: 'film' },
+          { title: 'Batman v Superman: Dawn of Justice', year: 2016, tmdbId: 209112, posterPath: 'https://image.tmdb.org/t/p/w342/5UsK3grJvtQrtzEgqNlDljJW96w.jpg', kind: 'film' },
+          { title: 'Suicide Squad', year: 2016, tmdbId: 297761, posterPath: 'https://image.tmdb.org/t/p/w342/sk3FZgh3sRrmr8vyhaitNobMcfh.jpg', kind: 'film' },
+          { title: 'Wonder Woman', year: 2017, tmdbId: 297762, posterPath: 'https://image.tmdb.org/t/p/w342/lTAmu88GzRysbbA85ib2KB1jLGg.jpg', kind: 'film' },
+          { title: 'Justice League', year: 2017, tmdbId: 141052, posterPath: 'https://image.tmdb.org/t/p/w342/eifGNCSDuxJeS1loAXil5bIGgvC.jpg', kind: 'film', note: 'the 2017 cinema version' },
+          { title: 'Aquaman', year: 2018, tmdbId: 297802, posterPath: 'https://image.tmdb.org/t/p/w342/ufl63EFcc5XpByEV2Ecdw6WJZAI.jpg', kind: 'film' },
+          { title: 'Shazam!', year: 2019, tmdbId: 287947, posterPath: 'https://image.tmdb.org/t/p/w342/xnopI5Xtky18MPhK40cZAGAOVeV.jpg', kind: 'film' },
+          { title: 'Birds of Prey (and the Fantabulous Emancipation of One Harley Quinn)', year: 2020, tmdbId: 495764, posterPath: 'https://image.tmdb.org/t/p/w342/h4VB6m0RwcicVEZvzftYZyKXs6K.jpg', kind: 'film' },
+          { title: 'Wonder Woman 1984', year: 2020, tmdbId: 464052, posterPath: 'https://image.tmdb.org/t/p/w342/8UlWHLMpgZm9bx6QYh0NFoq67TZ.jpg', kind: 'film' },
+          { title: 'Zack Snyder\'s Justice League', year: 2021, tmdbId: 791373, posterPath: 'https://image.tmdb.org/t/p/w342/tnAuB8q5vv7Ax9UAEje5Xi4BXik.jpg', kind: 'film', note: 'the director\'s four-hour version' },
+          { title: 'The Suicide Squad', year: 2021, tmdbId: 436969, posterPath: 'https://image.tmdb.org/t/p/w342/q61qEyssk2ku3okWICKArlAdhBn.jpg', kind: 'film' },
+          { title: 'Peacemaker', year: 2022, tmdbId: 110492, posterPath: 'https://image.tmdb.org/t/p/w342/yb4F1Oocq8GfQt6iIuAgYEBokhG.jpg', kind: 'series', note: 'series; follows The Suicide Squad' },
+          { title: 'The Batman', year: 2022, tmdbId: 414906, posterPath: 'https://image.tmdb.org/t/p/w342/74xTEgt7R36Fpooo50r9T25onhq.jpg', kind: 'film', note: 'separate story, not part of the DCEU' },
+          { title: 'Black Adam', year: 2022, tmdbId: 436270, posterPath: 'https://image.tmdb.org/t/p/w342/rCtreCr4xiYEWDQTebybolIh6Xe.jpg', kind: 'film' },
+          { title: 'Shazam! Fury of the Gods', year: 2023, tmdbId: 594767, posterPath: 'https://image.tmdb.org/t/p/w342/3GrRgt6CiLIUXUtoktcv1g2iwT5.jpg', kind: 'film' },
+          { title: 'The Flash', year: 2023, tmdbId: 298618, posterPath: 'https://image.tmdb.org/t/p/w342/rktDFPbfHfUbArZ6OOOKsXcv0Bm.jpg', kind: 'film' },
+          { title: 'Blue Beetle', year: 2023, tmdbId: 565770, posterPath: 'https://image.tmdb.org/t/p/w342/mXLOHHc1Zeuwsl4xYKjKh2280oL.jpg', kind: 'film' },
+          { title: 'Aquaman and the Lost Kingdom', year: 2023, tmdbId: 572802, posterPath: 'https://image.tmdb.org/t/p/w342/7lTnXOy0iNtBAdRP3TZvaKJ77F6.jpg', kind: 'film' },
+        ],
+      },
+      {
+        heading: 'Chronological (story) order',
+        blurb: 'The in-universe timeline: Diana first, then the modern films. Pick one of the two Justice League versions.',
+        items: [
+          { title: 'Wonder Woman', year: 2017, tmdbId: 297762, posterPath: 'https://image.tmdb.org/t/p/w342/lTAmu88GzRysbbA85ib2KB1jLGg.jpg', kind: 'film', note: 'set in 1918' },
+          { title: 'Wonder Woman 1984', year: 2020, tmdbId: 464052, posterPath: 'https://image.tmdb.org/t/p/w342/8UlWHLMpgZm9bx6QYh0NFoq67TZ.jpg', kind: 'film', note: 'set in 1984' },
+          { title: 'Man of Steel', year: 2013, tmdbId: 49521, posterPath: 'https://image.tmdb.org/t/p/w342/8GFtkImmK0K1VaUChR0n9O61CFU.jpg', kind: 'film' },
+          { title: 'Batman v Superman: Dawn of Justice', year: 2016, tmdbId: 209112, posterPath: 'https://image.tmdb.org/t/p/w342/5UsK3grJvtQrtzEgqNlDljJW96w.jpg', kind: 'film' },
+          { title: 'Suicide Squad', year: 2016, tmdbId: 297761, posterPath: 'https://image.tmdb.org/t/p/w342/sk3FZgh3sRrmr8vyhaitNobMcfh.jpg', kind: 'film' },
+          { title: 'Justice League', year: 2017, tmdbId: 141052, posterPath: 'https://image.tmdb.org/t/p/w342/eifGNCSDuxJeS1loAXil5bIGgvC.jpg', kind: 'film', note: 'the 2017 cinema version' },
+          { title: 'Zack Snyder\'s Justice League', year: 2021, tmdbId: 791373, posterPath: 'https://image.tmdb.org/t/p/w342/tnAuB8q5vv7Ax9UAEje5Xi4BXik.jpg', kind: 'film', note: 'Snyder\'s version of the same story' },
+          { title: 'Aquaman', year: 2018, tmdbId: 297802, posterPath: 'https://image.tmdb.org/t/p/w342/ufl63EFcc5XpByEV2Ecdw6WJZAI.jpg', kind: 'film' },
+          { title: 'Shazam!', year: 2019, tmdbId: 287947, posterPath: 'https://image.tmdb.org/t/p/w342/xnopI5Xtky18MPhK40cZAGAOVeV.jpg', kind: 'film' },
+          { title: 'Birds of Prey (and the Fantabulous Emancipation of One Harley Quinn)', year: 2020, tmdbId: 495764, posterPath: 'https://image.tmdb.org/t/p/w342/h4VB6m0RwcicVEZvzftYZyKXs6K.jpg', kind: 'film' },
+          { title: 'The Suicide Squad', year: 2021, tmdbId: 436969, posterPath: 'https://image.tmdb.org/t/p/w342/q61qEyssk2ku3okWICKArlAdhBn.jpg', kind: 'film' },
+          { title: 'Peacemaker', year: 2022, tmdbId: 110492, posterPath: 'https://image.tmdb.org/t/p/w342/yb4F1Oocq8GfQt6iIuAgYEBokhG.jpg', kind: 'series', note: 'season 2 belongs to the new DCU' },
+          { title: 'Black Adam', year: 2022, tmdbId: 436270, posterPath: 'https://image.tmdb.org/t/p/w342/rCtreCr4xiYEWDQTebybolIh6Xe.jpg', kind: 'film' },
+          { title: 'Shazam! Fury of the Gods', year: 2023, tmdbId: 594767, posterPath: 'https://image.tmdb.org/t/p/w342/3GrRgt6CiLIUXUtoktcv1g2iwT5.jpg', kind: 'film' },
+          { title: 'The Flash', year: 2023, tmdbId: 298618, posterPath: 'https://image.tmdb.org/t/p/w342/rktDFPbfHfUbArZ6OOOKsXcv0Bm.jpg', kind: 'film' },
+          { title: 'Blue Beetle', year: 2023, tmdbId: 565770, posterPath: 'https://image.tmdb.org/t/p/w342/mXLOHHc1Zeuwsl4xYKjKh2280oL.jpg', kind: 'film' },
+          { title: 'Aquaman and the Lost Kingdom', year: 2023, tmdbId: 572802, posterPath: 'https://image.tmdb.org/t/p/w342/7lTnXOy0iNtBAdRP3TZvaKJ77F6.jpg', kind: 'film' },
+        ],
+      },
+      {
+        heading: 'The Snyder saga',
+        blurb: 'Zack Snyder\'s three films, the shortest route through Superman\'s story in this universe.',
+        items: [
+          { title: 'Man of Steel', year: 2013, tmdbId: 49521, posterPath: 'https://image.tmdb.org/t/p/w342/8GFtkImmK0K1VaUChR0n9O61CFU.jpg', kind: 'film' },
+          { title: 'Batman v Superman: Dawn of Justice', year: 2016, tmdbId: 209112, posterPath: 'https://image.tmdb.org/t/p/w342/5UsK3grJvtQrtzEgqNlDljJW96w.jpg', kind: 'film' },
+          { title: 'Zack Snyder\'s Justice League', year: 2021, tmdbId: 791373, posterPath: 'https://image.tmdb.org/t/p/w342/tnAuB8q5vv7Ax9UAEje5Xi4BXik.jpg', kind: 'film' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    related: [
+      { href: '/list/robert-pattinson-movies', label: 'Robert Pattinson, the next Bond: where to start with his films' },
+    ],
+    faqs: [
+      {
+        q: 'What is the order of the DCEU movies?',
+        a: [
+          'In release order: Man of Steel (2013), Batman v Superman: Dawn of Justice (2016), Suicide Squad (2016), Wonder Woman (2017), Justice League (2017), Aquaman (2018), Shazam! (2019), Birds of Prey (2020), Wonder Woman 1984 (2020), Zack Snyder\'s Justice League (2021), The Suicide Squad (2021), Black Adam (2022), Shazam! Fury of the Gods (2023), The Flash (2023), Blue Beetle (2023) and Aquaman and the Lost Kingdom (2023), with the series Peacemaker (2022).',
+        ],
+      },
+      {
+        q: 'What is the difference between Justice League and Zack Snyder\'s Justice League?',
+        a: [
+          'They are two versions of the same story. Justice League (2017) was finished by Joss Whedon after Zack Snyder left the production; Zack Snyder\'s Justice League (2021) is Snyder\'s own four-hour version, released on HBO Max. Watch one of them.',
+        ],
+      },
+      {
+        q: 'Is The Batman part of the DCEU?',
+        a: [
+          'No. Matt Reeves\'s The Batman (2022), with Robert Pattinson, is a standalone story outside the DC Extended Universe, and its sequel, The Batman: Part II, is in production.',
+        ],
+      },
+      {
+        q: 'Is the DCEU over?',
+        a: [
+          'Yes. Aquaman and the Lost Kingdom (2023) was its last film. DC Studios, led by James Gunn and Peter Safran, started a new DC Universe with Creature Commandos (2024) and Superman (2025).',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'predator-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/YL3GPOiDcNraIJOVDCZsoOBoDy.jpg',
+    heroPosition: 'center 25%',
+    franchise: 'Predator',
+    title: 'Predator movies in order: release order and story order, from Predator to Badlands',
+    metaDescription:
+      'Every Predator film in order, from Predator (1987) to Predator: Badlands (2025), with Prey and the animated Killer of Killers, in release order and in story order.',
+    h1: 'Predator movies in order',
+    intro: [
+      'Seven films about the alien hunters, from John McTiernan\'s Predator (1987) with Arnold Schwarzenegger to Dan Trachtenberg\'s Predator: Badlands (2025). Trachtenberg also made Prey (2022), set in 1719, and co-directed the animated anthology Predator: Killer of Killers (2025).',
+      'Story order runs from Killer of Killers, whose stories span the Viking age to the Second World War, through Prey and the modern films, to Badlands, set far in the future on another planet.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How the films came out. Prey, Killer of Killers and Badlands each work on their own.',
+        items: [
+          { title: 'Predator', year: 1987, tmdbId: 106, posterPath: 'https://image.tmdb.org/t/p/w342/k3mW4qfJo6SKqe6laRyNGnbB9n5.jpg', kind: 'film' },
+          { title: 'Predator 2', year: 1990, tmdbId: 169, posterPath: 'https://image.tmdb.org/t/p/w342/83X4VwY9sdSJykskmsplIVG0a4h.jpg', kind: 'film' },
+          { title: 'Predators', year: 2010, tmdbId: 34851, posterPath: 'https://image.tmdb.org/t/p/w342/wdniP8NDaJIydi1hMxhpbJMUfr6.jpg', kind: 'film' },
+          { title: 'The Predator', year: 2018, tmdbId: 346910, posterPath: 'https://image.tmdb.org/t/p/w342/a3eWGF6YPF7No5Rbtjc8QpDvz7l.jpg', kind: 'film' },
+          { title: 'Prey', year: 2022, tmdbId: 766507, posterPath: 'https://image.tmdb.org/t/p/w342/2FKjLRt7oK1bRRIrxgWmthbBdFh.jpg', kind: 'film', note: 'set in 1719' },
+          { title: 'Predator: Killer of Killers', year: 2025, tmdbId: 1376434, posterPath: 'https://image.tmdb.org/t/p/w342/2XDQa6EmFHSA37j1t0w88vpWqj9.jpg', kind: 'film', note: 'animated anthology' },
+          { title: 'Predator: Badlands', year: 2025, tmdbId: 1242898, posterPath: 'https://image.tmdb.org/t/p/w342/pHpq9yNUIo6aDoCXEBzjSolywgz.jpg', kind: 'film', note: 'set far in the future' },
+        ],
+      },
+      {
+        heading: 'Chronological (story) order',
+        blurb: 'By when each story is set, from the Vikings to the far future.',
+        items: [
+          { title: 'Predator: Killer of Killers', year: 2025, tmdbId: 1376434, posterPath: 'https://image.tmdb.org/t/p/w342/2XDQa6EmFHSA37j1t0w88vpWqj9.jpg', kind: 'film', note: 'Vikings in 841, feudal Japan, 1942' },
+          { title: 'Prey', year: 2022, tmdbId: 766507, posterPath: 'https://image.tmdb.org/t/p/w342/2FKjLRt7oK1bRRIrxgWmthbBdFh.jpg', kind: 'film', note: 'set in 1719' },
+          { title: 'Predator', year: 1987, tmdbId: 106, posterPath: 'https://image.tmdb.org/t/p/w342/k3mW4qfJo6SKqe6laRyNGnbB9n5.jpg', kind: 'film' },
+          { title: 'Predator 2', year: 1990, tmdbId: 169, posterPath: 'https://image.tmdb.org/t/p/w342/83X4VwY9sdSJykskmsplIVG0a4h.jpg', kind: 'film', note: 'Los Angeles, 1997' },
+          { title: 'Predators', year: 2010, tmdbId: 34851, posterPath: 'https://image.tmdb.org/t/p/w342/wdniP8NDaJIydi1hMxhpbJMUfr6.jpg', kind: 'film', note: 'on an alien game preserve' },
+          { title: 'The Predator', year: 2018, tmdbId: 346910, posterPath: 'https://image.tmdb.org/t/p/w342/a3eWGF6YPF7No5Rbtjc8QpDvz7l.jpg', kind: 'film' },
+          { title: 'Predator: Badlands', year: 2025, tmdbId: 1242898, posterPath: 'https://image.tmdb.org/t/p/w342/pHpq9yNUIo6aDoCXEBzjSolywgz.jpg', kind: 'film', note: 'far future, on the planet Genna' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What is the order of the Predator movies?',
+        a: [
+          'In release order: Predator (1987), Predator 2 (1990), Predators (2010), The Predator (2018), Prey (2022), Predator: Killer of Killers (2025) and Predator: Badlands (2025). In story order, Killer of Killers and Prey come first and Badlands last.',
+        ],
+      },
+      {
+        q: 'Where does Prey fit in the Predator timeline?',
+        a: [
+          'First among the live-action films: it is set in 1719, among the Comanche, almost 270 years before Predator, and it works on its own.',
+        ],
+      },
+      {
+        q: 'Do I need to watch Predator before Badlands?',
+        a: [
+          'No. Badlands is set far in the future, on another planet, with a young Predator as its hero, and it needs no earlier film.',
+        ],
+      },
+      {
+        q: 'Where do the Alien vs. Predator movies fit?',
+        a: [
+          'They sit outside the Predator films\' own order. Alien vs. Predator (2004) and Aliens vs. Predator: Requiem (2007) are crossovers, and the app\'s Predator track leaves them out, as its Alien track does.',
+        ],
+      },
+    ],
+  },
 ];
