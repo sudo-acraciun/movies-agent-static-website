@@ -2640,4 +2640,354 @@ export const WATCH_ORDERS: WatchOrder[] = [
       },
     ],
   },
+  {
+    slug: 'game-of-thrones-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/jJojoFmsuLPQz8AOdkeV0b686RN.jpg',
+    heroPosition: 'center 12%',
+    franchise: 'Game of Thrones',
+    title: 'Game of Thrones watch order: Game of Thrones, House of the Dragon and A Knight of the Seven Kingdoms',
+    metaDescription:
+      'How to watch the Game of Thrones shows in order: Game of Thrones, House of the Dragon and A Knight of the Seven Kingdoms, in release order and in Westeros story order.',
+    h1: 'Game of Thrones watch order',
+    intro: [
+      'Three HBO series set in George R. R. Martin\'s Westeros: Game of Thrones (2011 to 2019, eight seasons), House of the Dragon (from 2022), about the Targaryen civil war, and A Knight of the Seven Kingdoms (from 2026), about the hedge knight Dunk and his squire Egg.',
+      'Release order starts with Game of Thrones, which is how most people come to the others. Story order runs the other way: House of the Dragon is set nearly two centuries before Game of Thrones, and A Knight of the Seven Kingdoms about 90 years before it.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How the shows came out. The natural first watch.',
+        items: [
+          { title: 'Game of Thrones', year: 2011, tmdbId: 1399, posterPath: 'https://image.tmdb.org/t/p/w342/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg', kind: 'series', note: 'eight seasons' },
+          { title: 'House of the Dragon', year: 2022, tmdbId: 94997, posterPath: 'https://image.tmdb.org/t/p/w342/7V0Ebks0GgpKvQ7QbLAIdX5dos4.jpg', kind: 'series', note: 'the Targaryen civil war' },
+          { title: 'A Knight of the Seven Kingdoms', year: 2026, tmdbId: 224372, posterPath: 'https://image.tmdb.org/t/p/w342/k8yARbD9iYn2nRX2HvsopfKDN2r.jpg', kind: 'series', note: 'Dunk and Egg' },
+        ],
+      },
+      {
+        heading: 'Chronological (story) order',
+        blurb: 'Westeros in its own order, from the Targaryens at their height to the War of the Five Kings.',
+        items: [
+          { title: 'House of the Dragon', year: 2022, tmdbId: 94997, posterPath: 'https://image.tmdb.org/t/p/w342/7V0Ebks0GgpKvQ7QbLAIdX5dos4.jpg', kind: 'series', note: 'nearly two centuries before Game of Thrones' },
+          { title: 'A Knight of the Seven Kingdoms', year: 2026, tmdbId: 224372, posterPath: 'https://image.tmdb.org/t/p/w342/k8yARbD9iYn2nRX2HvsopfKDN2r.jpg', kind: 'series', note: 'about 90 years before Game of Thrones' },
+          { title: 'Game of Thrones', year: 2011, tmdbId: 1399, posterPath: 'https://image.tmdb.org/t/p/w342/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg', kind: 'series' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What is the order of the Game of Thrones shows?',
+        a: [
+          'In release order: Game of Thrones (2011), House of the Dragon (2022) and A Knight of the Seven Kingdoms (2026). In story order, House of the Dragon comes first, then A Knight of the Seven Kingdoms, then Game of Thrones.',
+        ],
+      },
+      {
+        q: 'Should I watch House of the Dragon before Game of Thrones?',
+        a: [
+          'You can: it is set first and tells a complete story of its own. Game of Thrones first is the order the shows were made in, and it introduces the world and the Targaryen name before House of the Dragon goes back in time.',
+        ],
+      },
+      {
+        q: 'Where does A Knight of the Seven Kingdoms fit?',
+        a: [
+          'Between the other two, about 90 years before Game of Thrones. It needs no other show: its six-episode first season follows the hedge knight Ser Duncan the Tall and his young squire, Egg.',
+        ],
+      },
+      {
+        q: 'Will there be more seasons?',
+        a: [
+          'House of the Dragon will end with its fourth season, expected in 2028, and a second season of A Knight of the Seven Kingdoms is planned for 2027. Neither has a release date yet.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'breaking-bad-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/tsRy63Mu5cu8etL1X7ZLyf7UP1M.jpg',
+    heroPosition: 'center 30%',
+    franchise: 'Breaking Bad',
+    title: 'Breaking Bad watch order: Breaking Bad, El Camino and Better Call Saul',
+    metaDescription:
+      'How to watch Breaking Bad, Better Call Saul and El Camino in order, in release order and in story order, and which one to start with.',
+    h1: 'Breaking Bad watch order',
+    intro: [
+      'Vince Gilligan\'s Albuquerque: Breaking Bad (2008 to 2013, five seasons), its prequel Better Call Saul (2015 to 2022, six seasons) and the film El Camino (2019), which follows Jesse Pinkman after the finale.',
+      'Release order, with Breaking Bad first, is the usual way in: Better Call Saul\'s best moments land harder when you know where its characters end up. Story order puts most of Better Call Saul first, though its final season catches up with Breaking Bad and goes past it.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How everything came out, and the order to watch it in the first time.',
+        items: [
+          { title: 'Breaking Bad', year: 2008, tmdbId: 1396, posterPath: 'https://image.tmdb.org/t/p/w342/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg', kind: 'series', note: 'five seasons' },
+          { title: 'Better Call Saul', year: 2015, tmdbId: 60059, posterPath: 'https://image.tmdb.org/t/p/w342/fC2HDm5t0kHl7mTm7jxMR31b7by.jpg', kind: 'series', note: 'six seasons; a prequel that ends after Breaking Bad' },
+          { title: 'El Camino: A Breaking Bad Movie', year: 2019, tmdbId: 559969, posterPath: 'https://image.tmdb.org/t/p/w342/ePXuKdXZuJx8hHMNr2yM4jY2L7Z.jpg', kind: 'film', note: 'Jesse, right after the finale' },
+        ],
+      },
+      {
+        heading: 'Chronological (story) order',
+        blurb: 'By when each story is set. Better Call Saul\'s last season jumps past Breaking Bad, so this order is for a rewatch.',
+        items: [
+          { title: 'Better Call Saul', year: 2015, tmdbId: 60059, posterPath: 'https://image.tmdb.org/t/p/w342/fC2HDm5t0kHl7mTm7jxMR31b7by.jpg', kind: 'series', note: 'mostly set before Breaking Bad' },
+          { title: 'Breaking Bad', year: 2008, tmdbId: 1396, posterPath: 'https://image.tmdb.org/t/p/w342/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg', kind: 'series' },
+          { title: 'El Camino: A Breaking Bad Movie', year: 2019, tmdbId: 559969, posterPath: 'https://image.tmdb.org/t/p/w342/ePXuKdXZuJx8hHMNr2yM4jY2L7Z.jpg', kind: 'film', note: 'starts where the finale ends' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What order should I watch Breaking Bad and Better Call Saul in?',
+        a: [
+          'Breaking Bad (2008) first, then Better Call Saul (2015) and El Camino (2019). Better Call Saul is a prequel, but much of its weight comes from knowing how Breaking Bad ends, and its last season continues past it.',
+        ],
+      },
+      {
+        q: 'Can I watch Better Call Saul without Breaking Bad?',
+        a: [
+          'Yes. It works as its own story of Jimmy McGill becoming Saul Goodman, and some viewers start there. You meet characters from Breaking Bad earlier in their lives, and the last season continues after Breaking Bad ends.',
+        ],
+      },
+      {
+        q: 'Do I need to watch El Camino?',
+        a: [
+          'Not for Walter White\'s story, which ends with Breaking Bad. El Camino is a two-hour epilogue for Jesse Pinkman, starting where the finale leaves him, and it fits any time after Breaking Bad.',
+        ],
+      },
+      {
+        q: 'When is Better Call Saul set?',
+        a: [
+          'Mostly in 2002 to 2004, six years before Breaking Bad, with glimpses of Saul\'s life after Breaking Bad ends, a story its final season brings to a close.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'conjuring-universe-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/6HkIkXERJHl2Eab1zLrof8EYsBR.jpg',
+    heroPosition: 'center 20%',
+    franchise: 'The Conjuring Universe',
+    title: 'The Conjuring movies in order: all ten films, by release and by the year they are set',
+    metaDescription:
+      'All ten Conjuring Universe films in order, from The Nun to The Conjuring: Last Rites, in release order and story order, with the four main Conjuring films on their own.',
+    h1: 'The Conjuring movies in order',
+    intro: [
+      'Ten horror films from 2013 to 2025 built around the case files of the paranormal investigators Ed and Lorraine Warren, played by Patrick Wilson and Vera Farmiga: four Conjuring films, three Annabelle films, two Nun films and The Curse of La Llorona.',
+      'Release order starts with The Conjuring (2013), the way the series was built. Story order begins in 1952 with The Nun and runs through the Warrens\' later cases.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How the films came out, starting with the one that introduced the Warrens.',
+        items: [
+          { title: 'The Conjuring', year: 2013, tmdbId: 138843, posterPath: 'https://image.tmdb.org/t/p/w342/wVYREutTvI2tmxr6ujrHT704wGF.jpg', kind: 'film' },
+          { title: 'Annabelle', year: 2014, tmdbId: 250546, posterPath: 'https://image.tmdb.org/t/p/w342/uXygZAPNsnCkzpZAa0UpRjgK5Mg.jpg', kind: 'film' },
+          { title: 'The Conjuring 2', year: 2016, tmdbId: 259693, posterPath: 'https://image.tmdb.org/t/p/w342/zEqyD0SBt6HL7W9JQoWwtd5Do1T.jpg', kind: 'film' },
+          { title: 'Annabelle: Creation', year: 2017, tmdbId: 396422, posterPath: 'https://image.tmdb.org/t/p/w342/tb86j8jVCVsdZnzf8I6cIi65IeM.jpg', kind: 'film' },
+          { title: 'The Nun', year: 2018, tmdbId: 439079, posterPath: 'https://image.tmdb.org/t/p/w342/sFC1ElvoKGdHJIWRpNB3xWJ9lJA.jpg', kind: 'film' },
+          { title: 'The Curse of La Llorona', year: 2019, tmdbId: 480414, posterPath: 'https://image.tmdb.org/t/p/w342/hETrPpoKs6BwoilK64YJ7Z5GcRT.jpg', kind: 'film', note: 'loosely connected, through Father Perez' },
+          { title: 'Annabelle Comes Home', year: 2019, tmdbId: 521029, posterPath: 'https://image.tmdb.org/t/p/w342/qFjtLOeVl4jpzPUhp4cl4ieANHY.jpg', kind: 'film' },
+          { title: 'The Conjuring: The Devil Made Me Do It', year: 2021, tmdbId: 423108, posterPath: 'https://image.tmdb.org/t/p/w342/xbSuFiJbbBWCkyCCKIMfuDCA4yV.jpg', kind: 'film' },
+          { title: 'The Nun II', year: 2023, tmdbId: 968051, posterPath: 'https://image.tmdb.org/t/p/w342/5gzzkR7y3hnY8AD1wXjCnVlHba5.jpg', kind: 'film' },
+          { title: 'The Conjuring: Last Rites', year: 2025, tmdbId: 1038392, posterPath: 'https://image.tmdb.org/t/p/w342/umvkcIb0XAk486TEmx1V5aVzhbm.jpg', kind: 'film', note: 'billed as the final Conjuring film' },
+        ],
+      },
+      {
+        heading: 'Chronological (story) order',
+        blurb: 'By the year each film is set.',
+        items: [
+          { title: 'The Nun', year: 2018, tmdbId: 439079, posterPath: 'https://image.tmdb.org/t/p/w342/sFC1ElvoKGdHJIWRpNB3xWJ9lJA.jpg', kind: 'film', note: 'set in 1952' },
+          { title: 'Annabelle: Creation', year: 2017, tmdbId: 396422, posterPath: 'https://image.tmdb.org/t/p/w342/tb86j8jVCVsdZnzf8I6cIi65IeM.jpg', kind: 'film', note: 'set in 1955' },
+          { title: 'The Nun II', year: 2023, tmdbId: 968051, posterPath: 'https://image.tmdb.org/t/p/w342/5gzzkR7y3hnY8AD1wXjCnVlHba5.jpg', kind: 'film', note: 'set in 1956' },
+          { title: 'Annabelle', year: 2014, tmdbId: 250546, posterPath: 'https://image.tmdb.org/t/p/w342/uXygZAPNsnCkzpZAa0UpRjgK5Mg.jpg', kind: 'film', note: 'set in 1967' },
+          { title: 'The Conjuring', year: 2013, tmdbId: 138843, posterPath: 'https://image.tmdb.org/t/p/w342/wVYREutTvI2tmxr6ujrHT704wGF.jpg', kind: 'film', note: 'set in 1971' },
+          { title: 'Annabelle Comes Home', year: 2019, tmdbId: 521029, posterPath: 'https://image.tmdb.org/t/p/w342/qFjtLOeVl4jpzPUhp4cl4ieANHY.jpg', kind: 'film', note: 'the early 1970s' },
+          { title: 'The Curse of La Llorona', year: 2019, tmdbId: 480414, posterPath: 'https://image.tmdb.org/t/p/w342/hETrPpoKs6BwoilK64YJ7Z5GcRT.jpg', kind: 'film', note: 'set in 1973' },
+          { title: 'The Conjuring 2', year: 2016, tmdbId: 259693, posterPath: 'https://image.tmdb.org/t/p/w342/zEqyD0SBt6HL7W9JQoWwtd5Do1T.jpg', kind: 'film', note: 'set in 1977' },
+          { title: 'The Conjuring: The Devil Made Me Do It', year: 2021, tmdbId: 423108, posterPath: 'https://image.tmdb.org/t/p/w342/xbSuFiJbbBWCkyCCKIMfuDCA4yV.jpg', kind: 'film', note: 'set in 1981' },
+          { title: 'The Conjuring: Last Rites', year: 2025, tmdbId: 1038392, posterPath: 'https://image.tmdb.org/t/p/w342/umvkcIb0XAk486TEmx1V5aVzhbm.jpg', kind: 'film', note: 'the 1980s' },
+        ],
+      },
+      {
+        heading: 'Just the Warrens',
+        blurb: 'The four Conjuring films, the main story without the spinoffs.',
+        items: [
+          { title: 'The Conjuring', year: 2013, tmdbId: 138843, posterPath: 'https://image.tmdb.org/t/p/w342/wVYREutTvI2tmxr6ujrHT704wGF.jpg', kind: 'film' },
+          { title: 'The Conjuring 2', year: 2016, tmdbId: 259693, posterPath: 'https://image.tmdb.org/t/p/w342/zEqyD0SBt6HL7W9JQoWwtd5Do1T.jpg', kind: 'film' },
+          { title: 'The Conjuring: The Devil Made Me Do It', year: 2021, tmdbId: 423108, posterPath: 'https://image.tmdb.org/t/p/w342/xbSuFiJbbBWCkyCCKIMfuDCA4yV.jpg', kind: 'film' },
+          { title: 'The Conjuring: Last Rites', year: 2025, tmdbId: 1038392, posterPath: 'https://image.tmdb.org/t/p/w342/umvkcIb0XAk486TEmx1V5aVzhbm.jpg', kind: 'film' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What is the order of the Conjuring movies?',
+        a: [
+          'In release order: The Conjuring (2013), Annabelle (2014), The Conjuring 2 (2016), Annabelle: Creation (2017), The Nun (2018), The Curse of La Llorona (2019), Annabelle Comes Home (2019), The Conjuring: The Devil Made Me Do It (2021), The Nun II (2023) and The Conjuring: Last Rites (2025). In story order, The Nun comes first.',
+        ],
+      },
+      {
+        q: 'Which Conjuring movie should I watch first?',
+        a: [
+          'The Conjuring (2013), the film that started the series and introduces Ed and Lorraine Warren. The spinoffs set earlier, such as The Nun, play best once you know where they lead.',
+        ],
+      },
+      {
+        q: 'Are the Conjuring movies based on true stories?',
+        a: [
+          'They are based on cases the real Ed and Lorraine Warren said they investigated, such as the Perron family haunting in The Conjuring and the Enfield case in The Conjuring 2, with a great deal invented for the screen.',
+        ],
+      },
+      {
+        q: 'Is The Conjuring: Last Rites the last film?',
+        a: [
+          'It was billed as the final Conjuring film for the Warrens. A Conjuring TV series is in development at HBO Max, with no release date yet.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'walking-dead-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/j0WWIhJzMazd876qG7hf8adwc4s.jpg',
+    heroPosition: 'center 25%',
+    franchise: 'The Walking Dead',
+    title: 'The Walking Dead watch order: the main series and every spinoff',
+    metaDescription:
+      'How to watch The Walking Dead and its six spinoff series in order, from The Walking Dead (2010) to The Ones Who Live (2024), and which spinoffs follow the finale.',
+    h1: 'The Walking Dead watch order',
+    intro: [
+      'Seven AMC series: The Walking Dead (2010 to 2022, eleven seasons), based on Robert Kirkman\'s comic, and six spinoffs, from Fear the Walking Dead (2015) to The Walking Dead: The Ones Who Live (2024).',
+      'Start with The Walking Dead. Fear the Walking Dead begins at the start of the outbreak, on the other side of the country, and later crosses over with the main show; three spinoffs pick up after The Walking Dead ends.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How the shows came out, with each at the year it first aired.',
+        items: [
+          { title: 'The Walking Dead', year: 2010, tmdbId: 1402, posterPath: 'https://image.tmdb.org/t/p/w342/ng3cMtxYKt1OSQYqFlnKWnVsqNO.jpg', kind: 'series', note: 'eleven seasons' },
+          { title: 'Fear the Walking Dead', year: 2015, tmdbId: 62286, posterPath: 'https://image.tmdb.org/t/p/w342/eKt4ELpQZUKGZCKIDobEbwHwk3I.jpg', kind: 'series', note: 'starts at the outbreak, in Los Angeles' },
+          { title: 'The Walking Dead: World Beyond', year: 2020, tmdbId: 94305, posterPath: 'https://image.tmdb.org/t/p/w342/6HanIV2hTLE2w7A5bI1KJb3bTL7.jpg', kind: 'series', note: 'a decade into the outbreak' },
+          { title: 'Tales of the Walking Dead', year: 2022, tmdbId: 136248, posterPath: 'https://image.tmdb.org/t/p/w342/zRMUHvTgQ79zteQafNI46Nd9XFm.jpg', kind: 'series', note: 'anthology of one-off stories' },
+          { title: 'The Walking Dead: Dead City', year: 2023, tmdbId: 194583, posterPath: 'https://image.tmdb.org/t/p/w342/wq3vuQzQgbS83zX3malAFWMsSwX.jpg', kind: 'series', note: 'Maggie and Negan in Manhattan' },
+          { title: 'The Walking Dead: Daryl Dixon', year: 2023, tmdbId: 211684, posterPath: 'https://image.tmdb.org/t/p/w342/sP5QdW9FN18XWcA4ROz3MPAQBTx.jpg', kind: 'series', note: 'Daryl in France' },
+          { title: 'The Walking Dead: The Ones Who Live', year: 2024, tmdbId: 206586, posterPath: 'https://image.tmdb.org/t/p/w342/ywbacot78IuNhGW4uVZPxxxVTkm.jpg', kind: 'series', note: 'Rick and Michonne' },
+        ],
+      },
+      {
+        heading: 'After The Walking Dead ends',
+        blurb: 'Three spinoffs that pick up after the main show\'s finale. Each stands on its own, so watch them in any order.',
+        items: [
+          { title: 'The Walking Dead: Dead City', year: 2023, tmdbId: 194583, posterPath: 'https://image.tmdb.org/t/p/w342/wq3vuQzQgbS83zX3malAFWMsSwX.jpg', kind: 'series' },
+          { title: 'The Walking Dead: Daryl Dixon', year: 2023, tmdbId: 211684, posterPath: 'https://image.tmdb.org/t/p/w342/sP5QdW9FN18XWcA4ROz3MPAQBTx.jpg', kind: 'series' },
+          { title: 'The Walking Dead: The Ones Who Live', year: 2024, tmdbId: 206586, posterPath: 'https://image.tmdb.org/t/p/w342/ywbacot78IuNhGW4uVZPxxxVTkm.jpg', kind: 'series' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What is the order of The Walking Dead shows?',
+        a: [
+          'In release order: The Walking Dead (2010), Fear the Walking Dead (2015), The Walking Dead: World Beyond (2020), Tales of the Walking Dead (2022), The Walking Dead: Dead City (2023), The Walking Dead: Daryl Dixon (2023) and The Walking Dead: The Ones Who Live (2024).',
+        ],
+      },
+      {
+        q: 'Should I watch Fear the Walking Dead?',
+        a: [
+          'It is optional. Its early seasons show the outbreak beginning in Los Angeles, before the main show\'s story, and Morgan moves over from The Walking Dead in its fourth season. You can skip it and still follow every other spinoff.',
+        ],
+      },
+      {
+        q: 'Which spinoffs come after The Walking Dead finale?',
+        a: [
+          'Dead City, Daryl Dixon and The Ones Who Live all pick up after the series finale, following Maggie and Negan, Daryl and Carol, and Rick and Michonne.',
+        ],
+      },
+      {
+        q: 'Is there more to come?',
+        a: [
+          'The Walking Dead: Daryl Dixon will end with its fourth season, due in 2027. This page will add any new series once it has a date.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'hannibal-lecter-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/lDJx0ZKbfYbGoe8mwWmVKSQr0ub.jpg',
+    heroPosition: 'center 20%',
+    franchise: 'Hannibal Lecter',
+    title: 'Hannibal Lecter movies in order: the films and both TV series, by release and by story',
+    metaDescription:
+      'Every Hannibal Lecter film and series in order, from Manhunter (1986) to Clarice (2021), with The Silence of the Lambs and Red Dragon placed in story order.',
+    h1: 'Hannibal Lecter movies in order',
+    intro: [
+      'Five films and two TV series from Thomas Harris\'s novels: Manhunter (1986), The Silence of the Lambs (1991), Hannibal (2001), Red Dragon (2002) and Hannibal Rising (2007), plus the series Hannibal (2013) and Clarice (2021). Anthony Hopkins plays Lecter in three films, Brian Cox in Manhunter, Gaspard Ulliel in Hannibal Rising and Mads Mikkelsen in the series.',
+      'Manhunter and Red Dragon are two films of the same novel; watch either. Story order starts with the young Hannibal and moves Red Dragon ahead of The Silence of the Lambs.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How the films and series came out.',
+        items: [
+          { title: 'Manhunter', year: 1986, tmdbId: 11454, posterPath: 'https://image.tmdb.org/t/p/w342/6rb24x39vV8n5301IelC8rCPJTH.jpg', kind: 'film', note: 'Brian Cox; the same story as Red Dragon' },
+          { title: 'The Silence of the Lambs', year: 1991, tmdbId: 274, posterPath: 'https://image.tmdb.org/t/p/w342/uS9m8OBk1A8eM9I042bx8XXpqAq.jpg', kind: 'film' },
+          { title: 'Hannibal', year: 2001, tmdbId: 9740, posterPath: 'https://image.tmdb.org/t/p/w342/v5wAZwRqpGWmyAaaJ8BBHYuNXnj.jpg', kind: 'film', note: 'set years after Silence' },
+          { title: 'Red Dragon', year: 2002, tmdbId: 9533, posterPath: 'https://image.tmdb.org/t/p/w342/S8ozwficrsdBF1V8glQyCMzGg5.jpg', kind: 'film', note: 'a prequel to Silence' },
+          { title: 'Hannibal Rising', year: 2007, tmdbId: 1248, posterPath: 'https://image.tmdb.org/t/p/w342/7FTDMQoac0uqJUquZk4KenDzLMZ.jpg', kind: 'film', note: 'his youth' },
+          { title: 'Hannibal', year: 2013, tmdbId: 40008, posterPath: 'https://image.tmdb.org/t/p/w342/pbV2eLnKSIm1epSZt473UYfqaeZ.jpg', kind: 'series', note: 'Mads Mikkelsen; three seasons' },
+          { title: 'Clarice', year: 2021, tmdbId: 103302, posterPath: 'https://image.tmdb.org/t/p/w342/7OFxU0bBO0HDL4klXmM1ahJPbv8.jpg', kind: 'series', note: 'one season, set a year after Silence' },
+        ],
+      },
+      {
+        heading: 'Chronological (story) order',
+        blurb: 'Lecter\'s own timeline. Pick one of Red Dragon and Manhunter.',
+        items: [
+          { title: 'Hannibal Rising', year: 2007, tmdbId: 1248, posterPath: 'https://image.tmdb.org/t/p/w342/7FTDMQoac0uqJUquZk4KenDzLMZ.jpg', kind: 'film', note: 'his youth, from the 1940s' },
+          { title: 'Hannibal', year: 2013, tmdbId: 40008, posterPath: 'https://image.tmdb.org/t/p/w342/pbV2eLnKSIm1epSZt473UYfqaeZ.jpg', kind: 'series', note: 'before his capture' },
+          { title: 'Red Dragon', year: 2002, tmdbId: 9533, posterPath: 'https://image.tmdb.org/t/p/w342/S8ozwficrsdBF1V8glQyCMzGg5.jpg', kind: 'film', note: 'or Manhunter, the same story' },
+          { title: 'The Silence of the Lambs', year: 1991, tmdbId: 274, posterPath: 'https://image.tmdb.org/t/p/w342/uS9m8OBk1A8eM9I042bx8XXpqAq.jpg', kind: 'film' },
+          { title: 'Clarice', year: 2021, tmdbId: 103302, posterPath: 'https://image.tmdb.org/t/p/w342/7OFxU0bBO0HDL4klXmM1ahJPbv8.jpg', kind: 'series', note: 'a year after Silence' },
+          { title: 'Hannibal', year: 2001, tmdbId: 9740, posterPath: 'https://image.tmdb.org/t/p/w342/v5wAZwRqpGWmyAaaJ8BBHYuNXnj.jpg', kind: 'film', note: 'years after Silence' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What order should I watch the Hannibal Lecter movies in?',
+        a: [
+          'In release order: Manhunter (1986), The Silence of the Lambs (1991), Hannibal (2001), Red Dragon (2002) and Hannibal Rising (2007). In story order: Hannibal Rising, Red Dragon (or Manhunter), The Silence of the Lambs, then Hannibal.',
+        ],
+      },
+      {
+        q: 'What is the difference between Manhunter and Red Dragon?',
+        a: [
+          'Both adapt Thomas Harris\'s 1981 novel Red Dragon. Michael Mann\'s Manhunter (1986) has Brian Cox as Lecter, spelled Lecktor; Brett Ratner\'s Red Dragon (2002) brings back Anthony Hopkins as a prequel to The Silence of the Lambs. Watch either.',
+        ],
+      },
+      {
+        q: 'Where does the Hannibal TV series fit?',
+        a: [
+          'Before Red Dragon. The NBC series (2013 to 2015) shows Hannibal as a psychiatrist working beside the FBI\'s Will Graham before his capture, and its third season adapts Red Dragon itself.',
+        ],
+      },
+      {
+        q: 'Is Clarice connected to The Silence of the Lambs?',
+        a: [
+          'Yes. The 2021 CBS series follows Clarice Starling a year after The Silence of the Lambs. Hannibal Lecter does not appear, because the rights to the character sat elsewhere, and it ran for one season.',
+        ],
+      },
+    ],
+  },
 ];
