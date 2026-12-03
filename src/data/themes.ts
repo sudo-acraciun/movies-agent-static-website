@@ -77,6 +77,61 @@ export function formatWeek(weekOf: string): string {
 // Newest first: the archive index and the /guides hub both read this order.
 export const WEEKLY_THEMES: WeeklyTheme[] = [
   {
+    slug: 'heist-movies',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    title: 'Heist movies: 21 films from Rififi and Heat to Ocean\'s Eleven',
+    metaDescription:
+      '21 heist and crime caper films, from Rififi, Le Cercle Rouge and The Lavender Hill Mob to Heat, Reservoir Dogs, Ocean\'s Eleven and Inside Man, curated as a weekly collection.',
+    h1: 'The best heist movies: 21 films, from Rififi to Heat',
+    weekOf: '2026-12-03',
+    heroBackdropUrl: 'https://image.tmdb.org/t/p/w1280/suaEOtk1N1sgg2MTM7oZd2cfVp3.jpg',
+    heroPosition: 'center 12%',
+    intro: [
+      'The plan, the crew, the safe, the betrayal. Heist films live or die on their choreography: the near-silent break-in of Rififi, Melville\'s patient professionals in Le Cercle Rouge and Le Doulos, Michael Mann\'s crews in Heat and Public Enemies, and the comic bunglers of The Lavender Hill Mob, Burn After Reading and Logan Lucky. Between them sit Guy Ritchie\'s London capers, Spike Lee\'s Inside Man and the getaway driver of Drive.',
+      'These 21 films ran as the weekly theme in the I Like Movies Discover tab for the week of December 3, 2026, featuring Pulp Fiction. The list ends with The Italian Job, three Mini Coopers and an ending still left hanging over a cliff.',
+    ],
+    items: [
+      { title: 'Pulp Fiction', year: 1994, tmdbId: 680, posterPath: 'https://image.tmdb.org/t/p/w342/vQWk5YBFWF4bZaofAbv0tShwBvQ.jpg', imdbRating: 8.8, director: 'Tarantino', cast: 'John Travolta, Samuel L. Jackson, Uma Thurman', blurb: 'Two hit men, a boxer who will not throw a fight and a pair of diner robbers cross paths in Los Angeles, in stories told out of order; Quentin Tarantino\'s Palme d\'Or winner.' },
+      { title: 'Rififi', year: 1955, tmdbId: 934, posterPath: 'https://image.tmdb.org/t/p/w342/heVdAFNZUxXVmO6jiJcEHCvI5lK.jpg', imdbRating: 8.1, director: 'Dassin', cast: 'Jean Servais, Carl Möhner, Robert Manuel', blurb: 'Four Paris crooks break into a jeweler\'s safe through the ceiling in a near-silent half-hour sequence, then turn on each other; Jules Dassin made it in France after the Hollywood blacklist.' },
+      { title: 'Topkapi', year: 1964, tmdbId: 5052, posterPath: 'https://image.tmdb.org/t/p/w342/pPlJbEkiDjt8opos6Qg0GWLiuSS.jpg', imdbRating: 6.9, director: 'Dassin', cast: 'Melina Mercouri, Peter Ustinov, Maximilian Schell', blurb: 'A gang of amateur thieves plans to lift a jeweled dagger from Istanbul\'s Topkapi Palace museum by lowering a man on a rope; Peter Ustinov won an Oscar for his part.' },
+      { title: 'Le Cercle Rouge', year: 1970, tmdbId: 11657, posterPath: 'https://image.tmdb.org/t/p/w342/w56La43IJnGpLepgqfGCAZsbQPp.jpg', imdbRating: 7.9, director: 'Melville', cast: 'Alain Delon, Bourvil, Gian Maria Volonté', blurb: 'A thief fresh out of prison, an escaped convict and an alcoholic former cop rob a Paris jeweler in a long, wordless sequence; Jean-Pierre Melville with Alain Delon and Yves Montand.' },
+      { title: 'Heat', year: 1995, tmdbId: 949, posterPath: 'https://image.tmdb.org/t/p/w342/umSVjVdbVwtx5ryCA2QXL44Durm.jpg', imdbRating: 8.3, director: 'Mann', cast: 'Al Pacino, Robert De Niro, Val Kilmer', blurb: 'A professional thief who never lets himself get attached and the obsessive detective chasing him meet once over coffee before a bank job ends in a downtown Los Angeles shootout; Al Pacino and Robert De Niro.' },
+      { title: 'Public Enemies', year: 2009, tmdbId: 11322, posterPath: 'https://image.tmdb.org/t/p/w342/3KgtekisQBrHRsm2cD5UOB6Ce3k.jpg', imdbRating: 6.9, director: 'Mann', cast: 'Johnny Depp, Christian Bale, Marion Cotillard', blurb: 'John Dillinger robs banks across the Midwest in the 1930s while J. Edgar Hoover\'s young bureau closes in on him; Michael Mann shot it on digital video, with Johnny Depp and Christian Bale.' },
+      { title: 'Burn After Reading', year: 2008, tmdbId: 4944, posterPath: 'https://image.tmdb.org/t/p/w342/jdwSkQu3XirmX18MNj8CqFWsCk.jpg', imdbRating: 7, director: 'Coen', cast: 'George Clooney, Frances McDormand, Brad Pitt', blurb: 'Two gym employees find a disc holding a former CIA analyst\'s memoirs and try to sell it back, setting off a chain of blunders across Washington; the Coens with George Clooney and Brad Pitt.' },
+      { title: 'Reservoir Dogs', year: 1992, tmdbId: 500, posterPath: 'https://image.tmdb.org/t/p/w342/xi8Iu6qyTfyZVDVy60raIOYJJmk.jpg', imdbRating: 8.3, director: 'Tarantino', cast: 'Harvey Keitel, Tim Roth, Michael Madsen', blurb: 'The film skips the jewel robbery itself and stays with what is left of the crew afterward, crooks known only by code names such as Mr. Pink, hunting for the police informer among them; Tarantino\'s first feature.' },
+      { title: 'Ocean\'s Eleven', year: 2001, tmdbId: 161, posterPath: 'https://image.tmdb.org/t/p/w342/hQQCdZrsHtZyR6NbKH2YyCqd2fR.jpg', imdbRating: 7.7, director: 'Soderbergh', cast: 'George Clooney, Brad Pitt, Andy Garcia', blurb: 'Danny Ocean, fresh out of prison, gathers a crew of specialists to rob three Las Vegas casinos in one night, all owned by the man now seeing his ex-wife; Steven Soderbergh with George Clooney and Brad Pitt.' },
+      { title: 'Logan Lucky', year: 2017, tmdbId: 399170, posterPath: 'https://image.tmdb.org/t/p/w342/mQrhrBaaHvRfBQq0Px3HtVbH9iE.jpg', imdbRating: 7, director: 'Soderbergh', cast: 'Channing Tatum, Adam Driver, Daniel Craig', blurb: 'Two unlucky brothers from West Virginia plan to rob the Charlotte Motor Speedway during a NASCAR race, with a jailed explosives expert they break out for the day; Soderbergh\'s comic heist.' },
+      { title: 'Inside Man', year: 2006, tmdbId: 388, posterPath: 'https://image.tmdb.org/t/p/w342/ffMUgkDZICNiyaws1Jkv8qG8uFW.jpg', imdbRating: 7.6, director: 'Lee', cast: 'Denzel Washington, Clive Owen, Jodie Foster', blurb: 'A meticulous robber takes hostages in a Manhattan bank while a detective and a fixer hired by the bank\'s founder each try to learn what he is really after; Spike Lee with Denzel Washington and Clive Owen.' },
+      { title: 'Snatch', year: 2000, tmdbId: 107, posterPath: 'https://image.tmdb.org/t/p/w342/kIBMvdZ3qLUycHLbT6IFs7UtaCq.jpg', imdbRating: 8.2, director: 'Ritchie', cast: 'Jason Statham, Alan Ford, Stephen Graham', blurb: 'A stolen diamond passes through boxing promoters, gangsters and Irish Travellers in London\'s underworld; Guy Ritchie\'s second film, with Brad Pitt as a bare-knuckle boxer nobody can understand.' },
+      { title: 'Lock, Stock and Two Smoking Barrels', year: 1998, tmdbId: 100, posterPath: 'https://image.tmdb.org/t/p/w342/6pJB2t3MbQUy9m5pFIBHXLqnqNd.jpg', imdbRating: 8.1, director: 'Ritchie', cast: 'Vinnie Jones, Jason Flemyng, Dexter Fletcher', blurb: 'Four London friends lose half a million pounds in a rigged card game and plan to pay it back by robbing the gang of robbers next door; Guy Ritchie\'s first feature.' },
+      { title: 'Bonnie and Clyde', year: 1967, tmdbId: 475, posterPath: 'https://image.tmdb.org/t/p/w342/sCSQFK9kMsprT4jgWqgw82dT6WI.jpg', imdbRating: 7.7, director: 'Penn', cast: 'Warren Beatty, Faye Dunaway, Michael J. Pollard', blurb: 'Clyde Barrow and Bonnie Parker rob banks across Depression-era America and become folk heroes on the run; Arthur Penn\'s landmark with Warren Beatty and Faye Dunaway, and its famous final ambush.' },
+      { title: 'Le Doulos', year: 1962, tmdbId: 20778, posterPath: 'https://image.tmdb.org/t/p/w342/f8Su2mIJ5PyL2NkkrYnswX5IydV.jpg', imdbRating: 7.7, director: 'Melville', cast: 'Jean-Paul Belmondo, Serge Reggiani, Jean Desailly', blurb: 'A burglar just out of prison plans a job while his friend, who may be a police informer, plays both sides; Jean-Pierre Melville\'s noir with Jean-Paul Belmondo, built toward a final twist.' },
+      { title: 'The Town', year: 2010, tmdbId: 23168, posterPath: 'https://image.tmdb.org/t/p/w342/3NIzyXkfylsjflRKSz8Fts3lXzm.jpg', imdbRating: 7.5, director: 'Affleck', cast: 'Ben Affleck, Jeremy Renner, Rebecca Hall', blurb: 'A Boston bank robber falls for the manager his crew took hostage while an FBI agent closes in on them in Charlestown; Ben Affleck directs and stars, with Jeremy Renner.' },
+      { title: 'The Friends of Eddie Coyle', year: 1973, tmdbId: 25680, posterPath: 'https://image.tmdb.org/t/p/w342/tyV8Bgf2huCIbGUxTdGgnzdIRKZ.jpg', imdbRating: 7.4, director: 'Yates', cast: 'Robert Mitchum, Peter Boyle, Richard Jordan', blurb: 'A small-time Boston gun runner facing a prison term weighs informing on the bank robbers he supplies; Peter Yates\'s quiet, unglamorous crime film, with Robert Mitchum as Eddie.' },
+      { title: 'The Lavender Hill Mob', year: 1951, tmdbId: 32961, posterPath: 'https://image.tmdb.org/t/p/w342/u4mZyim3CwXHu0zVhXjfK8fqoN7.jpg', imdbRating: 7.5, director: 'Crichton', cast: 'Alec Guinness, Stanley Holloway, Sidney James', blurb: 'A timid bank clerk who escorts gold bullion and a maker of tourist souvenirs plot to smuggle the gold out as Eiffel Tower paperweights; an Ealing comedy with Alec Guinness.' },
+      { title: 'Set It Off', year: 1996, tmdbId: 9400, posterPath: 'https://image.tmdb.org/t/p/w342/wpiARyUqTfabzakAXHMIUY6Tl1A.jpg', imdbRating: 6.9, director: 'Gray', cast: 'Jada Pinkett Smith, Queen Latifah, Vivica A. Fox', blurb: 'Four friends in Los Angeles, each pushed to the edge by money and the police, start robbing banks together; F. Gary Gray\'s thriller with Jada Pinkett Smith, Queen Latifah, Vivica A. Fox and Kimberly Elise.' },
+      { title: 'Drive', year: 2011, tmdbId: 64690, posterPath: 'https://image.tmdb.org/t/p/w342/602vevIURmpDfzbnv5Ubi6wIkQm.jpg', imdbRating: 7.8, director: 'Refn', cast: 'Ryan Gosling, Carey Mulligan, Bryan Cranston', blurb: 'A quiet Hollywood stunt driver who moonlights as a getaway driver takes one job to protect the woman next door and her son, and a pawnshop robbery goes wrong; Nicolas Winding Refn with Ryan Gosling.' },
+      { title: 'The Italian Job', year: 1969, tmdbId: 10536, posterPath: 'https://image.tmdb.org/t/p/w342/8NOw3HPHkcBndJW2K6ofbcSb7WD.jpg', imdbRating: 7.2, director: 'Collinson', cast: 'Michael Caine, Noël Coward, Benny Hill', blurb: 'A London crook just out of prison leads a gold robbery in Turin, escaping through a city-wide traffic jam in three Mini Coopers; Michael Caine, and an ending left hanging over a cliff.' },
+    ],
+    appNote:
+      'Most of these are better the second time, once you know where the double-cross is coming from. Add the collection in I Like Movies and tick them off as you go, from Ocean\'s Eleven for a group night to Le Cercle Rouge for a quiet one. A new themed collection lands in the Discover tab every Thursday.',
+    faqs: [
+      {
+        q: 'What are the best heist movies?',
+        a: [
+          'Rififi, Heat, Le Cercle Rouge, Reservoir Dogs and Ocean\'s Eleven come up on most lists. Rififi\'s near-silent half-hour break-in is still the scene the genre measures itself against.',
+        ],
+      },
+      {
+        q: 'Is Pulp Fiction a heist movie?',
+        a: [
+          'Not in the classic sense: there is no big job at its center. It opens and closes on a diner hold-up, and its gangsters chase a stolen briefcase. Tarantino\'s true heist film is Reservoir Dogs, told mostly in the hours after a robbery goes wrong.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'movies-about-friendship',
     published: '2026-11-26',
     modified: '2026-11-26',
