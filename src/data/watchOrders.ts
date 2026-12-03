@@ -3285,4 +3285,320 @@ export const WATCH_ORDERS: WatchOrder[] = [
       },
     ],
   },
+  {
+    slug: 'avatar-the-last-airbender-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/kU98MbVVgi72wzceyrEbClZmMFe.jpg',
+    heroPosition: 'center 16%',
+    franchise: 'Avatar: The Last Airbender',
+    title: 'Avatar: The Last Airbender watch order: Aang, Korra, the Avatar Aang film and Seven Havens',
+    metaDescription:
+      'How to watch the animated Avatar saga in order: Avatar: The Last Airbender, the Avatar Aang film, The Legend of Korra and Avatar: Seven Havens, by release and by story.',
+    h1: 'Avatar: The Last Airbender watch order',
+    intro: [
+      'The animated Avatar saga from Michael Dante DiMartino and Bryan Konietzko: Avatar: The Last Airbender (2005 to 2008, three seasons), The Legend of Korra (2012 to 2014, four seasons), the film Avatar Aang: The Last Airbender (2026), with an older Aang and his friends, and the series Avatar: Seven Havens (2026), about the next Avatar after Korra.',
+      'Release order puts the film after Korra. Story order moves it between the two series, where it is set, and ends with Seven Havens.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How the animated saga came out.',
+        items: [
+          { title: 'Avatar: The Last Airbender', year: 2005, tmdbId: 246, posterPath: 'https://image.tmdb.org/t/p/w342/yaGt4GIutpbXHsv48tWceWg6s56.jpg', kind: 'series', note: 'three seasons' },
+          { title: 'The Legend of Korra', year: 2012, tmdbId: 33880, posterPath: 'https://image.tmdb.org/t/p/w342/dZgYvSfuh1YHDrJuILlVQ5oA2hF.jpg', kind: 'series', note: 'four seasons, 70 years later' },
+          { title: 'Avatar Aang: The Last Airbender', year: 2026, tmdbId: 980431, posterPath: 'https://image.tmdb.org/t/p/w342/3sgnSfNT27Bx5O5ukr7B26mhEQq.jpg', kind: 'film', note: 'an older Aang and his friends' },
+          { title: 'Avatar: Seven Havens', year: 2026, tmdbId: 284833, posterPath: 'https://image.tmdb.org/t/p/w342/u62d0BPqsdv2TUDifcMmoePbHPL.jpg', kind: 'series', note: 'the next Avatar after Korra' },
+        ],
+      },
+      {
+        heading: 'Chronological (story) order',
+        blurb: 'The world in its own order, from Aang to the Avatar who follows Korra.',
+        items: [
+          { title: 'Avatar: The Last Airbender', year: 2005, tmdbId: 246, posterPath: 'https://image.tmdb.org/t/p/w342/yaGt4GIutpbXHsv48tWceWg6s56.jpg', kind: 'series' },
+          { title: 'Avatar Aang: The Last Airbender', year: 2026, tmdbId: 980431, posterPath: 'https://image.tmdb.org/t/p/w342/3sgnSfNT27Bx5O5ukr7B26mhEQq.jpg', kind: 'film', note: 'set after the series, before Korra' },
+          { title: 'The Legend of Korra', year: 2012, tmdbId: 33880, posterPath: 'https://image.tmdb.org/t/p/w342/dZgYvSfuh1YHDrJuILlVQ5oA2hF.jpg', kind: 'series', note: '70 years after Aang' },
+          { title: 'Avatar: Seven Havens', year: 2026, tmdbId: 284833, posterPath: 'https://image.tmdb.org/t/p/w342/u62d0BPqsdv2TUDifcMmoePbHPL.jpg', kind: 'series', note: 'a new Earth Avatar, Pavi' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What order should I watch Avatar in?',
+        a: [
+          'Avatar: The Last Airbender first, then The Legend of Korra. The film Avatar Aang: The Last Airbender (2026) is set between the two series, and Avatar: Seven Havens (2026) comes after Korra.',
+        ],
+      },
+      {
+        q: 'Where does the Avatar Aang movie fit?',
+        a: [
+          'Between Avatar: The Last Airbender and The Legend of Korra. It follows Aang and his friends as young adults, after the war in the original series, and it premiered on Paramount+ in July 2026.',
+        ],
+      },
+      {
+        q: 'What is Avatar: Seven Havens?',
+        a: [
+          'An animated series from the original creators, set after The Legend of Korra. It follows Pavi, a young Earthbender who is the new Avatar, in a world broken by a cataclysm, and it began on Paramount+ in October 2026.',
+        ],
+      },
+      {
+        q: 'What about the live-action Avatar?',
+        a: [
+          'M. Night Shyamalan\'s 2010 film and Netflix\'s live-action series (from 2024) retell the original story. They are not part of this order, which follows the animated saga only.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'money-heist-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/uneEmfKFbyOZsN77JAHXK1cIAmX.jpg',
+    heroPosition: 'center 20%',
+    franchise: 'Money Heist',
+    title: 'Money Heist watch order: La casa de papel, Berlin and the Korean remake',
+    metaDescription:
+      'How to watch Money Heist in order: the Spanish original, the prequel Berlin and Money Heist: Korea, with where each one fits in the story.',
+    h1: 'Money Heist watch order',
+    intro: [
+      'Money Heist (La casa de papel, 2017 to 2021) follows the Professor and a crew in red jumpsuits and Dalí masks through two heists, the Royal Mint of Spain and then the Bank of Spain. Berlin (from 2023) is a prequel about the crew member of that name, and Money Heist: Korea - Joint Economic Area (2022) retells the first heist on a unified Korean peninsula.',
+      'Start with the original. Berlin is set before the Royal Mint heist but works best once you know him, and the Korean version is a separate retelling you can watch any time.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How the three series came out, each at the year it first aired.',
+        items: [
+          { title: 'Money Heist', year: 2017, tmdbId: 71446, posterPath: 'https://image.tmdb.org/t/p/w342/reEMJA1uzscCbkpeRJeTT2bjqUp.jpg', kind: 'series', note: 'the Spanish original; five parts on Netflix' },
+          { title: 'Money Heist: Korea - Joint Economic Area', year: 2022, tmdbId: 112836, posterPath: 'https://image.tmdb.org/t/p/w342/mbsRGqJtdKcVbjQxkrfzKCAkYoU.jpg', kind: 'series', note: 'a remake set in a unified Korea' },
+          { title: 'Berlin', year: 2023, tmdbId: 146176, posterPath: 'https://image.tmdb.org/t/p/w342/69YuvoiWTtK6oyYH2Jl4Q6SgZ59.jpg', kind: 'series', note: 'prequel, set before the Royal Mint heist' },
+        ],
+      },
+      {
+        heading: 'Chronological (story) order',
+        blurb: 'The Spanish story in its own order. The Korean remake stands apart.',
+        items: [
+          { title: 'Berlin', year: 2023, tmdbId: 146176, posterPath: 'https://image.tmdb.org/t/p/w342/69YuvoiWTtK6oyYH2Jl4Q6SgZ59.jpg', kind: 'series', note: 'Berlin before the Royal Mint heist' },
+          { title: 'Money Heist', year: 2017, tmdbId: 71446, posterPath: 'https://image.tmdb.org/t/p/w342/reEMJA1uzscCbkpeRJeTT2bjqUp.jpg', kind: 'series' },
+          { title: 'Money Heist: Korea - Joint Economic Area', year: 2022, tmdbId: 112836, posterPath: 'https://image.tmdb.org/t/p/w342/mbsRGqJtdKcVbjQxkrfzKCAkYoU.jpg', kind: 'series', note: 'a separate retelling, any time' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What order should I watch Money Heist in?',
+        a: [
+          'The Spanish Money Heist (2017) first, then the prequel Berlin (2023). Money Heist: Korea - Joint Economic Area (2022) is a remake of the first heist and can be watched any time.',
+        ],
+      },
+      {
+        q: 'Is Berlin a prequel?',
+        a: [
+          'Yes. It follows Berlin and a new crew on heists set before the Royal Mint robbery in Money Heist, so it plays best once you have met him in the original.',
+        ],
+      },
+      {
+        q: 'Is Money Heist: Korea a remake?',
+        a: [
+          'Yes. It retells the Royal Mint story with a new cast, moved to a Korean peninsula on the way to reunification. You do not need it to follow the Spanish series.',
+        ],
+      },
+      {
+        q: 'How many parts does Money Heist have?',
+        a: [
+          'Netflix released the Spanish series in five parts from 2017 to 2021. Parts 1 and 2 cover the Royal Mint of Spain heist, and parts 3 to 5 cover the Bank of Spain.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'narcos-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/y9ekzkPFmWSqUU3Kj0wHmYUM8qu.jpg',
+    heroPosition: 'center 15%',
+    franchise: 'Narcos',
+    title: 'Narcos watch order: Narcos and Narcos: Mexico',
+    metaDescription:
+      'How to watch Narcos in order: the three seasons of Narcos, from Pablo Escobar to the Cali Cartel, then the three seasons of Narcos: Mexico.',
+    h1: 'Narcos watch order',
+    intro: [
+      'Two Netflix series about the drug war: Narcos (2015 to 2017, three seasons), with Wagner Moura as Pablo Escobar in its first two seasons and the Cali Cartel in its third, and Narcos: Mexico (2018 to 2021, three seasons), which begins with Diego Luna as Miguel Ángel Félix Gallardo in 1980s Guadalajara.',
+      'Watch Narcos first, then Narcos: Mexico. Mexico was first planned as a fourth season of Narcos, and its story overlaps the Colombian one in time rather than following it.',
+    ],
+    sections: [
+      {
+        heading: 'In order',
+        blurb: 'Release order is the order to watch them in.',
+        items: [
+          { title: 'Narcos', year: 2015, tmdbId: 63351, posterPath: 'https://image.tmdb.org/t/p/w342/rTmal9fDbwh5F0waol2hq35U4ah.jpg', kind: 'series', note: 'Escobar in seasons 1 and 2, Cali in season 3' },
+          { title: 'Narcos: Mexico', year: 2018, tmdbId: 80968, posterPath: 'https://image.tmdb.org/t/p/w342/aXwMx8OvRFMfI1RmkbJm6Bq1jVg.jpg', kind: 'series', note: 'Guadalajara in the 1980s' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What order should I watch Narcos in?',
+        a: [
+          'Narcos (2015) first, then Narcos: Mexico (2018). Each runs for three seasons.',
+        ],
+      },
+      {
+        q: 'Do I need to watch Narcos before Narcos: Mexico?',
+        a: [
+          'Not strictly: Narcos: Mexico tells its own story about the Guadalajara cartel and the DEA. Watching Narcos first is the order the shows were made in, and both tell the drug war through the eyes of the DEA.',
+        ],
+      },
+      {
+        q: 'Which seasons of Narcos are about Pablo Escobar?',
+        a: [
+          'Seasons 1 and 2, with Wagner Moura as Escobar. Season 3 follows the Cali Cartel after his death.',
+        ],
+      },
+      {
+        q: 'When is Narcos: Mexico set?',
+        a: [
+          'It begins in the early 1980s in Guadalajara, with the rise of Miguel Ángel Félix Gallardo and the DEA agent Kiki Camarena, so it overlaps the years of the Colombian story.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'hajime-no-ippo-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/uvCkSZwCTKnBtBOvDpcOvQA6xBg.jpg',
+    heroPosition: 'center 5%',
+    franchise: 'Hajime no Ippo',
+    title: 'Hajime no Ippo watch order: The Fighting!, Champion Road, Mashiba vs. Kimura, New Challenger and Rising',
+    metaDescription:
+      'How to watch Hajime no Ippo in order: the three parts of the TV anime, The Fighting!, New Challenger and Rising, with the specials Champion Road and Mashiba vs. Kimura in place.',
+    h1: 'Hajime no Ippo watch order',
+    intro: [
+      'George Morikawa\'s boxing saga: a TV anime in three parts, The Fighting! (2000 to 2002, 76 episodes), New Challenger (2009) and Rising (2013 to 2014), plus two specials from 2003, Champion Road and Mashiba vs. Kimura.',
+      'The specials sit between the first and second parts of the TV anime. Champion Road covers the fight that New Challenger picks up after.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How the anime and the two specials came out. The TV anime sits at the year its first part aired.',
+        items: [
+          { title: 'Hajime no Ippo (Fighting Spirit)', year: 2000, tmdbId: 42705, posterPath: 'https://image.tmdb.org/t/p/w342/fEYVJu08En9A7n0e5TTpeoSjtIm.jpg', kind: 'series', note: 'The Fighting!, New Challenger and Rising' },
+          { title: 'Hajime no Ippo: Champion Road', year: 2003, tmdbId: 45287, posterPath: 'https://image.tmdb.org/t/p/w342/8OEX6C9h85Hg7rtsCBKIwyrpoRh.jpg', kind: 'special', note: 'TV special' },
+          { title: 'Hajime no Ippo: Mashiba vs. Kimura', year: 2003, tmdbId: 45288, posterPath: 'https://image.tmdb.org/t/p/w342/9UNq2kogJ0fNA6TfFJdJt0PXOwV.jpg', kind: 'special', note: 'OVA' },
+        ],
+      },
+      {
+        heading: 'Watch order',
+        blurb: 'The specials slot in between the first and second parts of the TV anime.',
+        items: [
+          { title: 'Hajime no Ippo (Fighting Spirit)', year: 2000, tmdbId: 42705, posterPath: 'https://image.tmdb.org/t/p/w342/fEYVJu08En9A7n0e5TTpeoSjtIm.jpg', kind: 'series', note: 'start with The Fighting!, the first 76 episodes' },
+          { title: 'Hajime no Ippo: Champion Road', year: 2003, tmdbId: 45287, posterPath: 'https://image.tmdb.org/t/p/w342/8OEX6C9h85Hg7rtsCBKIwyrpoRh.jpg', kind: 'special', note: 'after The Fighting!' },
+          { title: 'Hajime no Ippo: Mashiba vs. Kimura', year: 2003, tmdbId: 45288, posterPath: 'https://image.tmdb.org/t/p/w342/9UNq2kogJ0fNA6TfFJdJt0PXOwV.jpg', kind: 'special', note: 'before New Challenger' },
+          { title: 'Hajime no Ippo (Fighting Spirit)', year: 2000, tmdbId: 42705, posterPath: 'https://image.tmdb.org/t/p/w342/fEYVJu08En9A7n0e5TTpeoSjtIm.jpg', kind: 'series', note: 'then New Challenger and Rising' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What order should I watch Hajime no Ippo in?',
+        a: [
+          'The Fighting! (the first 76 episodes), then Champion Road, then Mashiba vs. Kimura, then New Challenger and Rising.',
+        ],
+      },
+      {
+        q: 'Do I need to watch Champion Road?',
+        a: [
+          'Yes. It covers a title fight between The Fighting! and New Challenger, and New Challenger picks up after it.',
+        ],
+      },
+      {
+        q: 'Where does Mashiba vs. Kimura fit?',
+        a: [
+          'Between the first and second parts of the TV anime, usually after Champion Road. Guides differ on whether it comes just before or after Champion Road, but both orders work.',
+        ],
+      },
+      {
+        q: 'Is there more Hajime no Ippo after Rising?',
+        a: [
+          'Not in anime form. Rising (2013 to 2014) is the last part adapted so far, and the manga continues well beyond it.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'fullmetal-alchemist-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/qwUfeSLA7sjPfAWnyMZEFyDHDhl.jpg',
+    heroPosition: 'center 18%',
+    franchise: 'Fullmetal Alchemist',
+    title: 'Fullmetal Alchemist watch order: the 2003 anime, Brotherhood and both films',
+    metaDescription:
+      'How to watch Fullmetal Alchemist in order: the 2003 anime and Conqueror of Shamballa, then Brotherhood and The Sacred Star of Milos, and which series to start with.',
+    h1: 'Fullmetal Alchemist watch order',
+    intro: [
+      'Two anime adaptations of Hiromu Arakawa\'s manga about the Elric brothers: Fullmetal Alchemist (2003, 51 episodes), which leaves the manga behind for its own ending, and Fullmetal Alchemist: Brotherhood (2009, 64 episodes), which follows the manga to its end. Each has a film: Conqueror of Shamballa (2005) continues the 2003 series, and The Sacred Star of Milos (2011) is a side story set during Brotherhood.',
+      'They are two separate stories, not one timeline. Most people start with Brotherhood; the 2003 series and its film make a good second watch.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How the two series and their films came out.',
+        items: [
+          { title: 'Fullmetal Alchemist', year: 2003, tmdbId: 37863, posterPath: 'https://image.tmdb.org/t/p/w342/kKOQbCKbGB75h1d3Jlx9Gy4ZTfv.jpg', kind: 'series', note: 'the 2003 adaptation, with its own ending' },
+          { title: 'Fullmetal Alchemist the Movie: Conqueror of Shamballa', year: 2005, tmdbId: 14003, posterPath: 'https://image.tmdb.org/t/p/w342/kdovrjrKighUFEh9ZRQul0Evx6L.jpg', kind: 'film', note: 'sequel to the 2003 series' },
+          { title: 'Fullmetal Alchemist: Brotherhood', year: 2009, tmdbId: 31911, posterPath: 'https://image.tmdb.org/t/p/w342/5ZFUEOULaVml7pQuXxhpR2SmVUw.jpg', kind: 'series', note: 'the faithful adaptation of the manga' },
+          { title: 'Fullmetal Alchemist: The Sacred Star of Milos', year: 2011, tmdbId: 80518, posterPath: 'https://image.tmdb.org/t/p/w342/7RvBQOTZGhCoPvLiF3Ugp2Q94Ux.jpg', kind: 'film', note: 'side story set during Brotherhood' },
+        ],
+      },
+      {
+        heading: 'The 2003 series and its film',
+        blurb: 'One complete story: the series, then the film that ends it.',
+        items: [
+          { title: 'Fullmetal Alchemist', year: 2003, tmdbId: 37863, posterPath: 'https://image.tmdb.org/t/p/w342/kKOQbCKbGB75h1d3Jlx9Gy4ZTfv.jpg', kind: 'series' },
+          { title: 'Fullmetal Alchemist the Movie: Conqueror of Shamballa', year: 2005, tmdbId: 14003, posterPath: 'https://image.tmdb.org/t/p/w342/kdovrjrKighUFEh9ZRQul0Evx6L.jpg', kind: 'film', note: 'watch after the series' },
+        ],
+      },
+      {
+        heading: 'Brotherhood and its film',
+        blurb: 'The manga story, with the film as an optional side trip.',
+        items: [
+          { title: 'Fullmetal Alchemist: Brotherhood', year: 2009, tmdbId: 31911, posterPath: 'https://image.tmdb.org/t/p/w342/5ZFUEOULaVml7pQuXxhpR2SmVUw.jpg', kind: 'series' },
+          { title: 'Fullmetal Alchemist: The Sacred Star of Milos', year: 2011, tmdbId: 80518, posterPath: 'https://image.tmdb.org/t/p/w342/7RvBQOTZGhCoPvLiF3Ugp2Q94Ux.jpg', kind: 'film', note: 'optional; set during the series' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'Should I watch Fullmetal Alchemist or Brotherhood first?',
+        a: [
+          'Most people start with Brotherhood (2009), which follows the manga from start to finish. The 2003 series tells a different story after its first half, and it is a rewarding second watch.',
+        ],
+      },
+      {
+        q: 'Is Brotherhood a sequel to the 2003 series?',
+        a: [
+          'No. Brotherhood is a second, separate adaptation of the same manga, starting the story again from the beginning.',
+        ],
+      },
+      {
+        q: 'Where do the Fullmetal Alchemist movies fit?',
+        a: [
+          'Conqueror of Shamballa (2005) is the ending of the 2003 series, so watch it right after that show. The Sacred Star of Milos (2011) is a side story set during Brotherhood, and it is optional.',
+        ],
+      },
+      {
+        q: 'Are the live-action Fullmetal Alchemist films part of this order?',
+        a: [
+          'No. The Japanese live-action films (2017 and 2022) retell the manga separately and are not part of either anime story.',
+        ],
+      },
+    ],
+  },
 ];
