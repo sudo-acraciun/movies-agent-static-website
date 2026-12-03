@@ -3601,4 +3601,241 @@ export const WATCH_ORDERS: WatchOrder[] = [
       },
     ],
   },
+  {
+    slug: 'jojos-bizarre-adventure-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/3fU68HROXn03dj8mBQyYSwiefq2.jpg',
+    heroPosition: 'center 5%',
+    franchise: 'JoJo\'s Bizarre Adventure',
+    title: 'JoJo\'s Bizarre Adventure watch order: every part in order, from Phantom Blood to Steel Ball Run',
+    metaDescription:
+      'How to watch JoJo\'s Bizarre Adventure in order: the anime\'s seven parts, from Phantom Blood (2012) to Steel Ball Run (2026), plus the 2007 Phantom Blood film.',
+    h1: 'JoJo\'s Bizarre Adventure watch order',
+    intro: [
+      'Hirohiko Araki\'s saga follows a new JoJo in each part. David Production\'s anime has adapted seven: Phantom Blood and Battle Tendency (2012), Stardust Crusaders (2014), Diamond Is Unbreakable (2016), Golden Wind (2018), Stone Ocean (2022) and Steel Ball Run (2026). A 2007 film retold Phantom Blood.',
+      'Watch the parts in order: each passes the story to the next generation of the Joestar family. Steel Ball Run starts again in a new universe, after the ending of Stone Ocean.',
+    ],
+    sections: [
+      {
+        heading: 'In order',
+        blurb: 'The anime part by part, with the older film as an extra.',
+        items: [
+          { title: 'JoJo\'s Bizarre Adventure', year: 2012, tmdbId: 45790, posterPath: 'https://image.tmdb.org/t/p/w342/ogAWwbh3frWtiTyyXrZaVFtqCgp.jpg', kind: 'series', note: 'Parts 1 to 7, from Phantom Blood to Steel Ball Run' },
+          { title: 'JoJo\'s Bizarre Adventure: Phantom Blood', year: 2007, tmdbId: 387470, posterPath: 'https://image.tmdb.org/t/p/w342/hgnnUSkKuEpXfs0IpTu5uCsdcKx.jpg', kind: 'film', note: 'a separate retelling of Part 1' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What order should I watch JoJo\'s Bizarre Adventure in?',
+        a: [
+          'Part by part: Phantom Blood, Battle Tendency, Stardust Crusaders, Diamond Is Unbreakable, Golden Wind, Stone Ocean, then Steel Ball Run. Each part follows a new member of the Joestar family.',
+        ],
+      },
+      {
+        q: 'Can I start JoJo\'s Bizarre Adventure with Stardust Crusaders?',
+        a: [
+          'You can, since it is the best-known part, but Phantom Blood and Battle Tendency set up the Joestar family and its rivalry with Dio, which Stardust Crusaders builds on.',
+        ],
+      },
+      {
+        q: 'Where does Steel Ball Run fit?',
+        a: [
+          'After Stone Ocean. It is Part 7, set in a new universe after the events of Part 6, with a cross-country horse race across America in 1890. The anime began in 2026.',
+        ],
+      },
+      {
+        q: 'Do I need to watch the 2007 Phantom Blood movie?',
+        a: [
+          'No. It is a separate, little-seen film version of Part 1 that was never released on home video. The 2012 anime covers the same story.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'my-hero-academia-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/3ILMlmC30QUnYkY3XEBOyJ82Dqu.jpg',
+    heroPosition: 'center 10%',
+    franchise: 'My Hero Academia',
+    title: 'My Hero Academia watch order: all eight seasons, the four movies and Vigilantes',
+    metaDescription:
+      'How to watch My Hero Academia in order: the eight seasons from 2016 to 2025, where each of the four movies fits, and the spin-off My Hero Academia: Vigilantes.',
+    h1: 'My Hero Academia watch order',
+    intro: [
+      'Kohei Horikoshi\'s story of Izuku Midoriya, a boy born without powers in a world of heroes: the anime ran for eight seasons from 2016 to 2025, with four films along the way and the spin-off My Hero Academia: Vigilantes (2025).',
+      'The films are side stories that fit between seasons. Vigilantes is set before the main story, about heroes working outside the law in the same world.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How the series, the films and the spin-off came out.',
+        items: [
+          { title: 'My Hero Academia', year: 2016, tmdbId: 65930, posterPath: 'https://image.tmdb.org/t/p/w342/phuYuzqWW9ru8EA3HVjE9W2Rr3M.jpg', kind: 'series', note: 'eight seasons' },
+          { title: 'My Hero Academia: Two Heroes', year: 2018, tmdbId: 505262, posterPath: 'https://image.tmdb.org/t/p/w342/hC4nTxdhXqFWzgqynGvvXVMiMNp.jpg', kind: 'film' },
+          { title: 'My Hero Academia: Heroes Rising', year: 2019, tmdbId: 592350, posterPath: 'https://image.tmdb.org/t/p/w342/kpWsIkfXrnQ1pmR79qAHHq7DPxc.jpg', kind: 'film' },
+          { title: 'My Hero Academia: World Heroes\' Mission', year: 2021, tmdbId: 768744, posterPath: 'https://image.tmdb.org/t/p/w342/jzP5rPwwNqUGERlrUzKKljfyulf.jpg', kind: 'film' },
+          { title: 'My Hero Academia: You\'re Next', year: 2024, tmdbId: 1159311, posterPath: 'https://image.tmdb.org/t/p/w342/1B38Y9KEkxImsZdTAAMKkABNGQE.jpg', kind: 'film' },
+          { title: 'My Hero Academia: Vigilantes', year: 2025, tmdbId: 280110, posterPath: 'https://image.tmdb.org/t/p/w342/iv0cXt6uJGlTryWZNQMGyum4Pme.jpg', kind: 'series', note: 'spin-off set before the main story' },
+        ],
+      },
+      {
+        heading: 'Watch order',
+        blurb: 'The series with each film placed where it fits.',
+        items: [
+          { title: 'My Hero Academia', year: 2016, tmdbId: 65930, posterPath: 'https://image.tmdb.org/t/p/w342/phuYuzqWW9ru8EA3HVjE9W2Rr3M.jpg', kind: 'series', note: 'seasons 1 and 2 first' },
+          { title: 'My Hero Academia: Two Heroes', year: 2018, tmdbId: 505262, posterPath: 'https://image.tmdb.org/t/p/w342/hC4nTxdhXqFWzgqynGvvXVMiMNp.jpg', kind: 'film', note: 'after season 2' },
+          { title: 'My Hero Academia: Heroes Rising', year: 2019, tmdbId: 592350, posterPath: 'https://image.tmdb.org/t/p/w342/kpWsIkfXrnQ1pmR79qAHHq7DPxc.jpg', kind: 'film', note: 'during season 5' },
+          { title: 'My Hero Academia: World Heroes\' Mission', year: 2021, tmdbId: 768744, posterPath: 'https://image.tmdb.org/t/p/w342/jzP5rPwwNqUGERlrUzKKljfyulf.jpg', kind: 'film', note: 'during season 5, before season 6' },
+          { title: 'My Hero Academia: You\'re Next', year: 2024, tmdbId: 1159311, posterPath: 'https://image.tmdb.org/t/p/w342/1B38Y9KEkxImsZdTAAMKkABNGQE.jpg', kind: 'film', note: 'during season 7' },
+          { title: 'My Hero Academia: Vigilantes', year: 2025, tmdbId: 280110, posterPath: 'https://image.tmdb.org/t/p/w342/iv0cXt6uJGlTryWZNQMGyum4Pme.jpg', kind: 'series', note: 'any time; set before the main story' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What order should I watch My Hero Academia in?',
+        a: [
+          'The eight seasons in order, with the films as side stories: Two Heroes after season 2, Heroes Rising and World Heroes\' Mission during season 5, and You\'re Next during season 7. Vigilantes can be watched any time.',
+        ],
+      },
+      {
+        q: 'Are the My Hero Academia movies canon?',
+        a: [
+          'They are side stories rather than adaptations of the manga, with Kohei Horikoshi involved, and the series does not depend on them. They fit between seasons and can be skipped.',
+        ],
+      },
+      {
+        q: 'What is My Hero Academia: Vigilantes?',
+        a: [
+          'A spin-off series from 2025, set before the main story, about unlicensed heroes in the same world. It has its own cast and works on its own.',
+        ],
+      },
+      {
+        q: 'Is My Hero Academia over?',
+        a: [
+          'Yes. The eighth and final season ended in December 2025.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'bleach-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/aXO5vBpGEl2xUfhJtZyLWeLY5ZJ.jpg',
+    heroPosition: 'center 15%',
+    franchise: 'Bleach',
+    title: 'Bleach watch order: the original series, Thousand-Year Blood War and the four movies',
+    metaDescription:
+      'How to watch Bleach in order: the original anime from 2004 to 2012, the Thousand-Year Blood War finale from 2022, and where the four movies fit.',
+    h1: 'Bleach watch order',
+    intro: [
+      'Tite Kubo\'s story of Ichigo Kurosaki, a teenager who becomes a Soul Reaper: the original anime ran for 366 episodes from 2004 to 2012, and Thousand-Year Blood War (2022 to 2026) adapted the manga\'s final arc in four parts. Four films came out between 2006 and 2010.',
+      'Watch the original series, then Thousand-Year Blood War. The films are side stories outside the main plot.',
+    ],
+    sections: [
+      {
+        heading: 'In order',
+        blurb: 'The series includes Thousand-Year Blood War, which TMDB lists as its second season.',
+        items: [
+          { title: 'Bleach', year: 2004, tmdbId: 30984, posterPath: 'https://image.tmdb.org/t/p/w342/2EewmxXe72ogD0EaWM8gqa0ccIw.jpg', kind: 'series', note: 'the 2004 series, then Thousand-Year Blood War' },
+        ],
+      },
+      {
+        heading: 'The movies',
+        blurb: 'Four side stories from the years of the original series. Optional, and in release order.',
+        items: [
+          { title: 'Bleach the Movie: Memories of Nobody', year: 2006, tmdbId: 15575, posterPath: 'https://image.tmdb.org/t/p/w342/1QXGWJ0bsmbMUDBXXfS1RnFadkS.jpg', kind: 'film' },
+          { title: 'Bleach the Movie: The DiamondDust Rebellion', year: 2007, tmdbId: 17101, posterPath: 'https://image.tmdb.org/t/p/w342/1PV8OKvHSYvgmdVnU2wcuzQGthP.jpg', kind: 'film' },
+          { title: 'Bleach the Movie: Fade to Black', year: 2008, tmdbId: 17165, posterPath: 'https://image.tmdb.org/t/p/w342/IfR2DrWLb26AAdQFwGkhvPTflX.jpg', kind: 'film' },
+          { title: 'Bleach the Movie: Hell Verse', year: 2010, tmdbId: 73245, posterPath: 'https://image.tmdb.org/t/p/w342/pd7V5iCB19VBPJkihxFXFwSRW2M.jpg', kind: 'film' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What order should I watch Bleach in?',
+        a: [
+          'The original series (2004 to 2012), then Thousand-Year Blood War (2022 to 2026). The four movies are optional side stories you can watch along the way.',
+        ],
+      },
+      {
+        q: 'Do I need to watch the original Bleach before Thousand-Year Blood War?',
+        a: [
+          'Yes. Thousand-Year Blood War picks up where the original series ended, with the same characters, and adapts the final arc of the manga.',
+        ],
+      },
+      {
+        q: 'Are the Bleach movies canon?',
+        a: [
+          'No. All four are original side stories that sit outside the main plot, and nothing in the series depends on them.',
+        ],
+      },
+      {
+        q: 'Is Bleach finished?',
+        a: [
+          'The anime has adapted the whole manga. Thousand-Year Blood War ended with its fourth part, The Calamity, which began in July 2026.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'haikyu-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/qI2O6WusL0PVHxb8DneKMynX22J.jpg',
+    heroPosition: 'center 20%',
+    franchise: 'Haikyu!!',
+    title: 'Haikyu!! watch order: the four seasons and The Dumpster Battle',
+    metaDescription:
+      'How to watch Haikyu!! in order: the four seasons from 2014 to 2020, then the film The Dumpster Battle (2024), with what comes next.',
+    h1: 'Haikyu!! watch order',
+    intro: [
+      'Haruichi Furudate\'s volleyball story of Shoyo Hinata and the Karasuno High team: four seasons from 2014 to 2020, then the film Haikyu!! The Dumpster Battle (2024), the first of two films that finish the story.',
+      'There is one order: the four seasons, then the film, which picks up after season 4.',
+    ],
+    sections: [
+      {
+        heading: 'In order',
+        blurb: 'The series, then the film that continues it.',
+        items: [
+          { title: 'Haikyu!!', year: 2014, tmdbId: 60863, posterPath: 'https://image.tmdb.org/t/p/w342/8WEr48swcqe89Zsy5sdrGCASlIg.jpg', kind: 'series', note: 'four seasons' },
+          { title: 'Haikyu!! The Dumpster Battle', year: 2024, tmdbId: 1012201, posterPath: 'https://image.tmdb.org/t/p/w342/ntRU0OA4etGGiMMmH1Yw0bnaMdW.jpg', kind: 'film', note: 'Karasuno against Nekoma; after season 4' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What order should I watch Haikyu!! in?',
+        a: [
+          'The four seasons of Haikyu!! (2014 to 2020), then the film Haikyu!! The Dumpster Battle (2024).',
+        ],
+      },
+      {
+        q: 'Do I need to watch Haikyu!! before The Dumpster Battle?',
+        a: [
+          'Yes. The film continues straight from season 4, with the match between Karasuno and Nekoma that the series builds up to.',
+        ],
+      },
+      {
+        q: 'Are the other Haikyu!! movies worth watching?',
+        a: [
+          'The earlier Haikyu!! films are recaps of the TV seasons, so this order leaves them out. The Dumpster Battle is the one with new story.',
+        ],
+      },
+      {
+        q: 'Is there another Haikyu!! movie?',
+        a: [
+          'Yes. A second film, the end of the final arc, has been announced for 2027.',
+        ],
+      },
+    ],
+  },
 ];
