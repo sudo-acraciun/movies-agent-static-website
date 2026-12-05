@@ -30,6 +30,9 @@ export const CHANGELOG: ChangelogWeek[] = [
       'Last rated on your profile now moves only when you rate a new watch or log a rewatch, not when you change a score you already gave',
       'A show\'s cast now leads with the people who appear in the most episodes',
       'On Android tablets and opened foldables the app now fills the screen: it turns with the device, poster grids show more titles per row, and text, sheets and chats keep a comfortable reading width',
+      'A friend\'s page now shows what they watched lately, their watchlist and their notes, each with a page of its own. Only what they share with friends appears',
+      'Filters on your lists, Library and other title grids can now show just the titles you don\'t own, or just the ones not on your watchlist',
+      'Your monthly Reel share picture now shows your best-rated films of the month',
     ],
   },
   {
