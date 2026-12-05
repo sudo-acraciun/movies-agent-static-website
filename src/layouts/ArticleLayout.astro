@@ -35,6 +35,11 @@ interface Props {
    */
   heroPosition?: string;
   /**
+   * Taller hero on wide screens (480px cap instead of 340px), for portrait-shaped
+   * stills whose subject cannot fit the default band at 1440px and wider.
+   */
+  heroTall?: boolean;
+  /**
    * The developer-conflict disclosure is comparison-specific. Pages that make
    * no head-to-head claim (the changelog) pass false to suppress it, rather
    * than rendering a disclaimer for a claim they never make.
@@ -45,7 +50,7 @@ interface Props {
   modified?: string;
 }
 
-const { title, description, path, heading, jsonLd = [], disclosure = true, heroImage, heroPosition, breadcrumbs, published, modified } = Astro.props;
+const { title, description, path, heading, jsonLd = [], disclosure = true, heroImage, heroPosition, heroTall = false, breadcrumbs, published, modified } = Astro.props;
 
 // The hero doubles as the page's share image, one TMDB size down: a preview
 // renders small, and a lighter file unfurls faster in chat apps.
@@ -70,7 +75,7 @@ const allJsonLd = breadcrumbs && breadcrumbs.length ? [...jsonLd, breadcrumbList
   <Header />
   {
     heroImage && (
-      <div class="article-hero" aria-hidden="true">
+      <div class:list={['article-hero', { tall: heroTall }]} aria-hidden="true">
         <img
           src={heroImage}
           alt=""
@@ -127,6 +132,10 @@ const allJsonLd = breadcrumbs && breadcrumbs.length ? [...jsonLd, breadcrumbList
     position: relative;
     height: clamp(180px, 30vw, 340px);
     overflow: hidden;
+  }
+
+  .article-hero.tall {
+    height: clamp(180px, 30vw, 480px);
   }
 
   .article-hero img {

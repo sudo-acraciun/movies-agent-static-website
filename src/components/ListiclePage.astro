@@ -1,7 +1,7 @@
 ---
 import ArticleLayout from '../layouts/ArticleLayout.astro';
 import { SITE } from '../data/site';
-import { LISTICLES, type Listicle } from '../data/listicles';
+import { LISTICLES, type Listicle, type ListEntry } from '../data/listicles';
 import StoreButtons from './StoreButtons.astro';
 import PosterCardStyles from './PosterCardStyles.astro';
 import RoundupLinks from './RoundupLinks.astro';
@@ -22,6 +22,16 @@ const others = LISTICLES.filter((o) => o.slug !== l.slug);
 // buttons only re-order the DOM client-side. They render only when every
 // item carries a score, so a scoreless list stays a plain static list.
 const sortable = l.items.every((item) => item.tmdbScore != null);
+const related = l.related ?? [];
+
+// Consecutive items sharing a `group` become one headed grid; a list with no
+// groups is a single unnamed group, so it renders exactly as before.
+const groups: { name?: string; items: ListEntry[] }[] = [];
+for (const item of l.items) {
+  const last = groups[groups.length - 1];
+  if (last && last.name === item.group) last.items.push(item);
+  else groups.push({ name: item.group, items: [item] });
+}
 
 // Article + FAQPage as everywhere, plus ItemList mirroring the visible list
 // exactly: same order, same titles. itemListOrder only claims an ordering
@@ -72,6 +82,7 @@ const jsonLd = [
   disclosure={false}
   heroImage={l.heroBackdrop}
   heroPosition={l.heroPosition}
+  heroTall={l.heroTall}
   published={l.published}
   modified={l.modified}
 >
@@ -109,7 +120,15 @@ const jsonLd = [
               )}
             </div>
             <div class="card-info">
-              <span class="card-title">{item.title}</span>
+              <span class="card-title-row">
+                <span class="card-title">{item.title}</span>
+                {item.imdbRating != null && (
+                  <span class="imdb">
+                    <span class="imdb-badge">IMDb</span>
+                    {item.imdbRating.toFixed(1)}
+                  </span>
+                )}
+              </span>
               <span class="card-year">{item.year}</span>
               <span class="card-meta">
                 {item.tmdbScore != null && <span class="score-chip">★ {item.tmdbScore.toFixed(1)}</span>}
@@ -121,32 +140,45 @@ const jsonLd = [
         ))}
       </ol>
     ) : (
-      <ul class="poster-grid">
-        {l.items.map((item) => (
-          <li class="poster-card" data-score={item.tmdbScore} data-year={item.year}>
-            <div class="poster-wrap">
-              {item.posterPath ? (
-                <img class="poster" src={item.posterPath} alt={`${item.title} poster`} width="342" height="513" loading="lazy" />
-              ) : (
-                <div class="poster-fallback">
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M4 4h16v16H4z M4 9h16 M4 15h16 M9 4v16 M15 4v16" stroke="currentColor" stroke-width="1.5" />
-                  </svg>
+      groups.map((g) => (
+        <>
+          {g.name && <h3 class="list-group-heading">{g.name}</h3>}
+          <ul class="poster-grid">
+            {g.items.map((item) => (
+              <li class="poster-card" data-score={item.tmdbScore} data-year={item.year}>
+                <div class="poster-wrap">
+                  {item.posterPath ? (
+                    <img class="poster" src={item.posterPath} alt={`${item.title} poster`} width="342" height="513" loading="lazy" />
+                  ) : (
+                    <div class="poster-fallback">
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M4 4h16v16H4z M4 9h16 M4 15h16 M9 4v16 M15 4v16" stroke="currentColor" stroke-width="1.5" />
+                      </svg>
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
-            <div class="card-info">
-              <span class="card-title">{item.title}</span>
-              <span class="card-year">{item.year}</span>
-              <span class="card-meta">
-                {item.tmdbScore != null && <span class="score-chip">★ {item.tmdbScore.toFixed(1)}</span>}
-                {item.runtimeMin != null && <span class="runtime-chip">{item.runtimeMin} min</span>}
-              </span>
-              <span class="card-caption">{item.blurb}</span>
-            </div>
-          </li>
-        ))}
-      </ul>
+                <div class="card-info">
+                  <span class="card-title-row">
+                    <span class="card-title">{item.title}</span>
+                    {item.imdbRating != null && (
+                      <span class="imdb">
+                        <span class="imdb-badge">IMDb</span>
+                        {item.imdbRating.toFixed(1)}
+                      </span>
+                    )}
+                  </span>
+                  <span class="card-year">{item.year}</span>
+                  <span class="card-meta">
+                    {item.tmdbScore != null && <span class="score-chip">★ {item.tmdbScore.toFixed(1)}</span>}
+                    {item.runtimeMin != null && <span class="runtime-chip">{item.runtimeMin} min</span>}
+                  </span>
+                  <span class="card-caption">{item.blurb}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))
     )
   }
 
@@ -183,10 +215,22 @@ const jsonLd = [
       </ul>
     </>
   )}
+  {related.length > 1 && (
+    <>
+      <p class="more-lists-label">Related</p>
+      <ul class="more-lists">
+        {related.map((r) => (
+          <li>
+            <a href={r.href}>{r.label}</a>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
   <p>
-    {l.related && (
+    {related.length === 1 && (
       <span>
-        Related: <a href={l.related.href}>{l.related.label}</a>.{' '}
+        Related: <a href={related[0].href}>{related[0].label}</a>.{' '}
       </span>
     )}
     Or browse <a href="/guides">every guide, watch order and comparison</a>.
@@ -222,6 +266,35 @@ const jsonLd = [
     font-size: 0.72rem;
     letter-spacing: 0.04em;
     color: var(--text-secondary);
+  }
+
+  /* IMDb rating on the title's own line, right-aligned: the title gives up
+     width and keeps its one-line ellipsis, the rating never wraps or clips. */
+  .article .poster-card .card-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .article .poster-card .card-title-row .card-title {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .article .poster-card .card-title-row .imdb {
+    flex-shrink: 0;
+  }
+
+  .article .list-group-heading {
+    margin-bottom: 16px;
+  }
+
+  /* Every group after the first opens under a divider with room on both sides,
+     so the grids read as separate sections rather than one long list. */
+  .article .poster-grid + .list-group-heading {
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid var(--ink-border);
   }
 
   .article .more-lists-label {

@@ -1,0 +1,16 @@
+---
+import HubIndexPage from '../../components/HubIndexPage.astro';
+import { COMPARISONS } from '../../data/comparisons';
+---
+
+<HubIndexPage
+  path="/vs"
+  title="I Like Movies compared with Letterboxd, Trakt, IMDb and other movie apps"
+  description={`Comparisons of I Like Movies with ${COMPARISONS.length} other movie and TV apps, including Letterboxd, Trakt, IMDb, Simkl and JustWatch. Each one names where the other app is the better choice.`}
+  heading="I Like Movies compared"
+  crumb="Comparisons"
+  intro={[
+    'Each comparison is written by the developer of I Like Movies, so it opens by saying so. It names where the other app is the better choice, and it scores nothing.',
+  ]}
+  items={COMPARISONS.map((c) => ({ href: `/vs/${c.slug}`, name: c.h1, blurb: c.metaDescription }))}
+/>

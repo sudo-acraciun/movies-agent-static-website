@@ -1,0 +1,18 @@
+---
+import HubIndexPage from '../components/HubIndexPage.astro';
+import { WATCH_ORDERS } from '../data/watchOrders';
+
+const count = WATCH_ORDERS.length;
+---
+
+<HubIndexPage
+  path="/watch-orders"
+  title="Movie and TV watch orders: every franchise in the order to watch it | I Like Movies"
+  description={`Watch orders for ${count} franchises, from Marvel, Star Wars and Dune to James Bond and the big anime series, each kept up to date as new films and seasons arrive.`}
+  heading="Movie and TV watch orders"
+  crumb="Watch orders"
+  intro={[
+    `Every film and series in ${count} franchises, in the order to watch them, kept up to date as new titles arrive. Series sit at the date their first season aired.`,
+  ]}
+  items={WATCH_ORDERS.map((w) => ({ href: `/${w.slug}`, name: `${w.franchise} watch order`, blurb: w.metaDescription }))}
+/>

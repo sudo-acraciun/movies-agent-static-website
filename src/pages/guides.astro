@@ -1,6 +1,7 @@
 ---
 import ArticleLayout from '../layouts/ArticleLayout.astro';
 import StoreButtons from '../components/StoreButtons.astro';
+import HubList from '../components/HubList.astro';
 import { SITE } from '../data/site';
 import { WATCH_ORDERS } from '../data/watchOrders';
 import { COMPARISONS } from '../data/comparisons';
@@ -116,67 +117,36 @@ const jsonLd = [
     Every film and series in a franchise, in the order to watch them, updated
     as new titles arrive.
   </p>
-  <ul class="hub-list">
-    {
-      WATCH_ORDERS.map((w) => (
-        <li>
-          <a href={`/${w.slug}`}>{w.franchise} watch order</a>
-          <p>{w.metaDescription}</p>
-        </li>
-      ))
-    }
-  </ul>
+  <HubList items={WATCH_ORDERS.map((w) => ({ href: `/${w.slug}`, name: `${w.franchise} watch order`, blurb: w.metaDescription }))} />
 
   <h2>Ranked lists and picks</h2>
   <p>
     Opinionated lists, each one stating plainly whose opinion it is.
   </p>
-  <ul class="hub-list">
-    {
-      LISTICLES.map((l) => (
-        <li>
-          <a href={`/list/${l.slug}`}>{l.h1}</a>
-          <p>{l.metaDescription}</p>
-        </li>
-      ))
-    }
-  </ul>
+  <HubList items={LISTICLES.map((l) => ({ href: `/list/${l.slug}`, name: l.h1, blurb: l.metaDescription }))} />
 
   <h2>Weekly themes</h2>
   <p>
     Every Thursday the app's Discover tab gets a themed collection of 21
     hand-picked films. The latest weeks are below; the archive holds them all.
   </p>
-  <ul class="hub-list">
-    {
-      LATEST_THEMES.map((t) => (
-        <li>
-          <a href={`/themes/${t.slug}`}>{t.h1}</a>
-          <p>Week of {formatWeek(t.weekOf)}</p>
-        </li>
-      ))
-    }
-    <li>
-      <a href="/themes">Weekly themes archive</a>
-      <p>Every past collection, {WEEKLY_THEMES.length} weeks and counting, newest first.</p>
-    </li>
-  </ul>
+  <HubList
+    items={[
+      ...LATEST_THEMES.map((t) => ({ href: `/themes/${t.slug}`, name: t.h1, blurb: `Week of ${formatWeek(t.weekOf)}` })),
+      {
+        href: '/themes',
+        name: 'Weekly themes archive',
+        blurb: `Every past collection, ${WEEKLY_THEMES.length} weeks and counting, newest first.`,
+      },
+    ]}
+  />
 
   <h2>From our members' watchlists</h2>
   <p>
     Rankings built from real in-app numbers, not opinion. What the people using
     the app are actually saving and watching.
   </p>
-  <ul class="hub-list">
-    {
-      DATA_PAGES.map((d) => (
-        <li>
-          <a href={d.path}>{d.name}</a>
-          <p>{d.blurb}</p>
-        </li>
-      ))
-    }
-  </ul>
+  <HubList items={DATA_PAGES.map((d) => ({ href: d.path, name: d.name, blurb: d.blurb }))} />
 
   <h2>Best-app roundups</h2>
   <p>
@@ -184,44 +154,17 @@ const jsonLd = [
     makers of one of them, so each page says so, includes a real comparison
     table, and credits every other app for what it does best.
   </p>
-  <ul class="hub-list">
-    {
-      ROUNDUPS.map((r) => (
-        <li>
-          <a href={`/best/${r.slug}`}>{r.h1}</a>
-          <p>{r.metaDescription}</p>
-        </li>
-      ))
-    }
-  </ul>
+  <HubList items={ROUNDUPS.map((r) => ({ href: `/best/${r.slug}`, name: r.h1, blurb: r.metaDescription }))} />
 
   <h2>App comparisons</h2>
   <p>
     Written by one side, so each page opens by saying so, names where the other
     app is the better choice, and scores nothing.
   </p>
-  <ul class="hub-list">
-    {
-      COMPARISONS.map((c) => (
-        <li>
-          <a href={`/vs/${c.slug}`}>vs {c.competitor}</a>
-          <p>{c.metaDescription}</p>
-        </li>
-      ))
-    }
-  </ul>
+  <HubList items={COMPARISONS.map((c) => ({ href: `/vs/${c.slug}`, name: `vs ${c.competitor}`, blurb: c.metaDescription }))} />
 
   <h2>Practical guides</h2>
-  <ul class="hub-list">
-    {
-      STANDALONE_GUIDES.map((g) => (
-        <li>
-          <a href={g.path}>{g.name}</a>
-          <p>{g.blurb}</p>
-        </li>
-      ))
-    }
-  </ul>
+  <HubList items={STANDALONE_GUIDES.map((g) => ({ href: g.path, name: g.name, blurb: g.blurb }))} />
 
   <div class="cta-row">
     <StoreButtons />
@@ -229,59 +172,3 @@ const jsonLd = [
   </div>
 </ArticleLayout>
 
-<style is:global>
-  /* Prefixed .article like the layout's own rules; only the hub renders a
-     .hub-list. The cards mirror the homepage capabilities grid (same border,
-     radius and hover treatment) so the two pages read as one system; the
-     article wrap is 760px, so the matrix resolves to two columns here. */
-  .article .hub-list {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 1.5rem;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 18px;
-  }
-
-  .article .hub-list li {
-    /* position: relative anchors the stretched link below, which is what
-       makes the WHOLE card the click target rather than just the title. */
-    position: relative;
-    border: 1px solid var(--ink-border);
-    border-radius: var(--radius);
-    background: var(--card);
-    padding: 20px 22px;
-    margin: 0;
-    transition:
-      border-color 0.2s ease,
-      transform 0.2s ease;
-  }
-
-  .article .hub-list li:hover {
-    border-color: rgba(245, 197, 24, 0.4);
-    transform: translateY(-3px);
-  }
-
-  /* Card titles are gold like headings, not blue like prose links: the whole
-     card is the click target, so the title reads as a heading, not a link. */
-  .article .hub-list a {
-    font-weight: 700;
-    color: var(--gold);
-    text-decoration: none;
-  }
-
-  /* Stretched link: the anchor's hit area expands to cover its card, so the
-     card is clickable everywhere and the cursor says so. */
-  .article .hub-list a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: var(--radius);
-  }
-
-  .article .hub-list p {
-    margin: 8px 0 0;
-    font-size: 0.92rem;
-    color: var(--text-secondary);
-  }
-</style>

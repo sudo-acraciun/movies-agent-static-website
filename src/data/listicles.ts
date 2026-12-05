@@ -25,6 +25,17 @@ export type ListEntry = {
    * render when the whole list carries it.
    */
   tmdbScore?: number;
+  /**
+   * IMDb rating (one decimal) from IMDb's own daily `title.ratings.tsv.gz`, at
+   * the as-of date stated in the intro. Display only: it never ranks or sorts.
+   */
+  imdbRating?: number;
+  /**
+   * Heading of the group this film belongs to on an unranked, scoreless list
+   * (e.g. who you watch with). Consecutive items sharing a group render as one
+   * headed grid; the sort controls handle a single grid, so never on a scored list.
+   */
+  group?: string;
   /** TMDB-verified runtime, rendered as a chip where the length IS the point. */
   runtimeMin?: number;
   /** One specific sentence. What this film is, not that it is good. */
@@ -51,14 +62,1121 @@ export type Listicle = PageDates & {
   /** CSS object-position for the hero crop (e.g. 'center 20%'), judged per
    *  image: one film's backdrop frames its subject differently from another's. */
   heroPosition?: string;
+  /** Taller hero band on wide screens, for portrait-shaped stills (ArticleLayout heroTall). */
+  heroTall?: boolean;
   /** One paragraph on where the app genuinely helps, rendered before the FAQ. */
   appNote: string;
-  /** Optional cross-type link, rendered on the browse line under "More lists". */
-  related?: { href: string; label: string };
+  /**
+   * Optional cross-type links. One renders inline on the browse line under
+   * "More lists"; two or more render as a labelled bullet list.
+   */
+  related?: { href: string; label: string }[];
   faqs: { q: string; a: string[] }[];
 };
 
 export const LISTICLES: Listicle[] = [
+  {
+    // Event page for New Year's Eve: only films where the night drives the
+    // story. Hero: Jack Lemmon and Shirley MacLaine in The Apartment (owner pick).
+    slug: 'new-years-eve-movies',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/vRTKNKNWLZ22fAgPa5kY8wT2b1F.jpg',
+    heroPosition: 'center 4%',
+    title: 'New Year\'s Eve movies: 18 films set on the last night of the year',
+    metaDescription:
+      'Eighteen New Year\'s Eve movies for romance, a party with friends or a darker countdown, from When Harry Met Sally and The Apartment to Strange Days and The Godfather Part II.',
+    h1: 'New Year\'s Eve movies to watch before midnight',
+    intro: [
+      'New Year\'s Eve is the one night of the year built around a deadline. Films love it for that: a countdown, a kiss that has to happen by midnight, a party where everything left unsaid all year finally comes out.',
+      'These 18 films all turn on that night, in three groups of six: romance, a party with friends, and the darker side of the countdown. Inside each group they run oldest first. The IMDb rating beside each title is as of December 3, 2026.',
+    ],
+    ranked: false,
+    listHeading: 'The films, by the kind of night',
+    items: [
+      {
+        group: 'Romance at midnight',
+        title: 'Holiday',
+        year: 1938,
+        tmdbId: 16274,
+        imdbRating: 7.7,
+        posterPath: 'https://image.tmdb.org/t/p/w342/vTswoixIge9o84NLlWGaWl5lrHO.jpg',
+        blurb: 'Cary Grant is engaged into a rich family and falls for the wrong sister, Katharine Hepburn, at her New Year\'s Eve party; George Cukor\'s screwball romance.',
+      },
+      {
+        group: 'Romance at midnight',
+        title: 'The Apartment',
+        year: 1960,
+        tmdbId: 284,
+        imdbRating: 8.3,
+        posterPath: 'https://image.tmdb.org/t/p/w342/hhSRt1KKfRT0yEhEtRW3qp31JFU.jpg',
+        blurb: 'An insurance clerk and the elevator operator his boss is seeing; Billy Wilder runs it from Christmas to New Year\'s Eve, when she leaves a party and runs to his door.',
+      },
+      {
+        group: 'Romance at midnight',
+        title: 'When Harry Met Sally...',
+        year: 1989,
+        tmdbId: 639,
+        imdbRating: 7.7,
+        posterPath: 'https://image.tmdb.org/t/p/w342/rFOiFUhTMtDetqCGClC9PIgnC1P.jpg',
+        blurb: 'Twelve years of friendship and arguing end at a New Year\'s Eve party, with Billy Crystal\'s speech about why he loves Meg Ryan\'s Sally.',
+      },
+      {
+        group: 'Romance at midnight',
+        title: 'Bridget Jones\'s Diary',
+        year: 2001,
+        tmdbId: 634,
+        imdbRating: 6.8,
+        posterPath: 'https://image.tmdb.org/t/p/w342/olMTi7uCaec9Yr3Ar07D2SIja1G.jpg',
+        blurb: 'Opens at a New Year\'s Day turkey curry buffet and a list of resolutions, then follows a year of her diary; Renée Zellweger, Colin Firth and Hugh Grant.',
+      },
+      {
+        group: 'Romance at midnight',
+        title: 'In Search of a Midnight Kiss',
+        year: 2007,
+        tmdbId: 13120,
+        imdbRating: 7.2,
+        posterPath: 'https://image.tmdb.org/t/p/w342/8CXdyfDOrYo9rQAL21OfSlOKVpC.jpg',
+        blurb: 'A heartbroken writer finds a stranger to kiss at midnight through an online ad and walks Los Angeles with her all night; small, black-and-white and much loved by the few who found it.',
+      },
+      {
+        group: 'Romance at midnight',
+        title: 'About Time',
+        year: 2013,
+        tmdbId: 122906,
+        imdbRating: 7.8,
+        posterPath: 'https://image.tmdb.org/t/p/w342/ls6zswrOZVhCXQBh96DlbnLBajM.jpg',
+        blurb: 'A young man learns he can travel back in time, and the first thing he redoes is a botched New Year\'s Eve kiss; Richard Curtis, with Rachel McAdams and Bill Nighy.',
+      },
+      {
+        group: 'A party with friends',
+        title: 'Diner',
+        year: 1982,
+        tmdbId: 13776,
+        imdbRating: 7.0,
+        posterPath: 'https://image.tmdb.org/t/p/w342/2vKIdZ6JkFIzcQeaHg3xtdvOyRO.jpg',
+        blurb: 'Friends in Baltimore in the last week of 1959, talking all night at their diner on the way to a New Year\'s Eve wedding; Barry Levinson\'s first film.',
+      },
+      {
+        group: 'A party with friends',
+        title: 'Ghostbusters II',
+        year: 1989,
+        tmdbId: 2978,
+        imdbRating: 6.6,
+        posterPath: 'https://image.tmdb.org/t/p/w342/iUZPi31KDP0n5ycpycEsvl51BdV.jpg',
+        blurb: 'The team gets back together to stop a river of slime and a tyrant in a painting from taking over New York on New Year\'s Eve.',
+      },
+      {
+        group: 'A party with friends',
+        title: 'Peter\'s Friends',
+        year: 1992,
+        tmdbId: 11790,
+        imdbRating: 7.0,
+        posterPath: 'https://image.tmdb.org/t/p/w342/8ly4EB83JlOkjBD6wOTU0ReXMQN.jpg',
+        blurb: 'University friends reunite at a country house over New Year, ten years after graduation; Kenneth Branagh, Stephen Fry and Emma Thompson.',
+      },
+      {
+        group: 'A party with friends',
+        title: 'The Hudsucker Proxy',
+        year: 1994,
+        tmdbId: 11934,
+        imdbRating: 7.2,
+        posterPath: 'https://image.tmdb.org/t/p/w342/bp5Kg9iT9oSXsECgDkNJVqvIrxX.jpg',
+        blurb: 'A mailroom clerk is made company president as a stock scam and invents the hula hoop; the Coen brothers\' screwball comedy ends at midnight on New Year\'s Eve 1958.',
+      },
+      {
+        group: 'A party with friends',
+        title: 'Four Rooms',
+        year: 1995,
+        tmdbId: 5,
+        imdbRating: 6.7,
+        posterPath: 'https://image.tmdb.org/t/p/w342/75aHn1NOYXh4M7L5shoeQ6NGykP.jpg',
+        blurb: 'Tim Roth as a bellhop on his first New Year\'s Eve shift in a Los Angeles hotel, in four stories from four directors, Quentin Tarantino and Robert Rodriguez among them.',
+      },
+      {
+        group: 'A party with friends',
+        title: '200 Cigarettes',
+        year: 1999,
+        tmdbId: 15256,
+        imdbRating: 6.0,
+        posterPath: 'https://image.tmdb.org/t/p/w342/ssbx2Mk5ZCJWpXALuP2AdG0GFIT.jpg',
+        blurb: 'Twenty-somethings cross New York\'s East Village on New Year\'s Eve 1981 on the way to the same party, Paul Rudd, Kate Hudson and Christina Ricci among them.',
+      },
+      {
+        group: 'When the night turns dark',
+        title: 'The Phantom Carriage',
+        year: 1921,
+        tmdbId: 58129,
+        imdbRating: 8.0,
+        posterPath: 'https://image.tmdb.org/t/p/w342/yGNekNFaI4SeyDO8C0BkRXM6Byu.jpg',
+        blurb: 'A Swedish silent classic built on a legend: the last person to die on New Year\'s Eve must drive Death\'s carriage for the coming year.',
+      },
+      {
+        group: 'When the night turns dark',
+        title: 'The Poseidon Adventure',
+        year: 1972,
+        tmdbId: 551,
+        imdbRating: 7.1,
+        posterPath: 'https://image.tmdb.org/t/p/w342/rKLuf43xJyLZ0eg57yKKXomMEr1.jpg',
+        blurb: 'A tidal wave turns an ocean liner upside down during its New Year\'s Eve party, and a handful of passengers climb up through the hull to escape.',
+      },
+      {
+        group: 'When the night turns dark',
+        title: 'The Godfather Part II',
+        year: 1974,
+        tmdbId: 240,
+        imdbRating: 9.0,
+        posterPath: 'https://image.tmdb.org/t/p/w342/8a1lJs7mFyGhGhZZDT1azJUoQiZ.jpg',
+        blurb: 'Coppola\'s sequel turns on a New Year\'s Eve party in Havana in 1958, the night the government falls and Michael learns who betrayed him.',
+      },
+      {
+        group: 'When the night turns dark',
+        title: 'Strange Days',
+        year: 1995,
+        tmdbId: 281,
+        imdbRating: 7.2,
+        posterPath: 'https://image.tmdb.org/t/p/w342/rY5BrDRcYAKE0BYmmT66YG6Uy5Q.jpg',
+        blurb: 'Kathryn Bigelow\'s thriller about a dealer in recorded memories, set in Los Angeles over the last two days of 1999.',
+      },
+      {
+        group: 'When the night turns dark',
+        title: 'Boogie Nights',
+        year: 1997,
+        tmdbId: 4995,
+        imdbRating: 7.9,
+        posterPath: 'https://image.tmdb.org/t/p/w342/wnE24UPCPQsQnbBOu4zVE2qaDNm.jpg',
+        blurb: 'Paul Thomas Anderson\'s story of the 1970s adult film business, which turns at a New Year\'s Eve party as 1979 becomes 1980.',
+      },
+      {
+        group: 'When the night turns dark',
+        title: 'Happy New Year, Colin Burstead',
+        year: 2018,
+        tmdbId: 497863,
+        imdbRating: 6.4,
+        posterPath: 'https://image.tmdb.org/t/p/w342/l1RtxOgL3AKb6NY61nWlewmyqpP.jpg',
+        blurb: 'Ben Wheatley\'s family drama about a New Year\'s Eve party in a rented country house, and the estranged brother who turns up.',
+      },
+    ],
+    appNote:
+      'Hosting on the night? In I Like Movies, the free iPhone and Android app behind this page, put the shortlist on your watch group\'s Watch next list and ask the assistant to pick one for the whole room.',
+    related: [
+      {
+        href: '/list/christmas-movies-to-watch-together',
+        label: 'Christmas movies to watch together',
+      },
+      {
+        href: '/what-to-watch-together',
+        label: 'How to decide what to watch together without losing the evening',
+      },
+    ],
+    faqs: [
+      {
+        q: 'What is the best New Year\'s Eve movie?',
+        a: [
+          'By IMDb rating, The Godfather Part II (9.0) has the most famous New Year\'s Eve scene. Of the films set almost entirely on that night, The Phantom Carriage (8.0) is the highest rated.',
+        ],
+      },
+      {
+        q: 'What is the most romantic New Year\'s Eve movie?',
+        a: [
+          'When Harry Met Sally..., for the speech at the party. The Apartment and Holiday are the classics that end on the same night, and In Search of a Midnight Kiss is the small one people keep discovering.',
+        ],
+      },
+      {
+        q: 'What movie should I put on at a New Year\'s Eve party?',
+        a: [
+          'Something that survives being talked over: Ghostbusters II, Four Rooms or The Hudsucker Proxy. If the room wants a classic, The Poseidon Adventure is a New Year\'s Eve party that goes very wrong.',
+        ],
+      },
+      {
+        q: 'Which movies take place entirely on New Year\'s Eve?',
+        a: [
+          'Of the films here, In Search of a Midnight Kiss, 200 Cigarettes, Four Rooms and Happy New Year, Colin Burstead all happen on that one night, and The Phantom Carriage is told on it through flashbacks. Strange Days covers the last two days of 1999.',
+        ],
+      },
+      {
+        q: 'Does I Like Movies have a New Year theme?',
+        a: [
+          'Yes. The app\'s weekly theme on December 31 is Coming-of-Age, a fresh start told through 21 films about growing up, led by Boyhood.',
+        ],
+      },
+    ],
+  },
+  {
+    // Event page for the Bond casting (Nov 16, 2026). Three groups, release
+    // order inside each. Hero: the announcement still from TMDB's Untitled
+    // James Bond Film (owner pick); portrait-shaped, so it needs heroTall.
+    slug: 'robert-pattinson-movies',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/sqhvdEsWHrTcO5XURlCJcSBMMBZ.jpg',
+    heroPosition: 'center 10%',
+    heroTall: true,
+    title: 'Robert Pattinson movies: where to start with the next James Bond',
+    metaDescription:
+      'Robert Pattinson is the next James Bond. Eighteen of his films to watch first, from Twilight and The Batman to Good Time and The Lighthouse, plus Dune: Part Three.',
+    h1: 'Robert Pattinson, the next Bond: where to start with his films',
+    intro: [
+      'On November 16, 2026, Amazon MGM Studios named Robert Pattinson as the new James Bond, succeeding Daniel Craig, with Denis Villeneuve directing. The film has no title or release date yet. You can see him sooner: he plays Scytale in Dune: Part Three, in cinemas from December 18.',
+      'He has had two careers in one. The first was the big franchises, from Harry Potter to Twilight. The second, after Twilight, was a run of one-of-a-kind films with directors such as the Safdie brothers, Claire Denis and Robert Eggers. Six of each are here, plus six hidden gems most people missed, in release order inside each group. The IMDb rating beside each title is as of December 3, 2026.',
+    ],
+    ranked: false,
+    listHeading: 'His films, in three groups',
+    items: [
+      {
+        group: 'The big films',
+        title: 'Harry Potter and the Goblet of Fire',
+        year: 2005,
+        tmdbId: 674,
+        imdbRating: 7.7,
+        posterPath: 'https://image.tmdb.org/t/p/w342/fECBtHlr0RB3foNHDiCBXeg9Bv9.jpg',
+        blurb: 'As Cedric Diggory, the Hogwarts champion in the Triwizard Tournament; the first time most of the world saw him.',
+      },
+      {
+        group: 'The big films',
+        title: 'Twilight',
+        year: 2008,
+        tmdbId: 8966,
+        imdbRating: 5.4,
+        posterPath: 'https://image.tmdb.org/t/p/w342/3Gkb6jm6962ADUPaCBqzz9CTbn9.jpg',
+        blurb: 'As Edward Cullen, a 108-year-old vampire in a small Pacific Northwest town; the role that made him famous overnight, and the one the second group answers.',
+      },
+      {
+        group: 'The big films',
+        title: 'Tenet',
+        year: 2020,
+        tmdbId: 577922,
+        imdbRating: 7.3,
+        posterPath: 'https://image.tmdb.org/t/p/w342/rrKH3VhHssGTCfPuaEQkxvEoElv.jpg',
+        blurb: 'As Neil, the calm, well-dressed partner in Christopher Nolan\'s time-inverting spy film; the closest thing here to a Bond audition.',
+      },
+      {
+        group: 'The big films',
+        title: 'The Batman',
+        year: 2022,
+        tmdbId: 414906,
+        imdbRating: 7.8,
+        posterPath: 'https://image.tmdb.org/t/p/w342/74xTEgt7R36Fpooo50r9T25onhq.jpg',
+        blurb: 'Matt Reeves\'s detective story, with Pattinson as a young, brooding Bruce Wayne in his second year as Batman.',
+      },
+      {
+        group: 'The big films',
+        title: 'Mickey 17',
+        year: 2025,
+        tmdbId: 696506,
+        imdbRating: 6.7,
+        posterPath: 'https://image.tmdb.org/t/p/w342/edKpE9B5qN3e559OuMCLZdW1iBZ.jpg',
+        blurb: 'Bong Joon Ho\'s satire about a worker who is printed again each time he dies on the job; Pattinson plays two Mickeys at once.',
+      },
+      {
+        group: 'The big films',
+        title: 'The Odyssey',
+        year: 2026,
+        tmdbId: 1368337,
+        imdbRating: 8.3,
+        posterPath: 'https://image.tmdb.org/t/p/w342/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg',
+        blurb: 'Christopher Nolan\'s Homer epic, with Pattinson as Antinous, the leader of the suitors waiting in Odysseus\'s house.',
+      },
+      {
+        group: 'The one-of-a-kind films',
+        title: 'The Lost City of Z',
+        year: 2017,
+        tmdbId: 314095,
+        imdbRating: 6.6,
+        posterPath: 'https://image.tmdb.org/t/p/w342/8SxHVNk6tqXYwygmDzz1YuJEm2J.jpg',
+        blurb: 'James Gray\'s true story of an explorer searching the Amazon in the 1920s, with Pattinson under a heavy beard as his aide, Henry Costin.',
+      },
+      {
+        group: 'The one-of-a-kind films',
+        title: 'Good Time',
+        year: 2017,
+        tmdbId: 429200,
+        imdbRating: 7.3,
+        posterPath: 'https://image.tmdb.org/t/p/w342/yE1c9hj5Hf8a9KplAdRdhADqUro.jpg',
+        blurb: 'The Safdie brothers\' all-night chase through New York, with Pattinson as a small-time crook trying to get his brother out of jail.',
+      },
+      {
+        group: 'The one-of-a-kind films',
+        title: 'High Life',
+        year: 2018,
+        tmdbId: 376865,
+        imdbRating: 5.7,
+        posterPath: 'https://image.tmdb.org/t/p/w342/wElOvH7H6sLElsTOLu1MY6oWRUx.jpg',
+        blurb: 'Claire Denis\'s quiet, unsettling space film about death-row inmates on a mission with no return, with Pattinson as a father raising a baby on board.',
+      },
+      {
+        group: 'The one-of-a-kind films',
+        title: 'The King',
+        year: 2019,
+        tmdbId: 504949,
+        imdbRating: 7.3,
+        posterPath: 'https://image.tmdb.org/t/p/w342/8u0QBGUbZcBW59VEAdmeFl9g98N.jpg',
+        blurb: 'David Michôd\'s Henry V, with Timothée Chalamet as the king and Pattinson as the mocking French Dauphin.',
+      },
+      {
+        group: 'The one-of-a-kind films',
+        title: 'The Lighthouse',
+        year: 2019,
+        tmdbId: 503919,
+        imdbRating: 7.3,
+        posterPath: 'https://image.tmdb.org/t/p/w342/dwXmOYJVM1VIkkSXHY5zYSaLJLC.jpg',
+        blurb: 'Robert Eggers\'s black-and-white two-hander about two lighthouse keepers losing their minds on a New England island in the 1890s, opposite Willem Dafoe.',
+      },
+      {
+        group: 'The one-of-a-kind films',
+        title: 'The Devil All the Time',
+        year: 2020,
+        tmdbId: 499932,
+        imdbRating: 7.1,
+        posterPath: 'https://image.tmdb.org/t/p/w342/bVL7LGq528h3KzeNI90HOVbV5uW.jpg',
+        blurb: 'A Southern Gothic story of violence in backwoods Ohio and West Virginia, with Pattinson as a predatory preacher.',
+      },
+      {
+        group: 'Hidden gems',
+        title: 'Little Ashes',
+        year: 2008,
+        tmdbId: 31299,
+        imdbRating: 6.3,
+        posterPath: 'https://image.tmdb.org/t/p/w342/kXl85gEU0Cs4MrSBbcyZkJQgdGT.jpg',
+        blurb: 'As a young Salvador Dalí in 1920s Madrid, in a story of his friendship with the poet Federico García Lorca; made the same year as Twilight.',
+      },
+      {
+        group: 'Hidden gems',
+        title: 'Remember Me',
+        year: 2010,
+        tmdbId: 23169,
+        imdbRating: 7.1,
+        posterPath: 'https://image.tmdb.org/t/p/w342/j7umuMiLCHvWT7wYhFKJOTFSokF.jpg',
+        blurb: 'A New York love story about a grieving young man and a woman he first asks out on a dare, with an ending people still argue about.',
+      },
+      {
+        group: 'Hidden gems',
+        title: 'Cosmopolis',
+        year: 2012,
+        tmdbId: 49014,
+        imdbRating: 5.1,
+        posterPath: 'https://image.tmdb.org/t/p/w342/kXoaAmh0kkcAqW0ikafWEvqVezJ.jpg',
+        blurb: 'David Cronenberg\'s day in the life of a 28-year-old billionaire crossing Manhattan by limousine for a haircut while his fortune collapses.',
+      },
+      {
+        group: 'Hidden gems',
+        title: 'The Rover',
+        year: 2014,
+        tmdbId: 157845,
+        imdbRating: 6.4,
+        posterPath: 'https://image.tmdb.org/t/p/w342/734OOkr69mt8lyPk8iw3TwgQ90R.jpg',
+        blurb: 'David Michôd\'s bleak outback thriller set after an economic collapse, with Pattinson as a wounded young American his brother\'s gang left behind.',
+      },
+      {
+        group: 'Hidden gems',
+        title: 'Life',
+        year: 2015,
+        tmdbId: 300153,
+        imdbRating: 6.1,
+        posterPath: 'https://image.tmdb.org/t/p/w342/aT6joQI1aOHDFvQst7gFJkIhN6N.jpg',
+        blurb: 'As Dennis Stock, the Magnum photographer who took the famous 1955 pictures of James Dean (Dane DeHaan); Anton Corbijn directs.',
+      },
+      {
+        group: 'Hidden gems',
+        title: 'Damsel',
+        year: 2018,
+        tmdbId: 414018,
+        imdbRating: 5.5,
+        posterPath: 'https://image.tmdb.org/t/p/w342/dNZxjsJwmKorpPvd0kquJffYROr.jpg',
+        blurb: 'The Zellner brothers\' comic western about a pioneer crossing the frontier to rescue the woman he plans to marry, with Mia Wasikowska.',
+      },
+    ],
+    appNote:
+      'Follow Robert Pattinson in I Like Movies, the free iPhone and Android app behind this page: his whole filmography is on his page in the app, so you can tick what you have seen and put the rest, Dune: Part Three included, on your watchlist.',
+    related: [
+      {
+        href: '/james-bond-watch-order',
+        label: 'Every James Bond film in order',
+      },
+      {
+        href: '/list/dune-or-avengers-what-to-rewatch',
+        label: 'Dune or Avengers: what to rewatch before December 18',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Where should I start with Robert Pattinson\'s movies?',
+        a: [
+          'With The Batman for the big screen and Good Time for what he does in a small film. If you want something unlike anything else, The Lighthouse is the one people remember.',
+        ],
+      },
+      {
+        q: 'What is Robert Pattinson\'s best movie?',
+        a: [
+          'By IMDb rating, The Odyssey (8.3) leads the films here, followed by The Batman (7.8) and Harry Potter and the Goblet of Fire (7.7). Among the films he leads, The Batman is the highest rated.',
+        ],
+      },
+      {
+        q: 'What are the underrated Robert Pattinson movies?',
+        a: [
+          'The six hidden gems here: Little Ashes, where he plays a young Salvador Dalí; Remember Me; Cosmopolis; The Rover; Life, as the photographer Dennis Stock; and the western Damsel. None was a hit, and each shows a side of him the big films do not.',
+        ],
+      },
+      {
+        q: 'Is Robert Pattinson in Dune: Part Three?',
+        a: [
+          'Yes. He plays Scytale, a shape-shifting Face Dancer from the novel Dune Messiah, and the film opens on December 18, 2026.',
+        ],
+      },
+      {
+        q: 'When is Robert Pattinson\'s James Bond film coming out?',
+        a: [
+          'There is no date yet. Amazon MGM Studios announced him as Bond on November 16, 2026, with Denis Villeneuve directing, and the film has no title so far.',
+        ],
+      },
+      {
+        q: 'Will Robert Pattinson play Batman again?',
+        a: [
+          'Yes. Matt Reeves is making a sequel, The Batman: Part II, with Pattinson back as Bruce Wayne.',
+        ],
+      },
+    ],
+  },
+  {
+    // Release-week list for December 18. The run-up lists proper live on the
+    // Dune and Marvel watch-order pages; this one answers "which, and the
+    // shortest rewatch". Hero: Avengers: Doomsday key art (owner pick).
+    slug: 'dune-or-avengers-what-to-rewatch',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/6KDDoTq8Vq3HuQHULzuvPiCJbMI.jpg',
+    heroPosition: 'center 18%',
+    title: 'Dune: Part Three or Avengers: Doomsday? What to rewatch first',
+    metaDescription:
+      'Dune: Part Three and Avengers: Doomsday both open on December 18. What each one is, which has the IMAX screens, and the six titles to rewatch before each.',
+    h1: 'Dune or Avengers: what to rewatch before December 18',
+    intro: [
+      'December 18 brings two of the most awaited films of the year on the same day. Dune: Part Three is Denis Villeneuve adapting Frank Herbert\'s Dune Messiah, set years after Part Two, with Timothée Chalamet, Zendaya, Florence Pugh and Anya Taylor-Joy. Avengers: Doomsday is the Russo brothers\' return to Marvel, with Robert Downey Jr. as Doctor Doom and heroes from the Avengers, the Fantastic Four and the X-Men.',
+      'If the screen decides it for you: in the United States, Dune: Part Three has the IMAX screens, and Avengers: Doomsday plays in IMAX only outside the US. If time decides it: the Dune rewatch is two films, about five and a half hours, and the Doomsday one is a long weekend. Below are six titles for each in release order; for Dune, the first two are the essentials. The IMDb rating beside each title is as of December 3, 2026.',
+    ],
+    ranked: false,
+    listHeading: 'The rewatch, title by title',
+    items: [
+      {
+        group: 'Before Dune: Part Three',
+        title: 'Dune',
+        year: 2021,
+        tmdbId: 438631,
+        imdbRating: 8.0,
+        posterPath: 'https://image.tmdb.org/t/p/w342/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg',
+        blurb: 'Essential. House Atreides takes over the desert planet Arrakis and is betrayed; Villeneuve\'s first half of the novel, 155 minutes.',
+      },
+      {
+        group: 'Before Dune: Part Three',
+        title: 'Dune: Part Two',
+        year: 2024,
+        tmdbId: 693134,
+        imdbRating: 8.4,
+        posterPath: 'https://image.tmdb.org/t/p/w342/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg',
+        blurb: 'Essential. Paul joins the Fremen, takes his revenge and claims the throne, and Part Three deals with the cost of that ending. 167 minutes.',
+      },
+      {
+        group: 'Before Dune: Part Three',
+        title: 'Dune: Prophecy',
+        year: 2024,
+        tmdbId: 90228,
+        imdbRating: 7.3,
+        posterPath: 'https://image.tmdb.org/t/p/w342/oWVohNsxkxA3u92EzRo8fTuXIS0.jpg',
+        blurb: 'For more time. An HBO series set 10,000 years before Paul, on how the Bene Gesserit sisterhood began; background, not required.',
+      },
+      {
+        group: 'Before Dune: Part Three',
+        title: 'Dune',
+        year: 1984,
+        tmdbId: 841,
+        imdbRating: 6.2,
+        posterPath: 'https://image.tmdb.org/t/p/w342/4kJmUCE7mkVJjXa7A0g2rY4IGTm.jpg',
+        blurb: 'For more time. David Lynch\'s adaptation of the whole first novel in one strange, compressed film; history rather than homework.',
+      },
+      {
+        group: 'Before Dune: Part Three',
+        title: 'Frank Herbert\'s Dune',
+        year: 2000,
+        tmdbId: 19566,
+        imdbRating: 6.9,
+        posterPath: 'https://image.tmdb.org/t/p/w342/iIf5XeuuBKPtG6H7MfWLirbJGrQ.jpg',
+        blurb: 'For more time. The three-part Syfy miniseries that tells the first novel at its own pace.',
+      },
+      {
+        group: 'Before Dune: Part Three',
+        title: 'Jodorowsky\'s Dune',
+        year: 2013,
+        tmdbId: 191720,
+        imdbRating: 8.0,
+        posterPath: 'https://image.tmdb.org/t/p/w342/maxjevZcGbfrp55XRk4gcZGeJVd.jpg',
+        blurb: 'For the curious. Frank Pavich\'s documentary about Alejandro Jodorowsky\'s Dune, the 1970s adaptation planned in detail and never made.',
+      },
+      {
+        group: 'Before Avengers: Doomsday',
+        title: 'Avengers: Endgame',
+        year: 2019,
+        tmdbId: 299534,
+        imdbRating: 8.4,
+        posterPath: 'https://image.tmdb.org/t/p/w342/ulzhLuWrPK07P1YkdWQLZnQh1JL.jpg',
+        blurb: 'Where the original Avengers story ends, and the last Avengers film Robert Downey Jr. made before returning as Doctor Doom.',
+      },
+      {
+        group: 'Before Avengers: Doomsday',
+        title: 'Loki',
+        year: 2021,
+        tmdbId: 84958,
+        imdbRating: 8.2,
+        posterPath: 'https://image.tmdb.org/t/p/w342/kEl2t3OhXc3Zb9FBh1AuYzRTgZp.jpg',
+        blurb: 'Both seasons. The series that sets out how the multiverse works, and Doomsday brings heroes from three universes together.',
+      },
+      {
+        group: 'Before Avengers: Doomsday',
+        title: 'Spider-Man: No Way Home',
+        year: 2021,
+        tmdbId: 634649,
+        imdbRating: 8.1,
+        posterPath: 'https://image.tmdb.org/t/p/w342/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg',
+        blurb: 'A spell goes wrong and visitors from other universes reach Peter Parker\'s; the clearest picture of what crossing universes does in the MCU.',
+      },
+      {
+        group: 'Before Avengers: Doomsday',
+        title: 'Deadpool & Wolverine',
+        year: 2024,
+        tmdbId: 533535,
+        imdbRating: 7.5,
+        posterPath: 'https://image.tmdb.org/t/p/w342/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg',
+        blurb: 'Deadpool drags a Wolverine from another universe into a rescue mission; the film that brings Channing Tatum\'s Gambit into the MCU.',
+      },
+      {
+        group: 'Before Avengers: Doomsday',
+        title: 'Thunderbolts*',
+        year: 2025,
+        tmdbId: 986056,
+        imdbRating: 7.1,
+        posterPath: 'https://image.tmdb.org/t/p/w342/hqcexYHbiTBfDIdDWxrxPtVndBX.jpg',
+        blurb: 'Florence Pugh\'s Yelena Belova leads a team of misfit antiheroes; she and Wyatt Russell\'s John Walker are both in the Doomsday cast.',
+      },
+      {
+        group: 'Before Avengers: Doomsday',
+        title: 'The Fantastic Four: First Steps',
+        year: 2025,
+        tmdbId: 617126,
+        imdbRating: 6.8,
+        posterPath: 'https://image.tmdb.org/t/p/w342/nf5qaSEvyYSNeFH0YhSs5EsBLX9.jpg',
+        blurb: 'Marvel\'s first family on their own retro-future Earth; Pedro Pascal, Vanessa Kirby and Ebon Moss-Bachrach are all back in Doomsday.',
+      },
+    ],
+    appNote:
+      'Both films are in I Like Movies, the free iPhone and Android app behind this page: put them on your watchlist and the app can tell you the day they open in cinemas in your country, while the Dune and Marvel tracks keep your place through the rewatch.',
+    related: [
+      {
+        href: '/dune-watch-order',
+        label: 'The full Dune watch order',
+      },
+      {
+        href: '/marvel-watch-order',
+        label: 'The full Marvel watch order, with the Disney+ countdown list',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Should I see Dune: Part Three or Avengers: Doomsday first?',
+        a: [
+          'If you only have time to rewatch one story, Dune asks less: two films, about five and a half hours. If you want IMAX in the United States, Dune: Part Three has those screens. If you have kept up with Marvel since Endgame, Doomsday is where those threads meet.',
+        ],
+      },
+      {
+        q: 'How long does it take to rewatch the Dune films?',
+        a: [
+          'Dune (2021) runs 155 minutes and Dune: Part Two 167, so 5 hours 22 minutes for both, easy over one weekend.',
+        ],
+      },
+      {
+        q: 'Do I need to watch Dune: Prophecy before Dune: Part Three?',
+        a: [
+          'No. It is set thousands of years before Paul\'s story and adds background on the Bene Gesserit, but Part Three follows on from Part Two.',
+        ],
+      },
+      {
+        q: 'Should I watch Children of Dune before Part Three?',
+        a: [
+          'Not if you want to avoid spoilers. The 2003 miniseries adapts Dune Messiah, the novel Part Three is based on, so it tells you the story in advance.',
+        ],
+      },
+      {
+        q: 'Which X-Men films should I watch before Avengers: Doomsday?',
+        a: [
+          'X-Men (2000) and X2 (2003) are the two in the Disney+ countdown collection, and Patrick Stewart, Ian McKellen, James Marsden, Rebecca Romijn, Alan Cumming and Kelsey Grammer are all in the Doomsday cast. The full countdown list is on our Marvel watch order page.',
+        ],
+      },
+      {
+        q: 'Which one is showing in IMAX?',
+        a: [
+          'In the United States, Dune: Part Three has the IMAX screens. Avengers: Doomsday plays in IMAX outside the US.',
+        ],
+      },
+    ],
+  },
+  {
+    // Grouped by who is watching (unranked, no TMDB scores, so no sort
+    // controls); the hero is Home Alone's key art (owner pick).
+    slug: 'christmas-movies-to-watch-together',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/en9bAOhdPXZJfx2xTf1WL5d1T5v.jpg',
+    heroPosition: 'center 20%',
+    title: 'Christmas movies to watch together: 18 picks for family, couples and friends',
+    metaDescription:
+      'Eighteen Christmas movies to watch together, six for the family, six for two and six for friends, from Home Alone and Klaus to Love Actually and Die Hard.',
+    h1: 'Christmas movies to watch together',
+    intro: [
+      'The hardest part of a Christmas film night is rarely the film. It is the choosing: the scrolling, the vetoes, the one person who has seen everything. This list does some of that work by asking first who is on the sofa.',
+      'There are 18 films in three groups of six: for the family, all ages included; for two; and for a room of friends. Inside each group they run oldest first. The IMDb rating beside each title is as of December 3, 2026, a guide rather than a verdict.',
+    ],
+    ranked: false,
+    listHeading: 'The films, by who is watching',
+    items: [
+      {
+        group: 'With the family',
+        title: 'It\'s a Wonderful Life',
+        year: 1946,
+        tmdbId: 1585,
+        imdbRating: 8.6,
+        posterPath: 'https://image.tmdb.org/t/p/w342/bSqt9rhDZx1Q7UZ86dBPKdNomp2.jpg',
+        blurb: 'On Christmas Eve a despairing small-town banker is shown by an angel what his town would have been without him; Frank Capra and James Stewart.',
+      },
+      {
+        group: 'With the family',
+        title: 'Home Alone',
+        year: 1990,
+        tmdbId: 771,
+        imdbRating: 7.8,
+        posterPath: 'https://image.tmdb.org/t/p/w342/onTSipZ8R3bliBdKfPtsDuHTdlL.jpg',
+        blurb: 'An eight-year-old left behind when his family flies to Paris for Christmas defends the house against two burglars with paint cans, a blowtorch and an iron.',
+      },
+      {
+        group: 'With the family',
+        title: 'The Muppet Christmas Carol',
+        year: 1992,
+        tmdbId: 10437,
+        imdbRating: 7.8,
+        posterPath: 'https://image.tmdb.org/t/p/w342/ssrV29QSVVJuemBHho0Qx7pFYak.jpg',
+        blurb: 'Dickens with Kermit as Bob Cratchit and Gonzo as the narrator, and Michael Caine playing Scrooge completely straight.',
+      },
+      {
+        group: 'With the family',
+        title: 'The Nightmare Before Christmas',
+        year: 1993,
+        tmdbId: 9479,
+        imdbRating: 7.9,
+        posterPath: 'https://image.tmdb.org/t/p/w342/oQffRNjK8e19rF7xVYEN8ew0j7b.jpg',
+        blurb: 'The king of Halloween Town discovers Christmas and decides to run it himself; stop-motion with Danny Elfman\'s songs, a film for both holidays.',
+      },
+      {
+        group: 'With the family',
+        title: 'Elf',
+        year: 2003,
+        tmdbId: 10719,
+        imdbRating: 7.1,
+        posterPath: 'https://image.tmdb.org/t/p/w342/oOleziEempUPu96jkGs0Pj6tKxj.jpg',
+        blurb: 'A human raised by elves at the North Pole goes to New York to find his father; Will Ferrell at full sincerity.',
+      },
+      {
+        group: 'With the family',
+        title: 'Klaus',
+        year: 2019,
+        tmdbId: 508965,
+        imdbRating: 8.2,
+        posterPath: 'https://image.tmdb.org/t/p/w342/q125RHUDgR4gjwh1QkfYuJLYkL.jpg',
+        blurb: 'A spoiled postman sent to a frozen island town befriends a reclusive toymaker, and the Santa story begins; hand-drawn animation lit like a painting.',
+      },
+      {
+        group: 'With a partner',
+        title: 'The Shop Around the Corner',
+        year: 1940,
+        tmdbId: 20334,
+        imdbRating: 8.0,
+        posterPath: 'https://image.tmdb.org/t/p/w342/dZ1aEzGYRiqJwPfjS6VL7wUkHmF.jpg',
+        blurb: 'Two clerks in a Budapest gift shop cannot stand each other, not knowing they are each other\'s anonymous pen pals; the Lubitsch film You\'ve Got Mail remade.',
+      },
+      {
+        group: 'With a partner',
+        title: 'The Apartment',
+        year: 1960,
+        tmdbId: 284,
+        imdbRating: 8.3,
+        posterPath: 'https://image.tmdb.org/t/p/w342/hhSRt1KKfRT0yEhEtRW3qp31JFU.jpg',
+        blurb: 'An insurance clerk lends his flat to his bosses for their affairs and falls for the elevator operator one of them is seeing; Billy Wilder between Christmas and New Year.',
+      },
+      {
+        group: 'With a partner',
+        title: 'While You Were Sleeping',
+        year: 1995,
+        tmdbId: 2064,
+        imdbRating: 6.8,
+        posterPath: 'https://image.tmdb.org/t/p/w342/qNGO3ETcNwlWqK2kNRpbJSJRlos.jpg',
+        blurb: 'A lonely Chicago transit worker saves a stranger at Christmas and, while he lies in a coma, his family mistakes her for his fiancée.',
+      },
+      {
+        group: 'With a partner',
+        title: 'Love Actually',
+        year: 2003,
+        tmdbId: 508,
+        imdbRating: 7.5,
+        posterPath: 'https://image.tmdb.org/t/p/w342/7QPeVsr9rcFU9Gl90yg0gTOTpVv.jpg',
+        blurb: 'A run of linked London love stories in the five weeks before Christmas, from a new prime minister to a widower and his stepson.',
+      },
+      {
+        group: 'With a partner',
+        title: 'The Holiday',
+        year: 2006,
+        tmdbId: 1581,
+        imdbRating: 7.0,
+        posterPath: 'https://image.tmdb.org/t/p/w342/h1ITOpvJN3Tw4Sy60w2QTfYMvdd.jpg',
+        blurb: 'Two women, one in Surrey and one in Los Angeles, swap houses for Christmas to escape their love lives and walk into new ones.',
+      },
+      {
+        group: 'With a partner',
+        title: 'Carol',
+        year: 2015,
+        tmdbId: 258480,
+        imdbRating: 7.3,
+        posterPath: 'https://image.tmdb.org/t/p/w342/cJeled7EyPdur6TnCA5GYg0UVna.jpg',
+        blurb: 'A young shop clerk and an elegant older woman meet over a Christmas toy counter in 1950s New York; Todd Haynes, from Patricia Highsmith.',
+      },
+      {
+        group: 'With friends',
+        title: 'Trading Places',
+        year: 1983,
+        tmdbId: 1621,
+        imdbRating: 7.5,
+        posterPath: 'https://image.tmdb.org/t/p/w342/8mBuLCOcpWnmYtZc4aqtvDXslv6.jpg',
+        blurb: 'Two rich brothers swap a commodities broker and a street hustler on a one-dollar bet over Christmas; Eddie Murphy and Dan Aykroyd.',
+      },
+      {
+        group: 'With friends',
+        title: 'Gremlins',
+        year: 1984,
+        tmdbId: 927,
+        imdbRating: 7.3,
+        posterPath: 'https://image.tmdb.org/t/p/w342/6m0F7fsXjQvUbCZrPWcJNrjvIui.jpg',
+        blurb: 'A boy\'s Christmas present comes with three rules, and breaking them sets a horde loose on his small town; Joe Dante\'s horror comedy.',
+      },
+      {
+        group: 'With friends',
+        title: 'Die Hard',
+        year: 1988,
+        tmdbId: 562,
+        imdbRating: 8.2,
+        posterPath: 'https://image.tmdb.org/t/p/w342/7Bjd8kfmDSOzpmhySpEhkUyK2oH.jpg',
+        blurb: 'A New York cop visiting his estranged wife on Christmas Eve is all that stands between a gang of thieves and the hostages in a Los Angeles tower.',
+      },
+      {
+        group: 'With friends',
+        title: 'National Lampoon\'s Christmas Vacation',
+        year: 1989,
+        tmdbId: 5825,
+        imdbRating: 7.5,
+        posterPath: 'https://image.tmdb.org/t/p/w342/oat42hUw8XzKYUmfy0YLAxYd484.jpg',
+        blurb: 'Clark Griswold wants the perfect family Christmas, and the lights, the relatives and the turkey have other plans.',
+      },
+      {
+        group: 'With friends',
+        title: 'Tokyo Godfathers',
+        year: 2003,
+        tmdbId: 13398,
+        imdbRating: 7.8,
+        posterPath: 'https://image.tmdb.org/t/p/w342/sPC66btzQlzuRdPKiSDYZ5Hvxgc.jpg',
+        blurb: 'Three homeless friends find an abandoned baby on Christmas Eve in Tokyo and set out to return her; Satoshi Kon\'s anime of chance meetings.',
+      },
+      {
+        group: 'With friends',
+        title: 'The Holdovers',
+        year: 2023,
+        tmdbId: 840430,
+        imdbRating: 7.9,
+        posterPath: 'https://image.tmdb.org/t/p/w342/VHSzNBTwxV8vh7wylo7O9CLdac.jpg',
+        blurb: 'A grumpy teacher, a student nobody came for and the school cook are stuck together at a New England boarding school over Christmas 1970.',
+      },
+    ],
+    appNote:
+      'If the room still cannot agree, that is what I Like Movies, the free iPhone and Android app behind this page, is built for: start a watch group with the people you are watching with, put the candidates on the group\'s Watch next list, and ask the assistant to pick one for the whole group.',
+    related: [
+      {
+        href: '/what-to-watch-together',
+        label: 'how to decide what to watch together without losing the evening',
+      },
+    ],
+    faqs: [
+      {
+        q: 'What is the best Christmas movie to watch with the family?',
+        a: [
+          'By IMDb rating, It\'s a Wonderful Life (8.6) leads the family picks here, and Klaus (8.2) is the highest of the recent ones. For younger children, Klaus, Elf and The Muppet Christmas Carol are the gentlest places to start.',
+        ],
+      },
+      {
+        q: 'What are good Christmas movies for couples?',
+        a: [
+          'The Shop Around the Corner and The Apartment for the classics, Love Actually and The Holiday for something lighter, and Carol for a love story that takes Christmas more seriously.',
+        ],
+      },
+      {
+        q: 'Is Die Hard a Christmas movie?',
+        a: [
+          'It takes place on Christmas Eve, at an office Christmas party, and ends to Let It Snow, which is enough for most people who watch it every December. It sits in the friends group here because it settles that argument by being watched.',
+        ],
+      },
+      {
+        q: 'How do you choose a Christmas movie when everyone wants something different?',
+        a: [
+          'Decide who is watching first, then shortlist three and let one person choose. In the I Like Movies app, a watch group keeps that shortlist on its Watch next list and the assistant can pick one for the whole group.',
+        ],
+      },
+      {
+        q: 'Does I Like Movies have Christmas themes?',
+        a: [
+          'Yes. The app\'s weekly theme on December 17 is Non-Hollywood Christmas, from Tokyo Godfathers to In Bruges, and on December 24 it is Christmas Classics, led by It\'s a Wonderful Life. Each is 21 films you can track in the app.',
+        ],
+      },
+    ],
+  },
+  {
+    // A tribute, so career order and no TMDB scores: they would switch on the
+    // sort buttons, whose default "By score" would mislabel this order. The
+    // hero is Alfred at the cafe in The Dark Knight Rises' ending (owner pick),
+    // a film outside the 21; The Dark Knight's entry covers the trilogy.
+    slug: 'michael-caine-movies',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/nnxAVMyrmofIYLaFL6OtnzBRons.jpg',
+    heroPosition: 'center 28%',
+    title: 'Michael Caine movies: 21 films to remember him by',
+    metaDescription:
+      'Michael Caine died on December 1, 2026, aged 93. Twenty-one of his films in the order he made them, from Zulu and Get Carter to Alfred and his last film.',
+    h1: 'Michael Caine: 21 films to remember him by',
+    intro: [
+      'Michael Caine died in London on December 1, 2026, at the age of 93. Born Maurice Micklewhite in Rotherhithe, south London, in 1933, he made around 160 films between the 1950s and 2023, won two Academy Awards, for Hannah and Her Sisters and The Cider House Rules, and retired after The Great Escaper.',
+      'This is not a ranking. It is 21 of his films in the order he made them, chosen to show the range of one working life: the spy in heavy glasses and the London gangster of the 1960s and 1970s, the two Oscar roles, a Scrooge played straight among the Muppets, and the quiet conscience he brought to Christopher Nolan\'s films. If you are new to him, The Italian Job and Get Carter show the two sides of his early fame. The IMDb rating beside each title is as of December 3, 2026.',
+    ],
+    ranked: false,
+    listHeading: 'His films, in the order he made them',
+    items: [
+      {
+        title: 'Zulu',
+        year: 1964,
+        tmdbId: 14433,
+        imdbRating: 7.7,
+        posterPath: 'https://image.tmdb.org/t/p/w342/9V7tl1kIb67ZPRRNlUdy3JvqEiA.jpg',
+        blurb: 'His breakthrough, as Lieutenant Bromhead, a stiff upper-class officer defending the mission station at Rorke\'s Drift in 1879.',
+      },
+      {
+        title: 'The Ipcress File',
+        year: 1965,
+        tmdbId: 15247,
+        imdbRating: 7.1,
+        posterPath: 'https://image.tmdb.org/t/p/w342/iCNRK7NVhBvNpiyMRmCpTBFNoLO.jpg',
+        blurb: 'As Harry Palmer, a bespectacled working-class spy who cooks for himself and talks back to his superiors; the anti-Bond of the 1960s.',
+      },
+      {
+        title: 'Alfie',
+        year: 1966,
+        tmdbId: 15598,
+        imdbRating: 7.0,
+        posterPath: 'https://image.tmdb.org/t/p/w342/tPUqgfGMkZazRZ1UO41j2Fiib5C.jpg',
+        blurb: 'A London womaniser talks straight to the camera about his conquests until their cost catches up with him.',
+      },
+      {
+        title: 'The Italian Job',
+        year: 1969,
+        tmdbId: 10536,
+        imdbRating: 7.2,
+        posterPath: 'https://image.tmdb.org/t/p/w342/8NOw3HPHkcBndJW2K6ofbcSb7WD.jpg',
+        blurb: 'Charlie Croker plans a gold robbery in Turin built around three Mini Coopers, and the film ends on a cliff edge, literally.',
+      },
+      {
+        title: 'Get Carter',
+        year: 1971,
+        tmdbId: 1485,
+        imdbRating: 7.3,
+        posterPath: 'https://image.tmdb.org/t/p/w342/3AytAYzJuPmS4Wo8X3jcsaN4oM3.jpg',
+        blurb: 'A London gangster goes home to Newcastle to find out who killed his brother; cold, grey and unforgiving British crime.',
+      },
+      {
+        title: 'Sleuth',
+        year: 1972,
+        tmdbId: 993,
+        imdbRating: 7.9,
+        posterPath: 'https://image.tmdb.org/t/p/w342/jAREYLUnYGwPjbQr0vs1s38QLkH.jpg',
+        blurb: 'A two-hander with Laurence Olivier: a writer of detective stories invites his wife\'s lover to his country house, and the games begin.',
+      },
+      {
+        title: 'The Man Who Would Be King',
+        year: 1975,
+        tmdbId: 983,
+        imdbRating: 7.7,
+        posterPath: 'https://image.tmdb.org/t/p/w342/1FCpHiZSez9iaLpDmvyrNt9lBua.jpg',
+        blurb: 'Caine and Sean Connery as two former British soldiers who set out to make themselves kings in remote Kafiristan; John Huston\'s adventure from Kipling.',
+      },
+      {
+        title: 'Escape to Victory',
+        year: 1981,
+        tmdbId: 17360,
+        imdbRating: 6.7,
+        posterPath: 'https://image.tmdb.org/t/p/w342/3j6H0dnbvjNXLK1l9nKguXw5vvO.jpg',
+        blurb: 'Allied prisoners of war agree to play a propaganda football match in occupied Paris, with Pelé on their side and an escape planned for half time.',
+      },
+      {
+        title: 'Educating Rita',
+        year: 1983,
+        tmdbId: 38291,
+        imdbRating: 7.2,
+        posterPath: 'https://image.tmdb.org/t/p/w342/xwxgiRzw2zxzWNIYp98faJ0rUy5.jpg',
+        blurb: 'A worn-out, hard-drinking literature tutor takes on a hairdresser (Julie Walters) who wants an education, and both are changed by it.',
+      },
+      {
+        title: 'Hannah and Her Sisters',
+        year: 1986,
+        tmdbId: 5143,
+        imdbRating: 7.8,
+        posterPath: 'https://image.tmdb.org/t/p/w342/gARgIRb2QFRFVrsziwWE389u1pK.jpg',
+        blurb: 'Woody Allen\'s family portrait between three Thanksgivings; Caine plays a husband in love with his wife\'s sister, the role of his first Oscar.',
+      },
+      {
+        title: 'The Muppet Christmas Carol',
+        year: 1992,
+        tmdbId: 10437,
+        imdbRating: 7.8,
+        posterPath: 'https://image.tmdb.org/t/p/w342/ssrV29QSVVJuemBHho0Qx7pFYak.jpg',
+        blurb: 'Caine plays Ebenezer Scrooge with complete seriousness opposite Kermit as Bob Cratchit and Gonzo as Dickens himself; a family Christmas staple.',
+      },
+      {
+        title: 'Little Voice',
+        year: 1998,
+        tmdbId: 8545,
+        imdbRating: 7.0,
+        posterPath: 'https://image.tmdb.org/t/p/w342/7VxdMxSa3BEAvGl5nLvsgpBwrZH.jpg',
+        blurb: 'As Ray Say, a seedy small-time agent who hears a shy young woman (Jane Horrocks) sing like Judy Garland and sees his last chance.',
+      },
+      {
+        title: 'The Cider House Rules',
+        year: 1999,
+        tmdbId: 1715,
+        imdbRating: 7.4,
+        posterPath: 'https://image.tmdb.org/t/p/w342/qAECAgqjSFRVZzEEGbFAZqZNiDh.jpg',
+        blurb: 'As Dr. Wilbur Larch, the head of a Maine orphanage who raises Tobey Maguire\'s Homer as his successor; the role of his second Oscar.',
+      },
+      {
+        title: 'The Quiet American',
+        year: 2002,
+        tmdbId: 8198,
+        imdbRating: 7.0,
+        posterPath: 'https://image.tmdb.org/t/p/w342/nLooNNrvzpf49G7HsB9siQT4036.jpg',
+        blurb: 'A weary British reporter in 1950s Saigon, caught between his Vietnamese lover and a young American with plans for the country; from Graham Greene.',
+      },
+      {
+        title: 'Children of Men',
+        year: 2006,
+        tmdbId: 9693,
+        imdbRating: 7.9,
+        posterPath: 'https://image.tmdb.org/t/p/w342/k9IAS4TehZFcKi4HVByxZNPfqex.jpg',
+        blurb: 'Jasper, an old idealist hiding in the woods, keeps his friend (Clive Owen) laughing in a world where no child has been born for 18 years.',
+      },
+      {
+        title: 'The Prestige',
+        year: 2006,
+        tmdbId: 1124,
+        imdbRating: 8.5,
+        posterPath: 'https://image.tmdb.org/t/p/w342/Ag2B2KHKQPukjH7WutmgnnSNurZ.jpg',
+        blurb: 'As Cutter, the stage engineer who explains that every magic trick has three acts, in Nolan\'s story of two rival magicians.',
+      },
+      {
+        title: 'The Dark Knight',
+        year: 2008,
+        tmdbId: 155,
+        imdbRating: 9.1,
+        posterPath: 'https://image.tmdb.org/t/p/w342/qJ2tW6WMUDux911r6m7haRef0WH.jpg',
+        blurb: 'Alfred, the butler who is also Bruce Wayne\'s conscience across Nolan\'s three Batman films; this middle one holds his story of the bandit in Burma.',
+      },
+      {
+        title: 'Inception',
+        year: 2010,
+        tmdbId: 27205,
+        imdbRating: 8.8,
+        posterPath: 'https://image.tmdb.org/t/p/w342/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg',
+        blurb: 'A short role as the architecture professor who sends a new dream builder (Elliot Page) to his son-in-law\'s team.',
+      },
+      {
+        title: 'Interstellar',
+        year: 2014,
+        tmdbId: 157336,
+        imdbRating: 8.7,
+        posterPath: 'https://image.tmdb.org/t/p/w342/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg',
+        blurb: 'Professor Brand, the NASA scientist whose plan sends the crew through the wormhole, reciting Dylan Thomas as they go.',
+      },
+      {
+        title: 'Youth',
+        year: 2015,
+        tmdbId: 310593,
+        imdbRating: 7.3,
+        posterPath: 'https://image.tmdb.org/t/p/w342/ceRN51oeadmccAvqvDxpnnNRcLU.jpg',
+        blurb: 'A retired composer on holiday in a Swiss spa hotel with his oldest friend (Harvey Keitel), refusing every request to conduct one last time.',
+      },
+      {
+        title: 'The Great Escaper',
+        year: 2023,
+        tmdbId: 944194,
+        imdbRating: 7.0,
+        posterPath: 'https://image.tmdb.org/t/p/w342/50rOFWgFUsCw3zfwSKXcdglh3Ji.jpg',
+        blurb: 'His last film: the true story of a D-Day veteran who slipped out of his care home to reach the D-Day anniversary in Normandy, opposite Glenda Jackson.',
+      },
+    ],
+    appNote:
+      'His whole filmography is one search away in I Like Movies, the free iPhone and Android app behind this page: tick the films you have already seen, put the rest on your watchlist, and if you choose films with someone, add one to your watch group\'s Watch next list.',
+    related: [
+      {
+        href: '/list/christopher-nolan-films-ranked',
+        label: 'every Christopher Nolan film, ranked; Caine is in seven of them',
+      },
+    ],
+    faqs: [
+      {
+        q: 'When did Michael Caine die?',
+        a: [
+          'Michael Caine died in London on December 1, 2026, at the age of 93. His family announced his death; no cause was given in the announcement.',
+        ],
+      },
+      {
+        q: 'How many Oscars did Michael Caine win?',
+        a: [
+          'Two, both for Best Supporting Actor: for Hannah and Her Sisters (1986) and for The Cider House Rules (1999).',
+        ],
+      },
+      {
+        q: 'What was Michael Caine\'s last film?',
+        a: [
+          'The Great Escaper (2023), in which he played Bernard Jordan, a D-Day veteran who left his care home to go back to Normandy. He announced his retirement from acting the same year, at 90.',
+        ],
+      },
+      {
+        q: 'Where should I start with Michael Caine\'s movies?',
+        a: [
+          'With the two sides of his early fame: The Italian Job for the charm and Get Carter for the menace. After those, Educating Rita shows what he did with a quieter part, and The Dark Knight is the role a younger audience knows him for.',
+        ],
+      },
+      {
+        q: 'Who did Michael Caine play in the Batman films?',
+        a: [
+          'Alfred Pennyworth, Bruce Wayne\'s butler, in all three of Christopher Nolan\'s Batman films: Batman Begins (2005), The Dark Knight (2008) and The Dark Knight Rises (2012).',
+        ],
+      },
+      {
+        q: 'How many films did Michael Caine make with Christopher Nolan?',
+        a: [
+          'Seven on screen: Batman Begins, The Prestige, The Dark Knight, Inception, The Dark Knight Rises, Interstellar and Tenet. He is also an uncredited voice on the radio in Dunkirk.',
+        ],
+      },
+    ],
+  },
   {
     slug: 'best-horror-movies-hooptober',
     published: '2026-09-07',
@@ -247,10 +1365,12 @@ export const LISTICLES: Listicle[] = [
     ],
     appNote:
       'Turning a list like this into an October project is exactly what I Like Movies, the free iPhone and Android app behind this page, is built for: keep the ones you have not seen on your watchlist, rate each film as you go, and see where it is streaming in your country before you press play.',
-    related: {
-      href: '/themes/horror-movie-marathon',
-      label: 'the Horror Marathon weekly theme, the same 21 films with cast and directors',
-    },
+    related: [
+      {
+        href: '/themes/horror-movie-marathon',
+        label: 'the Horror Marathon weekly theme, the same 21 films with cast and directors',
+      },
+    ],
     faqs: [
       {
         q: 'How is this list ranked?',
@@ -895,10 +2015,12 @@ export const LISTICLES: Listicle[] = [
     ],
     appNote:
       'Nights like this are what the watchlist in I Like Movies, the free iPhone and Android app behind this page, is for: save the ones that appeal now, and when the tired evening arrives the shortlist is already made, with streaming availability for your country shown per title.',
-    related: {
-      href: '/what-to-watch-together',
-      label: 'how to decide what to watch together',
-    },
+    related: [
+      {
+        href: '/what-to-watch-together',
+        label: 'how to decide what to watch together',
+      },
+    ],
     faqs: [
       {
         q: 'How is this list ranked?',

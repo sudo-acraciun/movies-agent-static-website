@@ -54,6 +54,8 @@ export type WatchOrder = PageDates & {
   heroPosition?: string;
   /** True only where the app actually ships a curated track. */
   hasAppTrack: boolean;
+  /** Optional links to related pages (e.g. a release-week list), above "More watch orders". */
+  related?: { href: string; label: string }[];
   faqs: { q: string; a: string[] }[];
 };
 
@@ -61,7 +63,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
   {
     slug: 'marvel-watch-order',
     published: '2026-08-18',
-    modified: '2026-11-25',
+    modified: '2026-12-03',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/9BBTo63ANSmhC4e6r62OJFuK2GL.jpg',
     heroPosition: 'center 35%',
     franchise: 'Marvel Cinematic Universe',
@@ -134,6 +136,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
           { title: 'Marvel Zombies', year: 2025, tmdbId: 138505, posterPath: 'https://image.tmdb.org/t/p/w342/mwKj9ERGFXsWot0nXgQ5yMQf9I7.jpg', kind: 'series', note: 'animated, alternate universe' },
           { title: 'Wonder Man', year: 2026, tmdbId: 198178, posterPath: 'https://image.tmdb.org/t/p/w342/6yy9nQlFt2l6UVWzrfhszFCaZ5C.jpg', kind: 'series' },
           { title: 'Spider-Man: Brand New Day', year: 2026, tmdbId: 969681, posterPath: 'https://image.tmdb.org/t/p/w342/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg', kind: 'film' },
+          { title: 'Avengers: Doomsday', year: 2026, tmdbId: 1003596, posterPath: 'https://image.tmdb.org/t/p/w342/sLYCyO58UvBuBtbHTQjPCCgJ4dG.jpg', kind: 'film', note: 'in cinemas December 2026' },
         ],
       },
       {
@@ -205,6 +208,12 @@ export const WATCH_ORDERS: WatchOrder[] = [
       },
     ],
     hasAppTrack: true,
+    related: [
+      {
+        href: '/list/dune-or-avengers-what-to-rewatch',
+        label: 'Dune or Avengers: what to rewatch before December 18',
+      },
+    ],
     faqs: [
       {
         q: 'What should I watch before Avengers: Doomsday?',
@@ -488,7 +497,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
   {
     slug: 'dune-watch-order',
     published: '2026-08-18',
-    modified: '2026-11-25',
+    modified: '2026-12-03',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/zRKQW58MBEY078AxkHxEJzUskCl.jpg',
     heroPosition: 'center 30%',
     franchise: 'Dune',
@@ -532,6 +541,12 @@ export const WATCH_ORDERS: WatchOrder[] = [
       },
     ],
     hasAppTrack: true,
+    related: [
+      {
+        href: '/list/dune-or-avengers-what-to-rewatch',
+        label: 'Dune or Avengers: what to rewatch before December 18',
+      },
+    ],
     faqs: [
       {
         q: 'Do I need to watch the 1984 Dune before the new movies?',
@@ -1147,7 +1162,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
   {
     slug: 'james-bond-watch-order',
     published: '2026-10-18',
-    modified: '2026-10-18',
+    modified: '2026-12-03',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/wkA622CCN2X0uwpgqYEOnUYEDf5.jpg',
     heroPosition: 'center 20%',
     franchise: 'James Bond',
@@ -1158,6 +1173,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     intro: [
       "Twenty-five official films across six decades, made by Eon Productions and led by six actors: Sean Connery, George Lazenby, Roger Moore, Timothy Dalton, Pierce Brosnan and Daniel Craig. Release order is the only order: the films swap actors without restarting the story, until Casino Royale (2006) begins again with Bond's first mission as 007.",
       'From Casino Royale to No Time to Die, the five Craig films tell one connected story, so watch those in sequence. The earlier films mostly stand alone, and skipping around them costs very little.',
+      'The next Bond is Robert Pattinson, announced by Amazon MGM Studios on November 16, 2026, with Denis Villeneuve directing. The film has no title or release date yet.',
     ],
     sections: [
       {
@@ -1233,6 +1249,12 @@ export const WATCH_ORDERS: WatchOrder[] = [
       },
     ],
     hasAppTrack: true,
+    related: [
+      {
+        href: '/list/robert-pattinson-movies',
+        label: 'Robert Pattinson, the next Bond: where to start with his films',
+      },
+    ],
     faqs: [
       {
         q: 'What is the order of the James Bond movies?',
@@ -1255,13 +1277,19 @@ export const WATCH_ORDERS: WatchOrder[] = [
       {
         q: 'How many actors have played James Bond?',
         a: [
-          'Six in the official films: Sean Connery (six films), George Lazenby (one), Roger Moore (seven), Timothy Dalton (two), Pierce Brosnan (four) and Daniel Craig (five). David Niven played him in the unofficial 1967 Casino Royale.',
+          'Six so far in the official films: Sean Connery (six films), George Lazenby (one), Roger Moore (seven), Timothy Dalton (two), Pierce Brosnan (four) and Daniel Craig (five). Robert Pattinson, announced on November 16, 2026, will be the seventh. David Niven played him in the unofficial 1967 Casino Royale.',
+        ],
+      },
+      {
+        q: 'Who is the next James Bond?',
+        a: [
+          'Robert Pattinson. Amazon MGM Studios announced him on November 16, 2026, succeeding Daniel Craig, with Denis Villeneuve directing. He is best known for The Batman, Tenet, Good Time and the Twilight films.',
         ],
       },
       {
         q: 'When is the next James Bond movie?',
         a: [
-          'A new film has been announced with Denis Villeneuve directing, but it has no confirmed release date. This page will add it when it has one.',
+          'There is no date yet. Robert Pattinson plays Bond and Denis Villeneuve directs, but the film has no title or confirmed release date. This page will add it when it has one.',
         ],
       },
     ],
@@ -1922,4 +1950,1918 @@ export const WATCH_ORDERS: WatchOrder[] = [
       },
     ],
   },
+  {
+    slug: 'indiana-jones-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/f3XrGXd34Ru7o39LUwWvk5igEV7.jpg',
+    heroPosition: 'center 18%',
+    franchise: 'Indiana Jones',
+    title: 'Indiana Jones movies in order: release order, story order and The Young Indiana Jones Chronicles',
+    metaDescription:
+      'Every Indiana Jones film in order, from Raiders of the Lost Ark to Dial of Destiny, plus The Young Indiana Jones Chronicles, in release order and in story order.',
+    h1: 'Indiana Jones movies in order',
+    intro: [
+      'Five films with Harrison Ford as the archaeologist Indiana Jones, released from 1981 to 2023: four directed by Steven Spielberg, and the fifth, Dial of Destiny, by James Mangold. The Young Indiana Jones Chronicles, a two-season TV series from 1992, follows Indy as a boy and a young man.',
+      'Release order is the way most people meet him, starting with Raiders of the Lost Ark. Story order starts with the series, set from 1908 to 1920, then moves Temple of Doom, set in 1935, ahead of Raiders, set in 1936.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How everything came out, with the series at the year it first aired. The natural first watch.',
+        items: [
+          { title: 'Raiders of the Lost Ark', year: 1981, tmdbId: 85, posterPath: 'https://image.tmdb.org/t/p/w342/ceG9VzoRAVGwivFU403Wc3AHRys.jpg', kind: 'film' },
+          { title: 'Indiana Jones and the Temple of Doom', year: 1984, tmdbId: 87, posterPath: 'https://image.tmdb.org/t/p/w342/gpdVNUaa4LhRMLfJOPj1AZdhAZ3.jpg', kind: 'film' },
+          { title: 'Indiana Jones and the Last Crusade', year: 1989, tmdbId: 89, posterPath: 'https://image.tmdb.org/t/p/w342/sizg1AU8f8JDZX4QIgE4pjUMBvx.jpg', kind: 'film' },
+          { title: 'The Young Indiana Jones Chronicles', year: 1992, tmdbId: 661, posterPath: 'https://image.tmdb.org/t/p/w342/a0LIkSfhqSNtWKOH4aTRGuEJB7C.jpg', kind: 'series', note: 'two seasons: Indy as a boy and a young man' },
+          { title: 'Indiana Jones and the Kingdom of the Crystal Skull', year: 2008, tmdbId: 217, posterPath: 'https://image.tmdb.org/t/p/w342/56As6XEM1flWvprX4LgkPl8ii4K.jpg', kind: 'film' },
+          { title: 'Indiana Jones and the Dial of Destiny', year: 2023, tmdbId: 335977, posterPath: 'https://image.tmdb.org/t/p/w342/Af4bXE63pVsb2FtbW8uYIyPBadD.jpg', kind: 'film' },
+        ],
+      },
+      {
+        heading: 'Chronological (story) order',
+        blurb: 'Indy\'s own timeline, by the year each story is set.',
+        items: [
+          { title: 'The Young Indiana Jones Chronicles', year: 1992, tmdbId: 661, posterPath: 'https://image.tmdb.org/t/p/w342/a0LIkSfhqSNtWKOH4aTRGuEJB7C.jpg', kind: 'series', note: 'set from 1908 to 1920' },
+          { title: 'Indiana Jones and the Temple of Doom', year: 1984, tmdbId: 87, posterPath: 'https://image.tmdb.org/t/p/w342/gpdVNUaa4LhRMLfJOPj1AZdhAZ3.jpg', kind: 'film', note: 'set in 1935' },
+          { title: 'Raiders of the Lost Ark', year: 1981, tmdbId: 85, posterPath: 'https://image.tmdb.org/t/p/w342/ceG9VzoRAVGwivFU403Wc3AHRys.jpg', kind: 'film', note: 'set in 1936' },
+          { title: 'Indiana Jones and the Last Crusade', year: 1989, tmdbId: 89, posterPath: 'https://image.tmdb.org/t/p/w342/sizg1AU8f8JDZX4QIgE4pjUMBvx.jpg', kind: 'film', note: 'set in 1938, opens in 1912' },
+          { title: 'Indiana Jones and the Kingdom of the Crystal Skull', year: 2008, tmdbId: 217, posterPath: 'https://image.tmdb.org/t/p/w342/56As6XEM1flWvprX4LgkPl8ii4K.jpg', kind: 'film', note: 'set in 1957' },
+          { title: 'Indiana Jones and the Dial of Destiny', year: 2023, tmdbId: 335977, posterPath: 'https://image.tmdb.org/t/p/w342/Af4bXE63pVsb2FtbW8uYIyPBadD.jpg', kind: 'film', note: 'set in 1969, opens in 1944' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What is the order of the Indiana Jones movies?',
+        a: [
+          'In release order: Raiders of the Lost Ark (1981), Indiana Jones and the Temple of Doom (1984), Indiana Jones and the Last Crusade (1989), Indiana Jones and the Kingdom of the Crystal Skull (2008) and Indiana Jones and the Dial of Destiny (2023). In story order, Temple of Doom comes first, because it is set in 1935, a year before Raiders.',
+        ],
+      },
+      {
+        q: 'Is Temple of Doom a prequel?',
+        a: [
+          'Yes. It came out three years after Raiders of the Lost Ark but is set in 1935, a year earlier, and Marion Ravenwood from Raiders is not in it. You can still watch it second: nothing in it depends on Raiders.',
+        ],
+      },
+      {
+        q: 'Do I need to watch The Young Indiana Jones Chronicles?',
+        a: [
+          'No. None of the films depend on it. It is a two-season series from 1992 and 1993 about Indy as a boy and a young man, meeting figures from history between 1908 and 1920, and it suits viewers who want more of the character rather than more adventure.',
+        ],
+      },
+      {
+        q: 'Will there be an Indiana Jones 6?',
+        a: [
+          'No sixth film has been announced. Indiana Jones and the Dial of Destiny (2023) is the most recent, and this page will add a new film when one is confirmed.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'pirates-of-the-caribbean-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/uRNgkJSkNBFbbn9fPsEjDIy8Sh3.jpg',
+    heroPosition: 'center 22%',
+    franchise: 'Pirates of the Caribbean',
+    title: 'Pirates of the Caribbean movies in order: all five films, from The Curse of the Black Pearl',
+    metaDescription:
+      'All five Pirates of the Caribbean films in order, from The Curse of the Black Pearl (2003) to Dead Men Tell No Tales (2017), with where the story breaks and picks up again.',
+    h1: 'Pirates of the Caribbean movies in order',
+    intro: [
+      'Five Disney films starring Johnny Depp as Captain Jack Sparrow, released from 2003 to 2017 and inspired by the Disneyland ride. Release order and story order are the same, so there is one order to follow.',
+      'The first three tell one story with Orlando Bloom as Will Turner and Keira Knightley as Elizabeth Swann; Dead Man\'s Chest and At World\'s End were filmed back to back as one continuous story. On Stranger Tides starts a new adventure without them, and Dead Men Tell No Tales brings them back through their son.',
+    ],
+    sections: [
+      {
+        heading: 'In order',
+        blurb: 'Release order is also story order. Stay for the scene after At World\'s End\'s credits: the fifth film picks up from it.',
+        items: [
+          { title: 'Pirates of the Caribbean: The Curse of the Black Pearl', year: 2003, tmdbId: 22, posterPath: 'https://image.tmdb.org/t/p/w342/poHwCZeWzJCShH7tOjg8RIoyjcw.jpg', kind: 'film' },
+          { title: 'Pirates of the Caribbean: Dead Man\'s Chest', year: 2006, tmdbId: 58, posterPath: 'https://image.tmdb.org/t/p/w342/uXEqmloGyP7UXAiphJUu2v2pcuE.jpg', kind: 'film' },
+          { title: 'Pirates of the Caribbean: At World\'s End', year: 2007, tmdbId: 285, posterPath: 'https://image.tmdb.org/t/p/w342/jGWpG4YhpQwVmjyHEGkxEkeRf0S.jpg', kind: 'film' },
+          { title: 'Pirates of the Caribbean: On Stranger Tides', year: 2011, tmdbId: 1865, posterPath: 'https://image.tmdb.org/t/p/w342/keGfSvCmYj7CvdRx36OdVrAEibE.jpg', kind: 'film', note: 'a new adventure, without Will and Elizabeth' },
+          { title: 'Pirates of the Caribbean: Dead Men Tell No Tales', year: 2017, tmdbId: 166426, posterPath: 'https://image.tmdb.org/t/p/w342/6lAPOAFYFWIO3SQRemEY2wInQMC.jpg', kind: 'film', note: 'Will and Elizabeth\'s son joins Jack' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What is the order of the Pirates of the Caribbean movies?',
+        a: [
+          'The Curse of the Black Pearl (2003), Dead Man\'s Chest (2006), At World\'s End (2007), On Stranger Tides (2011) and Dead Men Tell No Tales (2017). Release order and story order are the same.',
+        ],
+      },
+      {
+        q: 'Do I need to watch On Stranger Tides?',
+        a: [
+          'Not for the main story. It is a standalone adventure, with Jack Sparrow, Blackbeard and Barbossa racing to the Fountain of Youth, and Will and Elizabeth are not in it. Barbossa\'s story in Dead Men Tell No Tales does follow on from it.',
+        ],
+      },
+      {
+        q: 'Is Pirates of the Caribbean based on a ride?',
+        a: [
+          'Yes. The films are inspired by the Pirates of the Caribbean ride, which opened at Disneyland in 1967.',
+        ],
+      },
+      {
+        q: 'Will there be a Pirates of the Caribbean 6?',
+        a: [
+          'A sixth film is in development at Disney, but it has no title or release date yet. This page will add it when one is confirmed.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'bourne-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/993GuvsSHR1vgE7ihX4m5stL7cO.jpg',
+    heroPosition: 'center 15%',
+    franchise: 'Bourne',
+    title: 'Bourne movies in order: the five films and the Treadstone series',
+    metaDescription:
+      'Every Bourne film in order, from The Bourne Identity (2002) to Jason Bourne (2016), with The Bourne Legacy and the Treadstone series placed, plus the four Matt Damon films on their own.',
+    h1: 'Bourne movies in order',
+    intro: [
+      'Four films with Matt Damon as Jason Bourne, an agent who wakes up with no memory of who he is, released from 2002 to 2016 and loosely based on Robert Ludlum\'s novels. The Bourne Legacy (2012) follows a different agent, Jeremy Renner\'s Aaron Cross, and Treadstone is a 2019 TV series about the program behind them both.',
+      'Release order works as story order too, with one wrinkle: The Bourne Legacy happens at the same time as The Bourne Ultimatum.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How everything came out, which is also the story order. The natural first watch.',
+        items: [
+          { title: 'The Bourne Identity', year: 2002, tmdbId: 2501, posterPath: 'https://image.tmdb.org/t/p/w342/aP8swke3gmowbkfZ6lmNidu0y9p.jpg', kind: 'film' },
+          { title: 'The Bourne Supremacy', year: 2004, tmdbId: 2502, posterPath: 'https://image.tmdb.org/t/p/w342/jupG9sFT64YwM8PSkwkUD2wHcYD.jpg', kind: 'film' },
+          { title: 'The Bourne Ultimatum', year: 2007, tmdbId: 2503, posterPath: 'https://image.tmdb.org/t/p/w342/15rMz5MRXFp7CP4VxhjYw4y0FUn.jpg', kind: 'film' },
+          { title: 'The Bourne Legacy', year: 2012, tmdbId: 49040, posterPath: 'https://image.tmdb.org/t/p/w342/1aExL5DTGHj25ZfIC3dDwS84RWi.jpg', kind: 'film', note: 'Aaron Cross; runs alongside Ultimatum' },
+          { title: 'Jason Bourne', year: 2016, tmdbId: 324668, posterPath: 'https://image.tmdb.org/t/p/w342/xA7N41glw17MBQtcWSm2eBlBRuG.jpg', kind: 'film' },
+          { title: 'Treadstone', year: 2019, tmdbId: 83949, posterPath: 'https://image.tmdb.org/t/p/w342/tzoxJjPSgsPCepWgpl4LWjCKise.jpg', kind: 'series', note: 'one-season series about the program' },
+        ],
+      },
+      {
+        heading: 'Just Jason Bourne',
+        blurb: 'The four Matt Damon films, the shortest route through his story.',
+        items: [
+          { title: 'The Bourne Identity', year: 2002, tmdbId: 2501, posterPath: 'https://image.tmdb.org/t/p/w342/aP8swke3gmowbkfZ6lmNidu0y9p.jpg', kind: 'film' },
+          { title: 'The Bourne Supremacy', year: 2004, tmdbId: 2502, posterPath: 'https://image.tmdb.org/t/p/w342/jupG9sFT64YwM8PSkwkUD2wHcYD.jpg', kind: 'film' },
+          { title: 'The Bourne Ultimatum', year: 2007, tmdbId: 2503, posterPath: 'https://image.tmdb.org/t/p/w342/15rMz5MRXFp7CP4VxhjYw4y0FUn.jpg', kind: 'film' },
+          { title: 'Jason Bourne', year: 2016, tmdbId: 324668, posterPath: 'https://image.tmdb.org/t/p/w342/xA7N41glw17MBQtcWSm2eBlBRuG.jpg', kind: 'film' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What is the order of the Bourne movies?',
+        a: [
+          'The Bourne Identity (2002), The Bourne Supremacy (2004), The Bourne Ultimatum (2007), The Bourne Legacy (2012) and Jason Bourne (2016). The Bourne Legacy takes place at the same time as The Bourne Ultimatum, and the series Treadstone (2019) sits beside them.',
+        ],
+      },
+      {
+        q: 'Do I need to watch The Bourne Legacy?',
+        a: [
+          'No. It follows a different agent, Aaron Cross, played by Jeremy Renner, while the events of The Bourne Ultimatum unfold, and Jason Bourne (2016) does not depend on it. Watch it if you want more of the world around the program.',
+        ],
+      },
+      {
+        q: 'Is Treadstone connected to the Bourne movies?',
+        a: [
+          'Yes. It is a 2019 series about Treadstone, the secret program that made Jason Bourne, following other agents in stories set in 1973 and in the present day. It ran for one season, and none of the films depend on it.',
+        ],
+      },
+      {
+        q: 'Will there be another Bourne movie?',
+        a: [
+          'A new Bourne film has been in development at Universal since 2023, with Edward Berger reported as director, but it has no release date. This page will add it when it is confirmed.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'rocky-and-creed-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/7CMEq379F9gQYOYxQOz4SWax5WW.jpg',
+    heroPosition: 'center 6%',
+    franchise: 'Rocky and Creed',
+    title: 'Rocky and Creed movies in order: all nine films, from Rocky to Creed III',
+    metaDescription:
+      'All nine Rocky and Creed films in order, from Rocky (1976) to Creed III (2023), with which earlier films to watch before Creed and Creed II.',
+    h1: 'Rocky and Creed movies in order',
+    intro: [
+      'Six Rocky films starring Sylvester Stallone as the Philadelphia boxer Rocky Balboa, from 1976 to 2006, and three Creed films starring Michael B. Jordan as Adonis Creed, the son of Rocky\'s rival and friend Apollo Creed, from 2015 to 2023. The first Rocky won the Oscar for Best Picture.',
+      'Release order is also story order. Rocky trains Adonis in Creed and Creed II, and Creed III, directed by Jordan, is the first film in the series without Rocky.',
+    ],
+    sections: [
+      {
+        heading: 'In order',
+        blurb: 'Release order is story order: six films follow Rocky, then three follow Adonis, with Rocky in his corner for the first two.',
+        items: [
+          { title: 'Rocky', year: 1976, tmdbId: 1366, posterPath: 'https://image.tmdb.org/t/p/w342/raayaQ9WTUGolsYHPWc2bGonu58.jpg', kind: 'film' },
+          { title: 'Rocky II', year: 1979, tmdbId: 1367, posterPath: 'https://image.tmdb.org/t/p/w342/nMaiiu0CzT77U4JZkUYV7KqdAjK.jpg', kind: 'film' },
+          { title: 'Rocky III', year: 1982, tmdbId: 1371, posterPath: 'https://image.tmdb.org/t/p/w342/uqw16i2kmwVqkJHzjzbDU4xZ0Pl.jpg', kind: 'film' },
+          { title: 'Rocky IV', year: 1985, tmdbId: 1374, posterPath: 'https://image.tmdb.org/t/p/w342/2MHUit4H6OK5adcOjnCN6suCKOl.jpg', kind: 'film', note: 'sets up Creed II' },
+          { title: 'Rocky V', year: 1990, tmdbId: 1375, posterPath: 'https://image.tmdb.org/t/p/w342/qCARerjCFZOEeLiVdomhwRYlDSn.jpg', kind: 'film' },
+          { title: 'Rocky Balboa', year: 2006, tmdbId: 1246, posterPath: 'https://image.tmdb.org/t/p/w342/byBlJvZwCqgtIwrZNv0pyE974jC.jpg', kind: 'film' },
+          { title: 'Creed', year: 2015, tmdbId: 312221, posterPath: 'https://image.tmdb.org/t/p/w342/1BfTsk5VWuw8FCocAhCyqnRbEzq.jpg', kind: 'film', note: 'Adonis Creed\'s story begins' },
+          { title: 'Creed II', year: 2018, tmdbId: 480530, posterPath: 'https://image.tmdb.org/t/p/w342/v3QyboWRoA4O9RbcsqH8tJMe8EB.jpg', kind: 'film' },
+          { title: 'Creed III', year: 2023, tmdbId: 677179, posterPath: 'https://image.tmdb.org/t/p/w342/cvsXj3I9Q2iyyIo95AecSd1tad7.jpg', kind: 'film', note: 'the first film without Rocky' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What is the order of the Rocky and Creed movies?',
+        a: [
+          'Rocky (1976), Rocky II (1979), Rocky III (1982), Rocky IV (1985), Rocky V (1990), Rocky Balboa (2006), Creed (2015), Creed II (2018) and Creed III (2023). Release order and story order are the same.',
+        ],
+      },
+      {
+        q: 'Do I need to watch Rocky before Creed?',
+        a: [
+          'No, Creed stands on its own. Rocky (1976) and Rocky IV (1985) make it richer: the first introduces Apollo Creed, Adonis\'s father, and the fourth shows Apollo\'s fight with Ivan Drago, which Creed II builds on.',
+        ],
+      },
+      {
+        q: 'Is Rocky in Creed III?',
+        a: [
+          'No. Sylvester Stallone does not appear in Creed III (2023), the first film in the series without Rocky Balboa. Michael B. Jordan directed it as well as starring.',
+        ],
+      },
+      {
+        q: 'Will there be a Creed IV?',
+        a: [
+          'A fourth Creed film was announced in 2023, with Michael B. Jordan set to direct again, but it has no release date. This page will add it when it is confirmed.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'terminator-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/xKb6mtdfI5Qsggc44Hr9CCUDvaj.jpg',
+    heroPosition: 'center 12%',
+    franchise: 'Terminator',
+    title: 'Terminator movies in order: release order and the three timelines',
+    metaDescription:
+      'Every Terminator film and series in order, from The Terminator (1984) to Terminator Zero (2024), plus the three timelines that split after Terminator 2.',
+    h1: 'Terminator movies in order',
+    intro: [
+      'Six Terminator films, from James Cameron\'s The Terminator (1984) to Terminator: Dark Fate (2019), plus two series: Terminator: The Sarah Connor Chronicles (2008) and the Netflix anime Terminator Zero (2024).',
+      'Every story after Terminator 2: Judgment Day picks a different future. Terminator 3 and Salvation continue one way, The Sarah Connor Chronicles another and Dark Fate a third, while Genisys rewrites the first film and Terminator Zero tells its own story in Japan. Release order is the easy first watch; the timelines below are for choosing a path.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How everything came out, with the series at the year they first aired.',
+        items: [
+          { title: 'The Terminator', year: 1984, tmdbId: 218, posterPath: 'https://image.tmdb.org/t/p/w342/qvktm0BHcnmDpul4Hz01GIazWPr.jpg', kind: 'film' },
+          { title: 'Terminator 2: Judgment Day', year: 1991, tmdbId: 280, posterPath: 'https://image.tmdb.org/t/p/w342/jFTVD4XoWQTcg7wdyJKa8PEds5q.jpg', kind: 'film' },
+          { title: 'Terminator 3: Rise of the Machines', year: 2003, tmdbId: 296, posterPath: 'https://image.tmdb.org/t/p/w342/vvevzdYIrk2636maNW4qeWmlPFG.jpg', kind: 'film' },
+          { title: 'Terminator: The Sarah Connor Chronicles', year: 2008, tmdbId: 433, posterPath: 'https://image.tmdb.org/t/p/w342/vkMRWrVrNeX42ruRV5Q15mlBACG.jpg', kind: 'series', note: 'two seasons; follows Terminator 2' },
+          { title: 'Terminator Salvation', year: 2009, tmdbId: 534, posterPath: 'https://image.tmdb.org/t/p/w342/gw6JhlekZgtKUFlDTezq3j5JEPK.jpg', kind: 'film', note: 'set in 2018, during the war' },
+          { title: 'Terminator Genisys', year: 2015, tmdbId: 87101, posterPath: 'https://image.tmdb.org/t/p/w342/oZRVDpNtmHk8M1VYy1aeOWUXgbC.jpg', kind: 'film', note: 'alternate timeline; revisits 1984' },
+          { title: 'Terminator: Dark Fate', year: 2019, tmdbId: 290859, posterPath: 'https://image.tmdb.org/t/p/w342/vqzNJRH4YyquRiWxCCOH0aXggHI.jpg', kind: 'film', note: 'direct sequel to Terminator 2' },
+          { title: 'Terminator Zero', year: 2024, tmdbId: 239287, posterPath: 'https://image.tmdb.org/t/p/w342/v4sbn6IsJGAIZNHjdB4CprvS7zo.jpg', kind: 'series', note: 'anime series set in Japan in 1997' },
+        ],
+      },
+      {
+        heading: 'James Cameron\'s timeline',
+        blurb: 'The two Cameron films and the sequel he produced, which sets aside everything made in between.',
+        items: [
+          { title: 'The Terminator', year: 1984, tmdbId: 218, posterPath: 'https://image.tmdb.org/t/p/w342/qvktm0BHcnmDpul4Hz01GIazWPr.jpg', kind: 'film' },
+          { title: 'Terminator 2: Judgment Day', year: 1991, tmdbId: 280, posterPath: 'https://image.tmdb.org/t/p/w342/jFTVD4XoWQTcg7wdyJKa8PEds5q.jpg', kind: 'film' },
+          { title: 'Terminator: Dark Fate', year: 2019, tmdbId: 290859, posterPath: 'https://image.tmdb.org/t/p/w342/vqzNJRH4YyquRiWxCCOH0aXggHI.jpg', kind: 'film' },
+        ],
+      },
+      {
+        heading: 'The Terminator 3 timeline',
+        blurb: 'The path where Judgment Day still comes, through to the war itself.',
+        items: [
+          { title: 'The Terminator', year: 1984, tmdbId: 218, posterPath: 'https://image.tmdb.org/t/p/w342/qvktm0BHcnmDpul4Hz01GIazWPr.jpg', kind: 'film' },
+          { title: 'Terminator 2: Judgment Day', year: 1991, tmdbId: 280, posterPath: 'https://image.tmdb.org/t/p/w342/jFTVD4XoWQTcg7wdyJKa8PEds5q.jpg', kind: 'film' },
+          { title: 'Terminator 3: Rise of the Machines', year: 2003, tmdbId: 296, posterPath: 'https://image.tmdb.org/t/p/w342/vvevzdYIrk2636maNW4qeWmlPFG.jpg', kind: 'film' },
+          { title: 'Terminator Salvation', year: 2009, tmdbId: 534, posterPath: 'https://image.tmdb.org/t/p/w342/gw6JhlekZgtKUFlDTezq3j5JEPK.jpg', kind: 'film' },
+        ],
+      },
+      {
+        heading: 'The TV timeline',
+        blurb: 'Sarah and John Connor on the run after Terminator 2, in a series that sets Terminator 3 aside.',
+        items: [
+          { title: 'The Terminator', year: 1984, tmdbId: 218, posterPath: 'https://image.tmdb.org/t/p/w342/qvktm0BHcnmDpul4Hz01GIazWPr.jpg', kind: 'film' },
+          { title: 'Terminator 2: Judgment Day', year: 1991, tmdbId: 280, posterPath: 'https://image.tmdb.org/t/p/w342/jFTVD4XoWQTcg7wdyJKa8PEds5q.jpg', kind: 'film' },
+          { title: 'Terminator: The Sarah Connor Chronicles', year: 2008, tmdbId: 433, posterPath: 'https://image.tmdb.org/t/p/w342/vkMRWrVrNeX42ruRV5Q15mlBACG.jpg', kind: 'series' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What is the order of the Terminator movies?',
+        a: [
+          'The Terminator (1984), Terminator 2: Judgment Day (1991), Terminator 3: Rise of the Machines (2003), Terminator Salvation (2009), Terminator Genisys (2015) and Terminator: Dark Fate (2019), with the series Terminator: The Sarah Connor Chronicles (2008) and Terminator Zero (2024).',
+        ],
+      },
+      {
+        q: 'Which Terminator movies should I watch?',
+        a: [
+          'The Terminator and Terminator 2: Judgment Day are the two everyone agrees on. After that, pick a timeline: Terminator: Dark Fate is the direct sequel James Cameron produced, while Terminator 3 and Terminator Salvation follow a different future.',
+        ],
+      },
+      {
+        q: 'Is Terminator Zero connected to the movies?',
+        a: [
+          'Only loosely. It is an eight-episode Netflix anime from 2024, set in Japan in 1997, with a soldier sent back from a future war and a new Terminator, and it does not follow on from any film.',
+        ],
+      },
+      {
+        q: 'Will there be a new Terminator movie?',
+        a: [
+          'James Cameron has said he is writing a new Terminator film, but it has no release date. This page will add it when it is confirmed.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'back-to-the-future-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/qskzmLTbarKnXDbo2HRj4NJ3vcW.jpg',
+    heroPosition: 'center 25%',
+    franchise: 'Back to the Future',
+    title: 'Back to the Future movies in order: the trilogy, and where each film travels',
+    metaDescription:
+      'The three Back to the Future films in order, from 1985 to 1990, with the years Marty and Doc travel to in each one.',
+    h1: 'Back to the Future movies in order',
+    intro: [
+      'Three films directed by Robert Zemeckis and written with Bob Gale, released from 1985 to 1990, with Michael J. Fox as Marty McFly and Christopher Lloyd as Doc Brown.',
+      'Release order is the only order: each film picks up where the last one ends. Part II, which jumps to 2015, and Part III, set in 1885, were filmed back to back.',
+    ],
+    sections: [
+      {
+        heading: 'In order',
+        blurb: 'Release order is story order, and each film starts the moment the one before it stops.',
+        items: [
+          { title: 'Back to the Future', year: 1985, tmdbId: 105, posterPath: 'https://image.tmdb.org/t/p/w342/vN5B5WgYscRGcQpVhHl6p9DDTP0.jpg', kind: 'film', note: 'from 1985 back to 1955' },
+          { title: 'Back to the Future Part II', year: 1989, tmdbId: 165, posterPath: 'https://image.tmdb.org/t/p/w342/hQq8xZe5uLjFzSBt4LanNP7SQjl.jpg', kind: 'film', note: 'to 2015, then back to 1955' },
+          { title: 'Back to the Future Part III', year: 1990, tmdbId: 196, posterPath: 'https://image.tmdb.org/t/p/w342/crzoVQnMzIrRfHtQw0tLBirNfVg.jpg', kind: 'film', note: 'to 1885' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What is the order of the Back to the Future movies?',
+        a: [
+          'Back to the Future (1985), Back to the Future Part II (1989) and Back to the Future Part III (1990). Each film continues straight from the end of the one before.',
+        ],
+      },
+      {
+        q: 'Are Back to the Future Part II and Part III one story?',
+        a: [
+          'In effect, yes. They were filmed back to back and released six months apart, in November 1989 and May 1990, and Part II ends on a cliffhanger that Part III picks up.',
+        ],
+      },
+      {
+        q: 'What date does Marty travel to in Back to the Future Part II?',
+        a: [
+          'October 21, 2015. Doc takes Marty and Jennifer thirty years into the future to deal with their children, and the trip changes 1985 in ways that send them back to 1955.',
+        ],
+      },
+      {
+        q: 'Will there be a Back to the Future 4?',
+        a: [
+          'No fourth film has been made or announced, and the films\' creators, Robert Zemeckis and Bob Gale, have long said they do not want one.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'matrix-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/ncEsesgOJDNrTUED89hYbA117wo.jpg',
+    heroPosition: 'center 5%',
+    franchise: 'The Matrix',
+    title: 'The Matrix movies in order: all four films, from The Matrix to Resurrections',
+    metaDescription:
+      'The four Matrix films in order, from The Matrix (1999) to The Matrix Resurrections (2021), with where The Animatrix fits and what is known about a fifth film.',
+    h1: 'The Matrix movies in order',
+    intro: [
+      'Four films starring Keanu Reeves as Neo, from The Matrix (1999) to The Matrix Resurrections (2021). Lana and Lilly Wachowski wrote and directed the first three; Lana Wachowski directed Resurrections on her own.',
+      'Release order is story order. Reloaded and Revolutions came out six months apart in 2003 and tell one story, and Resurrections returns to Neo and Trinity years later.',
+    ],
+    sections: [
+      {
+        heading: 'In order',
+        blurb: 'Release order is story order. Watch Reloaded and Revolutions together: they are two halves of one story.',
+        items: [
+          { title: 'The Matrix', year: 1999, tmdbId: 603, posterPath: 'https://image.tmdb.org/t/p/w342/dXNAPwY7VrqMAo51EKhhCJfaGb5.jpg', kind: 'film' },
+          { title: 'The Matrix Reloaded', year: 2003, tmdbId: 604, posterPath: 'https://image.tmdb.org/t/p/w342/8xEVAe84zlL9rkfYT6dZXero4KK.jpg', kind: 'film', note: 'first half of one story with Revolutions' },
+          { title: 'The Matrix Revolutions', year: 2003, tmdbId: 605, posterPath: 'https://image.tmdb.org/t/p/w342/qEWiBXJGXK28jGBAm8oFKKTB0WD.jpg', kind: 'film', note: 'ends the original trilogy' },
+          { title: 'The Matrix Resurrections', year: 2021, tmdbId: 624860, posterPath: 'https://image.tmdb.org/t/p/w342/8c4a8kE7PizaGQQnditMmI1xbRp.jpg', kind: 'film', note: 'returns to Neo and Trinity years later' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What is the order of the Matrix movies?',
+        a: [
+          'The Matrix (1999), The Matrix Reloaded (2003), The Matrix Revolutions (2003) and The Matrix Resurrections (2021). Release order and story order are the same.',
+        ],
+      },
+      {
+        q: 'Do I need to watch The Animatrix?',
+        a: [
+          'No, but it fills in the world. It is a 2003 collection of nine animated short films: one of them, Final Flight of the Osiris, leads straight into The Matrix Reloaded, and the two parts of The Second Renaissance tell how the war with the machines began.',
+        ],
+      },
+      {
+        q: 'Is The Matrix Resurrections a sequel or a reboot?',
+        a: [
+          'A sequel. It continues the story of Neo and Trinity after The Matrix Revolutions, with Keanu Reeves and Carrie-Anne Moss returning.',
+        ],
+      },
+      {
+        q: 'Will there be a Matrix 5?',
+        a: [
+          'A fifth film was announced in 2024, with Drew Goddard writing and directing, but it has no release date. This page will add it when it is confirmed.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'mad-max-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/gqrnQA6Xppdl8vIb2eJc58VC1tW.jpg',
+    heroPosition: 'center 22%',
+    franchise: 'Mad Max',
+    title: 'Mad Max movies in order: release order and story order, from Mad Max to Furiosa',
+    metaDescription:
+      'The five Mad Max films in order, from Mad Max (1979) to Furiosa: A Mad Max Saga (2024), in release order and in story order, with Furiosa placed before Fury Road.',
+    h1: 'Mad Max movies in order',
+    intro: [
+      'Five films by George Miller, from Mad Max (1979) to Furiosa: A Mad Max Saga (2024). Mel Gibson plays Max in the first three and Tom Hardy in Fury Road; Furiosa follows Anya Taylor-Joy as the young Furiosa, the character Charlize Theron plays in Fury Road.',
+      'Miller treats the films as loosely connected legends rather than one strict timeline. Release order is the natural first watch; story order moves Furiosa, which covers the years before Fury Road, just ahead of it.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How the films came out. The natural first watch.',
+        items: [
+          { title: 'Mad Max', year: 1979, tmdbId: 9659, posterPath: 'https://image.tmdb.org/t/p/w342/5LrI4GiCSrChgkdskVZiwv643Kg.jpg', kind: 'film' },
+          { title: 'Mad Max 2', year: 1981, tmdbId: 8810, posterPath: 'https://image.tmdb.org/t/p/w342/l1KVEhkGDpWRzQ0VqIhZqDDuOim.jpg', kind: 'film', note: 'known as The Road Warrior in the US' },
+          { title: 'Mad Max Beyond Thunderdome', year: 1985, tmdbId: 9355, posterPath: 'https://image.tmdb.org/t/p/w342/jJlxcEVVUHnrUeEkQ0077VeHQpb.jpg', kind: 'film' },
+          { title: 'Mad Max: Fury Road', year: 2015, tmdbId: 76341, posterPath: 'https://image.tmdb.org/t/p/w342/ulcAi4dKpAjHwYGS08vNyx9H6I9.jpg', kind: 'film', note: 'Tom Hardy takes over as Max' },
+          { title: 'Furiosa: A Mad Max Saga', year: 2024, tmdbId: 786892, posterPath: 'https://image.tmdb.org/t/p/w342/iADOJ8Zymht2JPMoy3R7xceZprc.jpg', kind: 'film', note: 'prequel to Fury Road' },
+        ],
+      },
+      {
+        heading: 'Chronological (story) order',
+        blurb: 'The same five films with Furiosa moved ahead of the film it leads into.',
+        items: [
+          { title: 'Mad Max', year: 1979, tmdbId: 9659, posterPath: 'https://image.tmdb.org/t/p/w342/5LrI4GiCSrChgkdskVZiwv643Kg.jpg', kind: 'film' },
+          { title: 'Mad Max 2', year: 1981, tmdbId: 8810, posterPath: 'https://image.tmdb.org/t/p/w342/l1KVEhkGDpWRzQ0VqIhZqDDuOim.jpg', kind: 'film' },
+          { title: 'Mad Max Beyond Thunderdome', year: 1985, tmdbId: 9355, posterPath: 'https://image.tmdb.org/t/p/w342/jJlxcEVVUHnrUeEkQ0077VeHQpb.jpg', kind: 'film' },
+          { title: 'Furiosa: A Mad Max Saga', year: 2024, tmdbId: 786892, posterPath: 'https://image.tmdb.org/t/p/w342/iADOJ8Zymht2JPMoy3R7xceZprc.jpg', kind: 'film', note: 'the years before Fury Road' },
+          { title: 'Mad Max: Fury Road', year: 2015, tmdbId: 76341, posterPath: 'https://image.tmdb.org/t/p/w342/ulcAi4dKpAjHwYGS08vNyx9H6I9.jpg', kind: 'film' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What is the order of the Mad Max movies?',
+        a: [
+          'In release order: Mad Max (1979), Mad Max 2 (1981), Mad Max Beyond Thunderdome (1985), Mad Max: Fury Road (2015) and Furiosa: A Mad Max Saga (2024). In story order, Furiosa comes just before Fury Road.',
+        ],
+      },
+      {
+        q: 'Is Mad Max 2 the same film as The Road Warrior?',
+        a: [
+          'Yes. Mad Max 2 was released in the United States as The Road Warrior, because the first film was little known there at the time. It is the same film.',
+        ],
+      },
+      {
+        q: 'Do I need to watch the old Mad Max films before Fury Road?',
+        a: [
+          'No. Fury Road stands on its own, with Tom Hardy as Max, and Furiosa is its direct prequel. The Mel Gibson films show where the character began.',
+        ],
+      },
+      {
+        q: 'Will there be another Mad Max movie?',
+        a: [
+          'George Miller has developed another film, Mad Max: The Wasteland, but it has no release date. This page will add it when it is confirmed.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'dceu-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/mX3WOJPBzzl4kj4xU5lL7qfD6C3.jpg',
+    heroPosition: 'center 15%',
+    franchise: 'DCEU',
+    title: 'DCEU movies in order: every DC Extended Universe film, by release and by story',
+    metaDescription:
+      'Every DC Extended Universe film in order, from Man of Steel (2013) to Aquaman and the Lost Kingdom (2023), with Peacemaker, Zack Snyder\'s Justice League and where The Batman fits.',
+    h1: 'DCEU movies in order',
+    intro: [
+      'Fifteen films from Man of Steel (2013) to Aquaman and the Lost Kingdom (2023), plus Zack Snyder\'s Justice League (2021) and the series Peacemaker (2022). This shared universe began with Henry Cavill\'s Superman and ended in 2023, when DC Studios started a new DC Universe under James Gunn and Peter Safran.',
+      'The Batman (2022) is in the app\'s DC track but is not part of this universe: Matt Reeves made it as a separate story, with Robert Pattinson. Story order moves the two Wonder Woman films, set in 1918 and 1984, to the front.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How everything came out, The Batman included, marked as the separate story it is.',
+        items: [
+          { title: 'Man of Steel', year: 2013, tmdbId: 49521, posterPath: 'https://image.tmdb.org/t/p/w342/8GFtkImmK0K1VaUChR0n9O61CFU.jpg', kind: 'film' },
+          { title: 'Batman v Superman: Dawn of Justice', year: 2016, tmdbId: 209112, posterPath: 'https://image.tmdb.org/t/p/w342/5UsK3grJvtQrtzEgqNlDljJW96w.jpg', kind: 'film' },
+          { title: 'Suicide Squad', year: 2016, tmdbId: 297761, posterPath: 'https://image.tmdb.org/t/p/w342/sk3FZgh3sRrmr8vyhaitNobMcfh.jpg', kind: 'film' },
+          { title: 'Wonder Woman', year: 2017, tmdbId: 297762, posterPath: 'https://image.tmdb.org/t/p/w342/lTAmu88GzRysbbA85ib2KB1jLGg.jpg', kind: 'film' },
+          { title: 'Justice League', year: 2017, tmdbId: 141052, posterPath: 'https://image.tmdb.org/t/p/w342/eifGNCSDuxJeS1loAXil5bIGgvC.jpg', kind: 'film', note: 'the 2017 cinema version' },
+          { title: 'Aquaman', year: 2018, tmdbId: 297802, posterPath: 'https://image.tmdb.org/t/p/w342/ufl63EFcc5XpByEV2Ecdw6WJZAI.jpg', kind: 'film' },
+          { title: 'Shazam!', year: 2019, tmdbId: 287947, posterPath: 'https://image.tmdb.org/t/p/w342/xnopI5Xtky18MPhK40cZAGAOVeV.jpg', kind: 'film' },
+          { title: 'Birds of Prey (and the Fantabulous Emancipation of One Harley Quinn)', year: 2020, tmdbId: 495764, posterPath: 'https://image.tmdb.org/t/p/w342/h4VB6m0RwcicVEZvzftYZyKXs6K.jpg', kind: 'film' },
+          { title: 'Wonder Woman 1984', year: 2020, tmdbId: 464052, posterPath: 'https://image.tmdb.org/t/p/w342/8UlWHLMpgZm9bx6QYh0NFoq67TZ.jpg', kind: 'film' },
+          { title: 'Zack Snyder\'s Justice League', year: 2021, tmdbId: 791373, posterPath: 'https://image.tmdb.org/t/p/w342/tnAuB8q5vv7Ax9UAEje5Xi4BXik.jpg', kind: 'film', note: 'the director\'s four-hour version' },
+          { title: 'The Suicide Squad', year: 2021, tmdbId: 436969, posterPath: 'https://image.tmdb.org/t/p/w342/q61qEyssk2ku3okWICKArlAdhBn.jpg', kind: 'film' },
+          { title: 'Peacemaker', year: 2022, tmdbId: 110492, posterPath: 'https://image.tmdb.org/t/p/w342/yb4F1Oocq8GfQt6iIuAgYEBokhG.jpg', kind: 'series', note: 'series; follows The Suicide Squad' },
+          { title: 'The Batman', year: 2022, tmdbId: 414906, posterPath: 'https://image.tmdb.org/t/p/w342/74xTEgt7R36Fpooo50r9T25onhq.jpg', kind: 'film', note: 'separate story, not part of the DCEU' },
+          { title: 'Black Adam', year: 2022, tmdbId: 436270, posterPath: 'https://image.tmdb.org/t/p/w342/rCtreCr4xiYEWDQTebybolIh6Xe.jpg', kind: 'film' },
+          { title: 'Shazam! Fury of the Gods', year: 2023, tmdbId: 594767, posterPath: 'https://image.tmdb.org/t/p/w342/3GrRgt6CiLIUXUtoktcv1g2iwT5.jpg', kind: 'film' },
+          { title: 'The Flash', year: 2023, tmdbId: 298618, posterPath: 'https://image.tmdb.org/t/p/w342/rktDFPbfHfUbArZ6OOOKsXcv0Bm.jpg', kind: 'film' },
+          { title: 'Blue Beetle', year: 2023, tmdbId: 565770, posterPath: 'https://image.tmdb.org/t/p/w342/mXLOHHc1Zeuwsl4xYKjKh2280oL.jpg', kind: 'film' },
+          { title: 'Aquaman and the Lost Kingdom', year: 2023, tmdbId: 572802, posterPath: 'https://image.tmdb.org/t/p/w342/7lTnXOy0iNtBAdRP3TZvaKJ77F6.jpg', kind: 'film' },
+        ],
+      },
+      {
+        heading: 'Chronological (story) order',
+        blurb: 'The in-universe timeline: Diana first, then the modern films. Pick one of the two Justice League versions.',
+        items: [
+          { title: 'Wonder Woman', year: 2017, tmdbId: 297762, posterPath: 'https://image.tmdb.org/t/p/w342/lTAmu88GzRysbbA85ib2KB1jLGg.jpg', kind: 'film', note: 'set in 1918' },
+          { title: 'Wonder Woman 1984', year: 2020, tmdbId: 464052, posterPath: 'https://image.tmdb.org/t/p/w342/8UlWHLMpgZm9bx6QYh0NFoq67TZ.jpg', kind: 'film', note: 'set in 1984' },
+          { title: 'Man of Steel', year: 2013, tmdbId: 49521, posterPath: 'https://image.tmdb.org/t/p/w342/8GFtkImmK0K1VaUChR0n9O61CFU.jpg', kind: 'film' },
+          { title: 'Batman v Superman: Dawn of Justice', year: 2016, tmdbId: 209112, posterPath: 'https://image.tmdb.org/t/p/w342/5UsK3grJvtQrtzEgqNlDljJW96w.jpg', kind: 'film' },
+          { title: 'Suicide Squad', year: 2016, tmdbId: 297761, posterPath: 'https://image.tmdb.org/t/p/w342/sk3FZgh3sRrmr8vyhaitNobMcfh.jpg', kind: 'film' },
+          { title: 'Justice League', year: 2017, tmdbId: 141052, posterPath: 'https://image.tmdb.org/t/p/w342/eifGNCSDuxJeS1loAXil5bIGgvC.jpg', kind: 'film', note: 'the 2017 cinema version' },
+          { title: 'Zack Snyder\'s Justice League', year: 2021, tmdbId: 791373, posterPath: 'https://image.tmdb.org/t/p/w342/tnAuB8q5vv7Ax9UAEje5Xi4BXik.jpg', kind: 'film', note: 'Snyder\'s version of the same story' },
+          { title: 'Aquaman', year: 2018, tmdbId: 297802, posterPath: 'https://image.tmdb.org/t/p/w342/ufl63EFcc5XpByEV2Ecdw6WJZAI.jpg', kind: 'film' },
+          { title: 'Shazam!', year: 2019, tmdbId: 287947, posterPath: 'https://image.tmdb.org/t/p/w342/xnopI5Xtky18MPhK40cZAGAOVeV.jpg', kind: 'film' },
+          { title: 'Birds of Prey (and the Fantabulous Emancipation of One Harley Quinn)', year: 2020, tmdbId: 495764, posterPath: 'https://image.tmdb.org/t/p/w342/h4VB6m0RwcicVEZvzftYZyKXs6K.jpg', kind: 'film' },
+          { title: 'The Suicide Squad', year: 2021, tmdbId: 436969, posterPath: 'https://image.tmdb.org/t/p/w342/q61qEyssk2ku3okWICKArlAdhBn.jpg', kind: 'film' },
+          { title: 'Peacemaker', year: 2022, tmdbId: 110492, posterPath: 'https://image.tmdb.org/t/p/w342/yb4F1Oocq8GfQt6iIuAgYEBokhG.jpg', kind: 'series', note: 'season 2 belongs to the new DCU' },
+          { title: 'Black Adam', year: 2022, tmdbId: 436270, posterPath: 'https://image.tmdb.org/t/p/w342/rCtreCr4xiYEWDQTebybolIh6Xe.jpg', kind: 'film' },
+          { title: 'Shazam! Fury of the Gods', year: 2023, tmdbId: 594767, posterPath: 'https://image.tmdb.org/t/p/w342/3GrRgt6CiLIUXUtoktcv1g2iwT5.jpg', kind: 'film' },
+          { title: 'The Flash', year: 2023, tmdbId: 298618, posterPath: 'https://image.tmdb.org/t/p/w342/rktDFPbfHfUbArZ6OOOKsXcv0Bm.jpg', kind: 'film' },
+          { title: 'Blue Beetle', year: 2023, tmdbId: 565770, posterPath: 'https://image.tmdb.org/t/p/w342/mXLOHHc1Zeuwsl4xYKjKh2280oL.jpg', kind: 'film' },
+          { title: 'Aquaman and the Lost Kingdom', year: 2023, tmdbId: 572802, posterPath: 'https://image.tmdb.org/t/p/w342/7lTnXOy0iNtBAdRP3TZvaKJ77F6.jpg', kind: 'film' },
+        ],
+      },
+      {
+        heading: 'The Snyder saga',
+        blurb: 'Zack Snyder\'s three films, the shortest route through Superman\'s story in this universe.',
+        items: [
+          { title: 'Man of Steel', year: 2013, tmdbId: 49521, posterPath: 'https://image.tmdb.org/t/p/w342/8GFtkImmK0K1VaUChR0n9O61CFU.jpg', kind: 'film' },
+          { title: 'Batman v Superman: Dawn of Justice', year: 2016, tmdbId: 209112, posterPath: 'https://image.tmdb.org/t/p/w342/5UsK3grJvtQrtzEgqNlDljJW96w.jpg', kind: 'film' },
+          { title: 'Zack Snyder\'s Justice League', year: 2021, tmdbId: 791373, posterPath: 'https://image.tmdb.org/t/p/w342/tnAuB8q5vv7Ax9UAEje5Xi4BXik.jpg', kind: 'film' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    related: [
+      { href: '/dcu-watch-order', label: 'DCU watch order, the universe that replaced it' },
+      { href: '/list/robert-pattinson-movies', label: 'Robert Pattinson, the next Bond: where to start with his films' },
+    ],
+    faqs: [
+      {
+        q: 'What is the order of the DCEU movies?',
+        a: [
+          'In release order: Man of Steel (2013), Batman v Superman: Dawn of Justice (2016), Suicide Squad (2016), Wonder Woman (2017), Justice League (2017), Aquaman (2018), Shazam! (2019), Birds of Prey (2020), Wonder Woman 1984 (2020), Zack Snyder\'s Justice League (2021), The Suicide Squad (2021), Black Adam (2022), Shazam! Fury of the Gods (2023), The Flash (2023), Blue Beetle (2023) and Aquaman and the Lost Kingdom (2023), with the series Peacemaker (2022).',
+        ],
+      },
+      {
+        q: 'What is the difference between Justice League and Zack Snyder\'s Justice League?',
+        a: [
+          'They are two versions of the same story. Justice League (2017) was finished by Joss Whedon after Zack Snyder left the production; Zack Snyder\'s Justice League (2021) is Snyder\'s own four-hour version, released on HBO Max. Watch one of them.',
+        ],
+      },
+      {
+        q: 'Is The Batman part of the DCEU?',
+        a: [
+          'No. Matt Reeves\'s The Batman (2022), with Robert Pattinson, is a standalone story outside the DC Extended Universe, and its sequel, The Batman: Part II, is in production.',
+        ],
+      },
+      {
+        q: 'Is the DCEU over?',
+        a: [
+          'Yes. Aquaman and the Lost Kingdom (2023) was its last film. DC Studios, then led by James Gunn and Peter Safran, started a new DC Universe with Creature Commandos (2024) and Superman (2025).',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'predator-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/YL3GPOiDcNraIJOVDCZsoOBoDy.jpg',
+    heroPosition: 'center 25%',
+    franchise: 'Predator',
+    title: 'Predator movies in order: release order and story order, from Predator to Badlands',
+    metaDescription:
+      'Every Predator film in order, from Predator (1987) to Predator: Badlands (2025), with Prey and the animated Killer of Killers, in release order and in story order.',
+    h1: 'Predator movies in order',
+    intro: [
+      'Seven films about the alien hunters, from John McTiernan\'s Predator (1987) with Arnold Schwarzenegger to Dan Trachtenberg\'s Predator: Badlands (2025). Trachtenberg also made Prey (2022), set in 1719, and co-directed the animated anthology Predator: Killer of Killers (2025).',
+      'Story order runs from Killer of Killers, whose stories span the Viking age to the Second World War, through Prey and the modern films, to Badlands, set far in the future on another planet.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How the films came out. Prey, Killer of Killers and Badlands each work on their own.',
+        items: [
+          { title: 'Predator', year: 1987, tmdbId: 106, posterPath: 'https://image.tmdb.org/t/p/w342/k3mW4qfJo6SKqe6laRyNGnbB9n5.jpg', kind: 'film' },
+          { title: 'Predator 2', year: 1990, tmdbId: 169, posterPath: 'https://image.tmdb.org/t/p/w342/83X4VwY9sdSJykskmsplIVG0a4h.jpg', kind: 'film' },
+          { title: 'Predators', year: 2010, tmdbId: 34851, posterPath: 'https://image.tmdb.org/t/p/w342/wdniP8NDaJIydi1hMxhpbJMUfr6.jpg', kind: 'film' },
+          { title: 'The Predator', year: 2018, tmdbId: 346910, posterPath: 'https://image.tmdb.org/t/p/w342/a3eWGF6YPF7No5Rbtjc8QpDvz7l.jpg', kind: 'film' },
+          { title: 'Prey', year: 2022, tmdbId: 766507, posterPath: 'https://image.tmdb.org/t/p/w342/2FKjLRt7oK1bRRIrxgWmthbBdFh.jpg', kind: 'film', note: 'set in 1719' },
+          { title: 'Predator: Killer of Killers', year: 2025, tmdbId: 1376434, posterPath: 'https://image.tmdb.org/t/p/w342/2XDQa6EmFHSA37j1t0w88vpWqj9.jpg', kind: 'film', note: 'animated anthology' },
+          { title: 'Predator: Badlands', year: 2025, tmdbId: 1242898, posterPath: 'https://image.tmdb.org/t/p/w342/pHpq9yNUIo6aDoCXEBzjSolywgz.jpg', kind: 'film', note: 'set far in the future' },
+        ],
+      },
+      {
+        heading: 'Chronological (story) order',
+        blurb: 'By when each story is set, from the Vikings to the far future.',
+        items: [
+          { title: 'Predator: Killer of Killers', year: 2025, tmdbId: 1376434, posterPath: 'https://image.tmdb.org/t/p/w342/2XDQa6EmFHSA37j1t0w88vpWqj9.jpg', kind: 'film', note: 'Vikings in 841, feudal Japan, 1942' },
+          { title: 'Prey', year: 2022, tmdbId: 766507, posterPath: 'https://image.tmdb.org/t/p/w342/2FKjLRt7oK1bRRIrxgWmthbBdFh.jpg', kind: 'film', note: 'set in 1719' },
+          { title: 'Predator', year: 1987, tmdbId: 106, posterPath: 'https://image.tmdb.org/t/p/w342/k3mW4qfJo6SKqe6laRyNGnbB9n5.jpg', kind: 'film' },
+          { title: 'Predator 2', year: 1990, tmdbId: 169, posterPath: 'https://image.tmdb.org/t/p/w342/83X4VwY9sdSJykskmsplIVG0a4h.jpg', kind: 'film', note: 'Los Angeles, 1997' },
+          { title: 'Predators', year: 2010, tmdbId: 34851, posterPath: 'https://image.tmdb.org/t/p/w342/wdniP8NDaJIydi1hMxhpbJMUfr6.jpg', kind: 'film', note: 'on an alien game preserve' },
+          { title: 'The Predator', year: 2018, tmdbId: 346910, posterPath: 'https://image.tmdb.org/t/p/w342/a3eWGF6YPF7No5Rbtjc8QpDvz7l.jpg', kind: 'film' },
+          { title: 'Predator: Badlands', year: 2025, tmdbId: 1242898, posterPath: 'https://image.tmdb.org/t/p/w342/pHpq9yNUIo6aDoCXEBzjSolywgz.jpg', kind: 'film', note: 'far future, on the planet Genna' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What is the order of the Predator movies?',
+        a: [
+          'In release order: Predator (1987), Predator 2 (1990), Predators (2010), The Predator (2018), Prey (2022), Predator: Killer of Killers (2025) and Predator: Badlands (2025). In story order, Killer of Killers and Prey come first and Badlands last.',
+        ],
+      },
+      {
+        q: 'Where does Prey fit in the Predator timeline?',
+        a: [
+          'First among the live-action films: it is set in 1719, among the Comanche, almost 270 years before Predator, and it works on its own.',
+        ],
+      },
+      {
+        q: 'Do I need to watch Predator before Badlands?',
+        a: [
+          'No. Badlands is set far in the future, on another planet, with a young Predator as its hero, and it needs no earlier film.',
+        ],
+      },
+      {
+        q: 'Where do the Alien vs. Predator movies fit?',
+        a: [
+          'They sit outside the Predator films\' own order. Alien vs. Predator (2004) and Aliens vs. Predator: Requiem (2007) are crossovers, and the app\'s Predator track leaves them out, as its Alien track does.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'game-of-thrones-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/jJojoFmsuLPQz8AOdkeV0b686RN.jpg',
+    heroPosition: 'center 12%',
+    franchise: 'Game of Thrones',
+    title: 'Game of Thrones watch order: Game of Thrones, House of the Dragon and A Knight of the Seven Kingdoms',
+    metaDescription:
+      'How to watch the Game of Thrones shows in order: Game of Thrones, House of the Dragon and A Knight of the Seven Kingdoms, in release order and in Westeros story order.',
+    h1: 'Game of Thrones watch order',
+    intro: [
+      'Three HBO series set in George R. R. Martin\'s Westeros: Game of Thrones (2011 to 2019, eight seasons), House of the Dragon (from 2022), about the Targaryen civil war, and A Knight of the Seven Kingdoms (from 2026), about the hedge knight Dunk and his squire Egg.',
+      'Release order starts with Game of Thrones, which is how most people come to the others. Story order runs the other way: House of the Dragon is set nearly two centuries before Game of Thrones, and A Knight of the Seven Kingdoms about 90 years before it.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How the shows came out. The natural first watch.',
+        items: [
+          { title: 'Game of Thrones', year: 2011, tmdbId: 1399, posterPath: 'https://image.tmdb.org/t/p/w342/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg', kind: 'series', note: 'eight seasons' },
+          { title: 'House of the Dragon', year: 2022, tmdbId: 94997, posterPath: 'https://image.tmdb.org/t/p/w342/7V0Ebks0GgpKvQ7QbLAIdX5dos4.jpg', kind: 'series', note: 'the Targaryen civil war' },
+          { title: 'A Knight of the Seven Kingdoms', year: 2026, tmdbId: 224372, posterPath: 'https://image.tmdb.org/t/p/w342/k8yARbD9iYn2nRX2HvsopfKDN2r.jpg', kind: 'series', note: 'Dunk and Egg' },
+        ],
+      },
+      {
+        heading: 'Chronological (story) order',
+        blurb: 'Westeros in its own order, from the Targaryens at their height to the War of the Five Kings.',
+        items: [
+          { title: 'House of the Dragon', year: 2022, tmdbId: 94997, posterPath: 'https://image.tmdb.org/t/p/w342/7V0Ebks0GgpKvQ7QbLAIdX5dos4.jpg', kind: 'series', note: 'nearly two centuries before Game of Thrones' },
+          { title: 'A Knight of the Seven Kingdoms', year: 2026, tmdbId: 224372, posterPath: 'https://image.tmdb.org/t/p/w342/k8yARbD9iYn2nRX2HvsopfKDN2r.jpg', kind: 'series', note: 'about 90 years before Game of Thrones' },
+          { title: 'Game of Thrones', year: 2011, tmdbId: 1399, posterPath: 'https://image.tmdb.org/t/p/w342/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg', kind: 'series' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What is the order of the Game of Thrones shows?',
+        a: [
+          'In release order: Game of Thrones (2011), House of the Dragon (2022) and A Knight of the Seven Kingdoms (2026). In story order, House of the Dragon comes first, then A Knight of the Seven Kingdoms, then Game of Thrones.',
+        ],
+      },
+      {
+        q: 'Should I watch House of the Dragon before Game of Thrones?',
+        a: [
+          'You can: it is set first and tells a complete story of its own. Game of Thrones first is the order the shows were made in, and it introduces the world and the Targaryen name before House of the Dragon goes back in time.',
+        ],
+      },
+      {
+        q: 'Where does A Knight of the Seven Kingdoms fit?',
+        a: [
+          'Between the other two, about 90 years before Game of Thrones. It needs no other show: its six-episode first season follows the hedge knight Ser Duncan the Tall and his young squire, Egg.',
+        ],
+      },
+      {
+        q: 'Will there be more seasons?',
+        a: [
+          'House of the Dragon will end with its fourth season, expected in 2028, and a second season of A Knight of the Seven Kingdoms is planned for 2027. Neither has a release date yet.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'breaking-bad-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/tsRy63Mu5cu8etL1X7ZLyf7UP1M.jpg',
+    heroPosition: 'center 30%',
+    franchise: 'Breaking Bad',
+    title: 'Breaking Bad watch order: Breaking Bad, El Camino and Better Call Saul',
+    metaDescription:
+      'How to watch Breaking Bad, Better Call Saul and El Camino in order, in release order and in story order, and which one to start with.',
+    h1: 'Breaking Bad watch order',
+    intro: [
+      'Vince Gilligan\'s Albuquerque: Breaking Bad (2008 to 2013, five seasons), its prequel Better Call Saul (2015 to 2022, six seasons) and the film El Camino (2019), which follows Jesse Pinkman after the finale.',
+      'Release order, with Breaking Bad first, is the usual way in: Better Call Saul\'s best moments land harder when you know where its characters end up. Story order puts most of Better Call Saul first, though its final season catches up with Breaking Bad and goes past it.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How everything came out, and the order to watch it in the first time.',
+        items: [
+          { title: 'Breaking Bad', year: 2008, tmdbId: 1396, posterPath: 'https://image.tmdb.org/t/p/w342/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg', kind: 'series', note: 'five seasons' },
+          { title: 'Better Call Saul', year: 2015, tmdbId: 60059, posterPath: 'https://image.tmdb.org/t/p/w342/fC2HDm5t0kHl7mTm7jxMR31b7by.jpg', kind: 'series', note: 'six seasons; a prequel that ends after Breaking Bad' },
+          { title: 'El Camino: A Breaking Bad Movie', year: 2019, tmdbId: 559969, posterPath: 'https://image.tmdb.org/t/p/w342/ePXuKdXZuJx8hHMNr2yM4jY2L7Z.jpg', kind: 'film', note: 'Jesse, right after the finale' },
+        ],
+      },
+      {
+        heading: 'Chronological (story) order',
+        blurb: 'By when each story is set. Better Call Saul\'s last season jumps past Breaking Bad, so this order is for a rewatch.',
+        items: [
+          { title: 'Better Call Saul', year: 2015, tmdbId: 60059, posterPath: 'https://image.tmdb.org/t/p/w342/fC2HDm5t0kHl7mTm7jxMR31b7by.jpg', kind: 'series', note: 'mostly set before Breaking Bad' },
+          { title: 'Breaking Bad', year: 2008, tmdbId: 1396, posterPath: 'https://image.tmdb.org/t/p/w342/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg', kind: 'series' },
+          { title: 'El Camino: A Breaking Bad Movie', year: 2019, tmdbId: 559969, posterPath: 'https://image.tmdb.org/t/p/w342/ePXuKdXZuJx8hHMNr2yM4jY2L7Z.jpg', kind: 'film', note: 'starts where the finale ends' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What order should I watch Breaking Bad and Better Call Saul in?',
+        a: [
+          'Breaking Bad (2008) first, then Better Call Saul (2015) and El Camino (2019). Better Call Saul is a prequel, but much of its weight comes from knowing how Breaking Bad ends, and its last season continues past it.',
+        ],
+      },
+      {
+        q: 'Can I watch Better Call Saul without Breaking Bad?',
+        a: [
+          'Yes. It works as its own story of Jimmy McGill becoming Saul Goodman, and some viewers start there. You meet characters from Breaking Bad earlier in their lives, and the last season continues after Breaking Bad ends.',
+        ],
+      },
+      {
+        q: 'Do I need to watch El Camino?',
+        a: [
+          'Not for Walter White\'s story, which ends with Breaking Bad. El Camino is a two-hour epilogue for Jesse Pinkman, starting where the finale leaves him, and it fits any time after Breaking Bad.',
+        ],
+      },
+      {
+        q: 'When is Better Call Saul set?',
+        a: [
+          'Mostly in 2002 to 2004, six years before Breaking Bad, with glimpses of Saul\'s life after Breaking Bad ends, a story its final season brings to a close.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'conjuring-universe-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/6HkIkXERJHl2Eab1zLrof8EYsBR.jpg',
+    heroPosition: 'center 20%',
+    franchise: 'The Conjuring Universe',
+    title: 'The Conjuring movies in order: all ten films, by release and by the year they are set',
+    metaDescription:
+      'All ten Conjuring Universe films in order, from The Nun to The Conjuring: Last Rites, in release order and story order, with the four main Conjuring films on their own.',
+    h1: 'The Conjuring movies in order',
+    intro: [
+      'Ten horror films from 2013 to 2025 built around the case files of the paranormal investigators Ed and Lorraine Warren, played by Patrick Wilson and Vera Farmiga: four Conjuring films, three Annabelle films, two Nun films and The Curse of La Llorona.',
+      'Release order starts with The Conjuring (2013), the way the series was built. Story order begins in 1952 with The Nun and runs through the Warrens\' later cases.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How the films came out, starting with the one that introduced the Warrens.',
+        items: [
+          { title: 'The Conjuring', year: 2013, tmdbId: 138843, posterPath: 'https://image.tmdb.org/t/p/w342/wVYREutTvI2tmxr6ujrHT704wGF.jpg', kind: 'film' },
+          { title: 'Annabelle', year: 2014, tmdbId: 250546, posterPath: 'https://image.tmdb.org/t/p/w342/uXygZAPNsnCkzpZAa0UpRjgK5Mg.jpg', kind: 'film' },
+          { title: 'The Conjuring 2', year: 2016, tmdbId: 259693, posterPath: 'https://image.tmdb.org/t/p/w342/zEqyD0SBt6HL7W9JQoWwtd5Do1T.jpg', kind: 'film' },
+          { title: 'Annabelle: Creation', year: 2017, tmdbId: 396422, posterPath: 'https://image.tmdb.org/t/p/w342/tb86j8jVCVsdZnzf8I6cIi65IeM.jpg', kind: 'film' },
+          { title: 'The Nun', year: 2018, tmdbId: 439079, posterPath: 'https://image.tmdb.org/t/p/w342/sFC1ElvoKGdHJIWRpNB3xWJ9lJA.jpg', kind: 'film' },
+          { title: 'The Curse of La Llorona', year: 2019, tmdbId: 480414, posterPath: 'https://image.tmdb.org/t/p/w342/hETrPpoKs6BwoilK64YJ7Z5GcRT.jpg', kind: 'film', note: 'loosely connected, through Father Perez' },
+          { title: 'Annabelle Comes Home', year: 2019, tmdbId: 521029, posterPath: 'https://image.tmdb.org/t/p/w342/qFjtLOeVl4jpzPUhp4cl4ieANHY.jpg', kind: 'film' },
+          { title: 'The Conjuring: The Devil Made Me Do It', year: 2021, tmdbId: 423108, posterPath: 'https://image.tmdb.org/t/p/w342/xbSuFiJbbBWCkyCCKIMfuDCA4yV.jpg', kind: 'film' },
+          { title: 'The Nun II', year: 2023, tmdbId: 968051, posterPath: 'https://image.tmdb.org/t/p/w342/5gzzkR7y3hnY8AD1wXjCnVlHba5.jpg', kind: 'film' },
+          { title: 'The Conjuring: Last Rites', year: 2025, tmdbId: 1038392, posterPath: 'https://image.tmdb.org/t/p/w342/umvkcIb0XAk486TEmx1V5aVzhbm.jpg', kind: 'film', note: 'billed as the final Conjuring film' },
+        ],
+      },
+      {
+        heading: 'Chronological (story) order',
+        blurb: 'By the year each film is set.',
+        items: [
+          { title: 'The Nun', year: 2018, tmdbId: 439079, posterPath: 'https://image.tmdb.org/t/p/w342/sFC1ElvoKGdHJIWRpNB3xWJ9lJA.jpg', kind: 'film', note: 'set in 1952' },
+          { title: 'Annabelle: Creation', year: 2017, tmdbId: 396422, posterPath: 'https://image.tmdb.org/t/p/w342/tb86j8jVCVsdZnzf8I6cIi65IeM.jpg', kind: 'film', note: 'set in 1955' },
+          { title: 'The Nun II', year: 2023, tmdbId: 968051, posterPath: 'https://image.tmdb.org/t/p/w342/5gzzkR7y3hnY8AD1wXjCnVlHba5.jpg', kind: 'film', note: 'set in 1956' },
+          { title: 'Annabelle', year: 2014, tmdbId: 250546, posterPath: 'https://image.tmdb.org/t/p/w342/uXygZAPNsnCkzpZAa0UpRjgK5Mg.jpg', kind: 'film', note: 'set in 1967' },
+          { title: 'The Conjuring', year: 2013, tmdbId: 138843, posterPath: 'https://image.tmdb.org/t/p/w342/wVYREutTvI2tmxr6ujrHT704wGF.jpg', kind: 'film', note: 'set in 1971' },
+          { title: 'Annabelle Comes Home', year: 2019, tmdbId: 521029, posterPath: 'https://image.tmdb.org/t/p/w342/qFjtLOeVl4jpzPUhp4cl4ieANHY.jpg', kind: 'film', note: 'the early 1970s' },
+          { title: 'The Curse of La Llorona', year: 2019, tmdbId: 480414, posterPath: 'https://image.tmdb.org/t/p/w342/hETrPpoKs6BwoilK64YJ7Z5GcRT.jpg', kind: 'film', note: 'set in 1973' },
+          { title: 'The Conjuring 2', year: 2016, tmdbId: 259693, posterPath: 'https://image.tmdb.org/t/p/w342/zEqyD0SBt6HL7W9JQoWwtd5Do1T.jpg', kind: 'film', note: 'set in 1977' },
+          { title: 'The Conjuring: The Devil Made Me Do It', year: 2021, tmdbId: 423108, posterPath: 'https://image.tmdb.org/t/p/w342/xbSuFiJbbBWCkyCCKIMfuDCA4yV.jpg', kind: 'film', note: 'set in 1981' },
+          { title: 'The Conjuring: Last Rites', year: 2025, tmdbId: 1038392, posterPath: 'https://image.tmdb.org/t/p/w342/umvkcIb0XAk486TEmx1V5aVzhbm.jpg', kind: 'film', note: 'the 1980s' },
+        ],
+      },
+      {
+        heading: 'Just the Warrens',
+        blurb: 'The four Conjuring films, the main story without the spinoffs.',
+        items: [
+          { title: 'The Conjuring', year: 2013, tmdbId: 138843, posterPath: 'https://image.tmdb.org/t/p/w342/wVYREutTvI2tmxr6ujrHT704wGF.jpg', kind: 'film' },
+          { title: 'The Conjuring 2', year: 2016, tmdbId: 259693, posterPath: 'https://image.tmdb.org/t/p/w342/zEqyD0SBt6HL7W9JQoWwtd5Do1T.jpg', kind: 'film' },
+          { title: 'The Conjuring: The Devil Made Me Do It', year: 2021, tmdbId: 423108, posterPath: 'https://image.tmdb.org/t/p/w342/xbSuFiJbbBWCkyCCKIMfuDCA4yV.jpg', kind: 'film' },
+          { title: 'The Conjuring: Last Rites', year: 2025, tmdbId: 1038392, posterPath: 'https://image.tmdb.org/t/p/w342/umvkcIb0XAk486TEmx1V5aVzhbm.jpg', kind: 'film' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What is the order of the Conjuring movies?',
+        a: [
+          'In release order: The Conjuring (2013), Annabelle (2014), The Conjuring 2 (2016), Annabelle: Creation (2017), The Nun (2018), The Curse of La Llorona (2019), Annabelle Comes Home (2019), The Conjuring: The Devil Made Me Do It (2021), The Nun II (2023) and The Conjuring: Last Rites (2025). In story order, The Nun comes first.',
+        ],
+      },
+      {
+        q: 'Which Conjuring movie should I watch first?',
+        a: [
+          'The Conjuring (2013), the film that started the series and introduces Ed and Lorraine Warren. The spinoffs set earlier, such as The Nun, play best once you know where they lead.',
+        ],
+      },
+      {
+        q: 'Are the Conjuring movies based on true stories?',
+        a: [
+          'They are based on cases the real Ed and Lorraine Warren said they investigated, such as the Perron family haunting in The Conjuring and the Enfield case in The Conjuring 2, with a great deal invented for the screen.',
+        ],
+      },
+      {
+        q: 'Is The Conjuring: Last Rites the last film?',
+        a: [
+          'It was billed as the final Conjuring film for the Warrens. A Conjuring TV series is in development at HBO Max, with no release date yet.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'walking-dead-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/j0WWIhJzMazd876qG7hf8adwc4s.jpg',
+    heroPosition: 'center 25%',
+    franchise: 'The Walking Dead',
+    title: 'The Walking Dead watch order: the main series and every spinoff',
+    metaDescription:
+      'How to watch The Walking Dead and its six spinoff series in order, from The Walking Dead (2010) to The Ones Who Live (2024), and which spinoffs follow the finale.',
+    h1: 'The Walking Dead watch order',
+    intro: [
+      'Seven AMC series: The Walking Dead (2010 to 2022, eleven seasons), based on Robert Kirkman\'s comic, and six spinoffs, from Fear the Walking Dead (2015) to The Walking Dead: The Ones Who Live (2024).',
+      'Start with The Walking Dead. Fear the Walking Dead begins at the start of the outbreak, on the other side of the country, and later crosses over with the main show; three spinoffs pick up after The Walking Dead ends.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How the shows came out, with each at the year it first aired.',
+        items: [
+          { title: 'The Walking Dead', year: 2010, tmdbId: 1402, posterPath: 'https://image.tmdb.org/t/p/w342/ng3cMtxYKt1OSQYqFlnKWnVsqNO.jpg', kind: 'series', note: 'eleven seasons' },
+          { title: 'Fear the Walking Dead', year: 2015, tmdbId: 62286, posterPath: 'https://image.tmdb.org/t/p/w342/eKt4ELpQZUKGZCKIDobEbwHwk3I.jpg', kind: 'series', note: 'starts at the outbreak, in Los Angeles' },
+          { title: 'The Walking Dead: World Beyond', year: 2020, tmdbId: 94305, posterPath: 'https://image.tmdb.org/t/p/w342/6HanIV2hTLE2w7A5bI1KJb3bTL7.jpg', kind: 'series', note: 'a decade into the outbreak' },
+          { title: 'Tales of the Walking Dead', year: 2022, tmdbId: 136248, posterPath: 'https://image.tmdb.org/t/p/w342/zRMUHvTgQ79zteQafNI46Nd9XFm.jpg', kind: 'series', note: 'anthology of one-off stories' },
+          { title: 'The Walking Dead: Dead City', year: 2023, tmdbId: 194583, posterPath: 'https://image.tmdb.org/t/p/w342/wq3vuQzQgbS83zX3malAFWMsSwX.jpg', kind: 'series', note: 'Maggie and Negan in Manhattan' },
+          { title: 'The Walking Dead: Daryl Dixon', year: 2023, tmdbId: 211684, posterPath: 'https://image.tmdb.org/t/p/w342/sP5QdW9FN18XWcA4ROz3MPAQBTx.jpg', kind: 'series', note: 'Daryl in France' },
+          { title: 'The Walking Dead: The Ones Who Live', year: 2024, tmdbId: 206586, posterPath: 'https://image.tmdb.org/t/p/w342/ywbacot78IuNhGW4uVZPxxxVTkm.jpg', kind: 'series', note: 'Rick and Michonne' },
+        ],
+      },
+      {
+        heading: 'After The Walking Dead ends',
+        blurb: 'Three spinoffs that pick up after the main show\'s finale. Each stands on its own, so watch them in any order.',
+        items: [
+          { title: 'The Walking Dead: Dead City', year: 2023, tmdbId: 194583, posterPath: 'https://image.tmdb.org/t/p/w342/wq3vuQzQgbS83zX3malAFWMsSwX.jpg', kind: 'series' },
+          { title: 'The Walking Dead: Daryl Dixon', year: 2023, tmdbId: 211684, posterPath: 'https://image.tmdb.org/t/p/w342/sP5QdW9FN18XWcA4ROz3MPAQBTx.jpg', kind: 'series' },
+          { title: 'The Walking Dead: The Ones Who Live', year: 2024, tmdbId: 206586, posterPath: 'https://image.tmdb.org/t/p/w342/ywbacot78IuNhGW4uVZPxxxVTkm.jpg', kind: 'series' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What is the order of The Walking Dead shows?',
+        a: [
+          'In release order: The Walking Dead (2010), Fear the Walking Dead (2015), The Walking Dead: World Beyond (2020), Tales of the Walking Dead (2022), The Walking Dead: Dead City (2023), The Walking Dead: Daryl Dixon (2023) and The Walking Dead: The Ones Who Live (2024).',
+        ],
+      },
+      {
+        q: 'Should I watch Fear the Walking Dead?',
+        a: [
+          'It is optional. Its early seasons show the outbreak beginning in Los Angeles, before the main show\'s story, and Morgan moves over from The Walking Dead in its fourth season. You can skip it and still follow every other spinoff.',
+        ],
+      },
+      {
+        q: 'Which spinoffs come after The Walking Dead finale?',
+        a: [
+          'Dead City, Daryl Dixon and The Ones Who Live all pick up after the series finale, following Maggie and Negan, Daryl and Carol, and Rick and Michonne.',
+        ],
+      },
+      {
+        q: 'Is there more to come?',
+        a: [
+          'The Walking Dead: Daryl Dixon will end with its fourth season, due in 2027. This page will add any new series once it has a date.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'hannibal-lecter-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/lDJx0ZKbfYbGoe8mwWmVKSQr0ub.jpg',
+    heroPosition: 'center 20%',
+    franchise: 'Hannibal Lecter',
+    title: 'Hannibal Lecter movies in order: the films and both TV series, by release and by story',
+    metaDescription:
+      'Every Hannibal Lecter film and series in order, from Manhunter (1986) to Clarice (2021), with The Silence of the Lambs and Red Dragon placed in story order.',
+    h1: 'Hannibal Lecter movies in order',
+    intro: [
+      'Five films and two TV series from Thomas Harris\'s novels: Manhunter (1986), The Silence of the Lambs (1991), Hannibal (2001), Red Dragon (2002) and Hannibal Rising (2007), plus the series Hannibal (2013) and Clarice (2021). Anthony Hopkins plays Lecter in three films, Brian Cox in Manhunter, Gaspard Ulliel in Hannibal Rising and Mads Mikkelsen in the series.',
+      'Manhunter and Red Dragon are two films of the same novel; watch either. Story order starts with the young Hannibal and moves Red Dragon ahead of The Silence of the Lambs.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How the films and series came out.',
+        items: [
+          { title: 'Manhunter', year: 1986, tmdbId: 11454, posterPath: 'https://image.tmdb.org/t/p/w342/6rb24x39vV8n5301IelC8rCPJTH.jpg', kind: 'film', note: 'Brian Cox; the same story as Red Dragon' },
+          { title: 'The Silence of the Lambs', year: 1991, tmdbId: 274, posterPath: 'https://image.tmdb.org/t/p/w342/uS9m8OBk1A8eM9I042bx8XXpqAq.jpg', kind: 'film' },
+          { title: 'Hannibal', year: 2001, tmdbId: 9740, posterPath: 'https://image.tmdb.org/t/p/w342/v5wAZwRqpGWmyAaaJ8BBHYuNXnj.jpg', kind: 'film', note: 'set years after Silence' },
+          { title: 'Red Dragon', year: 2002, tmdbId: 9533, posterPath: 'https://image.tmdb.org/t/p/w342/S8ozwficrsdBF1V8glQyCMzGg5.jpg', kind: 'film', note: 'a prequel to Silence' },
+          { title: 'Hannibal Rising', year: 2007, tmdbId: 1248, posterPath: 'https://image.tmdb.org/t/p/w342/7FTDMQoac0uqJUquZk4KenDzLMZ.jpg', kind: 'film', note: 'his youth' },
+          { title: 'Hannibal', year: 2013, tmdbId: 40008, posterPath: 'https://image.tmdb.org/t/p/w342/pbV2eLnKSIm1epSZt473UYfqaeZ.jpg', kind: 'series', note: 'Mads Mikkelsen; three seasons' },
+          { title: 'Clarice', year: 2021, tmdbId: 103302, posterPath: 'https://image.tmdb.org/t/p/w342/7OFxU0bBO0HDL4klXmM1ahJPbv8.jpg', kind: 'series', note: 'one season, set a year after Silence' },
+        ],
+      },
+      {
+        heading: 'Chronological (story) order',
+        blurb: 'Lecter\'s own timeline. Pick one of Red Dragon and Manhunter.',
+        items: [
+          { title: 'Hannibal Rising', year: 2007, tmdbId: 1248, posterPath: 'https://image.tmdb.org/t/p/w342/7FTDMQoac0uqJUquZk4KenDzLMZ.jpg', kind: 'film', note: 'his youth, from the 1940s' },
+          { title: 'Hannibal', year: 2013, tmdbId: 40008, posterPath: 'https://image.tmdb.org/t/p/w342/pbV2eLnKSIm1epSZt473UYfqaeZ.jpg', kind: 'series', note: 'before his capture' },
+          { title: 'Red Dragon', year: 2002, tmdbId: 9533, posterPath: 'https://image.tmdb.org/t/p/w342/S8ozwficrsdBF1V8glQyCMzGg5.jpg', kind: 'film', note: 'or Manhunter, the same story' },
+          { title: 'The Silence of the Lambs', year: 1991, tmdbId: 274, posterPath: 'https://image.tmdb.org/t/p/w342/uS9m8OBk1A8eM9I042bx8XXpqAq.jpg', kind: 'film' },
+          { title: 'Clarice', year: 2021, tmdbId: 103302, posterPath: 'https://image.tmdb.org/t/p/w342/7OFxU0bBO0HDL4klXmM1ahJPbv8.jpg', kind: 'series', note: 'a year after Silence' },
+          { title: 'Hannibal', year: 2001, tmdbId: 9740, posterPath: 'https://image.tmdb.org/t/p/w342/v5wAZwRqpGWmyAaaJ8BBHYuNXnj.jpg', kind: 'film', note: 'years after Silence' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What order should I watch the Hannibal Lecter movies in?',
+        a: [
+          'In release order: Manhunter (1986), The Silence of the Lambs (1991), Hannibal (2001), Red Dragon (2002) and Hannibal Rising (2007). In story order: Hannibal Rising, Red Dragon (or Manhunter), The Silence of the Lambs, then Hannibal.',
+        ],
+      },
+      {
+        q: 'What is the difference between Manhunter and Red Dragon?',
+        a: [
+          'Both adapt Thomas Harris\'s 1981 novel Red Dragon. Michael Mann\'s Manhunter (1986) has Brian Cox as Lecter, spelled Lecktor; Brett Ratner\'s Red Dragon (2002) brings back Anthony Hopkins as a prequel to The Silence of the Lambs. Watch either.',
+        ],
+      },
+      {
+        q: 'Where does the Hannibal TV series fit?',
+        a: [
+          'Before Red Dragon. The NBC series (2013 to 2015) shows Hannibal as a psychiatrist working beside the FBI\'s Will Graham before his capture, and its third season adapts Red Dragon itself.',
+        ],
+      },
+      {
+        q: 'Is Clarice connected to The Silence of the Lambs?',
+        a: [
+          'Yes. The 2021 CBS series follows Clarice Starling a year after The Silence of the Lambs. Hannibal Lecter does not appear, because the rights to the character sat elsewhere, and it ran for one season.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'dcu-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/g62G6aBcAcJv3ClCKmJgmHarHvq.jpg',
+    heroPosition: 'center 8%',
+    franchise: 'DCU',
+    title: 'DCU watch order: every DC Universe film and series in order, from Creature Commandos to Clayface',
+    metaDescription:
+      'Every film and series in the new DC Universe in order, from Creature Commandos and Superman to Supergirl, Lanterns and Clayface, with where Peacemaker fits.',
+    h1: 'DCU watch order',
+    intro: [
+      'The new DC Universe, a fresh continuity separate from the DCEU: three films so far, Superman (2025), Supergirl (2026) and Clayface (2026), and three series, Creature Commandos (2024), Peacemaker and Lanterns (2026). DC Studios began it under James Gunn and Peter Safran; Jeremy Latcham has led the studio since December 2026.',
+      'Release order is the way to watch. Peacemaker started in 2022 in the old DCEU, and its second season (2025) belongs to the new universe, picking up after Superman.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How everything came out, with Peacemaker at the year its first season aired.',
+        items: [
+          { title: 'Peacemaker', year: 2022, tmdbId: 110492, posterPath: 'https://image.tmdb.org/t/p/w342/yb4F1Oocq8GfQt6iIuAgYEBokhG.jpg', kind: 'series', note: 'season 2 (2025) is the DCU season' },
+          { title: 'Creature Commandos', year: 2024, tmdbId: 219543, posterPath: 'https://image.tmdb.org/t/p/w342/bB3G6Ug1jfsOUptb0RJsqrgMVta.jpg', kind: 'series', note: 'animated; the first DCU story' },
+          { title: 'Superman', year: 2025, tmdbId: 1061474, posterPath: 'https://image.tmdb.org/t/p/w342/ombsmhYUqR4qqOLOxAyr5V8hbyv.jpg', kind: 'film' },
+          { title: 'Supergirl', year: 2026, tmdbId: 1081003, posterPath: 'https://image.tmdb.org/t/p/w342/uhzRnTW4DM13UQBvZP3eVNzQTuz.jpg', kind: 'film' },
+          { title: 'Lanterns', year: 2026, tmdbId: 95350, posterPath: 'https://image.tmdb.org/t/p/w342/rb94rKVIzLyfWufIN7WqLvadBDH.jpg', kind: 'series', note: 'Green Lantern series' },
+          { title: 'Clayface', year: 2026, tmdbId: 1400940, posterPath: 'https://image.tmdb.org/t/p/w342/9l1NuFjel2j89hiuiJbsxfblqjy.jpg', kind: 'film', note: 'made as DCU; a later report says DC may file it as Elseworlds' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    related: [
+      { href: '/dceu-watch-order', label: 'DCEU movies in order, the universe before this one' },
+    ],
+    faqs: [
+      {
+        q: 'What is the DCU watch order?',
+        a: [
+          'In release order: Creature Commandos (2024), Superman (2025), Peacemaker season 2 (2025), Supergirl (2026), Lanterns (2026) and Clayface (2026).',
+        ],
+      },
+      {
+        q: 'Do I need to watch the DCEU before the DCU?',
+        a: [
+          'No. The DC Universe is a new continuity with its own Superman, and Superman (2025) is the natural place to start. Only Peacemaker carries over from the old DCEU, and its second season catches you up.',
+        ],
+      },
+      {
+        q: 'Is Clayface part of the DCU?',
+        a: [
+          'It was made as part of the DCU, and James Gunn said it is set in the same universe. After the leadership change at DC Studios in late 2026, a report said the studio may now file it as Elseworlds; DC has not confirmed that.',
+        ],
+      },
+      {
+        q: 'What is the next DCU movie?',
+        a: [
+          'Man of Tomorrow, the sequel to Superman, written and directed by James Gunn, is due in cinemas on July 9, 2027.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'stranger-things-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/kiFJZHRyTV207BhLRtUu3sAsJKh.jpg',
+    heroPosition: 'center 14%',
+    franchise: 'Stranger Things',
+    title: 'Stranger Things watch order: the series and Tales from \'85, with every season\'s year',
+    metaDescription:
+      'How to watch Stranger Things in order: all five seasons, set from 1983 to 1987, and where the animated Tales from \'85 fits between seasons 2 and 3.',
+    h1: 'Stranger Things watch order',
+    intro: [
+      'Stranger Things ran for five seasons on Netflix, from 2016 to 2025, following a group of friends in Hawkins, Indiana, from 1983 to 1987. Stranger Things: Tales from \'85 (2026) is an animated series with the same characters.',
+      'Watch the main series in order. Tales from \'85 is set in the winter between seasons 2 and 3, so it fits after season 2, though it is just as easy to save for the end.',
+    ],
+    sections: [
+      {
+        heading: 'In order',
+        blurb: 'The series first. Tales from \'85 slots in after season 2 if you want it in story order.',
+        items: [
+          { title: 'Stranger Things', year: 2016, tmdbId: 66732, posterPath: 'https://image.tmdb.org/t/p/w342/uOOtwVbSr4QDjAGIifLDwpb2Pdl.jpg', kind: 'series', note: 'five seasons, set from 1983 to 1987' },
+          { title: 'Stranger Things: Tales from \'85', year: 2026, tmdbId: 224263, posterPath: 'https://image.tmdb.org/t/p/w342/xyVpiSZNA2fYJUuuagkqiSHJqjr.jpg', kind: 'series', note: 'animated; set between seasons 2 and 3' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What order should I watch Stranger Things in?',
+        a: [
+          'All five seasons of Stranger Things in order, from 2016 to 2025. The animated Tales from \'85 is set between seasons 2 and 3, so watch it after season 2 or once the series is done.',
+        ],
+      },
+      {
+        q: 'What year is each season of Stranger Things set in?',
+        a: [
+          'Season 1 in 1983, season 2 in 1984, season 3 in the summer of 1985, season 4 in 1986 and season 5 in the fall of 1987.',
+        ],
+      },
+      {
+        q: 'Is Stranger Things over?',
+        a: [
+          'Yes. The fifth and final season ended on December 31, 2025. The animated Tales from \'85 continues with the same characters, and its second season premiered in September 2026.',
+        ],
+      },
+      {
+        q: 'Do I need to watch Tales from \'85?',
+        a: [
+          'No. It is an animated side story with the same kids, set in the winter of 1985, and the main series does not depend on it.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'the-boys-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/bI37vIHSH7o4IVkq37P8cfxQGMx.jpg',
+    heroPosition: 'center 4%',
+    franchise: 'The Boys',
+    title: 'The Boys watch order: The Boys, Gen V and Diabolical, and when to watch each',
+    metaDescription:
+      'How to watch The Boys and its spinoffs in order: all five seasons of The Boys, when to fit in the two seasons of Gen V, and where the animated Diabolical belongs.',
+    h1: 'The Boys watch order',
+    intro: [
+      'Three Prime Video series in the world of Vought, the company that turns superheroes into a business: The Boys (2019 to 2026, five seasons), the college spinoff Gen V (2023 to 2025, two seasons) and the animated anthology The Boys Presents: Diabolical (2022).',
+      'Gen V runs alongside The Boys: its first season fits between The Boys seasons 3 and 4, and its second season between seasons 4 and 5. Diabolical is mostly separate, but its finale is canon.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How the three shows came out, each at the year it first aired.',
+        items: [
+          { title: 'The Boys', year: 2019, tmdbId: 76479, posterPath: 'https://image.tmdb.org/t/p/w342/in1R2dDc421JxsoRWaIIAqVI2KE.jpg', kind: 'series', note: 'five seasons' },
+          { title: 'The Boys Presents: Diabolical', year: 2022, tmdbId: 152483, posterPath: 'https://image.tmdb.org/t/p/w342/kZKfZWwFOAicgoKS2IO7oM1GuHZ.jpg', kind: 'series', note: 'animated anthology; the finale is canon' },
+          { title: 'Gen V', year: 2023, tmdbId: 205715, posterPath: 'https://image.tmdb.org/t/p/w342/tEv842Nd5uMSavURG4aQO1pNtst.jpg', kind: 'series', note: 'two seasons; runs alongside The Boys' },
+        ],
+      },
+      {
+        heading: 'Watch order',
+        blurb: 'The Boys first, with Gen V slotted in by season and Diabolical whenever you like.',
+        items: [
+          { title: 'The Boys', year: 2019, tmdbId: 76479, posterPath: 'https://image.tmdb.org/t/p/w342/in1R2dDc421JxsoRWaIIAqVI2KE.jpg', kind: 'series', note: 'seasons 1 to 3, then Gen V season 1' },
+          { title: 'Gen V', year: 2023, tmdbId: 205715, posterPath: 'https://image.tmdb.org/t/p/w342/tEv842Nd5uMSavURG4aQO1pNtst.jpg', kind: 'series', note: 'season 1 after The Boys season 3, season 2 after season 4' },
+          { title: 'The Boys Presents: Diabolical', year: 2022, tmdbId: 152483, posterPath: 'https://image.tmdb.org/t/p/w342/kZKfZWwFOAicgoKS2IO7oM1GuHZ.jpg', kind: 'series', note: 'any time; the finale is Homelander\'s first mission' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What order should I watch The Boys and Gen V in?',
+        a: [
+          'The Boys seasons 1 to 3, then Gen V season 1, then The Boys season 4, then Gen V season 2, then The Boys season 5. Diabolical can go anywhere.',
+        ],
+      },
+      {
+        q: 'Do I need to watch Gen V?',
+        a: [
+          'Not to follow The Boys, but it helps: characters and events from Gen V carry into The Boys\' later seasons.',
+        ],
+      },
+      {
+        q: 'Is Diabolical canon?',
+        a: [
+          'Mostly not: it is an anthology of animated shorts, several of them outside the show\'s continuity. Showrunner Eric Kripke has confirmed that the finale, One Plus One Equals Two, about Homelander\'s first mission, is canon.',
+        ],
+      },
+      {
+        q: 'Is there more of The Boys coming?',
+        a: [
+          'The Boys ended with its fifth season in 2026. The prequel Vought Rising, set in the 1950s with Jensen Ackles and Aya Cash, is due on Prime Video in 2027.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'peaky-blinders-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/wiE9doxiLwq3WCGamDIOb2PqBqc.jpg',
+    heroPosition: 'center 20%',
+    franchise: 'Peaky Blinders',
+    title: 'Peaky Blinders watch order: the six seasons and The Immortal Man',
+    metaDescription:
+      'How to watch Peaky Blinders in order: the six seasons, set from 1919 to the early 1930s, then the film Peaky Blinders: The Immortal Man, set during the Second World War.',
+    h1: 'Peaky Blinders watch order',
+    intro: [
+      'Steven Knight\'s Birmingham crime saga: Peaky Blinders (2013 to 2022, six seasons), with Cillian Murphy as Tommy Shelby, followed by the Netflix film Peaky Blinders: The Immortal Man (2026), which returns to the Shelbys during the Second World War.',
+      'There is one order: the six seasons, then the film. A sequel series set in 1950s Birmingham, ten years after the film, has been ordered.',
+    ],
+    sections: [
+      {
+        heading: 'In order',
+        blurb: 'The series, then the film that follows it.',
+        items: [
+          { title: 'Peaky Blinders', year: 2013, tmdbId: 60574, posterPath: 'https://image.tmdb.org/t/p/w342/vUUqzWa2LnHIVqkaKVlVGkVcZIW.jpg', kind: 'series', note: 'six seasons, set from 1919 to the early 1930s' },
+          { title: 'Peaky Blinders: The Immortal Man', year: 2026, tmdbId: 875828, posterPath: 'https://image.tmdb.org/t/p/w342/gRMalasZEzsZi4w2VFuYusfSfqf.jpg', kind: 'film', note: 'set during the Second World War' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What order should I watch Peaky Blinders in?',
+        a: [
+          'The six seasons of Peaky Blinders (2013 to 2022), then the film Peaky Blinders: The Immortal Man (2026). The film picks up the story years after the last season.',
+        ],
+      },
+      {
+        q: 'Do I need to watch the series before The Immortal Man?',
+        a: [
+          'Ideally, yes. The film continues Tommy Shelby\'s story from the end of season 6 and assumes you know the family.',
+        ],
+      },
+      {
+        q: 'When is The Immortal Man set?',
+        a: [
+          'During the Second World War, in the 1940s, when Tommy Shelby is drawn back to Birmingham.',
+        ],
+      },
+      {
+        q: 'Will there be more Peaky Blinders?',
+        a: [
+          'Yes. Netflix and the BBC have ordered a sequel series of two six-episode seasons, set in Birmingham in 1953, ten years after the film. It has no release date yet.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'dexter-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/aSGSxGMTP893DPMCvMl9AdnEICE.jpg',
+    heroPosition: 'center 28%',
+    franchise: 'Dexter',
+    title: 'Dexter watch order: Dexter, New Blood, Original Sin and Resurrection, by release and by story',
+    metaDescription:
+      'How to watch every Dexter series in order, from Dexter (2006) to Dexter: Resurrection, with the prequel Original Sin placed in story order.',
+    h1: 'Dexter watch order',
+    intro: [
+      'Four series about Dexter Morgan, the Miami forensics expert who is secretly a serial killer: Dexter (2006 to 2013, eight seasons), Dexter: New Blood (2021), the prequel Dexter: Original Sin (2024) and Dexter: Resurrection (from 2025). Michael C. Hall plays Dexter throughout, and voices the young Dexter\'s inner thoughts in the prequel.',
+      'Release order is the usual first watch. Story order moves Original Sin, set in 1991, to the start.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How the four series came out. The natural first watch.',
+        items: [
+          { title: 'Dexter', year: 2006, tmdbId: 1405, posterPath: 'https://image.tmdb.org/t/p/w342/i8ORB1biusVy703lGxUi5Rle6zA.jpg', kind: 'series', note: 'eight seasons' },
+          { title: 'Dexter: New Blood', year: 2021, tmdbId: 131927, posterPath: 'https://image.tmdb.org/t/p/w342/9EBKgrFIsCFSV1RZKWhYUdbtGiv.jpg', kind: 'series', note: 'ten years later' },
+          { title: 'Dexter: Original Sin', year: 2024, tmdbId: 219937, posterPath: 'https://image.tmdb.org/t/p/w342/jmbtI8hhNkw5Hpksr34x3gCCmjS.jpg', kind: 'series', note: 'prequel set in 1991' },
+          { title: 'Dexter: Resurrection', year: 2025, tmdbId: 259909, posterPath: 'https://image.tmdb.org/t/p/w342/o2Oyi3boT100bY5kCP4MBiTeetO.jpg', kind: 'series', note: 'picks up after New Blood' },
+        ],
+      },
+      {
+        heading: 'Chronological (story) order',
+        blurb: 'Dexter\'s own timeline, starting with the young Dexter in 1991.',
+        items: [
+          { title: 'Dexter: Original Sin', year: 2024, tmdbId: 219937, posterPath: 'https://image.tmdb.org/t/p/w342/jmbtI8hhNkw5Hpksr34x3gCCmjS.jpg', kind: 'series', note: 'set in 1991' },
+          { title: 'Dexter', year: 2006, tmdbId: 1405, posterPath: 'https://image.tmdb.org/t/p/w342/i8ORB1biusVy703lGxUi5Rle6zA.jpg', kind: 'series' },
+          { title: 'Dexter: New Blood', year: 2021, tmdbId: 131927, posterPath: 'https://image.tmdb.org/t/p/w342/9EBKgrFIsCFSV1RZKWhYUdbtGiv.jpg', kind: 'series' },
+          { title: 'Dexter: Resurrection', year: 2025, tmdbId: 259909, posterPath: 'https://image.tmdb.org/t/p/w342/o2Oyi3boT100bY5kCP4MBiTeetO.jpg', kind: 'series' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What order should I watch Dexter in?',
+        a: [
+          'In release order: Dexter (2006), Dexter: New Blood (2021), Dexter: Original Sin (2024) and Dexter: Resurrection (2025). In story order, Original Sin comes first.',
+        ],
+      },
+      {
+        q: 'Should I watch Dexter: Original Sin first?',
+        a: [
+          'You can, but it was made for viewers who know Dexter: it shows how the young Dexter became the killer of the original series, and much of it plays on what you already know.',
+        ],
+      },
+      {
+        q: 'Do I need to watch New Blood before Resurrection?',
+        a: [
+          'Yes. Dexter: Resurrection picks up from the end of New Blood, so watch it first.',
+        ],
+      },
+      {
+        q: 'Is there more Dexter coming?',
+        a: [
+          'Dexter: Resurrection\'s second season premiered on Paramount+ on October 30, 2026. Original Sin was canceled after one season.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'avatar-the-last-airbender-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/kU98MbVVgi72wzceyrEbClZmMFe.jpg',
+    heroPosition: 'center 16%',
+    franchise: 'Avatar: The Last Airbender',
+    title: 'Avatar: The Last Airbender watch order: Aang, Korra, the Avatar Aang film and Seven Havens',
+    metaDescription:
+      'How to watch the animated Avatar saga in order: Avatar: The Last Airbender, the Avatar Aang film, The Legend of Korra and Avatar: Seven Havens, by release and by story.',
+    h1: 'Avatar: The Last Airbender watch order',
+    intro: [
+      'The animated Avatar saga from Michael Dante DiMartino and Bryan Konietzko: Avatar: The Last Airbender (2005 to 2008, three seasons), The Legend of Korra (2012 to 2014, four seasons), the film Avatar Aang: The Last Airbender (2026), with an older Aang and his friends, and the series Avatar: Seven Havens (2026), about the next Avatar after Korra.',
+      'Release order puts the film after Korra. Story order moves it between the two series, where it is set, and ends with Seven Havens.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How the animated saga came out.',
+        items: [
+          { title: 'Avatar: The Last Airbender', year: 2005, tmdbId: 246, posterPath: 'https://image.tmdb.org/t/p/w342/yaGt4GIutpbXHsv48tWceWg6s56.jpg', kind: 'series', note: 'three seasons' },
+          { title: 'The Legend of Korra', year: 2012, tmdbId: 33880, posterPath: 'https://image.tmdb.org/t/p/w342/dZgYvSfuh1YHDrJuILlVQ5oA2hF.jpg', kind: 'series', note: 'four seasons, 70 years later' },
+          { title: 'Avatar Aang: The Last Airbender', year: 2026, tmdbId: 980431, posterPath: 'https://image.tmdb.org/t/p/w342/3sgnSfNT27Bx5O5ukr7B26mhEQq.jpg', kind: 'film', note: 'an older Aang and his friends' },
+          { title: 'Avatar: Seven Havens', year: 2026, tmdbId: 284833, posterPath: 'https://image.tmdb.org/t/p/w342/u62d0BPqsdv2TUDifcMmoePbHPL.jpg', kind: 'series', note: 'the next Avatar after Korra' },
+        ],
+      },
+      {
+        heading: 'Chronological (story) order',
+        blurb: 'The world in its own order, from Aang to the Avatar who follows Korra.',
+        items: [
+          { title: 'Avatar: The Last Airbender', year: 2005, tmdbId: 246, posterPath: 'https://image.tmdb.org/t/p/w342/yaGt4GIutpbXHsv48tWceWg6s56.jpg', kind: 'series' },
+          { title: 'Avatar Aang: The Last Airbender', year: 2026, tmdbId: 980431, posterPath: 'https://image.tmdb.org/t/p/w342/3sgnSfNT27Bx5O5ukr7B26mhEQq.jpg', kind: 'film', note: 'set after the series, before Korra' },
+          { title: 'The Legend of Korra', year: 2012, tmdbId: 33880, posterPath: 'https://image.tmdb.org/t/p/w342/dZgYvSfuh1YHDrJuILlVQ5oA2hF.jpg', kind: 'series', note: '70 years after Aang' },
+          { title: 'Avatar: Seven Havens', year: 2026, tmdbId: 284833, posterPath: 'https://image.tmdb.org/t/p/w342/u62d0BPqsdv2TUDifcMmoePbHPL.jpg', kind: 'series', note: 'a new Earth Avatar, Pavi' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What order should I watch Avatar in?',
+        a: [
+          'Avatar: The Last Airbender first, then The Legend of Korra. The film Avatar Aang: The Last Airbender (2026) is set between the two series, and Avatar: Seven Havens (2026) comes after Korra.',
+        ],
+      },
+      {
+        q: 'Where does the Avatar Aang movie fit?',
+        a: [
+          'Between Avatar: The Last Airbender and The Legend of Korra. It follows Aang and his friends as young adults, after the war in the original series, and it premiered on Paramount+ in July 2026.',
+        ],
+      },
+      {
+        q: 'What is Avatar: Seven Havens?',
+        a: [
+          'An animated series from the original creators, set after The Legend of Korra. It follows Pavi, a young Earthbender who is the new Avatar, in a world broken by a cataclysm, and it began on Paramount+ in October 2026.',
+        ],
+      },
+      {
+        q: 'What about the live-action Avatar?',
+        a: [
+          'M. Night Shyamalan\'s 2010 film and Netflix\'s live-action series (from 2024) retell the original story. They are not part of this order, which follows the animated saga only.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'money-heist-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/uneEmfKFbyOZsN77JAHXK1cIAmX.jpg',
+    heroPosition: 'center 20%',
+    franchise: 'Money Heist',
+    title: 'Money Heist watch order: La casa de papel, Berlin and the Korean remake',
+    metaDescription:
+      'How to watch Money Heist in order: the Spanish original, the prequel Berlin and Money Heist: Korea, with where each one fits in the story.',
+    h1: 'Money Heist watch order',
+    intro: [
+      'Money Heist (La casa de papel, 2017 to 2021) follows the Professor and a crew in red jumpsuits and Dalí masks through two heists, the Royal Mint of Spain and then the Bank of Spain. Berlin (from 2023) is a prequel about the crew member of that name, and Money Heist: Korea - Joint Economic Area (2022) retells the first heist on a unified Korean peninsula.',
+      'Start with the original. Berlin is set before the Royal Mint heist but works best once you know him, and the Korean version is a separate retelling you can watch any time.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How the three series came out, each at the year it first aired.',
+        items: [
+          { title: 'Money Heist', year: 2017, tmdbId: 71446, posterPath: 'https://image.tmdb.org/t/p/w342/reEMJA1uzscCbkpeRJeTT2bjqUp.jpg', kind: 'series', note: 'the Spanish original; five parts on Netflix' },
+          { title: 'Money Heist: Korea - Joint Economic Area', year: 2022, tmdbId: 112836, posterPath: 'https://image.tmdb.org/t/p/w342/mbsRGqJtdKcVbjQxkrfzKCAkYoU.jpg', kind: 'series', note: 'a remake set in a unified Korea' },
+          { title: 'Berlin', year: 2023, tmdbId: 146176, posterPath: 'https://image.tmdb.org/t/p/w342/69YuvoiWTtK6oyYH2Jl4Q6SgZ59.jpg', kind: 'series', note: 'prequel, set before the Royal Mint heist' },
+        ],
+      },
+      {
+        heading: 'Chronological (story) order',
+        blurb: 'The Spanish story in its own order. The Korean remake stands apart.',
+        items: [
+          { title: 'Berlin', year: 2023, tmdbId: 146176, posterPath: 'https://image.tmdb.org/t/p/w342/69YuvoiWTtK6oyYH2Jl4Q6SgZ59.jpg', kind: 'series', note: 'Berlin before the Royal Mint heist' },
+          { title: 'Money Heist', year: 2017, tmdbId: 71446, posterPath: 'https://image.tmdb.org/t/p/w342/reEMJA1uzscCbkpeRJeTT2bjqUp.jpg', kind: 'series' },
+          { title: 'Money Heist: Korea - Joint Economic Area', year: 2022, tmdbId: 112836, posterPath: 'https://image.tmdb.org/t/p/w342/mbsRGqJtdKcVbjQxkrfzKCAkYoU.jpg', kind: 'series', note: 'a separate retelling, any time' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What order should I watch Money Heist in?',
+        a: [
+          'The Spanish Money Heist (2017) first, then the prequel Berlin (2023). Money Heist: Korea - Joint Economic Area (2022) is a remake of the first heist and can be watched any time.',
+        ],
+      },
+      {
+        q: 'Is Berlin a prequel?',
+        a: [
+          'Yes. It follows Berlin and a new crew on heists set before the Royal Mint robbery in Money Heist, so it plays best once you have met him in the original.',
+        ],
+      },
+      {
+        q: 'Is Money Heist: Korea a remake?',
+        a: [
+          'Yes. It retells the Royal Mint story with a new cast, moved to a Korean peninsula on the way to reunification. You do not need it to follow the Spanish series.',
+        ],
+      },
+      {
+        q: 'How many parts does Money Heist have?',
+        a: [
+          'Netflix released the Spanish series in five parts from 2017 to 2021. Parts 1 and 2 cover the Royal Mint of Spain heist, and parts 3 to 5 cover the Bank of Spain.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'narcos-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/y9ekzkPFmWSqUU3Kj0wHmYUM8qu.jpg',
+    heroPosition: 'center 15%',
+    franchise: 'Narcos',
+    title: 'Narcos watch order: Narcos and Narcos: Mexico',
+    metaDescription:
+      'How to watch Narcos in order: the three seasons of Narcos, from Pablo Escobar to the Cali Cartel, then the three seasons of Narcos: Mexico.',
+    h1: 'Narcos watch order',
+    intro: [
+      'Two Netflix series about the drug war: Narcos (2015 to 2017, three seasons), with Wagner Moura as Pablo Escobar in its first two seasons and the Cali Cartel in its third, and Narcos: Mexico (2018 to 2021, three seasons), which begins with Diego Luna as Miguel Ángel Félix Gallardo in 1980s Guadalajara.',
+      'Watch Narcos first, then Narcos: Mexico. Mexico was first planned as a fourth season of Narcos, and its story overlaps the Colombian one in time rather than following it.',
+    ],
+    sections: [
+      {
+        heading: 'In order',
+        blurb: 'Release order is the order to watch them in.',
+        items: [
+          { title: 'Narcos', year: 2015, tmdbId: 63351, posterPath: 'https://image.tmdb.org/t/p/w342/rTmal9fDbwh5F0waol2hq35U4ah.jpg', kind: 'series', note: 'Escobar in seasons 1 and 2, Cali in season 3' },
+          { title: 'Narcos: Mexico', year: 2018, tmdbId: 80968, posterPath: 'https://image.tmdb.org/t/p/w342/aXwMx8OvRFMfI1RmkbJm6Bq1jVg.jpg', kind: 'series', note: 'Guadalajara in the 1980s' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What order should I watch Narcos in?',
+        a: [
+          'Narcos (2015) first, then Narcos: Mexico (2018). Each runs for three seasons.',
+        ],
+      },
+      {
+        q: 'Do I need to watch Narcos before Narcos: Mexico?',
+        a: [
+          'Not strictly: Narcos: Mexico tells its own story about the Guadalajara cartel and the DEA. Watching Narcos first is the order the shows were made in, and both tell the drug war through the eyes of the DEA.',
+        ],
+      },
+      {
+        q: 'Which seasons of Narcos are about Pablo Escobar?',
+        a: [
+          'Seasons 1 and 2, with Wagner Moura as Escobar. Season 3 follows the Cali Cartel after his death.',
+        ],
+      },
+      {
+        q: 'When is Narcos: Mexico set?',
+        a: [
+          'It begins in the early 1980s in Guadalajara, with the rise of Miguel Ángel Félix Gallardo and the DEA agent Kiki Camarena, so it overlaps the years of the Colombian story.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'hajime-no-ippo-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/uvCkSZwCTKnBtBOvDpcOvQA6xBg.jpg',
+    heroPosition: 'center 5%',
+    franchise: 'Hajime no Ippo',
+    title: 'Hajime no Ippo watch order: The Fighting!, Champion Road, Mashiba vs. Kimura, New Challenger and Rising',
+    metaDescription:
+      'How to watch Hajime no Ippo in order: the three parts of the TV anime, The Fighting!, New Challenger and Rising, with the specials Champion Road and Mashiba vs. Kimura in place.',
+    h1: 'Hajime no Ippo watch order',
+    intro: [
+      'George Morikawa\'s boxing saga: a TV anime in three parts, The Fighting! (2000 to 2002, 76 episodes), New Challenger (2009) and Rising (2013 to 2014), plus two specials from 2003, Champion Road and Mashiba vs. Kimura.',
+      'The specials sit between the first and second parts of the TV anime. Champion Road covers the fight that New Challenger picks up after.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How the anime and the two specials came out. The TV anime sits at the year its first part aired.',
+        items: [
+          { title: 'Hajime no Ippo (Fighting Spirit)', year: 2000, tmdbId: 42705, posterPath: 'https://image.tmdb.org/t/p/w342/fEYVJu08En9A7n0e5TTpeoSjtIm.jpg', kind: 'series', note: 'The Fighting!, New Challenger and Rising' },
+          { title: 'Hajime no Ippo: Champion Road', year: 2003, tmdbId: 45287, posterPath: 'https://image.tmdb.org/t/p/w342/8OEX6C9h85Hg7rtsCBKIwyrpoRh.jpg', kind: 'special', note: 'TV special' },
+          { title: 'Hajime no Ippo: Mashiba vs. Kimura', year: 2003, tmdbId: 45288, posterPath: 'https://image.tmdb.org/t/p/w342/9UNq2kogJ0fNA6TfFJdJt0PXOwV.jpg', kind: 'special', note: 'OVA' },
+        ],
+      },
+      {
+        heading: 'Watch order',
+        blurb: 'The specials slot in between the first and second parts of the TV anime.',
+        items: [
+          { title: 'Hajime no Ippo (Fighting Spirit)', year: 2000, tmdbId: 42705, posterPath: 'https://image.tmdb.org/t/p/w342/fEYVJu08En9A7n0e5TTpeoSjtIm.jpg', kind: 'series', note: 'start with The Fighting!, the first 76 episodes' },
+          { title: 'Hajime no Ippo: Champion Road', year: 2003, tmdbId: 45287, posterPath: 'https://image.tmdb.org/t/p/w342/8OEX6C9h85Hg7rtsCBKIwyrpoRh.jpg', kind: 'special', note: 'after The Fighting!' },
+          { title: 'Hajime no Ippo: Mashiba vs. Kimura', year: 2003, tmdbId: 45288, posterPath: 'https://image.tmdb.org/t/p/w342/9UNq2kogJ0fNA6TfFJdJt0PXOwV.jpg', kind: 'special', note: 'before New Challenger' },
+          { title: 'Hajime no Ippo (Fighting Spirit)', year: 2000, tmdbId: 42705, posterPath: 'https://image.tmdb.org/t/p/w342/fEYVJu08En9A7n0e5TTpeoSjtIm.jpg', kind: 'series', note: 'then New Challenger and Rising' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What order should I watch Hajime no Ippo in?',
+        a: [
+          'The Fighting! (the first 76 episodes), then Champion Road, then Mashiba vs. Kimura, then New Challenger and Rising.',
+        ],
+      },
+      {
+        q: 'Do I need to watch Champion Road?',
+        a: [
+          'Yes. It covers a title fight between The Fighting! and New Challenger, and New Challenger picks up after it.',
+        ],
+      },
+      {
+        q: 'Where does Mashiba vs. Kimura fit?',
+        a: [
+          'Between the first and second parts of the TV anime, usually after Champion Road. Guides differ on whether it comes just before or after Champion Road, but both orders work.',
+        ],
+      },
+      {
+        q: 'Is there more Hajime no Ippo after Rising?',
+        a: [
+          'Not in anime form. Rising (2013 to 2014) is the last part adapted so far, and the manga continues well beyond it.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'fullmetal-alchemist-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/qwUfeSLA7sjPfAWnyMZEFyDHDhl.jpg',
+    heroPosition: 'center 18%',
+    franchise: 'Fullmetal Alchemist',
+    title: 'Fullmetal Alchemist watch order: the 2003 anime, Brotherhood and both films',
+    metaDescription:
+      'How to watch Fullmetal Alchemist in order: the 2003 anime and Conqueror of Shamballa, then Brotherhood and The Sacred Star of Milos, and which series to start with.',
+    h1: 'Fullmetal Alchemist watch order',
+    intro: [
+      'Two anime adaptations of Hiromu Arakawa\'s manga about the Elric brothers: Fullmetal Alchemist (2003, 51 episodes), which leaves the manga behind for its own ending, and Fullmetal Alchemist: Brotherhood (2009, 64 episodes), which follows the manga to its end. Each has a film: Conqueror of Shamballa (2005) continues the 2003 series, and The Sacred Star of Milos (2011) is a side story set during Brotherhood.',
+      'They are two separate stories, not one timeline. Most people start with Brotherhood; the 2003 series and its film make a good second watch.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How the two series and their films came out.',
+        items: [
+          { title: 'Fullmetal Alchemist', year: 2003, tmdbId: 37863, posterPath: 'https://image.tmdb.org/t/p/w342/kKOQbCKbGB75h1d3Jlx9Gy4ZTfv.jpg', kind: 'series', note: 'the 2003 adaptation, with its own ending' },
+          { title: 'Fullmetal Alchemist the Movie: Conqueror of Shamballa', year: 2005, tmdbId: 14003, posterPath: 'https://image.tmdb.org/t/p/w342/kdovrjrKighUFEh9ZRQul0Evx6L.jpg', kind: 'film', note: 'sequel to the 2003 series' },
+          { title: 'Fullmetal Alchemist: Brotherhood', year: 2009, tmdbId: 31911, posterPath: 'https://image.tmdb.org/t/p/w342/5ZFUEOULaVml7pQuXxhpR2SmVUw.jpg', kind: 'series', note: 'the faithful adaptation of the manga' },
+          { title: 'Fullmetal Alchemist: The Sacred Star of Milos', year: 2011, tmdbId: 80518, posterPath: 'https://image.tmdb.org/t/p/w342/7RvBQOTZGhCoPvLiF3Ugp2Q94Ux.jpg', kind: 'film', note: 'side story set during Brotherhood' },
+        ],
+      },
+      {
+        heading: 'The 2003 series and its film',
+        blurb: 'One complete story: the series, then the film that ends it.',
+        items: [
+          { title: 'Fullmetal Alchemist', year: 2003, tmdbId: 37863, posterPath: 'https://image.tmdb.org/t/p/w342/kKOQbCKbGB75h1d3Jlx9Gy4ZTfv.jpg', kind: 'series' },
+          { title: 'Fullmetal Alchemist the Movie: Conqueror of Shamballa', year: 2005, tmdbId: 14003, posterPath: 'https://image.tmdb.org/t/p/w342/kdovrjrKighUFEh9ZRQul0Evx6L.jpg', kind: 'film', note: 'watch after the series' },
+        ],
+      },
+      {
+        heading: 'Brotherhood and its film',
+        blurb: 'The manga story, with the film as an optional side trip.',
+        items: [
+          { title: 'Fullmetal Alchemist: Brotherhood', year: 2009, tmdbId: 31911, posterPath: 'https://image.tmdb.org/t/p/w342/5ZFUEOULaVml7pQuXxhpR2SmVUw.jpg', kind: 'series' },
+          { title: 'Fullmetal Alchemist: The Sacred Star of Milos', year: 2011, tmdbId: 80518, posterPath: 'https://image.tmdb.org/t/p/w342/7RvBQOTZGhCoPvLiF3Ugp2Q94Ux.jpg', kind: 'film', note: 'optional; set during the series' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'Should I watch Fullmetal Alchemist or Brotherhood first?',
+        a: [
+          'Most people start with Brotherhood (2009), which follows the manga from start to finish. The 2003 series tells a different story after its first half, and it is a rewarding second watch.',
+        ],
+      },
+      {
+        q: 'Is Brotherhood a sequel to the 2003 series?',
+        a: [
+          'No. Brotherhood is a second, separate adaptation of the same manga, starting the story again from the beginning.',
+        ],
+      },
+      {
+        q: 'Where do the Fullmetal Alchemist movies fit?',
+        a: [
+          'Conqueror of Shamballa (2005) is the ending of the 2003 series, so watch it right after that show. The Sacred Star of Milos (2011) is a side story set during Brotherhood, and it is optional.',
+        ],
+      },
+      {
+        q: 'Are the live-action Fullmetal Alchemist films part of this order?',
+        a: [
+          'No. The Japanese live-action films (2017 and 2022) retell the manga separately and are not part of either anime story.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'jojos-bizarre-adventure-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/3fU68HROXn03dj8mBQyYSwiefq2.jpg',
+    heroPosition: 'center 5%',
+    franchise: 'JoJo\'s Bizarre Adventure',
+    title: 'JoJo\'s Bizarre Adventure watch order: every part in order, from Phantom Blood to Steel Ball Run',
+    metaDescription:
+      'How to watch JoJo\'s Bizarre Adventure in order: the anime\'s seven parts, from Phantom Blood (2012) to Steel Ball Run (2026), plus the 2007 Phantom Blood film.',
+    h1: 'JoJo\'s Bizarre Adventure watch order',
+    intro: [
+      'Hirohiko Araki\'s saga follows a new JoJo in each part. David Production\'s anime has adapted seven: Phantom Blood and Battle Tendency (2012), Stardust Crusaders (2014), Diamond Is Unbreakable (2016), Golden Wind (2018), Stone Ocean (2022) and Steel Ball Run (2026). A 2007 film retold Phantom Blood.',
+      'Watch the parts in order: each passes the story to the next generation of the Joestar family. Steel Ball Run starts again in a new universe, after the ending of Stone Ocean.',
+    ],
+    sections: [
+      {
+        heading: 'In order',
+        blurb: 'The anime part by part, with the older film as an extra.',
+        items: [
+          { title: 'JoJo\'s Bizarre Adventure', year: 2012, tmdbId: 45790, posterPath: 'https://image.tmdb.org/t/p/w342/ogAWwbh3frWtiTyyXrZaVFtqCgp.jpg', kind: 'series', note: 'Parts 1 to 7, from Phantom Blood to Steel Ball Run' },
+          { title: 'JoJo\'s Bizarre Adventure: Phantom Blood', year: 2007, tmdbId: 387470, posterPath: 'https://image.tmdb.org/t/p/w342/hgnnUSkKuEpXfs0IpTu5uCsdcKx.jpg', kind: 'film', note: 'a separate retelling of Part 1' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What order should I watch JoJo\'s Bizarre Adventure in?',
+        a: [
+          'Part by part: Phantom Blood, Battle Tendency, Stardust Crusaders, Diamond Is Unbreakable, Golden Wind, Stone Ocean, then Steel Ball Run. Each part follows a new member of the Joestar family.',
+        ],
+      },
+      {
+        q: 'Can I start JoJo\'s Bizarre Adventure with Stardust Crusaders?',
+        a: [
+          'You can, since it is the best-known part, but Phantom Blood and Battle Tendency set up the Joestar family and its rivalry with Dio, which Stardust Crusaders builds on.',
+        ],
+      },
+      {
+        q: 'Where does Steel Ball Run fit?',
+        a: [
+          'After Stone Ocean. It is Part 7, set in a new universe after the events of Part 6, with a cross-country horse race across America in 1890. The anime began in 2026.',
+        ],
+      },
+      {
+        q: 'Do I need to watch the 2007 Phantom Blood movie?',
+        a: [
+          'No. It is a separate, little-seen film version of Part 1 that was never released on home video. The 2012 anime covers the same story.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'my-hero-academia-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/3ILMlmC30QUnYkY3XEBOyJ82Dqu.jpg',
+    heroPosition: 'center 10%',
+    franchise: 'My Hero Academia',
+    title: 'My Hero Academia watch order: all eight seasons, the four movies and Vigilantes',
+    metaDescription:
+      'How to watch My Hero Academia in order: the eight seasons from 2016 to 2025, where each of the four movies fits, and the spin-off My Hero Academia: Vigilantes.',
+    h1: 'My Hero Academia watch order',
+    intro: [
+      'Kohei Horikoshi\'s story of Izuku Midoriya, a boy born without powers in a world of heroes: the anime ran for eight seasons from 2016 to 2025, with four films along the way and the spin-off My Hero Academia: Vigilantes (2025).',
+      'The films are side stories that fit between seasons. Vigilantes is set before the main story, about heroes working outside the law in the same world.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'How the series, the films and the spin-off came out.',
+        items: [
+          { title: 'My Hero Academia', year: 2016, tmdbId: 65930, posterPath: 'https://image.tmdb.org/t/p/w342/phuYuzqWW9ru8EA3HVjE9W2Rr3M.jpg', kind: 'series', note: 'eight seasons' },
+          { title: 'My Hero Academia: Two Heroes', year: 2018, tmdbId: 505262, posterPath: 'https://image.tmdb.org/t/p/w342/hC4nTxdhXqFWzgqynGvvXVMiMNp.jpg', kind: 'film' },
+          { title: 'My Hero Academia: Heroes Rising', year: 2019, tmdbId: 592350, posterPath: 'https://image.tmdb.org/t/p/w342/kpWsIkfXrnQ1pmR79qAHHq7DPxc.jpg', kind: 'film' },
+          { title: 'My Hero Academia: World Heroes\' Mission', year: 2021, tmdbId: 768744, posterPath: 'https://image.tmdb.org/t/p/w342/jzP5rPwwNqUGERlrUzKKljfyulf.jpg', kind: 'film' },
+          { title: 'My Hero Academia: You\'re Next', year: 2024, tmdbId: 1159311, posterPath: 'https://image.tmdb.org/t/p/w342/1B38Y9KEkxImsZdTAAMKkABNGQE.jpg', kind: 'film' },
+          { title: 'My Hero Academia: Vigilantes', year: 2025, tmdbId: 280110, posterPath: 'https://image.tmdb.org/t/p/w342/iv0cXt6uJGlTryWZNQMGyum4Pme.jpg', kind: 'series', note: 'spin-off set before the main story' },
+        ],
+      },
+      {
+        heading: 'Watch order',
+        blurb: 'The series with each film placed where it fits.',
+        items: [
+          { title: 'My Hero Academia', year: 2016, tmdbId: 65930, posterPath: 'https://image.tmdb.org/t/p/w342/phuYuzqWW9ru8EA3HVjE9W2Rr3M.jpg', kind: 'series', note: 'seasons 1 and 2 first' },
+          { title: 'My Hero Academia: Two Heroes', year: 2018, tmdbId: 505262, posterPath: 'https://image.tmdb.org/t/p/w342/hC4nTxdhXqFWzgqynGvvXVMiMNp.jpg', kind: 'film', note: 'after season 2' },
+          { title: 'My Hero Academia: Heroes Rising', year: 2019, tmdbId: 592350, posterPath: 'https://image.tmdb.org/t/p/w342/kpWsIkfXrnQ1pmR79qAHHq7DPxc.jpg', kind: 'film', note: 'during season 5' },
+          { title: 'My Hero Academia: World Heroes\' Mission', year: 2021, tmdbId: 768744, posterPath: 'https://image.tmdb.org/t/p/w342/jzP5rPwwNqUGERlrUzKKljfyulf.jpg', kind: 'film', note: 'during season 5, before season 6' },
+          { title: 'My Hero Academia: You\'re Next', year: 2024, tmdbId: 1159311, posterPath: 'https://image.tmdb.org/t/p/w342/1B38Y9KEkxImsZdTAAMKkABNGQE.jpg', kind: 'film', note: 'during season 7' },
+          { title: 'My Hero Academia: Vigilantes', year: 2025, tmdbId: 280110, posterPath: 'https://image.tmdb.org/t/p/w342/iv0cXt6uJGlTryWZNQMGyum4Pme.jpg', kind: 'series', note: 'any time; set before the main story' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What order should I watch My Hero Academia in?',
+        a: [
+          'The eight seasons in order, with the films as side stories: Two Heroes after season 2, Heroes Rising and World Heroes\' Mission during season 5, and You\'re Next during season 7. Vigilantes can be watched any time.',
+        ],
+      },
+      {
+        q: 'Are the My Hero Academia movies canon?',
+        a: [
+          'They are side stories rather than adaptations of the manga, with Kohei Horikoshi involved, and the series does not depend on them. They fit between seasons and can be skipped.',
+        ],
+      },
+      {
+        q: 'What is My Hero Academia: Vigilantes?',
+        a: [
+          'A spin-off series from 2025, set before the main story, about unlicensed heroes in the same world. It has its own cast and works on its own.',
+        ],
+      },
+      {
+        q: 'Is My Hero Academia over?',
+        a: [
+          'Yes. The eighth and final season ended in December 2025.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'bleach-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/aXO5vBpGEl2xUfhJtZyLWeLY5ZJ.jpg',
+    heroPosition: 'center 15%',
+    franchise: 'Bleach',
+    title: 'Bleach watch order: the original series, Thousand-Year Blood War and the four movies',
+    metaDescription:
+      'How to watch Bleach in order: the original anime from 2004 to 2012, the Thousand-Year Blood War finale from 2022, and where the four movies fit.',
+    h1: 'Bleach watch order',
+    intro: [
+      'Tite Kubo\'s story of Ichigo Kurosaki, a teenager who becomes a Soul Reaper: the original anime ran for 366 episodes from 2004 to 2012, and Thousand-Year Blood War (2022 to 2026) adapted the manga\'s final arc in four parts. Four films came out between 2006 and 2010.',
+      'Watch the original series, then Thousand-Year Blood War. The films are side stories outside the main plot.',
+    ],
+    sections: [
+      {
+        heading: 'In order',
+        blurb: 'The series includes Thousand-Year Blood War, which TMDB lists as its second season.',
+        items: [
+          { title: 'Bleach', year: 2004, tmdbId: 30984, posterPath: 'https://image.tmdb.org/t/p/w342/2EewmxXe72ogD0EaWM8gqa0ccIw.jpg', kind: 'series', note: 'the 2004 series, then Thousand-Year Blood War' },
+        ],
+      },
+      {
+        heading: 'The movies',
+        blurb: 'Four side stories from the years of the original series. Optional, and in release order.',
+        items: [
+          { title: 'Bleach the Movie: Memories of Nobody', year: 2006, tmdbId: 15575, posterPath: 'https://image.tmdb.org/t/p/w342/1QXGWJ0bsmbMUDBXXfS1RnFadkS.jpg', kind: 'film' },
+          { title: 'Bleach the Movie: The DiamondDust Rebellion', year: 2007, tmdbId: 17101, posterPath: 'https://image.tmdb.org/t/p/w342/1PV8OKvHSYvgmdVnU2wcuzQGthP.jpg', kind: 'film' },
+          { title: 'Bleach the Movie: Fade to Black', year: 2008, tmdbId: 17165, posterPath: 'https://image.tmdb.org/t/p/w342/IfR2DrWLb26AAdQFwGkhvPTflX.jpg', kind: 'film' },
+          { title: 'Bleach the Movie: Hell Verse', year: 2010, tmdbId: 73245, posterPath: 'https://image.tmdb.org/t/p/w342/pd7V5iCB19VBPJkihxFXFwSRW2M.jpg', kind: 'film' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What order should I watch Bleach in?',
+        a: [
+          'The original series (2004 to 2012), then Thousand-Year Blood War (2022 to 2026). The four movies are optional side stories you can watch along the way.',
+        ],
+      },
+      {
+        q: 'Do I need to watch the original Bleach before Thousand-Year Blood War?',
+        a: [
+          'Yes. Thousand-Year Blood War picks up where the original series ended, with the same characters, and adapts the final arc of the manga.',
+        ],
+      },
+      {
+        q: 'Are the Bleach movies canon?',
+        a: [
+          'No. All four are original side stories that sit outside the main plot, and nothing in the series depends on them.',
+        ],
+      },
+      {
+        q: 'Is Bleach finished?',
+        a: [
+          'The anime has adapted the whole manga. Thousand-Year Blood War ended with its fourth part, The Calamity, which began in July 2026.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'haikyu-watch-order',
+    published: '2026-12-03',
+    modified: '2026-12-03',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/qI2O6WusL0PVHxb8DneKMynX22J.jpg',
+    heroPosition: 'center 20%',
+    franchise: 'Haikyu!!',
+    title: 'Haikyu!! watch order: the four seasons and The Dumpster Battle',
+    metaDescription:
+      'How to watch Haikyu!! in order: the four seasons from 2014 to 2020, then the film The Dumpster Battle (2024), with what comes next.',
+    h1: 'Haikyu!! watch order',
+    intro: [
+      'Haruichi Furudate\'s volleyball story of Shoyo Hinata and the Karasuno High team: four seasons from 2014 to 2020, then the film Haikyu!! The Dumpster Battle (2024), the first of two films that finish the story.',
+      'There is one order: the four seasons, then the film, which picks up after season 4.',
+    ],
+    sections: [
+      {
+        heading: 'In order',
+        blurb: 'The series, then the film that continues it.',
+        items: [
+          { title: 'Haikyu!!', year: 2014, tmdbId: 60863, posterPath: 'https://image.tmdb.org/t/p/w342/8WEr48swcqe89Zsy5sdrGCASlIg.jpg', kind: 'series', note: 'four seasons' },
+          { title: 'Haikyu!! The Dumpster Battle', year: 2024, tmdbId: 1012201, posterPath: 'https://image.tmdb.org/t/p/w342/ntRU0OA4etGGiMMmH1Yw0bnaMdW.jpg', kind: 'film', note: 'Karasuno against Nekoma; after season 4' },
+        ],
+      },
+    ],
+    hasAppTrack: true,
+    faqs: [
+      {
+        q: 'What order should I watch Haikyu!! in?',
+        a: [
+          'The four seasons of Haikyu!! (2014 to 2020), then the film Haikyu!! The Dumpster Battle (2024).',
+        ],
+      },
+      {
+        q: 'Do I need to watch Haikyu!! before The Dumpster Battle?',
+        a: [
+          'Yes. The film continues straight from season 4, with the match between Karasuno and Nekoma that the series builds up to.',
+        ],
+      },
+      {
+        q: 'Are the other Haikyu!! movies worth watching?',
+        a: [
+          'The earlier Haikyu!! films are recaps of the TV seasons, so this order leaves them out. The Dumpster Battle is the one with new story.',
+        ],
+      },
+      {
+        q: 'Is there another Haikyu!! movie?',
+        a: [
+          'Yes. A second film, the end of the final arc, has been announced for 2027.',
+        ],
+      },
+    ],
+  },
+];
+
+/**
+ * The watch orders every watch-order page links under "More watch orders", in
+ * this order; the other pages are one click away on /watch-orders. Each page
+ * shows the first MORE_ORDERS_SHOWN (WatchOrderPage.astro) entries that are
+ * neither itself nor already in its `related` links, so a list one longer than
+ * that shows its last slug only on pages that are themselves in the list.
+ * The pages with the most Search Console impressions near page one lead, since
+ * links from every sibling help them most; the biggest franchises and series
+ * fill the rest.
+ */
+export const MAIN_WATCH_ORDERS: string[] = [
+  'james-bond-watch-order',
+  'x-men-watch-order',
+  'fast-and-furious-watch-order',
+  'john-wick-watch-order',
+  'one-piece-watch-order',
+  'marvel-watch-order',
+  'star-wars-watch-order',
+  'harry-potter-watch-order',
+  'lord-of-the-rings-watch-order',
+  'dune-watch-order',
+  'game-of-thrones-watch-order',
+  'stranger-things-watch-order',
+  'mission-impossible-watch-order',
 ];

@@ -1,7 +1,7 @@
 ---
 import ArticleLayout from '../layouts/ArticleLayout.astro';
 import { SITE } from '../data/site';
-import { WATCH_ORDERS, type WatchOrder } from '../data/watchOrders';
+import { MAIN_WATCH_ORDERS, WATCH_ORDERS, type WatchOrder } from '../data/watchOrders';
 import StoreButtons from './StoreButtons.astro';
 import PosterCardStyles from './PosterCardStyles.astro';
 import RoundupLinks from './RoundupLinks.astro';
@@ -13,10 +13,24 @@ interface Props {
 const { order: o } = Astro.props;
 const path = `/${o.slug}`;
 
-// Cross-links: the other watch-order pages, linked directly because a reader
-// mid-franchise wants the sibling list in one click, not a trip through the
-// /guides hub the footer links.
-const others = WATCH_ORDERS.filter((w) => w.slug !== o.slug);
+// Cross-links: the main watch orders, linked directly because a reader
+// mid-franchise wants the big siblings in one click; all the others are one
+// more click away on /watch-orders. Resolved at build time, so an unknown or
+// repeated slug fails the build instead of shipping a dead or doubled link.
+const MORE_ORDERS_SHOWN = 12;
+const mainSeen = new Set<string>();
+const mainOrders = MAIN_WATCH_ORDERS.map((slug) => {
+  if (mainSeen.has(slug)) throw new Error(`MAIN_WATCH_ORDERS: "${slug}" is listed twice`);
+  mainSeen.add(slug);
+  const w = WATCH_ORDERS.find((x) => x.slug === slug);
+  if (!w) throw new Error(`MAIN_WATCH_ORDERS: no watch order with slug "${slug}"`);
+  return w;
+});
+// A sibling this page already links under "Related" is not repeated below it.
+const relatedHrefs = new Set((o.related ?? []).map((r) => r.href));
+const others = mainOrders
+  .filter((w) => w.slug !== o.slug && !relatedHrefs.has(`/${w.slug}`))
+  .slice(0, MORE_ORDERS_SHOWN);
 
 // Article + FAQPage as on the /vs pages, plus ItemList for the primary
 // (first) order, which is the list this page exists to answer with.
@@ -140,8 +154,19 @@ const KIND_LABEL = { film: 'Film', series: 'Series', special: 'Special' } as con
   />
 
   {/* A list, not a comma-run sentence, same shape as the listicles' "More
-      lists" block: with every franchise named, the inline form ran to five
-      lines. */}
+      lists" block: a dozen franchise names run to several lines inline. */}
+  {o.related && o.related.length > 0 && (
+    <>
+      <p class="more-orders-label">Related</p>
+      <ul class="more-orders">
+        {o.related.map((r) => (
+          <li>
+            <a href={r.href}>{r.label}</a>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
   <p class="more-orders-label">More watch orders</p>
   <ul class="more-orders">
     {others.map((w) => (
@@ -149,6 +174,9 @@ const KIND_LABEL = { film: 'Film', series: 'Series', special: 'Special' } as con
         <a href={`/${w.slug}`}>{w.franchise}</a>
       </li>
     ))}
+    <li>
+      <a href="/watch-orders">All {WATCH_ORDERS.length} watch orders</a>
+    </li>
   </ul>
   <p>Or browse <a href="/guides">every guide and comparison</a>.</p>
 

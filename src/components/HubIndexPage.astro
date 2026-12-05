@@ -1,0 +1,67 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import StoreButtons from './StoreButtons.astro';
+import HubList from './HubList.astro';
+import { SITE } from '../data/site';
+
+// The index of one page type (/best, /vs, /list, /watch-orders). Each folder's
+// bare URL was a 404; this gives it a page under /guides. The visible cards
+// and the ItemList come from the same items, so they cannot drift.
+interface Props {
+  path: string;
+  title: string;
+  description: string;
+  heading: string;
+  /** This page's own breadcrumb label. */
+  crumb: string;
+  intro: string[];
+  items: { href: string; name: string; blurb: string }[];
+}
+
+const { path, title, description, heading, crumb, intro, items } = Astro.props;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: heading,
+    description,
+    url: new URL(path, SITE.url).href,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: items.length,
+      itemListElement: items.map((item, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: item.name,
+        url: new URL(item.href, SITE.url).href,
+      })),
+    },
+  },
+];
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Guides', href: '/guides' },
+  { label: crumb },
+];
+---
+
+<ArticleLayout
+  title={title}
+  description={description}
+  path={path}
+  heading={heading}
+  breadcrumbs={breadcrumbs}
+  jsonLd={jsonLd}
+  disclosure={false}
+>
+  {intro.map((paragraph) => <p>{paragraph}</p>)}
+
+  <HubList items={items} />
+
+  <div class="cta-row">
+    <StoreButtons />
+    <a href="/guides">Every guide on one page</a>
+  </div>
+</ArticleLayout>

@@ -39,6 +39,16 @@ const ogImage = image ?? new URL('/og-image.png', SITE.url).href;
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#0A0D14" />
 
+    {/* Left off noindex pages: /share and /invite open the app themselves,
+        and a 404 has nothing to promote. */}
+    {!noindex && SITE.appStoreBanner && <meta name="apple-itunes-app" content={SITE.appStoreBanner} />}
+
+    {/* Heroes and posters on most pages come from TMDB's image server, and a
+        hero, where a page has one, is its largest paint. Opening that
+        connection while the HTML parses takes DNS and TLS off its path. No
+        crossorigin: the images load without CORS. */}
+    <link rel="preconnect" href="https://image.tmdb.org" />
+
     {/*
       Open Graph and Twitter cards are not vanity tags here. Every share of
       this link happens inside WhatsApp, Discord, Reddit or a DM, and the

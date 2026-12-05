@@ -94,6 +94,11 @@ export const SITE = {
   // the page scripts swap ct=website for share / invite / the AI engine /
   // the social platform.
   appStoreUrl: 'https://apps.apple.com/app/apple-store/id6805131346?pt=129360551&ct=website&mt=8' as string | null,
+  // iOS Safari's Smart App Banner (the apple-itunes-app meta tag). Its own
+  // campaign, ct=smart-banner, so App Store Connect counts banner installs
+  // apart from the store buttons; Apple reads the tokens from affiliate-data.
+  // A banner tap never reaches the page, so PostHog does not see it.
+  appStoreBanner: 'app-id=6805131346, affiliate-data=pt=129360551&ct=smart-banner' as string | null,
 
   // Root-relative, and on this domain since the migration off
   // sudo-acraciun.github.io/movienight. That host still serves the documents
@@ -145,11 +150,12 @@ export type Feature = {
 // be a second place for an asset reference to rot. Copy lives in this module,
 // assets live with the page that renders them.
 
-// Five blocks. The assistant and watch groups lead, the two jobs the hero
-// names (owner 2026-12-02: the identity questions answer engines ask are
-// "an AI app that recommends from my taste" and "an app to decide what to
-// watch together"). Discovery and friends follow; Streaming is an added
-// section and stays last. Each block keeps its own wording.
+// Five blocks. The assistant leads, the first job the hero names (owner
+// 2026-12-02: the identity questions answer engines ask are "an AI app that
+// recommends from my taste" and "an app to decide what to watch together").
+// Discovery comes next and watch groups after it (owner 2026-12-05), then
+// friends; Streaming is an added section and stays last. Each block keeps
+// its own wording.
 //
 // Friends and watch groups are separate sections rather than one "Together"
 // block because they are opposite motions. A watch group is inward facing,
@@ -172,6 +178,19 @@ export const FEATURES: Feature[] = [
       'The AI chat assistant in I Like Movies answering a request for a film recommendation with real titles',
   },
   {
+    id: 'discover',
+    title: 'Stop scrolling. Start watching.',
+    body: 'The hard part was never finding a film. It is deciding on one before the evening is gone. I Like Movies reads what you actually finish and builds the shortlist from there.',
+    bullets: [
+      'AI collections drawn from your own ratings, rebuilt every month',
+      'Curated tracks for franchises and long-running series, in watch order',
+      'See exactly where a title is streaming in your country before you commit',
+    ],
+    link: { href: '/guides', text: 'Browse the free watch order and comparison guides' },
+    screenshotAlt:
+      "The I Like Movies discover screen showing AI-generated movie collections built from the viewer's own ratings",
+  },
+  {
     id: 'household',
     // "Shared watchlist" is deliberate. It was "One shelf for the whole
     // sofa", which is a nicer line and says nothing a search engine can use.
@@ -190,19 +209,6 @@ export const FEATURES: Feature[] = [
     link: { href: '/what-to-watch-together', text: 'How to decide what to watch together, with or without an app' },
     screenshotAlt:
       'A watch group called Family in I Like Movies, with its four members, a button that opens the group chat and the group’s Watch next list',
-  },
-  {
-    id: 'discover',
-    title: 'Stop scrolling. Start watching.',
-    body: 'The hard part was never finding a film. It is deciding on one before the evening is gone. I Like Movies reads what you actually finish and builds the shortlist from there.',
-    bullets: [
-      'AI collections drawn from your own ratings, rebuilt every month',
-      'Curated tracks for franchises and long-running series, in watch order',
-      'See exactly where a title is streaming in your country before you commit',
-    ],
-    link: { href: '/guides', text: 'Browse the free watch order and comparison guides' },
-    screenshotAlt:
-      "The I Like Movies discover screen showing AI-generated movie collections built from the viewer's own ratings",
   },
   {
     id: 'friends',

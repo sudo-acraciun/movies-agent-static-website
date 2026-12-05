@@ -8,6 +8,10 @@ import StoreButtons from '../components/StoreButtons.astro';
 import Footer from '../components/Footer.astro';
 import { SITE, FEATURES, CAPABILITIES, FAQS, MIGRATIONS } from '../data/site';
 import { mobileApplicationNode, webSiteNode, organizationNode } from '../data/schema';
+import { LISTICLES } from '../data/listicles';
+import { WATCH_ORDERS } from '../data/watchOrders';
+import { WEEKLY_THEMES } from '../data/themes';
+import { ROUNDUPS } from '../data/roundups';
 
 // Real captures live in src/assets so astro:assets can process them into AVIF,
 // WebP and a srcset. They are attached here rather than in site.ts because a
@@ -29,6 +33,46 @@ const SHOTS: Record<string, ImageMetadata> = {
   friends: feedShot,
   streaming: streamingShot,
 };
+
+// The site's reading pages, one card per hub, so every list, watch order and
+// theme sits two clicks from the homepage. Two blurbs read the newest entry
+// from the data, so the cards stay current with no edit here. Only the part
+// of its H1 before any colon: the rest repeats the count and reads as a
+// second sentence inside the first.
+const shortName = (h1: string) => h1.split(':')[0];
+
+const EXPLORE = [
+  {
+    href: '/list',
+    name: 'Film lists',
+    blurb: `Newest: ${shortName(LISTICLES[0].h1)}. Films for the holidays, where to start with an actor, and rankings by viewer score.`,
+  },
+  {
+    href: '/watch-orders',
+    name: 'Watch orders',
+    blurb: `${WATCH_ORDERS.length} franchises in the order to watch them, from Marvel and Star Wars to Dune and James Bond, kept current as new films arrive.`,
+  },
+  {
+    href: '/themes',
+    name: 'Weekly themes',
+    blurb: `21 films around one idea, new in the app every Thursday. Latest: ${shortName(WEEKLY_THEMES[0].h1)}.`,
+  },
+  {
+    href: '/data/most-watchlisted-2026',
+    name: 'The most-watchlisted films of 2026',
+    blurb: 'What more than 1,000 film fans are queuing up for the year, ranked by how many watchlists each film sits on.',
+  },
+  {
+    href: '/best',
+    name: 'Best apps, compared',
+    blurb: `${ROUNDUPS.length} roundups, one job each, from tracking to deciding together. Each says where another app is the better choice.`,
+  },
+  {
+    href: '/iphone',
+    name: 'I Like Movies for iPhone',
+    blurb: 'Free on the App Store, with episode tracking, the assistant and watch groups.',
+  },
+];
 
 // --- Structured data -------------------------------------------------------
 //
@@ -204,6 +248,32 @@ const faqLd = {
       </div>
     </section>
 
+    {/* Reading pages. Before this section the homepage linked only /guides
+        and four roundups, so lists, watch orders and themes drew no link
+        weight from the site's strongest page. Each card is a stretched link
+        to a hub, same pattern as /guides. */}
+    <section class="section explore" id="explore" tabindex="0" aria-labelledby="explore-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="explore-title">Watch orders, film lists and a new theme every Thursday</h2>
+          <p class="lede">Free to read, no app needed, and kept current by the developer.</p>
+        </div>
+
+        <ul class="cards explore-cards">
+          {
+            EXPLORE.map((entry) => (
+              <li class="card">
+                <h3>
+                  <a href={entry.href}>{entry.name}</a>
+                </h3>
+                <p>{entry.blurb}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
     {/* FAQ. The details element gives a native accordion with zero
         JavaScript, and the answer text stays in the HTML source whether or
         not it is open, so a crawler reads all of it. A JS accordion would
@@ -299,7 +369,8 @@ const faqLd = {
 
   /* Capabilities ---------------------------------------------------------- */
 
-  .capabilities {
+  .capabilities,
+  .explore {
     background:
       radial-gradient(70% 60% at 50% 0%, rgba(232, 131, 58, 0.09), transparent 70%),
       #0c1017;
@@ -336,6 +407,34 @@ const faqLd = {
     color: var(--text-secondary);
     margin: 0;
     font-size: 0.97rem;
+  }
+
+  .explore .head .lede {
+    margin-top: 14px;
+  }
+
+  .explore-cards {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* Stretched link: the title's hit area covers the whole card. Gold like
+     the switching rows' headings, since the card is the target. */
+  .explore-cards .card {
+    position: relative;
+  }
+
+  .explore-cards a {
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  .explore-cards a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
   }
 
   /* Switching ------------------------------------------------------------- */

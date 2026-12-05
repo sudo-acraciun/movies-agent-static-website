@@ -1,0 +1,16 @@
+---
+import HubIndexPage from '../../components/HubIndexPage.astro';
+import { LISTICLES } from '../../data/listicles';
+---
+
+<HubIndexPage
+  path="/list"
+  title="Film lists: films for the season, where to start, and rankings | I Like Movies"
+  description="Film lists for the moment: Christmas and New Year's Eve films, where to start with Michael Caine and Robert Pattinson, Studio Ghibli and Christopher Nolan ranked, and more."
+  heading="Film lists"
+  crumb="Film lists"
+  intro={[
+    'Lists for the season and the moment, newest first: films for the holidays, where to start with an actor or a director, and rankings by viewer score.',
+  ]}
+  items={LISTICLES.map((l) => ({ href: `/list/${l.slug}`, name: l.h1, blurb: l.metaDescription }))}
+/>

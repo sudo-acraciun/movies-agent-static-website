@@ -5,16 +5,18 @@ import { SITE } from '../data/site';
 
 // Real captures are imported from src/assets so astro:assets can process
 // them. Anything left in public/ is still a placeholder.
-import householdShot from '../assets/screenshots/household.png';
-import assistantShot from '../assets/screenshots/assistant.png';
+import movieDetailShot from '../assets/screenshots/movie-detail.png';
+import libraryShot from '../assets/screenshots/library.png';
 
-// Screen choice matters here. The hero shows the app's two jobs, the ones the
-// heading names: a watch group (its chat button and shared Watch next list)
-// in front and an Assistant answer behind. Both screens reappear in their own
-// feature blocks right below; the owner accepted that repeat (2026-12-02)
-// rather than capture new screens. Only the front frame shows on phones, and
-// the Assistant block comes straight after the hero, so a phone visitor sees
-// both jobs within one scroll.
+// Screen choice matters here. The hero deliberately shows the library and a
+// film detail page, neither of which appears in any section below it, so the
+// first thing a visitor scrolls into is new rather than a repeat of the hero.
+// They are also the two most poster-dense screens in the app, which is what
+// makes a movie app read as a movie app at a glance. The heading names the
+// Assistant and watch groups while the art does not; the owner chose these
+// screens over the watch group + Assistant pair (2026-12-05), and the
+// Assistant block comes straight after the hero, so both jobs stay one
+// scroll away.
 ---
 
 <section class="hero">
@@ -80,16 +82,20 @@ import assistantShot from '../assets/screenshots/assistant.png';
     <div class="art">
       <div class="frame frame-back">
         <PhoneFrame
-          src={assistantShot}
-          alt="The AI chat assistant in I Like Movies answering a request for a film recommendation with real titles"
+          src={libraryShot}
+          alt="The Owned tab of the I Like Movies library, a grid of owned films sorted by IMDb rating"
           priority
         />
       </div>
       <div class="frame frame-front">
+        {/* topInset off: this screen opens on a full-bleed backdrop still
+            that is meant to run under the bezel's corners. A strip of flat
+            background above it would read as a letterbox band. */}
         <PhoneFrame
-          src={householdShot}
-          alt="A watch group called Family in I Like Movies, with its four members, a button that opens the group chat and the group’s Watch next list"
+          src={movieDetailShot}
+          alt="The film detail screen in I Like Movies showing Avengers: Doomsday with its release date, synopsis, directors, runtime and watchlist controls"
           priority
+          topInset={false}
         />
       </div>
     </div>
