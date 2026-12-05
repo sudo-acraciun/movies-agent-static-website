@@ -73,18 +73,18 @@ Seven captures live in `src/assets/screenshots/`, each from a real screen:
 
 | File | App screen | Used by |
 | --- | --- | --- |
-| `library.png` | `app/(tabs)/library.tsx` | press page |
-| `movie-detail.png` | `app/movies/[id]` | press page |
+| `library.png` | `app/(tabs)/library.tsx` | hero, back frame; press page |
+| `movie-detail.png` | `app/movies/[id]` | hero, front frame; press page |
 | `discover.png` | `app/(tabs)/discover.tsx` | Discover block |
-| `assistant.png` | `app/chat.tsx` | hero, back frame; Assistant block |
+| `assistant.png` | `app/chat.tsx` | Assistant block |
 | `feed.png` | `app/(tabs)/feed.tsx` | Friends block |
 | `streaming.png` | `app/(tabs)/find.tsx`, Streaming | Streaming block |
-| `household.png` | `app/groups/[groupId].tsx` | hero, front frame; Watch group block |
+| `household.png` | `app/groups/[groupId].tsx` | Watch group block |
 
-The hero shows `household` and `assistant` because they are the two jobs its
-heading names, deciding together and the Assistant. Both reappear in their
-own blocks right below; that repeat was accepted on 2026-12-02 rather than
-capturing new screens.
+The hero uses `library` and `movie-detail` specifically because no section
+below repeats them, so the first thing a visitor scrolls into is new rather
+than a second look at the hero. The owner chose them over the `household` +
+`assistant` pair on 2026-12-05, even though the heading names those two jobs.
 
 They live in `src/assets/`, **not** `public/`. That is what routes them
 through `astro:assets`, which emits AVIF and WebP with a raster fallback at
