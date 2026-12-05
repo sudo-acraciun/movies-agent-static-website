@@ -33,6 +33,9 @@ export const CHANGELOG: ChangelogWeek[] = [
       'A friend\'s page now shows what they watched lately, their watchlist and their notes, each with a page of its own. Only what they share with friends appears',
       'Filters on your lists, Library and other title grids can now show just the titles you don\'t own, or just the ones not on your watchlist',
       'Your monthly Reel share picture now shows your best-rated films of the month',
+      'Behind the Scenes reads cleaner, without stray edit links or section lists in the text',
+      'IMDb and Rotten Tomatoes scores now refresh every day, and new releases are rechecked every few days while their ratings settle',
+      'The button that adds a title to your lists now reads + List',
     ],
   },
   {
