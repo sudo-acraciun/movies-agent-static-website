@@ -175,6 +175,9 @@ the date their first season aired.
 - Great films under 100 minutes, ranked: https://ilikemovies.app/list/great-films-under-100-minutes
 - The best Dutch films, ranked: https://ilikemovies.app/list/best-dutch-films
 - Every Oscar Best Picture winner since 1990, as a checklist: https://ilikemovies.app/list/oscar-best-picture-winners
+- Every Palme d'Or winner since 1990, as a checklist: https://ilikemovies.app/list/palme-dor-winners
+- Every Golden Lion winner since 1990, as a checklist: https://ilikemovies.app/list/golden-lion-winners
+- Every Golden Bear winner since 1990, as a checklist: https://ilikemovies.app/list/golden-bear-winners
 
 ## Roundups, comparisons and guides
 
