@@ -27,6 +27,7 @@ export const CHANGELOG: ChangelogWeek[] = [
     week: '7 December 2026',
     entries: [
       'When a friend rates several titles from your watchlist, your bell now gathers them into one notification and your phone buzzes once',
+      'Reordering a ranked list now saves every time, and leaving with unsaved changes asks in the app\'s own style',
     ],
   },
   {
