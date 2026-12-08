@@ -1,15 +1,22 @@
 ---
 import ListiclePage from '../../components/ListiclePage.astro';
+import ChecklistPage from '../../components/ChecklistPage.astro';
 import { LISTICLES } from '../../data/listicles';
+import { CHECKLISTS } from '../../data/checklists';
 
 export function getStaticPaths() {
-  return LISTICLES.map((list) => ({
-    params: { slug: list.slug },
-    props: { list },
-  }));
+  // Both page types share /list/<slug>; a slug in both would make one page
+  // silently replace the other, so the build stops instead.
+  const listSlugs = new Set(LISTICLES.map((l) => l.slug));
+  const shared = CHECKLISTS.filter((c) => listSlugs.has(c.slug)).map((c) => c.slug);
+  if (shared.length) throw new Error(`/list slug used by both a list and a checklist: ${shared.join(', ')}`);
+  return [
+    ...LISTICLES.map((list) => ({ params: { slug: list.slug }, props: { kind: 'list' as const, list } })),
+    ...CHECKLISTS.map((checklist) => ({ params: { slug: checklist.slug }, props: { kind: 'checklist' as const, checklist } })),
+  ];
 }
 
-const { list } = Astro.props;
+const props = Astro.props;
 ---
 
-<ListiclePage list={list} />
+{props.kind === 'list' ? <ListiclePage list={props.list} /> : <ChecklistPage list={props.checklist} />}

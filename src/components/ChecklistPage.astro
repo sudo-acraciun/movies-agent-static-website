@@ -1,0 +1,356 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import { SITE } from '../data/site';
+import { CHECKLISTS, type Checklist, type ChecklistItem } from '../data/checklists';
+import StoreButtons from './StoreButtons.astro';
+
+interface Props {
+  list: Checklist;
+}
+
+const { list: c } = Astro.props;
+const path = `/list/${c.slug}`;
+const others = CHECKLISTS.filter((o) => o.slug !== c.slug);
+
+// Consecutive items sharing a `group` render under one heading; a checklist
+// with no groups is one unnamed group.
+const groups: { name?: string; items: ChecklistItem[] }[] = [];
+for (const item of c.items) {
+  const last = groups[groups.length - 1];
+  if (last && last.name === item.group) last.items.push(item);
+  else groups.push({ name: item.group, items: [item] });
+}
+
+// Same shapes as ListiclePage: Article, an ItemList mirroring the visible
+// rows (no itemListOrder: a checklist does not rank), and the FAQPage.
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: c.h1,
+    description: c.metaDescription,
+    datePublished: c.published,
+    dateModified: c.modified,
+    ...(c.heroBackdrop ? { image: c.heroBackdrop } : {}),
+    author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+    mainEntityOfPage: new URL(path, SITE.url).href,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: c.h1,
+    numberOfItems: c.items.length,
+    itemListElement: c.items.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: `${item.title} (${item.year})`,
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: c.faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: { '@type': 'Answer', text: faq.a.join(' ') },
+    })),
+  },
+];
+---
+
+<ArticleLayout
+  title={c.title}
+  description={c.metaDescription}
+  path={path}
+  heading={c.h1}
+  jsonLd={jsonLd}
+  disclosure={false}
+  heroImage={c.heroBackdrop}
+  heroPosition={c.heroPosition}
+  published={c.published}
+  modified={c.modified}
+>
+  {c.intro.map((paragraph) => <p>{paragraph}</p>)}
+
+  <h2>{c.listHeading}</h2>
+  <div class="checklist" data-checklist={c.slug}>
+    {/* Hidden until the script below runs: without it the boxes still tick
+        for the visit, but there is no count to keep. */}
+    <p class="check-count" data-check-count hidden>
+      <span>Seen <strong data-count>0</strong> of {c.items.length}</span>
+      <button type="button" class="check-clear" data-clear>Clear</button>
+    </p>
+    {
+      groups.map((g) => (
+        <>
+          {g.name && <h3 class="check-group">{g.name}</h3>}
+          <ul class="check-list">
+            {g.items.map((item) => (
+              <li>
+                <label class="check-row">
+                  <input type="checkbox" data-id={item.tmdbId} />
+                  {item.posterPath ? (
+                    <img class="check-poster" src={item.posterPath} alt="" width="46" height="69" loading="lazy" />
+                  ) : (
+                    <span class="check-poster check-poster-fallback">
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M4 4h16v16H4z M4 9h16 M4 15h16 M9 4v16 M15 4v16" stroke="currentColor" stroke-width="1.5" />
+                      </svg>
+                    </span>
+                  )}
+                  <span class="check-text">
+                    <span class="check-title">{item.title}</span>
+                    <span class="check-meta">
+                      {item.year}
+                      {item.imdbRating != null && (
+                        <span class="imdb">
+                          <span class="imdb-badge">IMDb</span>
+                          {item.imdbRating.toFixed(1)}
+                        </span>
+                      )}
+                    </span>
+                  </span>
+                </label>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))
+    }
+  </div>
+
+  <h2>Keep your place</h2>
+  <p>{c.appNote}</p>
+
+  <h2>Questions people ask</h2>
+  {
+    c.faqs.map((faq) => (
+      <details>
+        <summary>{faq.q}</summary>
+        {faq.a.map((paragraph) => <p>{paragraph}</p>)}
+      </details>
+    ))
+  }
+
+  {others.length > 0 && (
+    <>
+      <p class="more-lists-label">More checklists</p>
+      <ul class="more-lists">
+        {others.map((o) => (
+          <li>
+            <a href={`/list/${o.slug}`}>{o.h1}</a>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+  <p>
+    See <a href="/list">every film list and checklist</a>, or browse
+    <a href="/guides">every guide, watch order and comparison</a>.
+  </p>
+
+  <div class="cta-row">
+    <StoreButtons />
+    <a href="/">More about the app</a>
+  </div>
+</ArticleLayout>
+
+<style is:global>
+  /* Prefixed .article like the layout's own rules (slot content is out of
+     reach of scoped styles). Compact rows rather than the poster grid: a
+     checklist is read down and ticked, and the longest one runs to 311 films. */
+  .article .check-count {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--ink-raised);
+    border: 1px solid var(--ink-border);
+    border-radius: 10px;
+    color: var(--text-secondary);
+  }
+
+  .article .check-count[hidden] {
+    display: none;
+  }
+
+  .article .check-count strong {
+    color: var(--gold);
+  }
+
+  .article .check-clear {
+    font: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px solid var(--ink-border);
+    border-radius: 999px;
+    padding: 6px 14px;
+    cursor: pointer;
+  }
+
+  .article .check-clear:hover {
+    color: var(--text);
+  }
+
+  .article .check-group {
+    margin-top: 36px;
+  }
+
+  .article ul.check-list {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 1.5rem;
+  }
+
+  .article ul.check-list li {
+    margin: 0;
+    border-bottom: 1px solid var(--ink-border);
+  }
+
+  .article .check-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 4px;
+    cursor: pointer;
+  }
+
+  .article .check-row input {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--gold);
+    cursor: pointer;
+  }
+
+  .article .check-poster {
+    flex-shrink: 0;
+    width: 46px;
+    height: 69px;
+    object-fit: cover;
+    border-radius: 4px;
+    background: #141822;
+  }
+
+  .article .check-poster-fallback {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+  }
+
+  .article .check-poster-fallback svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .article .check-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .article .check-title {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .article .check-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  .article .check-row:has(input:checked) .check-title {
+    color: var(--gold);
+  }
+
+  .article .check-meta .imdb {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+
+  /* The IMDb gold wordmark, same as the poster cards' badge. */
+  .article .check-meta .imdb-badge {
+    background: #f5c518;
+    color: #000;
+    font-weight: 800;
+    font-size: 0.62rem;
+    letter-spacing: 0.02em;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+
+  .article .more-lists-label {
+    margin: 34px 0 8px;
+    font-weight: 700;
+    color: var(--text);
+  }
+</style>
+
+<script is:inline>
+  // Ticks live in this browser only (the privacy page says so), keyed by TMDB
+  // id so a film added to the list later never shifts an existing tick. The
+  // count covers only ids still on the page. Unreadable or blocked storage
+  // starts empty; a failed write keeps the ticks for the visit. No analytics.
+  (function () {
+    var root = document.querySelector('[data-checklist]');
+    if (!root) return;
+    var key = 'ilm-checklist:' + root.getAttribute('data-checklist');
+    var boxes = Array.prototype.slice.call(root.querySelectorAll('input[type="checkbox"][data-id]'));
+    var onPage = {};
+    boxes.forEach(function (b) { onPage[b.getAttribute('data-id')] = true; });
+
+    var ticked = {};
+    try {
+      var parsed = JSON.parse(localStorage.getItem(key) || '[]');
+      if (Array.isArray(parsed)) parsed.forEach(function (id) { ticked[String(id)] = true; });
+    } catch (e) {}
+
+    var counter = root.querySelector('[data-check-count]');
+    var countEl = counter.querySelector('[data-count]');
+
+    function save() {
+      try {
+        localStorage.setItem(key, JSON.stringify(Object.keys(ticked)));
+      } catch (e) {}
+    }
+    function render() {
+      countEl.textContent = String(Object.keys(ticked).filter(function (id) { return onPage[id]; }).length);
+    }
+
+    boxes.forEach(function (b) {
+      var id = b.getAttribute('data-id');
+      b.checked = !!ticked[id];
+      b.addEventListener('change', function () {
+        if (b.checked) ticked[id] = true;
+        else delete ticked[id];
+        save();
+        render();
+      });
+    });
+
+    counter.querySelector('[data-clear]').addEventListener('click', function () {
+      if (!Object.keys(ticked).length) return;
+      if (!window.confirm('Clear every tick on this checklist?')) return;
+      ticked = {};
+      boxes.forEach(function (b) { b.checked = false; });
+      save();
+      render();
+    });
+
+    render();
+    counter.hidden = false;
+  })();
+</script>

@@ -7,6 +7,7 @@ import { WATCH_ORDERS } from '../data/watchOrders';
 import { COMPARISONS } from '../data/comparisons';
 import { ROUNDUPS } from '../data/roundups';
 import { LISTICLES } from '../data/listicles';
+import { CHECKLISTS } from '../data/checklists';
 import { WEEKLY_THEMES, formatWeek } from '../data/themes';
 
 // Themes rotate weekly, so the hub shows only the latest few and hands the
@@ -72,6 +73,7 @@ const description =
 const allEntries = [
   ...WATCH_ORDERS.map((w) => ({ path: `/${w.slug}`, name: `${w.franchise} watch order` })),
   ...LISTICLES.map((l) => ({ path: `/list/${l.slug}`, name: l.h1 })),
+  ...CHECKLISTS.map((c) => ({ path: `/list/${c.slug}`, name: c.h1 })),
   ...LATEST_THEMES.map((t) => ({ path: `/themes/${t.slug}`, name: t.h1 })),
   { path: '/themes', name: 'Weekly themes archive' },
   ...DATA_PAGES.map((d) => ({ path: d.path, name: d.name })),
@@ -131,6 +133,13 @@ const jsonLd = [
   </p>
   <HubList items={LISTICLES.map((l) => ({ href: `/list/${l.slug}`, name: l.h1, blurb: l.metaDescription }))} />
 
+  <h2>Award winners and great-film checklists</h2>
+  <p>
+    Every winner of an award, or every film on a famous list, with a box to
+    tick for each one you have seen. The same sets live in the app.
+  </p>
+  <HubList items={CHECKLISTS.map((c) => ({ href: `/list/${c.slug}`, name: c.h1, blurb: c.metaDescription }))} />
+
   <h2>Weekly themes</h2>
   <p>
     Every Thursday the app's Discover tab gets a themed collection of 21
@@ -147,7 +156,7 @@ const jsonLd = [
     ]}
   />
 
-  <h2>From our members' watchlists</h2>
+  <h2>From our members' numbers</h2>
   <p>
     Rankings built from real in-app numbers, not opinion. What the people using
     the app are actually saving and watching.
