@@ -1,0 +1,304 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import PosterCardStyles from '../../components/PosterCardStyles.astro';
+import StoreButtons from '../../components/StoreButtons.astro';
+import { SITE } from '../../data/site';
+import { organizationNode, organizationRef, appStubNode, appRef, webSiteRef } from '../../data/schema';
+
+// A data page like /data/most-watchlisted-2026: straight tallies from the
+// production database, hardcoded because this repo has no build-time DB
+// access. Refresh = re-run the read in plans/data-2026-on-ilm and replace
+// WATCHED, RATED, the headline phrases and UPDATED.
+//
+// Counting rules (the "How we counted" copy states them, keep both in step):
+// - watched: a viewing with watched_year 2026, logged or re-logged in 2026
+//   (the Year Reel's own rule), one count per member per film;
+// - rated: the member's current rating, given in 2026; stars = 1-10 / 2;
+// - members: everyone but the two developer accounts and the .invalid
+//   store-review and test accounts;
+// - left out: import writes, and anything done in the member's first hour.
+//   Onboarding marks a fixed set of classics watched and a fixed set of
+//   upcoming films watchlisted at signup; counted, those taps were most of
+//   the raw totals (Forrest Gump 207 ratings raw, 25 after the first hour).
+// Every film tied with 10th place is shown, ties ordered by title, so a tie
+// is never cut in half. Films only, 5+ members.
+const UPDATED = 'December 8, 2026';
+
+// Interstellar, the most-watched film of the year on the app.
+const HERO_BACKDROP = 'https://image.tmdb.org/t/p/w1280/8sNiAPPYU14PUepFNeSNGUTiHW.jpg';
+
+const POSTER = 'https://image.tmdb.org/t/p/w342';
+
+// IMDb: IMDb's own ratings dataset of 8 December 2026, shown with 1,000+ votes.
+type Film = { title: string; year: number; members: number; imdb: number; poster: string; stars?: number };
+
+const WATCHED: Film[] = [
+  { title: 'Interstellar', year: 2014, members: 38, imdb: 8.7, poster: `${POSTER}/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg` },
+  { title: 'Fight Club', year: 1999, members: 34, imdb: 8.8, poster: `${POSTER}/jSziioSwPVrOy9Yow3XhWIBDjq1.jpg` },
+  { title: 'Project Hail Mary', year: 2026, members: 33, imdb: 8.2, poster: `${POSTER}/iOb2fjXLbpJgyQXe46n1WtGCnaa.jpg` },
+  { title: 'Spider-Man: Brand New Day', year: 2026, members: 33, imdb: 7.8, poster: `${POSTER}/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg` },
+  { title: 'The Odyssey', year: 2026, members: 33, imdb: 8.3, poster: `${POSTER}/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg` },
+  { title: 'Guardians of the Galaxy', year: 2014, members: 31, imdb: 8.0, poster: `${POSTER}/r7vmZjiyZw9rpJMQJdXpjgiCOk9.jpg` },
+  { title: 'Inception', year: 2010, members: 31, imdb: 8.8, poster: `${POSTER}/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg` },
+  { title: 'Gladiator', year: 2000, members: 30, imdb: 8.5, poster: `${POSTER}/aDb548BOkFfI4nFm0kx8A3Ezh7H.jpg` },
+  { title: 'Obsession', year: 2026, members: 30, imdb: 7.8, poster: `${POSTER}/bRwnj8WEKBCvmfeUNOukJPwB43K.jpg` },
+  { title: 'Avengers: Infinity War', year: 2018, members: 29, imdb: 8.4, poster: `${POSTER}/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg` },
+  { title: 'Ratatouille', year: 2007, members: 29, imdb: 8.1, poster: `${POSTER}/t3vaWRPSf6WjDSamIkKDs1iQWna.jpg` },
+  { title: 'The Lord of the Rings: The Return of the King', year: 2003, members: 29, imdb: 9.0, poster: `${POSTER}/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg` },
+  { title: 'Titanic', year: 1997, members: 29, imdb: 8.0, poster: `${POSTER}/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg` },
+  { title: 'WALL·E', year: 2008, members: 29, imdb: 8.4, poster: `${POSTER}/hbhFnRzzg6ZDmm8YAmxBnQpQIPh.jpg` },
+];
+
+const RATED: Film[] = [
+  { title: 'The Odyssey', year: 2026, members: 34, stars: 4.3, imdb: 8.3, poster: `${POSTER}/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg` },
+  { title: 'Project Hail Mary', year: 2026, members: 30, stars: 4.2, imdb: 8.2, poster: `${POSTER}/iOb2fjXLbpJgyQXe46n1WtGCnaa.jpg` },
+  { title: 'Spider-Man: Brand New Day', year: 2026, members: 29, stars: 4.3, imdb: 7.8, poster: `${POSTER}/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg` },
+  { title: 'Fight Club', year: 1999, members: 28, stars: 4.2, imdb: 8.8, poster: `${POSTER}/jSziioSwPVrOy9Yow3XhWIBDjq1.jpg` },
+  { title: 'Guardians of the Galaxy', year: 2014, members: 26, stars: 4.2, imdb: 8.0, poster: `${POSTER}/r7vmZjiyZw9rpJMQJdXpjgiCOk9.jpg` },
+  { title: 'Interstellar', year: 2014, members: 26, stars: 4.5, imdb: 8.7, poster: `${POSTER}/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg` },
+  { title: 'Forrest Gump', year: 1994, members: 25, stars: 4.1, imdb: 8.8, poster: `${POSTER}/Cw4hIUIAmSYfK9QfaUW5igp9La.jpg` },
+  { title: 'Obsession', year: 2026, members: 24, stars: 3.9, imdb: 7.8, poster: `${POSTER}/bRwnj8WEKBCvmfeUNOukJPwB43K.jpg` },
+  { title: 'Avengers: Infinity War', year: 2018, members: 23, stars: 4.4, imdb: 8.4, poster: `${POSTER}/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg` },
+  { title: 'Gone Girl', year: 2014, members: 23, stars: 4.1, imdb: 8.1, poster: `${POSTER}/ts996lKsxvjkO2yiYG0ht4qAicO.jpg` },
+  { title: 'The Matrix', year: 1999, members: 23, stars: 4.0, imdb: 8.7, poster: `${POSTER}/dXNAPwY7VrqMAo51EKhhCJfaGb5.jpg` },
+  { title: 'The Silence of the Lambs', year: 1991, members: 23, stars: 4.2, imdb: 8.6, poster: `${POSTER}/uS9m8OBk1A8eM9I042bx8XXpqAq.jpg` },
+  { title: 'Titanic', year: 1997, members: 23, stars: 4.2, imdb: 8.0, poster: `${POSTER}/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg` },
+];
+
+const LISTS = [
+  {
+    id: 'most-watched',
+    heading: 'Most watched in 2026',
+    intro:
+      'Ranked by how many members logged the film as watched this year. Films with the same count share it and are listed by title, and every film level with tenth place is shown.',
+    films: WATCHED,
+  },
+  {
+    id: 'most-rated',
+    heading: 'Most rated in 2026',
+    intro:
+      'Ranked by how many members rated the film this year, with their average shown in stars out of five. Ties are listed by title, as above.',
+    films: RATED,
+  },
+];
+
+const path = '/data/most-watched-movies-2026';
+const published = '2026-12-08';
+const modified = '2026-12-08';
+const title = 'The most-watched and most-rated films of 2026 | I Like Movies';
+const metaDescription =
+  'The films I Like Movies members actually watched and rated in 2026, counted from the app itself: nearly 20,000 film logs and more than 12,500 ratings.';
+const h1 = '2026 on I Like Movies: the most-watched and most-rated films';
+
+const faqs = [
+  {
+    q: 'Why does a film from 2014 top a 2026 list?',
+    a: [
+      'The list counts when people watched a film, not when it came out. Interstellar was logged by more members this year than any new release. Good films do not expire: people keep finding them, and keep coming back to them.',
+    ],
+  },
+  {
+    q: 'How is this different from the most-watchlisted page?',
+    a: [
+      'The watchlist page counts what people mean to watch. This one counts what they did watch, and what they thought of it. Read side by side, the two show which of the year’s most-awaited films people went on to see.',
+    ],
+  },
+  {
+    q: 'Can I see my own year like this?',
+    a: [
+      'Yes. Every member’s Your 2026 Reel, open in the app from December 8 to January 15, shows their own year in film: what they watched and rated, their most-watched directors and actors, and the countries their films came from.',
+    ],
+  },
+];
+
+// Article on the page's content, one ItemList per ranking (a real order by
+// count, so itemListOrder is claimed), the FAQPage, and the shared
+// Organization + app stub by @id, same shape as the watchlist data page. No
+// aggregateRating: the members' average is reported, not offered as a review
+// score for the film.
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: h1,
+    description: metaDescription,
+    datePublished: published,
+    dateModified: modified,
+    image: HERO_BACKDROP,
+    author: organizationRef,
+    publisher: organizationRef,
+    about: appRef,
+    isPartOf: webSiteRef,
+    mainEntityOfPage: new URL(path, SITE.url).href,
+  },
+  ...LISTS.map((list) => ({
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `${list.heading} on I Like Movies`,
+    itemListOrder: 'https://schema.org/ItemListOrderAscending',
+    numberOfItems: list.films.length,
+    itemListElement: list.films.map((film, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: `${film.title} (${film.year})`,
+    })),
+  })),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: { '@type': 'Answer', text: faq.a.join(' ') },
+    })),
+  },
+  organizationNode,
+  appStubNode,
+];
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Guides', href: '/guides' },
+  { label: h1 },
+];
+---
+
+<ArticleLayout
+  title={title}
+  description={metaDescription}
+  path={path}
+  heading={h1}
+  breadcrumbs={breadcrumbs}
+  jsonLd={jsonLd}
+  disclosure={false}
+  heroImage={HERO_BACKDROP}
+  published={published}
+  modified={modified}
+>
+  <PosterCardStyles />
+  <p>
+    A year in film is easiest to see in what people chose to watch. More than
+    2,000 people have joined I Like Movies to keep track of their films, and
+    this page counts what they did with it in 2026: nearly 20,000 film logs
+    across more than 6,500 different films, and more than 12,500 ratings.
+  </p>
+  <p>
+    The year did not care much about release dates. Three new films, Project
+    Hail Mary, Spider-Man: Brand New Day and The Odyssey, sit at the top of the
+    watched list beside Interstellar and Fight Club. The ratings tell the same
+    story: The Odyssey is the film members rated most often, at 4.3 stars on
+    average, with older favourites close behind.
+  </p>
+
+  <p class="updated">Counted on {UPDATED}. The year is not over, so the numbers keep moving until December 31.</p>
+
+  {
+    LISTS.map((list) => (
+      <>
+        <h2 id={list.id}>{list.heading}</h2>
+        <p>{list.intro}</p>
+        <ol class="poster-grid">
+          {list.films.map((film, i) => (
+            <li class="poster-card">
+              <div class="poster-wrap">
+                <span class="rank-badge">{i + 1}</span>
+                <img
+                  class="poster"
+                  src={film.poster}
+                  alt={`${film.title} poster`}
+                  width="342"
+                  height="513"
+                  loading="lazy"
+                />
+              </div>
+              <div class="card-info">
+                <span class="card-title">{film.title}</span>
+                <span class="card-year">{film.year}</span>
+                <span class="card-meta">
+                  <span class="imdb">
+                    <span class="imdb-badge">IMDb</span>
+                    {film.imdb.toFixed(1)}
+                  </span>
+                  <span class="count-chip">{film.members} members</span>
+                  {film.stars != null && <span class="avg-stars">★ {film.stars.toFixed(1)}</span>}
+                </span>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </>
+    ))
+  }
+
+  <h2>How we counted</h2>
+  <p>
+    Every number comes from the app's own records, counted on {UPDATED}. A film
+    counts as watched in 2026 when a member logged it as seen this year, the
+    same rule the app's Your 2026 Reel uses. A rating counts when it was given
+    in 2026. Each member counts once per film, however often they rewatched or
+    re-rated it. Series are left out: this page is about films, and a film
+    needs at least five members to appear.
+  </p>
+  <p>
+    Three things are left out on purpose. Our own two developer accounts and
+    the test accounts store reviewers use. Histories brought in from another
+    app, because an import records the past rather than a choice made this
+    year. And anything done in a member's first hour: when you join, the app
+    asks which well-known films you have already seen and which upcoming ones
+    you want to keep, and those first taps would otherwise fill both lists with
+    the same handful of titles.
+  </p>
+  <p>
+    For what members are waiting on rather than watching, see
+    <a href="/data/most-watchlisted-2026">the most-watchlisted films of 2026</a>.
+  </p>
+
+  <h2>Questions people ask</h2>
+  {
+    faqs.map((faq) => (
+      <details>
+        <summary>{faq.q}</summary>
+        {faq.a.map((paragraph) => <p>{paragraph}</p>)}
+      </details>
+    ))
+  }
+
+  <p>
+    Browse <a href="/guides">every guide, watch order and comparison</a>, or see
+    the app's <a href="/themes">weekly themes</a>.
+  </p>
+
+  <div class="cta-row">
+    <StoreButtons />
+    <a href="/">More about the app</a>
+  </div>
+</ArticleLayout>
+
+<style is:global>
+  /* Prefixed .article like the layout's own rules (slot content is out of
+     reach of scoped styles). Only what PosterCardStyles does not carry: the
+     snapshot line and this page's two chips, matching the watchlist data
+     page's gold chip. */
+  .article .updated {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: -8px;
+  }
+
+  .article .count-chip {
+    display: inline-block;
+    padding: 1px 8px;
+    border: 1px solid rgba(245, 197, 24, 0.35);
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--gold);
+  }
+
+  .article .avg-stars {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+</style>
