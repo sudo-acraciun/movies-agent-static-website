@@ -28,6 +28,7 @@ export const CHANGELOG: ChangelogWeek[] = [
     entries: [
       'When a friend rates several titles from your watchlist, your bell now gathers them into one notification and your phone buzzes once',
       'Reordering a ranked list now saves every time, and leaving with unsaved changes asks in the app\'s own style',
+      'Roger Ebert\'s Great Movies now matches his own Great Movies essays: 368 films, from A to Z',
     ],
   },
   {
