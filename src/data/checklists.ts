@@ -7,9 +7,10 @@
 // the backend): items are the production rows of that set, in its order, with
 // the title and year the app shows, so the page and the app never disagree.
 // Refresh after a seed run: re-export the set and regenerate the items
-// (plans/checklists-583). Posters are TMDB's; IMDb ratings come from IMDb's
-// own daily ratings file, shown only with 1,000+ votes, and the intro states
-// the as-of date.
+// (plans/checklists-583); a film new to the checklists also needs an entry in
+// synopses.ts, or the build fails. Posters are TMDB's; IMDb ratings come from
+// IMDb's own daily ratings file, shown only with 1,000+ votes, and the intro
+// states the as-of date.
 //
 // Same contract as listicles.ts: FAQs render twice (visible markup + FAQPage
 // JSON-LD) and must never drift, and the visible order IS the ItemList order.

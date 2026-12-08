@@ -2,6 +2,7 @@
 import ArticleLayout from '../layouts/ArticleLayout.astro';
 import { SITE } from '../data/site';
 import { CHECKLISTS, type Checklist, type ChecklistItem } from '../data/checklists';
+import { SYNOPSES } from '../data/synopses';
 import StoreButtons from './StoreButtons.astro';
 
 interface Props {
@@ -11,6 +12,13 @@ interface Props {
 const { list: c } = Astro.props;
 const path = `/list/${c.slug}`;
 const others = CHECKLISTS.filter((o) => o.slug !== c.slug);
+
+// Every row carries a synopsis, so a film added to a checklist without an
+// entry in synopses.ts stops the build instead of shipping a bare row.
+const missing = c.items.filter((item) => !SYNOPSES[item.tmdbId]);
+if (missing.length) {
+  throw new Error(`${c.slug}: no synopsis in synopses.ts for ${missing.map((i) => `${i.tmdbId} ${i.title}`).join(', ')}`);
+}
 
 // Consecutive items sharing a `group` render under one heading; a checklist
 // with no groups is one unnamed group.
@@ -81,6 +89,18 @@ const jsonLd = [
       <span>Seen <strong data-count>0</strong> of {c.items.length}</span>
       <button type="button" class="check-clear" data-clear>Clear</button>
     </p>
+    {/* Hidden until the script runs for the same reason: filtering needs it. */}
+    <p class="check-search" data-check-search hidden>
+      <input
+        type="search"
+        placeholder={`Search ${c.items.length} films`}
+        aria-label="Search this checklist by title"
+        autocomplete="off"
+        spellcheck="false"
+        enterkeyhint="search"
+      />
+    </p>
+    <p class="check-empty" data-check-empty role="status"></p>
     {
       groups.map((g) => (
         <>
@@ -110,6 +130,7 @@ const jsonLd = [
                         </span>
                       )}
                     </span>
+                    <span class="check-synopsis">{SYNOPSES[item.tmdbId]}</span>
                   </span>
                 </label>
               </li>
@@ -196,6 +217,44 @@ const jsonLd = [
     color: var(--text);
   }
 
+  .article .check-search {
+    margin: 10px 0 0;
+  }
+
+  .article .check-search input {
+    box-sizing: border-box;
+    width: 100%;
+    font: inherit;
+    /* 16px or more: iPhone Safari zooms the page into a smaller field. */
+    font-size: 1rem;
+    color: var(--text);
+    background: var(--ink-raised);
+    border: 1px solid var(--ink-border);
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+
+  .article .check-search input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .article .check-search input:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  .article .check-empty {
+    margin: 14px 4px 0;
+    color: var(--text-secondary);
+    overflow-wrap: anywhere;
+  }
+
+  /* Rendered even when empty: a status region taken out of the page is not
+     announced when its text arrives. */
+  .article .check-empty:empty {
+    margin: 0;
+  }
+
   .article .check-group {
     margin-top: 36px;
   }
@@ -269,6 +328,12 @@ const jsonLd = [
     font-size: 0.85rem;
   }
 
+  .article .check-synopsis {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.35;
+  }
+
   .article .check-row:has(input:checked) .check-title {
     color: var(--gold);
   }
@@ -303,7 +368,8 @@ const jsonLd = [
   // Ticks live in this browser only (the privacy page says so), keyed by TMDB
   // id so a film added to the list later never shifts an existing tick. The
   // count covers only ids still on the page. Unreadable or blocked storage
-  // starts empty; a failed write keeps the ticks for the visit. No analytics.
+  // starts empty; a failed write keeps the ticks for the visit. Search only
+  // hides rows: ticks and the count never depend on it. No analytics.
   (function () {
     var root = document.querySelector('[data-checklist]');
     if (!root) return;
@@ -350,7 +416,53 @@ const jsonLd = [
       render();
     });
 
+    var search = root.querySelector('[data-check-search]');
+    var input = search.querySelector('input');
+    var empty = root.querySelector('[data-check-empty]');
+    var lists = Array.prototype.slice.call(root.querySelectorAll('.check-list'));
+
+    // Titles and queries compare folded: accents, capitals and quote marks
+    // dropped, other punctuation read as a space, "&" read as "and", and a
+    // space put before a fraction so "8 1/2" finds 8½.
+    function fold(s) {
+      return s.replace(/\p{No}/gu, ' $&').replace(/&/g, ' and ')
+        .normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
+        .replace(/['\p{Pi}\p{Pf}]/gu, '').replace(/[^a-z0-9]+/g, ' ').trim();
+    }
+    // A hyphen or apostrophe folds both ways, so "blow up" and "blowup" find
+    // Blow-Up, and "schindlers" and "schindler s" find Schindler's List. "|"
+    // never survives fold, so a query cannot match across the two.
+    var rows = boxes.map(function (b) {
+      var li = b.closest('li');
+      var t = li.querySelector('.check-title').textContent;
+      return { li: li, key: fold(t.replace(/[-']/g, ' ')) + '|' + fold(t.replace(/[-']/g, '')) };
+    });
+
+    function filter() {
+      var text = input.value.trim();
+      var q = fold(text);
+      var shown = 0;
+      rows.forEach(function (r) {
+        // Text that folds to nothing ("!!!", or a letter fold drops, like Ø)
+        // matches no title; only an empty box shows every row.
+        r.li.hidden = !!text && (!q || r.key.indexOf(q) === -1);
+        if (!r.li.hidden) shown++;
+      });
+      // A list left with no match, and its group heading, would show as a gap.
+      lists.forEach(function (ul) {
+        ul.hidden = !ul.querySelector('li:not([hidden])');
+        var heading = ul.previousElementSibling;
+        if (heading && heading.classList.contains('check-group')) heading.hidden = ul.hidden;
+      });
+      empty.textContent = shown ? '' : 'No film on this checklist matches "' + text + '".';
+    }
+    input.addEventListener('input', filter);
+
     render();
+    // In case a browser restores text into the box on a reload anyway
+    // (autocomplete="off" asks it not to).
+    filter();
     counter.hidden = false;
+    search.hidden = false;
   })();
 </script>
