@@ -64,8 +64,7 @@ export const CHECKLISTS: Checklist[] = [
     listHeading: 'The winners, 1990 to 2025',
     // One Battle After Another, the latest winner; 25% keeps both faces whole
     // at 1440 and 1920.
-    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/hiazLNa1UXuX35OTnMQRKOx3eTk.jpg',
-    heroPosition: 'center 25%',
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/ctiw6FZK4N36LmkjSklWEbuvlq9.jpg',
     published: '2026-12-08',
     modified: '2026-12-08',
     items: [
