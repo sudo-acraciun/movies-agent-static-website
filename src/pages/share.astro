@@ -6,10 +6,13 @@ import { SITE } from '../data/site';
 // Deep-link redirector for shared titles. The app's external-share message
 // links here (/share?id=<tmdbId>&mediaType=<movie|tv>) so the URL messengers
 // display carries the brand domain, and this page bounces the click into the
-// app's custom scheme. The Top 4 share card links here too
+// app's custom scheme. The app's share cards link here too
 // (/share?to=profile): a recipient who has the app lands on their own
-// Profile, where the Top 4 lives. The legacy movienight redirector stays live
-// untouched: its URL is baked into share messages sent by older builds.
+// Profile, where the Top 4 lives. The list card adds &list=<list id>, the
+// Reel card &reel=<year>, the Monthly Reel card &month=<YYYY-MM> and the
+// stats card &stats=1, which the app opens on top of Profile. The legacy
+// movienight redirector stays live untouched: its URL is baked into share
+// messages sent by older builds.
 //
 // Builds that claim /share (public/.well-known) open straight into the app and
 // never load this page; the app then maps the same query itself (app repo,
@@ -55,9 +58,24 @@ import { SITE } from '../data/site';
         target += '?mediaType=' + encodeURIComponent(mediaType);
       }
     } else if (params.get('to') === 'profile') {
-      // The app allowlists exactly this URL as a tab landing (Profile), so
-      // nothing from the query string travels into the scheme URL.
+      // The app lands this URL on Profile, matching it with its query
+      // stripped, so a build that predates these params still lands on
+      // Profile. Only one travels, the first of list, reel, month, stats, and
+      // only in its exact form, so nothing else from the query string reaches
+      // a route.
       target = 'moviesagentapp://profile';
+      var list = params.get('list');
+      var reel = params.get('reel');
+      var month = params.get('month');
+      if (list && /^\d+$/.test(list)) {
+        target += '?list=' + list;
+      } else if (reel && /^\d{4}$/.test(reel)) {
+        target += '?reel=' + reel;
+      } else if (month && /^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
+        target += '?month=' + month;
+      } else if (params.get('stats') === '1') {
+        target += '?stats=1';
+      }
     }
     // A recipient without the app installs from these badges, so they carry
     // the share as the install's source: the Play referrer gains
