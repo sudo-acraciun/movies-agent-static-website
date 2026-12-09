@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["X9W2TJ3DFF.com.moviesagent.app"],
+        "components": [
+          { "/": "/share", "comment": "Shared titles and share cards; the app maps the query itself" },
+          { "/": "/invite", "comment": "Friend and watch group invites; the app maps the query itself" }
+        ]
+      }
+    ]
+  }
+}

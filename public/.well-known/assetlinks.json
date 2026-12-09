@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.moviesagent.app",
+      "sha256_cert_fingerprints": [
+        "F3:09:D6:E9:D5:AD:E2:E3:A3:3E:6C:13:B1:D2:1D:D1:7A:38:D4:CF:EC:A8:C4:12:33:D8:14:E9:D9:03:D4:DB",
+        "53:2A:72:83:BC:57:9B:9B:5A:E6:0B:04:B0:1A:77:EA:F2:AC:C8:45:22:AD:2D:D3:B8:63:36:4A:D6:E7:21:71"
+      ]
+    }
+  }
+]

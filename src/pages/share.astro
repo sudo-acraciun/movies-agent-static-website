@@ -11,6 +11,10 @@ import { SITE } from '../data/site';
 // Profile, where the Top 4 lives. The legacy movienight redirector stays live
 // untouched: its URL is baked into share messages sent by older builds.
 //
+// Builds that claim /share (public/.well-known) open straight into the app and
+// never load this page; the app then maps the same query itself (app repo,
+// src/utils/deepLinkAllowlist.ts, toAppLink). Change the two together.
+//
 // noindex + the sitemap filter in astro.config.mjs keep this utility page out
 // of search results; it exists only to be tapped from a chat message.
 ---

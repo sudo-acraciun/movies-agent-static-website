@@ -11,6 +11,10 @@ import { SITE } from '../data/site';
 // into the app's custom scheme. It also has to serve the recipient who does
 // not have the app yet, which a bare scheme link cannot: that person needs a
 // store link and an instruction to come back to this URL afterwards.
+//
+// Builds that claim /invite (public/.well-known) open straight into the app
+// and never load this page; the app then maps the same query itself (app repo,
+// src/utils/deepLinkAllowlist.ts, toAppLink). Change the two together.
 ---
 
 <Layout
