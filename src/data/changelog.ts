@@ -30,6 +30,7 @@ export const CHANGELOG: ChangelogWeek[] = [
       'Reordering a ranked list now saves every time, and leaving with unsaved changes asks in the app\'s own style',
       'Roger Ebert\'s Great Movies now matches his own Great Movies essays: 368 films, from A to Z',
       'A weekly theme\'s page now shows how many of its titles you\'ve seen, for this week\'s theme and every past one',
+      'Opening the app from a link now leaves a way back: the back arrow returns you to where you were, or to Home if the link opened the app',
     ],
   },
   {
