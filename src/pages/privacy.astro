@@ -26,7 +26,8 @@ import LegalLayout from '../layouts/LegalLayout.astro';
   <ul>
     <li>
       <strong>Account details</strong>: your name and email address from Google Sign-In. Used to
-      create and identify your account. We never receive your Google password.
+      create and identify your account. We never receive your Google password. If you turn on
+      Watchlist emails, we also use your email address to send them.
     </li>
     <li>
       <strong>Things you create in the app</strong>: your ratings, reviews, notes, lists,
@@ -55,6 +56,13 @@ import LegalLayout from '../layouts/LegalLayout.astro';
     <li>
       <strong>Notification token</strong>: a device push token, used only to deliver the
       notifications you enable.
+    </li>
+    <li>
+      <strong>Watchlist emails</strong>: if you turn on Watchlist emails (Settings, Notifications),
+      we email you when a title on your Watchlist arrives on or leaves one of your streaming
+      services, at most once a day. We keep a record of each email we send you: when, and the
+      sending service's message id. If an email can't be delivered or is marked as spam, we turn the
+      emails off. Stop them any time in the app or with the link in every email.
     </li>
     <li>
       <strong>Voice messages</strong>: when you dictate a message, your phone transcribes the
@@ -90,7 +98,8 @@ import LegalLayout from '../layouts/LegalLayout.astro';
     <li><strong>To provide the app</strong>: performance of our agreement with you.</li>
     <li><strong>To keep it secure and prevent abuse</strong>: our legitimate interests.</li>
     <li>
-      <strong>Notifications and other optional features, and the closed iPhone waitlist</strong>:
+      <strong>Notifications and other optional features, including Watchlist emails, and the closed
+      iPhone waitlist</strong>:
       your consent, which you can withdraw at any time.
     </li>
     <li>
@@ -130,6 +139,12 @@ import LegalLayout from '../layouts/LegalLayout.astro';
         <td>Hosts our application and database in the European Union (Frankfurt).</td>
       </tr>
       <tr><td>Expo</td><td>Delivers push notifications to your device.</td></tr>
+      <tr>
+        <td>Resend</td>
+        <td>
+          Sends the Watchlist emails you turn on, and tells us whether each one was delivered.
+        </td>
+      </tr>
       <tr><td>Sentry</td><td>Collects crash and error diagnostics so we can fix problems.</td></tr>
       <tr>
         <td>PostHog</td>
@@ -145,9 +160,9 @@ import LegalLayout from '../layouts/LegalLayout.astro';
   <h2>International transfers</h2>
   <p>
     Your data is stored in the European Union. Some of our providers (for example Google, Anthropic,
-    Sentry and Expo) are based in the United States, so providing the app may involve transferring
-    some data there. Where that happens, we rely on those providers' standard data-protection
-    safeguards.
+    Sentry, Expo and Resend) are based in the United States, so providing the app may involve
+    transferring some data there. Where that happens, we rely on those providers' standard
+    data-protection safeguards.
   </p>
 
   <h2>Analytics</h2>
