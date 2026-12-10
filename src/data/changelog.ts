@@ -34,6 +34,7 @@ export const CHANGELOG: ChangelogWeek[] = [
       'Watchlist alerts can now come by email: get an email when a title on your Watchlist arrives on or leaves one of your services. Turn it on in Settings, Notifications',
       'A link from a shared list now opens that list, and a link from a shared Reel, Monthly Reel or stats card opens yours',
       'Sharing a picture of your stats, a list or your Reel no longer leaves you guessing: the button says it is loading the picture, and after a few seconds you can share what is there',
+      'On tablets and opened foldables with the camera at a side of the screen, poster grids and the buttons above them now stay clear of it',
     ],
   },
   {
