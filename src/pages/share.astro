@@ -6,13 +6,13 @@ import { SITE } from '../data/site';
 // Deep-link redirector for shared titles. The app's external-share message
 // links here (/share?id=<tmdbId>&mediaType=<movie|tv>) so the URL messengers
 // display carries the brand domain, and this page bounces the click into the
-// app's custom scheme. The app's share cards link here too
-// (/share?to=profile): a recipient who has the app lands on their own
-// Profile, where the Top 4 lives. The list card adds &list=<list id>, the
-// Reel card &reel=<year>, the Monthly Reel card &month=<YYYY-MM> and the
-// stats card &stats=1, which the app opens on top of Profile. The legacy
-// movienight redirector stays live untouched: its URL is baked into share
-// messages sent by older builds.
+// app's custom scheme. The app's share cards link here too, each naming what
+// a recipient who has the app opens: the list card the list
+// (/share?list=<list id>), the Reel, Monthly Reel and stats cards the
+// recipient's own Reel (?reel=<year>), Monthly Reel (?month=<YYYY-MM>) or
+// stats (?stats=1), and the Top 4 card their own Profile, where the Top 4
+// lives (?to=profile). The legacy movienight redirector stays live untouched:
+// its URL is baked into share messages sent by older builds.
 //
 // Builds that claim /share (public/.well-known) open straight into the app and
 // never load this page; the app then maps the same query itself (app repo,
@@ -46,6 +46,11 @@ import { SITE } from '../data/site';
   <script is:inline>
     var params = new URLSearchParams(window.location.search);
     var target = null;
+    // After the id, the first of these a link names wins, each in its exact
+    // form only, so nothing else from the query string reaches a route.
+    var list = params.get('list');
+    var reel = params.get('reel');
+    var month = params.get('month');
     if (params.has('id')) {
       // mediaType disambiguates same-id collisions across media types (TMDB
       // ids are namespaced by type: TV 1396 and movie 1396 are different
@@ -57,25 +62,19 @@ import { SITE } from '../data/site';
       if (mediaType) {
         target += '?mediaType=' + encodeURIComponent(mediaType);
       }
+    } else if (list && /^\d+$/.test(list)) {
+      target = 'moviesagentapp://movies/lists/' + list + '?source=link';
+    } else if (reel && /^\d{4}$/.test(reel)) {
+      // The recipient's own pages travel as a Profile link: an app older than
+      // these links knows no link to these pages, and every app lands a
+      // Profile link on Profile, whatever its query.
+      target = 'moviesagentapp://profile?reel=' + reel;
+    } else if (month && /^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
+      target = 'moviesagentapp://profile?month=' + month;
+    } else if (params.get('stats') === '1') {
+      target = 'moviesagentapp://profile?stats=1';
     } else if (params.get('to') === 'profile') {
-      // The app lands this URL on Profile, matching it with its query
-      // stripped, so a build that predates these params still lands on
-      // Profile. Only one travels, the first of list, reel, month, stats, and
-      // only in its exact form, so nothing else from the query string reaches
-      // a route.
       target = 'moviesagentapp://profile';
-      var list = params.get('list');
-      var reel = params.get('reel');
-      var month = params.get('month');
-      if (list && /^\d+$/.test(list)) {
-        target += '?list=' + list;
-      } else if (reel && /^\d{4}$/.test(reel)) {
-        target += '?reel=' + reel;
-      } else if (month && /^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
-        target += '?month=' + month;
-      } else if (params.get('stats') === '1') {
-        target += '?stats=1';
-      }
     }
     // A recipient without the app installs from these badges, so they carry
     // the share as the install's source: the Play referrer gains
@@ -97,7 +96,7 @@ import { SITE } from '../data/site';
       openBtn.href = target;
       window.location.replace(target);
     } else {
-      // No id in the URL: nothing to open, so only the store buttons make
+      // Nothing in the URL to open, so only the store buttons make
       // sense. Hidden via script rather than markup so the noscript path
       // keeps its explanatory line instead of a dead button.
       openBtn.style.display = 'none';
