@@ -32,6 +32,7 @@ export const CHANGELOG: ChangelogWeek[] = [
       'A weekly theme\'s page now shows how many of its titles you\'ve seen, for this week\'s theme and every past one',
       'Opening the app from a link now leaves a way back: the back arrow returns you to where you were, or to Home if the link opened the app',
       'Watchlist alerts can now come by email: get an email when a title on your Watchlist arrives on or leaves one of your services. Turn it on in Settings, Notifications',
+      'A link from a shared list now opens that list, and a link from a shared Reel, Monthly Reel or stats card opens yours',
     ],
   },
   {
