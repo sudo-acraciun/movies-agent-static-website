@@ -20,8 +20,12 @@ sponsored recommendations.
   history so it does not suggest what you have already seen, and it answers
   with titles available in your country. It also accepts voice messages and
   photos of a list of titles.
-- **Viewing profile**: total hours watched, average rating, top genres, a
-  breakdown by the country a film came from, and a pinned top four.
+- **Profile and stats**: the profile shows total watch time, average rating,
+  titles watched, top genres and a pinned top four. A stats page adds films
+  and series watched, this year's count, rewatches, notes written, the rating
+  spread with your average against everyone's, your five-star titles, and the
+  genres, directors, actors, decades and countries of origin you watch most.
+  The stats are free, like the rest of the app.
 - **Watch groups**: make a group with your partner, family, flatmates or
   friends. Each group has a chat and lists everyone in it can edit, starting
   with its own Watch next list, and the assistant can pick for the group. You
@@ -33,7 +37,8 @@ sponsored recommendations.
   shares a chat and lists.
 - **Tracking**: ratings, notes and rewatches for films and TV, with episode
   level progress for series. Notes go to friends or stay private; nothing is
-  public.
+  public. A push arrives for new episodes of the shows you are watching, and
+  another one to three days before a new season of a show you watched starts.
 - **Streaming availability**: which services carry a title, resolved for your
   country rather than a single global catalogue.
 - **Streaming browse**: a Streaming tab in Search lists the best films and
