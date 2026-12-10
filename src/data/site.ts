@@ -279,7 +279,7 @@ export const CAPABILITIES = [
     // to a field on ProfileStats, CountryStats or watchStats that renders
     // today.
     title: 'Your profile and stats',
-    body: "Your profile pins your top four and breaks your history down by country. The stats page adds this year's count, your rating spread and the decades, genres, directors and actors you return to most.",
+    body: "Your profile pins your top four and shows your watch time and what you are watching now. The stats page adds this year's count, your rating spread, a breakdown by country and the decades, genres, directors and actors you return to most.",
   },
   {
     title: 'No ads, ever',

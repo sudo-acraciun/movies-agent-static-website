@@ -40,7 +40,10 @@ sponsored recommendations.
   public. A push arrives for new episodes of the shows you are watching, and
   another one to three days before a new season of a show you watched starts.
 - **Streaming availability**: which services carry a title, resolved for your
-  country rather than a single global catalogue.
+  country rather than a single global catalogue. When a title on your
+  watchlist arrives on or leaves one of your services, you get a push, and an
+  email too if you turn that on. Until you pick your services, alerts cover
+  Netflix, Disney+, HBO Max and Amazon Prime Video.
 - **Streaming browse**: a Streaming tab in Search lists the best films and
   series on the services you choose, in your country. Sort by IMDb rating,
   popularity or release date, and filter by genre or by what you have already
