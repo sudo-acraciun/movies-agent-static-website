@@ -319,7 +319,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
   {
     slug: 'star-wars-watch-order',
     published: '2026-08-18',
-    modified: '2026-09-21',
+    modified: '2026-12-13',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/8BTsTfln4jlQrLXUBquXJ0ASQy9.jpg',
     heroPosition: 'center 40%',
     franchise: 'Star Wars',
@@ -416,6 +416,12 @@ export const WATCH_ORDERS: WatchOrder[] = [
         q: 'Do I need to watch The Clone Wars before the newer series?',
         a: [
           'It helps more than any other single series. Ahsoka, the Mandalorian era and The Bad Batch all draw characters and history from it. It is long, so a first watch survives skipping it, but the rewatch with it included is a different and richer story.',
+        ],
+      },
+      {
+        q: 'What is the next Star Wars movie?',
+        a: [
+          'Star Wars: Starfighter, in US cinemas on May 28, 2027. Shawn Levy directs and Ryan Gosling stars in a standalone story set about five years after The Rise of Skywalker.',
         ],
       },
     ],
@@ -2779,7 +2785,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
   {
     slug: 'conjuring-universe-watch-order',
     published: '2026-12-03',
-    modified: '2026-12-03',
+    modified: '2026-12-13',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/6HkIkXERJHl2Eab1zLrof8EYsBR.jpg',
     heroPosition: 'center 20%',
     franchise: 'The Conjuring Universe',
@@ -2858,7 +2864,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
       {
         q: 'Is The Conjuring: Last Rites the last film?',
         a: [
-          'It was billed as the final Conjuring film for the Warrens. A Conjuring TV series is in development at HBO Max, with no release date yet.',
+          'It was billed as the final Conjuring film for Patrick Wilson and Vera Farmiga as the Warrens. A prequel, The Conjuring: First Communion, with Garrett Wareing and Amanda Fix as the young Ed and Lorraine, opens in US cinemas on September 10, 2027. A Conjuring TV series is also in development at HBO Max, with no release date yet.',
         ],
       },
     ],
