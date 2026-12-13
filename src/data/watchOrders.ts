@@ -4098,6 +4098,256 @@ export const WATCH_ORDERS: WatchOrder[] = [
       },
     ],
   },
+  {
+    slug: 'ice-age-watch-order',
+    published: '2026-12-13',
+    modified: '2026-12-13',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/rBEH34dgPMy1WuqZ0AFXR2ThmNo.jpg',
+    heroPosition: 'center 22%',
+    franchise: 'Ice Age',
+    title: 'Ice Age movies in order, before Ice Age: Boiling Point',
+    metaDescription: 'The Ice Age movies in order: the five films, the Buck Wild spin-off, the TV specials and Scrat Tales, and where Ice Age: Boiling Point (2027) fits.',
+    h1: 'Ice Age movies in order',
+    intro: [
+      'Five Ice Age films from 2002 to 2016, a spin-off in 2022 and a sixth film, Ice Age: Boiling Point, in 2027. Release order is the way to watch them.',
+      'The Ice Age Adventures of Buck Wild is a side story about Buck, Crash and Eddie, and it is optional.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'Every film in the order it came out, then the new one.',
+        items: [
+          { title: 'Ice Age', year: 2002, tmdbId: 425, posterPath: 'https://image.tmdb.org/t/p/w342/gLhHHZUzeseRXShoDyC4VqLgsNv.jpg', kind: 'film' },
+          { title: 'Ice Age: The Meltdown', year: 2006, tmdbId: 950, posterPath: 'https://image.tmdb.org/t/p/w342/zDduhCHasKQ9YOTvlOreHem7Wbi.jpg', kind: 'film' },
+          { title: 'Ice Age: Dawn of the Dinosaurs', year: 2009, tmdbId: 8355, posterPath: 'https://image.tmdb.org/t/p/w342/cXOLaxcNjNAYmEx1trZxOTKhK3Q.jpg', kind: 'film' },
+          { title: 'Ice Age: Continental Drift', year: 2012, tmdbId: 57800, posterPath: 'https://image.tmdb.org/t/p/w342/dfp1BZF7FxbBUyzHvMOI9t8NWDD.jpg', kind: 'film' },
+          { title: 'Ice Age: Collision Course', year: 2016, tmdbId: 278154, posterPath: 'https://image.tmdb.org/t/p/w342/tFzUkdhPOForVrEfvxydXfPLrZR.jpg', kind: 'film' },
+          { title: 'The Ice Age Adventures of Buck Wild', year: 2022, tmdbId: 774825, posterPath: 'https://image.tmdb.org/t/p/w342/9ginbMWmt9y7PIHW1c9hnbIVWPm.jpg', kind: 'film', note: 'side story with Buck, Crash and Eddie' },
+          { title: 'Ice Age: Boiling Point', year: 2027, tmdbId: 1384758, posterPath: 'https://image.tmdb.org/t/p/w342/h90ZGL00jrbCIwRoQJ86xN8Wdov.jpg', kind: 'film', note: 'in cinemas February 2027' },
+        ],
+      },
+      {
+        heading: 'Specials and series, optional',
+        blurb: 'Short extras for after the films.',
+        items: [
+          { title: 'Ice Age: A Mammoth Christmas', year: 2011, tmdbId: 79218, posterPath: 'https://image.tmdb.org/t/p/w342/ue5417HaDcvgMDusryenwwwZARq.jpg', kind: 'special', note: 'Christmas' },
+          { title: 'Ice Age: The Great Egg-Scapade', year: 2016, tmdbId: 387893, posterPath: 'https://image.tmdb.org/t/p/w342/ysQqYp9G37Q114Nc6uvCHbDmaj6.jpg', kind: 'special', note: 'Easter' },
+          { title: 'Ice Age: Scrat Tales', year: 2022, tmdbId: 158307, posterPath: 'https://image.tmdb.org/t/p/w342/mTfYwY7DELH08SeO8LyUMe9Tvfr.jpg', kind: 'series', note: 'Scrat and Baby Scrat' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'When does Ice Age: Boiling Point come out?',
+        a: [
+          'In cinemas on February 5, 2027 in the US and the UK.',
+        ],
+      },
+      {
+        q: 'Do I need to watch Buck Wild?',
+        a: [
+          'No. It is a side story about Buck, Crash and Eddie, released in 2022 after the five main films.',
+        ],
+      },
+      {
+        q: 'How long are the Ice Age movies?',
+        a: [
+          'The five main films run 7 hours 29 minutes in total, or 8 hours 51 minutes with Buck Wild.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'sonic-watch-order',
+    published: '2026-12-13',
+    modified: '2026-12-13',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/zOpe0eHsq0A2NvNyBbtT6sj53qV.jpg',
+    heroPosition: 'center 30%',
+    franchise: 'Sonic the Hedgehog',
+    title: 'Sonic movies in order, with Knuckles and Sonic 4',
+    metaDescription: 'The Sonic the Hedgehog movies in order: the three films, where the Knuckles series fits, and when Sonic the Hedgehog 4 (2027) comes out.',
+    h1: 'Sonic movies in order',
+    intro: [
+      'Three Sonic the Hedgehog films from 2020 to 2024, a six-episode Knuckles series and a fourth film in 2027. Release order is also story order.',
+      'Knuckles is optional: it follows Knuckles and Wade between Sonic the Hedgehog 2 and Sonic the Hedgehog 3.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'The films and the series in the order they came out.',
+        items: [
+          { title: 'Sonic the Hedgehog', year: 2020, tmdbId: 454626, posterPath: 'https://image.tmdb.org/t/p/w342/aQvJ5WPzZgYVDrxLX4R6cLJCEaQ.jpg', kind: 'film' },
+          { title: 'Sonic the Hedgehog 2', year: 2022, tmdbId: 675353, posterPath: 'https://image.tmdb.org/t/p/w342/6DrHO1jr3qVrViUO6s6kFiAGM7.jpg', kind: 'film' },
+          { title: 'Knuckles', year: 2024, tmdbId: 158300, posterPath: 'https://image.tmdb.org/t/p/w342/sK6Nr6KNUA4WlAHyNBTioz9FK87.jpg', kind: 'series', note: 'set between Sonic 2 and Sonic 3' },
+          { title: 'Sonic the Hedgehog 3', year: 2024, tmdbId: 939243, posterPath: 'https://image.tmdb.org/t/p/w342/d8Ryb8AunYAuycVKDp5HpdWPKgC.jpg', kind: 'film' },
+          { title: 'Sonic the Hedgehog 4', year: 2027, tmdbId: 1401586, posterPath: 'https://image.tmdb.org/t/p/w342/fszzCq8FHAw0Z5aTu9EuRtcpDuP.jpg', kind: 'film', note: 'in cinemas March 2027' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'When does Sonic the Hedgehog 4 come out?',
+        a: [
+          'In cinemas on March 19, 2027 in the US and the UK.',
+        ],
+      },
+      {
+        q: 'Do I need to watch Knuckles before Sonic 3?',
+        a: [
+          'It is optional: a six-episode spin-off that follows Knuckles and Wade between Sonic the Hedgehog 2 and Sonic the Hedgehog 3.',
+        ],
+      },
+      {
+        q: 'How long are the Sonic movies?',
+        a: [
+          'The three films run 5 hours 32 minutes in total, plus the six episodes of Knuckles.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'spider-man-watch-order',
+    published: '2026-12-13',
+    modified: '2026-12-13',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/jHxCeXnSchAuwHnmVatTgqMYdX8.jpg',
+    heroPosition: 'center 15%',
+    franchise: 'Spider-Man',
+    title: 'Spider-Man movies in order, before Beyond the Spider-Verse',
+    metaDescription: 'The Spider-Man movies in release order, from Tobey Maguire to Tom Holland and the animated Spider-Verse films, plus Tom Holland\'s Marvel appearances in order.',
+    h1: 'Spider-Man movies in order',
+    intro: [
+      'The films on this page follow three live-action Spider-Men, Tobey Maguire from 2002, Andrew Garfield from 2012 and Tom Holland from 2016, plus Miles Morales in the animated Spider-Verse films.',
+      'Release order works best. Each actor\'s films tell their own story until No Way Home brings the three Spider-Men together.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'The live-action and Spider-Verse films in the order they came out.',
+        items: [
+          { title: 'Spider-Man', year: 2002, tmdbId: 557, posterPath: 'https://image.tmdb.org/t/p/w342/or6XJBVpcEbIkma0V9zshnbEtx4.jpg', kind: 'film', note: 'Tobey Maguire' },
+          { title: 'Spider-Man 2', year: 2004, tmdbId: 558, posterPath: 'https://image.tmdb.org/t/p/w342/aGuvNAaaZuWXYQQ6N2v7DeuP6mB.jpg', kind: 'film' },
+          { title: 'Spider-Man 3', year: 2007, tmdbId: 559, posterPath: 'https://image.tmdb.org/t/p/w342/qFmwhVUoUSXjkKRmca5yGDEXBIj.jpg', kind: 'film' },
+          { title: 'The Amazing Spider-Man', year: 2012, tmdbId: 1930, posterPath: 'https://image.tmdb.org/t/p/w342/3zbb5XD0hEA8IpAcUmv1J9Rej3B.jpg', kind: 'film', note: 'Andrew Garfield' },
+          { title: 'The Amazing Spider-Man 2', year: 2014, tmdbId: 102382, posterPath: 'https://image.tmdb.org/t/p/w342/bU7nTmvmy0h3VUP01v1T2imgH6N.jpg', kind: 'film' },
+          { title: 'Spider-Man: Homecoming', year: 2017, tmdbId: 315635, posterPath: 'https://image.tmdb.org/t/p/w342/c24sv2weTHPsmDa7jEMN0m2P3RT.jpg', kind: 'film', note: 'Tom Holland' },
+          { title: 'Spider-Man: Into the Spider-Verse', year: 2018, tmdbId: 324857, posterPath: 'https://image.tmdb.org/t/p/w342/iiZZdoQBEYBv6id8su7ImL0oCbD.jpg', kind: 'film', note: 'animated, Miles Morales' },
+          { title: 'Spider-Man: Far From Home', year: 2019, tmdbId: 429617, posterPath: 'https://image.tmdb.org/t/p/w342/4q2NNj4S5dG2RLF9CpXsej7yXl.jpg', kind: 'film' },
+          { title: 'Spider-Man: No Way Home', year: 2021, tmdbId: 634649, posterPath: 'https://image.tmdb.org/t/p/w342/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg', kind: 'film' },
+          { title: 'Spider-Man: Across the Spider-Verse', year: 2023, tmdbId: 569094, posterPath: 'https://image.tmdb.org/t/p/w342/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg', kind: 'film', note: 'animated, Miles Morales' },
+          { title: 'Spider-Man: Brand New Day', year: 2026, tmdbId: 969681, posterPath: 'https://image.tmdb.org/t/p/w342/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg', kind: 'film' },
+          { title: 'Spider-Man: Beyond the Spider-Verse', year: 2027, tmdbId: 911916, posterPath: 'https://image.tmdb.org/t/p/w342/p5vmsLS98qZXWzsHt18O1nDFWxQ.jpg', kind: 'film', note: 'animated; in cinemas June 2027' },
+        ],
+      },
+      {
+        heading: 'Tom Holland\'s Spider-Man, with his Marvel appearances',
+        blurb: 'His films as Spider-Man so far, in release order.',
+        items: [
+          { title: 'Captain America: Civil War', year: 2016, tmdbId: 271110, posterPath: 'https://image.tmdb.org/t/p/w342/rAGiXaUfPzY7CDEyNKUofk3Kw2e.jpg', kind: 'film' },
+          { title: 'Spider-Man: Homecoming', year: 2017, tmdbId: 315635, posterPath: 'https://image.tmdb.org/t/p/w342/c24sv2weTHPsmDa7jEMN0m2P3RT.jpg', kind: 'film' },
+          { title: 'Avengers: Infinity War', year: 2018, tmdbId: 299536, posterPath: 'https://image.tmdb.org/t/p/w342/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg', kind: 'film' },
+          { title: 'Avengers: Endgame', year: 2019, tmdbId: 299534, posterPath: 'https://image.tmdb.org/t/p/w342/ulzhLuWrPK07P1YkdWQLZnQh1JL.jpg', kind: 'film' },
+          { title: 'Spider-Man: Far From Home', year: 2019, tmdbId: 429617, posterPath: 'https://image.tmdb.org/t/p/w342/4q2NNj4S5dG2RLF9CpXsej7yXl.jpg', kind: 'film' },
+          { title: 'Spider-Man: No Way Home', year: 2021, tmdbId: 634649, posterPath: 'https://image.tmdb.org/t/p/w342/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg', kind: 'film' },
+          { title: 'Spider-Man: Brand New Day', year: 2026, tmdbId: 969681, posterPath: 'https://image.tmdb.org/t/p/w342/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg', kind: 'film' },
+        ],
+      },
+    ],
+    related: [
+      { href: '/marvel-watch-order', label: 'Marvel watch order, where Tom Holland\'s Spider-Man belongs' },
+    ],
+    faqs: [
+      {
+        q: 'What order should I watch the Spider-Man movies in?',
+        a: [
+          'Release order: the three Tobey Maguire films, the two Andrew Garfield films, then Tom Holland\'s, with the animated Spider-Verse films where they came out.',
+        ],
+      },
+      {
+        q: 'Should I watch the older Spider-Man movies before No Way Home?',
+        a: [
+          'Yes, if you can. No Way Home brings back Tobey Maguire\'s and Andrew Garfield\'s Spider-Men, along with villains from their films such as Willem Dafoe\'s Green Goblin, Alfred Molina\'s Doc Ock and Jamie Foxx\'s Electro.',
+        ],
+      },
+      {
+        q: 'Are the Venom movies part of the Spider-Man movies?',
+        a: [
+          'They are separate Sony Pictures films built around Spider-Man villains and side characters: Venom (2018), Venom: Let There Be Carnage (2021), Morbius (2022), Madame Web (2024), Venom: The Last Dance (2024) and Kraven the Hunter (2024). They are not on this list.',
+        ],
+      },
+      {
+        q: 'When does Spider-Man: Beyond the Spider-Verse come out?',
+        a: [
+          'In cinemas on June 18, 2027 in the US and the UK.',
+        ],
+      },
+      {
+        q: 'How long are the Spider-Man movies?',
+        a: [
+          'The 11 films out so far run 24 hours 36 minutes in total.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'a-quiet-place-watch-order',
+    published: '2026-12-13',
+    modified: '2026-12-13',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/nHRUtBwFNnNN70vcQ7lAsjc2T6S.jpg',
+    heroPosition: 'center 38%',
+    franchise: 'A Quiet Place',
+    title: 'A Quiet Place movies in order, before Part III',
+    metaDescription: 'The A Quiet Place movies in release order and story order, from A Quiet Place to the Day One prequel, and when A Quiet Place Part III (2027) comes out.',
+    h1: 'A Quiet Place movies in order',
+    intro: [
+      'Three A Quiet Place films so far, from 2018 to 2024, and a fourth, A Quiet Place Part III, in 2027. The first two follow the Abbott family; Day One is a prequel with new characters.',
+      'Watch in release order the first time. Story order puts Day One first.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'The films in the order they came out.',
+        items: [
+          { title: 'A Quiet Place', year: 2018, tmdbId: 447332, posterPath: 'https://image.tmdb.org/t/p/w342/nAU74GmpUk7t5iklEp3bufwDq4n.jpg', kind: 'film' },
+          { title: 'A Quiet Place Part II', year: 2021, tmdbId: 520763, posterPath: 'https://image.tmdb.org/t/p/w342/4q2hz2m8hubgvijz8Ez0T2Os2Yv.jpg', kind: 'film' },
+          { title: 'A Quiet Place: Day One', year: 2024, tmdbId: 762441, posterPath: 'https://image.tmdb.org/t/p/w342/hU42CRk14JuPEdqZG3AWmagiPAP.jpg', kind: 'film', note: 'prequel, the day the invasion begins' },
+          { title: 'A Quiet Place Part III', year: 2027, tmdbId: 1324923, posterPath: 'https://image.tmdb.org/t/p/w342/rRlvqMSEymPOAyaadI0QBwzAGXk.jpg', kind: 'film', note: 'in cinemas July 2027' },
+        ],
+      },
+      {
+        heading: 'Story order',
+        blurb: 'The released films by when they take place. Where Part III fits has not been announced.',
+        items: [
+          { title: 'A Quiet Place: Day One', year: 2024, tmdbId: 762441, posterPath: 'https://image.tmdb.org/t/p/w342/hU42CRk14JuPEdqZG3AWmagiPAP.jpg', kind: 'film', note: 'the day the invasion begins' },
+          { title: 'A Quiet Place', year: 2018, tmdbId: 447332, posterPath: 'https://image.tmdb.org/t/p/w342/nAU74GmpUk7t5iklEp3bufwDq4n.jpg', kind: 'film' },
+          { title: 'A Quiet Place Part II', year: 2021, tmdbId: 520763, posterPath: 'https://image.tmdb.org/t/p/w342/4q2hz2m8hubgvijz8Ez0T2Os2Yv.jpg', kind: 'film', note: 'follows straight on from the first film' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Should I watch A Quiet Place: Day One first?',
+        a: [
+          'Not on a first watch. It was made after the first two films and follows new characters, so release order works best. For a rewatch, story order puts it first.',
+        ],
+      },
+      {
+        q: 'When does A Quiet Place Part III come out?',
+        a: [
+          'In US cinemas on July 30, 2027.',
+        ],
+      },
+      {
+        q: 'How long are the A Quiet Place movies?',
+        a: [
+          'The three films out so far run 4 hours 48 minutes in total.',
+        ],
+      },
+    ],
+  },
 ];
 
 /**
