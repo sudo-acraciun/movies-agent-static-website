@@ -5,11 +5,11 @@
 // Same contract as comparisons.ts: one source of truth, FAQs render twice
 // (visible markup + FAQPage JSON-LD) and must never drift.
 //
-// Provenance: every list mirrors the app's curated franchise tracks
+// Provenance: a page with hasAppTrack mirrors the app's curated franchise track
 // (movies-agent-be cmd/seed_franchises, every TMDB id verified there), so the
 // site and the app answer with the same catalogue, including the curatorial
-// exclusions (anime recap films, non-canon crossovers). The page's
-// hasAppTrack flag exists for any future franchise page that lacks a track.
+// exclusions (anime recap films, non-canon crossovers). A page without a track
+// carries TMDB ids checked against TMDB directly.
 // A run-up list to a release (Before Avengers: Doomsday) is someone else's list,
 // named as such in its blurb, and may hold titles outside the page's track.
 //
@@ -3843,6 +3843,251 @@ export const WATCH_ORDERS: WatchOrder[] = [
         q: 'Is there another Haikyu!! movie?',
         a: [
           'Yes. A second film, the end of the final arc, has been announced for 2027.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'narnia-watch-order',
+    published: '2026-12-13',
+    modified: '2026-12-13',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/tuDhEdza074bA497bO9WFEPs6O6.jpg',
+    heroPosition: 'center 30%',
+    franchise: 'Narnia',
+    title: 'Narnia movies in order, before The Magician\'s Nephew',
+    metaDescription: 'The Narnia movies in order: the three films, where The Magician\'s Nephew (2027) fits, the earlier TV versions and the order of the seven books.',
+    h1: 'Narnia movies in order',
+    intro: [
+      'There are three Narnia films so far, from 2005 to 2010, and a fourth, The Magician\'s Nephew, arrives in 2027. Watch the three in release order: each one follows on from the one before.',
+      'The Magician\'s Nephew goes back to the beginning of Narnia, before the wardrobe. You do not need the earlier films to start it.',
+    ],
+    sections: [
+      {
+        heading: 'The films, in release order',
+        blurb: 'The three films from 2005 to 2010, then the new one.',
+        items: [
+          { title: 'The Lion, the Witch and the Wardrobe', year: 2005, tmdbId: 411, posterPath: 'https://image.tmdb.org/t/p/w342/iREd0rNCjYdf5Ar0vfaW32yrkm.jpg', kind: 'film' },
+          { title: 'Prince Caspian', year: 2008, tmdbId: 2454, posterPath: 'https://image.tmdb.org/t/p/w342/qxz3WIyjZiSKUhaTIEJ3c1GcC9z.jpg', kind: 'film' },
+          { title: 'The Voyage of the Dawn Treader', year: 2010, tmdbId: 10140, posterPath: 'https://image.tmdb.org/t/p/w342/pP27zlm9yeKrCeDZLFLP2HKELot.jpg', kind: 'film' },
+          { title: 'The Magician\'s Nephew', year: 2027, tmdbId: 1147572, posterPath: 'https://image.tmdb.org/t/p/w342/yrqR0qquy4JOfqZCsFJV7vJoOSh.jpg', kind: 'film', note: 'set before the other films; in cinemas February 2027' },
+        ],
+      },
+      {
+        heading: 'The earlier TV versions, optional',
+        blurb: 'Older tellings of the same books, separate from the films.',
+        items: [
+          { title: 'The Lion, the Witch and the Wardrobe', year: 1979, tmdbId: 40611, posterPath: 'https://image.tmdb.org/t/p/w342/5ebzw3VOkceR4gq9w3ZQ5nptOS4.jpg', kind: 'special', note: 'animated' },
+          { title: 'The Chronicles of Narnia', year: 1988, tmdbId: 13793, posterPath: 'https://image.tmdb.org/t/p/w342/pfAFIkQd9MD4KDxlElCVSNKwnaR.jpg', kind: 'series', note: 'BBC, adapts four of the books' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'When does Narnia: The Magician\'s Nephew come out?',
+        a: [
+          'In cinemas on February 12, 2027 in the US and the UK, and on Netflix on April 2, 2027.',
+        ],
+      },
+      {
+        q: 'What order are the Narnia books in?',
+        a: [
+          'By publication: The Lion, the Witch and the Wardrobe; Prince Caspian; The Voyage of the Dawn Treader; The Silver Chair; The Horse and His Boy; The Magician\'s Nephew; The Last Battle.',
+          'By story: The Magician\'s Nephew; The Lion, the Witch and the Wardrobe; The Horse and His Boy; Prince Caspian; The Voyage of the Dawn Treader; The Silver Chair; The Last Battle.',
+        ],
+      },
+      {
+        q: 'Should I watch The Magician\'s Nephew first?',
+        a: [
+          'You can, since its story comes first. If you already plan to watch the older films, they stand on their own and can be watched before or after it.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'monsterverse-watch-order',
+    published: '2026-12-13',
+    modified: '2026-12-13',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/gvLG3Fnznkxl4SmYfcK8gUuqxM8.jpg',
+    heroPosition: 'center 8%',
+    franchise: 'MonsterVerse',
+    title: 'Godzilla x Kong movies in order: the MonsterVerse',
+    metaDescription: 'The MonsterVerse in release and story order: every Godzilla and Kong film, Monarch and Skull Island, up to Godzilla x Kong: Supernova (2027).',
+    h1: 'MonsterVerse movies in order',
+    intro: [
+      'The MonsterVerse is the American Godzilla and Kong story that began in 2014. Release order is the easiest way in.',
+      'Story order moves Kong: Skull Island, set in 1973, to the front. The Japanese Godzilla films are a separate continuity and are not listed here.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'Films and series in the order they came out.',
+        items: [
+          { title: 'Godzilla', year: 2014, tmdbId: 124905, posterPath: 'https://image.tmdb.org/t/p/w342/tphkjmQq8WebuVwNXelmjLUXuPJ.jpg', kind: 'film' },
+          { title: 'Kong: Skull Island', year: 2017, tmdbId: 293167, posterPath: 'https://image.tmdb.org/t/p/w342/r2517Vz9EhDhj88qwbDVj8DCRZN.jpg', kind: 'film' },
+          { title: 'Godzilla: King of the Monsters', year: 2019, tmdbId: 373571, posterPath: 'https://image.tmdb.org/t/p/w342/mzOHg7Q5q9yUmY0b9Esu8Qe6Nnm.jpg', kind: 'film' },
+          { title: 'Godzilla vs. Kong', year: 2021, tmdbId: 399566, posterPath: 'https://image.tmdb.org/t/p/w342/pgqgaUx1cJb5oZQQ5v0tNARCeBp.jpg', kind: 'film' },
+          { title: 'Skull Island', year: 2023, tmdbId: 117678, posterPath: 'https://image.tmdb.org/t/p/w342/8XApFlqookjHKWuScJgUoWnpFt8.jpg', kind: 'series', note: 'animated' },
+          { title: 'Monarch: Legacy of Monsters', year: 2023, tmdbId: 202411, posterPath: 'https://image.tmdb.org/t/p/w342/7LBbaEaLSbqdviBYaSS1rRPMnrs.jpg', kind: 'series' },
+          { title: 'Godzilla x Kong: The New Empire', year: 2024, tmdbId: 823464, posterPath: 'https://image.tmdb.org/t/p/w342/z1p34vh7dEOnLDmyCrlUVLuoDzd.jpg', kind: 'film' },
+          { title: 'Godzilla x Kong: Supernova', year: 2027, tmdbId: 1288438, posterPath: 'https://image.tmdb.org/t/p/w342/te3tfcwTadbDU3sCo72fBbOgbtH.jpg', kind: 'film', note: 'in cinemas March 2027' },
+        ],
+      },
+      {
+        heading: 'Story order',
+        blurb: 'The same titles, arranged by when they take place.',
+        items: [
+          { title: 'Kong: Skull Island', year: 2017, tmdbId: 293167, posterPath: 'https://image.tmdb.org/t/p/w342/r2517Vz9EhDhj88qwbDVj8DCRZN.jpg', kind: 'film', note: 'set in 1973' },
+          { title: 'Skull Island', year: 2023, tmdbId: 117678, posterPath: 'https://image.tmdb.org/t/p/w342/8XApFlqookjHKWuScJgUoWnpFt8.jpg', kind: 'series', note: 'animated, after Kong: Skull Island' },
+          { title: 'Godzilla', year: 2014, tmdbId: 124905, posterPath: 'https://image.tmdb.org/t/p/w342/tphkjmQq8WebuVwNXelmjLUXuPJ.jpg', kind: 'film' },
+          { title: 'Monarch: Legacy of Monsters', year: 2023, tmdbId: 202411, posterPath: 'https://image.tmdb.org/t/p/w342/7LBbaEaLSbqdviBYaSS1rRPMnrs.jpg', kind: 'series', note: 'after Godzilla, with flashbacks to the 1950s' },
+          { title: 'Godzilla: King of the Monsters', year: 2019, tmdbId: 373571, posterPath: 'https://image.tmdb.org/t/p/w342/mzOHg7Q5q9yUmY0b9Esu8Qe6Nnm.jpg', kind: 'film' },
+          { title: 'Godzilla vs. Kong', year: 2021, tmdbId: 399566, posterPath: 'https://image.tmdb.org/t/p/w342/pgqgaUx1cJb5oZQQ5v0tNARCeBp.jpg', kind: 'film' },
+          { title: 'Godzilla x Kong: The New Empire', year: 2024, tmdbId: 823464, posterPath: 'https://image.tmdb.org/t/p/w342/z1p34vh7dEOnLDmyCrlUVLuoDzd.jpg', kind: 'film' },
+          { title: 'Godzilla x Kong: Supernova', year: 2027, tmdbId: 1288438, posterPath: 'https://image.tmdb.org/t/p/w342/te3tfcwTadbDU3sCo72fBbOgbtH.jpg', kind: 'film', note: 'in cinemas March 2027' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Do I need to watch Monarch: Legacy of Monsters?',
+        a: [
+          'Not to follow the films. The series fills in the history of Monarch, the organisation that appears in them.',
+        ],
+      },
+      {
+        q: 'When does Godzilla x Kong: Supernova come out?',
+        a: [
+          'March 26, 2027 in the US and the UK.',
+        ],
+      },
+      {
+        q: 'Are the Japanese Godzilla films part of the MonsterVerse?',
+        a: [
+          'No. Films such as Shin Godzilla and Godzilla Minus One are made in Japan and tell their own stories.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'shrek-watch-order',
+    published: '2026-12-13',
+    modified: '2026-12-13',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/b33E34IywGC4NWYY3G1ck7uehNF.jpg',
+    heroPosition: 'center 30%',
+    franchise: 'Shrek',
+    title: 'Shrek movies in order, with Puss in Boots and Shrek 5',
+    metaDescription: 'The Shrek movies in order: the four films, both Puss in Boots films, the TV specials and series, and where Shrek 5 (2027) fits.',
+    h1: 'Shrek movies in order',
+    intro: [
+      'Four Shrek films, two Puss in Boots films and a fifth Shrek on the way in 2027. Release order works for all of them.',
+      'For the main story, watch the four Shrek films. The Puss in Boots films follow the cat on his own and can be watched as side stories.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'Every film, in the order they came out.',
+        items: [
+          { title: 'Shrek', year: 2001, tmdbId: 808, posterPath: 'https://image.tmdb.org/t/p/w342/zscUsmzDJFZjUY8f8BQqMSWlmNQ.jpg', kind: 'film' },
+          { title: 'Shrek 2', year: 2004, tmdbId: 809, posterPath: 'https://image.tmdb.org/t/p/w342/2yYP0PQjG8zVqturh1BAqu2Tixl.jpg', kind: 'film' },
+          { title: 'Shrek the Third', year: 2007, tmdbId: 810, posterPath: 'https://image.tmdb.org/t/p/w342/n4SexGGQzI26E269tfpa80MZaGV.jpg', kind: 'film' },
+          { title: 'Shrek Forever After', year: 2010, tmdbId: 10192, posterPath: 'https://image.tmdb.org/t/p/w342/6HrfPZtKcGmX2tUWW3cnciZTaSD.jpg', kind: 'film' },
+          { title: 'Puss in Boots', year: 2011, tmdbId: 417859, posterPath: 'https://image.tmdb.org/t/p/w342/7a5Jzjr9TmffGy76y1SZhn3sCiz.jpg', kind: 'film', note: 'side story, before Puss meets Shrek' },
+          { title: 'Puss in Boots: The Last Wish', year: 2022, tmdbId: 315162, posterPath: 'https://image.tmdb.org/t/p/w342/kuf6dutpsT0vSVehic3EZIqkOBt.jpg', kind: 'film', note: 'side story, after the four Shrek films' },
+          { title: 'Shrek 5', year: 2027, tmdbId: 421892, posterPath: 'https://image.tmdb.org/t/p/w342/8XwmMjwiQ91Rm0eU4AcxyFA3XUZ.jpg', kind: 'film', note: 'in cinemas June 2027' },
+        ],
+      },
+      {
+        heading: 'Specials and series, optional',
+        blurb: 'Extras for after the films.',
+        items: [
+          { title: 'Shrek the Halls', year: 2007, tmdbId: 13394, posterPath: 'https://image.tmdb.org/t/p/w342/nBfeTZ5ftAbkZXCnGMaCsiA3vOa.jpg', kind: 'special', note: 'Christmas' },
+          { title: 'Scared Shrekless', year: 2010, tmdbId: 48466, posterPath: 'https://image.tmdb.org/t/p/w342/aAQQJhX8NqKZ7ZNDUPQQKi1wK8h.jpg', kind: 'special', note: 'Halloween' },
+          { title: 'The Adventures of Puss in Boots', year: 2015, tmdbId: 61886, posterPath: 'https://image.tmdb.org/t/p/w342/uHpUlyWCqXXUDY7zekQdJmf6QkP.jpg', kind: 'series' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'When does Shrek 5 come out?',
+        a: [
+          'June 30, 2027 in the US and the UK.',
+        ],
+      },
+      {
+        q: 'Where does Puss in Boots fit with Shrek?',
+        a: [
+          'Puss in Boots (2011) tells his life before he meets Shrek in Shrek 2. The Last Wish (2022) takes place after the four Shrek films.',
+        ],
+      },
+      {
+        q: 'What should I watch before Shrek 5?',
+        a: [
+          'The four Shrek films, in release order. The two Puss in Boots films are optional.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'hunger-games-watch-order',
+    published: '2026-12-13',
+    modified: '2026-12-13',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/aqFZcr2dxSZ2UwWSo1WC6C0rwDf.jpg',
+    heroPosition: 'center 30%',
+    franchise: 'The Hunger Games',
+    title: 'Hunger Games movies in order, with Sunrise on the Reaping',
+    metaDescription: 'The Hunger Games movies in release order and story order, including The Ballad of Songbirds & Snakes and Sunrise on the Reaping.',
+    h1: 'Hunger Games movies in order',
+    intro: [
+      'There are six Hunger Games films. The first four follow Katniss Everdeen; the two made after them go back in time.',
+      'Watch in release order the first time: the prequels are richer once you know how Katniss’s story ends.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'The recommended way through.',
+        items: [
+          { title: 'The Hunger Games', year: 2012, tmdbId: 70160, posterPath: 'https://image.tmdb.org/t/p/w342/apa5G43Hha7kH7wJG0gkkHT7FA9.jpg', kind: 'film' },
+          { title: 'Catching Fire', year: 2013, tmdbId: 101299, posterPath: 'https://image.tmdb.org/t/p/w342/vrQHDXjVmbYzadOXQ0UaObunoy2.jpg', kind: 'film' },
+          { title: 'Mockingjay, Part 1', year: 2014, tmdbId: 131631, posterPath: 'https://image.tmdb.org/t/p/w342/4FAA18ZIja70d1Tu5hr5cj2q1sB.jpg', kind: 'film' },
+          { title: 'Mockingjay, Part 2', year: 2015, tmdbId: 131634, posterPath: 'https://image.tmdb.org/t/p/w342/lImKHDfExAulp16grYm8zD5eONE.jpg', kind: 'film' },
+          { title: 'The Ballad of Songbirds & Snakes', year: 2023, tmdbId: 695721, posterPath: 'https://image.tmdb.org/t/p/w342/mBaXZ95R2OxueZhvQbcEWy2DqyO.jpg', kind: 'film' },
+          { title: 'Sunrise on the Reaping', year: 2026, tmdbId: 1300968, posterPath: 'https://image.tmdb.org/t/p/w342/5ffVOGY3x3Sn3jovzvycJeizpks.jpg', kind: 'film' },
+        ],
+      },
+      {
+        heading: 'Story order',
+        blurb: 'For a rewatch: the films arranged by when they take place.',
+        items: [
+          { title: 'The Ballad of Songbirds & Snakes', year: 2023, tmdbId: 695721, posterPath: 'https://image.tmdb.org/t/p/w342/mBaXZ95R2OxueZhvQbcEWy2DqyO.jpg', kind: 'film', note: '64 years before the first film' },
+          { title: 'Sunrise on the Reaping', year: 2026, tmdbId: 1300968, posterPath: 'https://image.tmdb.org/t/p/w342/5ffVOGY3x3Sn3jovzvycJeizpks.jpg', kind: 'film', note: '24 years before the first film, follows Haymitch' },
+          { title: 'The Hunger Games', year: 2012, tmdbId: 70160, posterPath: 'https://image.tmdb.org/t/p/w342/apa5G43Hha7kH7wJG0gkkHT7FA9.jpg', kind: 'film' },
+          { title: 'Catching Fire', year: 2013, tmdbId: 101299, posterPath: 'https://image.tmdb.org/t/p/w342/vrQHDXjVmbYzadOXQ0UaObunoy2.jpg', kind: 'film' },
+          { title: 'Mockingjay, Part 1', year: 2014, tmdbId: 131631, posterPath: 'https://image.tmdb.org/t/p/w342/4FAA18ZIja70d1Tu5hr5cj2q1sB.jpg', kind: 'film' },
+          { title: 'Mockingjay, Part 2', year: 2015, tmdbId: 131634, posterPath: 'https://image.tmdb.org/t/p/w342/lImKHDfExAulp16grYm8zD5eONE.jpg', kind: 'film' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Should I watch the prequels first?',
+        a: [
+          'It is better not to on a first watch. They were made for people who know the original films, and meeting those characters young means more afterwards.',
+        ],
+      },
+      {
+        q: 'What is Sunrise on the Reaping about?',
+        a: [
+          'It follows a young Haymitch Abernathy in the 50th Hunger Games, 24 years before the first film.',
+        ],
+      },
+      {
+        q: 'When did Sunrise on the Reaping come out?',
+        a: [
+          'It opened in US cinemas on November 20, 2026.',
         ],
       },
     ],
