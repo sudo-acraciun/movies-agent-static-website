@@ -250,13 +250,13 @@ export const WATCH_ORDERS: WatchOrder[] = [
   {
     slug: 'x-men-watch-order',
     published: '2026-11-25',
-    modified: '2026-11-25',
+    modified: '2026-12-13',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/s8ftvFvafWWEhApISamHx32bx6h.jpg',
     heroPosition: 'center 12%',
     franchise: 'X-Men',
-    title: 'X-Men movies in order: every film, plus X-Men \'97',
+    title: 'X-Men movies in order, before Avengers: Doomsday',
     metaDescription:
-      'The X-Men movies in release order, from X-Men (2000) to Deadpool & Wolverine (2024), with the Wolverine films, The New Mutants and X-Men \'97.',
+      'All 14 X-Men films and X-Men \'97 in release order, plus what to watch before Avengers: Doomsday on December 18.',
     h1: 'X-Men movies in order',
     intro: [
       'Fourteen films and one animated series make up the X-Men story on screen. Release order is the one to follow: later films lean on faces and endings from earlier ones, and the dates in the story jump back and forth.',
@@ -284,6 +284,15 @@ export const WATCH_ORDERS: WatchOrder[] = [
           { title: 'Deadpool & Wolverine', year: 2024, tmdbId: 533535, posterPath: 'https://image.tmdb.org/t/p/w342/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg', kind: 'film', note: 'side story, also part of the MCU' },
         ],
       },
+      {
+        heading: 'Before Avengers: Doomsday',
+        blurb: 'Disney+ runs a Countdown to Avengers: Doomsday collection. These are the titles from this page that it opened with, in release order.',
+        items: [
+          { title: 'X-Men', year: 2000, tmdbId: 36657, posterPath: 'https://image.tmdb.org/t/p/w342/bRDAc4GogyS9ci3ow7UnInOcriN.jpg', kind: 'film' },
+          { title: 'X2', year: 2003, tmdbId: 36658, posterPath: 'https://image.tmdb.org/t/p/w342/bst4alFUXCxISwdRUKSMhhkrX1M.jpg', kind: 'film' },
+          { title: 'Deadpool & Wolverine', year: 2024, tmdbId: 533535, posterPath: 'https://image.tmdb.org/t/p/w342/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg', kind: 'film' },
+        ],
+      },
     ],
     hasAppTrack: true,
     faqs: [
@@ -296,7 +305,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
       {
         q: 'Which X-Men movies should I watch before Avengers: Doomsday?',
         a: [
-          'Start with X-Men and X2. They open the Countdown to Avengers: Doomsday collection on Disney+, and several actors from the original films are in the cast of Avengers: Doomsday.',
+          'Start with X-Men and X2. They open the Countdown to Avengers: Doomsday collection on Disney+, and several actors from the original films are in the cast of Avengers: Doomsday. The collection also opened with Deadpool & Wolverine.',
         ],
       },
       {
