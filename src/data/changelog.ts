@@ -24,6 +24,12 @@ export type ChangelogWeek = {
 
 export const CHANGELOG: ChangelogWeek[] = [
   {
+    week: '14 December 2026',
+    entries: [
+      'New badges for doing things with friends: make a friend, share your invite link, like a friend\'s post, send a title, share a list, or invite someone to your watch group',
+    ],
+  },
+  {
     week: '7 December 2026',
     entries: [
       'When a friend rates several titles from your watchlist, your bell now gathers them into one notification and your phone buzzes once',
