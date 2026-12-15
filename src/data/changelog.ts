@@ -27,6 +27,7 @@ export const CHANGELOG: ChangelogWeek[] = [
     week: '14 December 2026',
     entries: [
       'New badges for doing things with friends: make a friend, share your invite link, like a friend\'s post, send a title, share a list, or invite someone to your watch group',
+      'Sharing a picture card now earns a badge too, whether it\'s a rating, a list, your stats or your Reel',
     ],
   },
   {
