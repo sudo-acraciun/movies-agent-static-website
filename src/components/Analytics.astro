@@ -12,13 +12,19 @@
 <script>
   const KEY = 'phc_nne8vHMvaUstGgDA3d2ms5WfaALyE4gcuVFKy5aX8ZXs';
   const HOST = 'https://eu.i.posthog.com';
+  // The one host whose visits are counted. A preview of a branch is the same
+  // production build served from another address (a preview host, or
+  // `astro preview` on localhost); a visit there is the owner or a reviewer
+  // looking at unfinished work, not a visitor. Same value as `site.domain`,
+  // written out here so the page data is not pulled into this script's bundle.
+  const LIVE_HOST = 'ilikemovies.app';
 
   // import.meta.env.PROD is a Vite build-time constant: false under `astro dev`,
   // true under `astro build` / `astro preview`, so local development never
   // emits events. posthog-js is loaded with a dynamic import so its payload is
   // fetched only when a key is present in a production build: never in dev, and
   // never during the interim before the PostHog project key is filled in.
-  if (import.meta.env.PROD && KEY) {
+  if (import.meta.env.PROD && KEY && location.hostname === LIVE_HOST) {
     import('posthog-js')
       .then(({ default: posthog }) => {
         posthog.init(KEY, {
