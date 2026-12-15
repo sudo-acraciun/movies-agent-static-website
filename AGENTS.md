@@ -39,9 +39,10 @@ CI runs `npm run check` and `npm run build` on every pull request and on pushes 
    - Theme pages (`themes.ts`) republish a weekly collection that already ran in the app: the films are copied in their curated order, and only weeks that have started are published. Cast is the top three billed from the TMDB API. The IMDb rating comes from the app's own data, supplied by the owner: if it is not supplied, leave the field out.
    - Ranked lists (`listicles.ts`) sort by TMDB user score fetched from the TMDB API, state the as-of date in the intro, and break ties by release year, older first.
    - Checklists (`checklists.ts`) take posters from TMDB and IMDb ratings from IMDb's daily ratings file, shown only with 1,000 or more votes, with the as-of date in the intro. A film new to the checklists needs an entry in `synopses.ts`, or the build fails.
-6. **Voice.** No em dashes in copy. "AI" never in an H1 or a short description. A blurb says what a film is, never that it is good. No pages that only restate movie facts. A comparison written by the app's own developer keeps the disclosure and the "better there" section.
+6. **Voice.** No em dashes in copy. "AI" never in an H1 or a short description. A blurb says what a film is, never that it is good. No pages that only restate movie facts. A comparison written by the app's own developer keeps the disclosure and the "better there" section. Never "private by default" or "notes are private": a new note goes to its writer's friends unless they set it to Only me, so the line is "Friends, not strangers". Copy about email never says how often it is sent.
 7. **Leave alone unless the ticket names it:** `public/CNAME`, the IndexNow key file in `public/`, `public/robots.txt`, `.github/workflows/`, `astro.config.mjs`, `package.json` and the lockfile.
 8. **The `movienight` repo is off limits.** Its URLs are used by store listings and by shipped app builds. Do not clone it, change it, or change links that point at it.
+9. **Look at the page before hand-off.** Build checks do not see layout. Serve the build (`npm run preview`), take a screenshot at desktop and at phone width, and read it: a gap between the heading and the first paragraph, a line that carries two or more links set as a label with a list, nothing clipped.
 
 ## Shared files
 
