@@ -7,7 +7,7 @@ Static site, built with Astro, deployed to GitHub Pages at
 Related repositories:
 
 - `movies-agent-be` — Go backend (gqlgen, Postgres)
-- `movies-agent-app` — React Native / Expo mobile client
+- `movies-agent-mobile-app` — React Native / Expo mobile client
 - `movienight` — legal pages and share deep-link redirector, hosted separately
   at `sudo-acraciun.github.io/movienight/`. Those URLs are referenced by
   published Play Console fields and by shipped app builds, so they must keep
@@ -23,6 +23,10 @@ npm run preview  # serve dist/ locally
 npm run check    # astro check (types + template diagnostics)
 npm run assets   # regenerate og-image.png and app icons from the brand SVGs
 ```
+
+Work lands on `staging` through pull requests; `.github/workflows/ci.yml` runs
+`npm run check` and `npm run build` on each one. `main` is the live site and
+moves only by fast-forward from `staging`.
 
 Deployment is automatic: any push to `main` runs `.github/workflows/deploy.yml`,
 which builds and publishes to GitHub Pages.
@@ -40,13 +44,18 @@ The site has two jobs. One is to be a link you can paste anywhere that works on
 both platforms. The other is to be readable by generative search, which is why
 several decisions below look stricter than a marketing page normally warrants.
 
-**No client-side JavaScript.** The build emits zero JS files. AI crawlers
-execute little or no JavaScript, so anything rendered on the client does not
-exist to them. The FAQ accordion uses native `<details>` for the same reason:
-the answers stay in the HTML source whether or not a section is open.
+**No content depends on client-side JavaScript.** AI crawlers execute little or
+no JavaScript, so anything rendered on the client does not exist to them. Every
+page is complete in the HTML source. Scripts are allowed only for analytics,
+store-link attribution, the deep-link bounce pages (`/share`, `/invite`, 404)
+and progressive enhancement of content that is already there (the header menu,
+list sorting, checklist ticks). The FAQ accordion uses native `<details>` for
+the same reason: the answers stay in the HTML source whether or not a section
+is open.
 
-**One source for all copy.** `src/data/site.ts` holds every user-facing string.
-The FAQ in particular is rendered twice, once as visible markup and once as
+**One source for each piece of copy.** Copy belongs in `src/data/`, one module
+per kind of page (`site.ts` for the homepage, `listicles.ts`, `checklists.ts`
+and so on). Every FAQ is rendered twice, once as visible markup and once as
 `FAQPage` JSON-LD, and a mismatch between them is a structured-data violation.
 Rendering both from one array makes drift impossible.
 
