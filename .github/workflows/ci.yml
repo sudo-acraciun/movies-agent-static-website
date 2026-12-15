@@ -1,0 +1,39 @@
+name: CI
+
+# Checks work before it can reach production. `staging` is the integration
+# branch; `main` is what GitHub Pages publishes (deploy.yml, pushes to `main`
+# only). This workflow publishes nothing and uses no secrets.
+on:
+  pull_request:
+  push:
+    branches: [staging]
+
+permissions:
+  contents: read
+
+# A newer push to the same pull request or branch replaces the run in flight.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: check + build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Same install as deploy.yml: the lockfile is authoritative.
+      - run: npm ci
+
+      # Type and template errors (astro check), then the same build that
+      # deploy.yml publishes.
+      - run: npm run check
+
+      - run: npm run build
