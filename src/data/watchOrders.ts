@@ -4918,6 +4918,344 @@ export const WATCH_ORDERS: WatchOrder[] = [
       },
     ],
   },
+  {
+    slug: 'how-to-train-your-dragon-watch-order',
+    published: '2026-12-16',
+    modified: '2026-12-16',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/kxklJL1v8MYEU5xdU6W5VvmBwVz.jpg',
+    heroPosition: 'center 30%',
+    franchise: 'How to Train Your Dragon',
+    title: 'How to Train Your Dragon movies and shows in order',
+    metaDescription: 'The How to Train Your Dragon movies in order, where the series and specials fit between them, and when the live-action How to Train Your Dragon 2 comes out.',
+    h1: 'How to Train Your Dragon movies and shows in order',
+    intro: [
+      'Three animated films tell the whole story of Hiccup and Toothless: 2010, 2014 and 2019. The live-action films are a separate retelling that started in 2025, with the second one due in May 2027.',
+      'For the story, the three animated films in release order are enough. The specials and series fill the years around them.',
+    ],
+    sections: [
+      {
+        heading: 'The animated films',
+        blurb: 'Release order, which is also story order.',
+        items: [
+          { title: 'How to Train Your Dragon', year: 2010, tmdbId: 10191, posterPath: 'https://image.tmdb.org/t/p/w342/ygGmAO60t8GyqUo9xYeYxSZAR3b.jpg', kind: 'film' },
+          { title: 'How to Train Your Dragon 2', year: 2014, tmdbId: 82702, posterPath: 'https://image.tmdb.org/t/p/w342/d13Uj86LdbDLrfDoHR5aDOFYyJC.jpg', kind: 'film' },
+          { title: 'How to Train Your Dragon: The Hidden World', year: 2019, tmdbId: 166428, posterPath: 'https://image.tmdb.org/t/p/w342/xvx4Yhf0DVH8G4LzNISpMfFBDy2.jpg', kind: 'film' },
+        ],
+      },
+      {
+        heading: 'The live-action films',
+        blurb: 'A new telling of the same story, with Mason Thames as Hiccup. Watch it on its own or after the animated films.',
+        items: [
+          { title: 'How to Train Your Dragon', year: 2025, tmdbId: 1087192, posterPath: 'https://image.tmdb.org/t/p/w342/53dsJ3oEnBhTBVMigWJ9tkA5bzJ.jpg', kind: 'film' },
+          { title: 'How to Train Your Dragon 2', year: 2027, tmdbId: 1458319, posterPath: 'https://image.tmdb.org/t/p/w342/cCWu39xB8P5SFRCaCxgkzmxy9jE.jpg', kind: 'film', note: 'in cinemas May 2027' },
+        ],
+      },
+      {
+        heading: 'Everything animated, in story order',
+        blurb: 'The films with the specials and series where they belong.',
+        items: [
+          { title: 'How to Train Your Dragon', year: 2010, tmdbId: 10191, posterPath: 'https://image.tmdb.org/t/p/w342/ygGmAO60t8GyqUo9xYeYxSZAR3b.jpg', kind: 'film' },
+          { title: 'Legend of the BoneKnapper Dragon', year: 2010, tmdbId: 47626, posterPath: 'https://image.tmdb.org/t/p/w342/74OqO31AaubZGgreiHIomFyOXUx.jpg', kind: 'special', note: 'short' },
+          { title: 'Dragons: Gift of the Night Fury', year: 2011, tmdbId: 91417, posterPath: 'https://image.tmdb.org/t/p/w342/tieHyFlHwnU4gdKY9vBNCW7U5iw.jpg', kind: 'special', note: 'holiday special' },
+          { title: 'DreamWorks Dragons', year: 2012, tmdbId: 44305, posterPath: 'https://image.tmdb.org/t/p/w342/gFhBIF8oXjpdVk1NbI4kP4l8LAe.jpg', kind: 'series', note: 'Riders of Berk, then Defenders of Berk' },
+          { title: 'Dragons: Dawn of the Dragon Racers', year: 2014, tmdbId: 298115, posterPath: 'https://image.tmdb.org/t/p/w342/sgOXOQyPIjeMi1bnWu1r0CzLsZD.jpg', kind: 'special', note: 'short' },
+          { title: 'Dragons: Race to the Edge', year: 2015, tmdbId: 78173, posterPath: 'https://image.tmdb.org/t/p/w342/y5sNfaTvWR3ObILyf9uV6deAcKT.jpg', kind: 'series', note: 'leads up to the second film' },
+          { title: 'How to Train Your Dragon 2', year: 2014, tmdbId: 82702, posterPath: 'https://image.tmdb.org/t/p/w342/d13Uj86LdbDLrfDoHR5aDOFYyJC.jpg', kind: 'film' },
+          { title: 'How to Train Your Dragon: The Hidden World', year: 2019, tmdbId: 166428, posterPath: 'https://image.tmdb.org/t/p/w342/xvx4Yhf0DVH8G4LzNISpMfFBDy2.jpg', kind: 'film' },
+          { title: 'How to Train Your Dragon: Homecoming', year: 2019, tmdbId: 638507, posterPath: 'https://image.tmdb.org/t/p/w342/kXj2Qrfm994yLeuADqbOieU1mUH.jpg', kind: 'special', note: 'holiday special, ten years on' },
+          { title: 'Dragons: The Nine Realms', year: 2021, tmdbId: 136322, posterPath: 'https://image.tmdb.org/t/p/w342/4iVAFGq8KhFdvsP5dHVvVqs5ALu.jpg', kind: 'series', note: 'set 1,300 years later, new characters' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Do I need to watch the How to Train Your Dragon series?',
+        a: [
+          'No. The films make sense without them. Race to the Edge is the one to pick if you want more: it runs up to How to Train Your Dragon 2.',
+        ],
+      },
+      {
+        q: 'Should I watch the animated or the live-action film first?',
+        a: [
+          'The animated one. The 2025 film retells the same story with the same director, Dean DeBlois, and the animated trilogy is complete, while the live-action one is not.',
+        ],
+      },
+      {
+        q: 'When does the live-action How to Train Your Dragon 2 come out?',
+        a: [
+          'In US cinemas on May 21, 2027. Universal moved it forward from June 11.',
+        ],
+      },
+      {
+        q: 'Will there be a How to Train Your Dragon 4?',
+        a: [
+          'An animated fourth film has not been announced. The Hidden World was made as the end of the trilogy.',
+        ],
+      },
+      {
+        q: 'How long are the How to Train Your Dragon movies?',
+        a: [
+          'The three animated films run 5 hours 4 minutes in total. The 2025 live-action film is another 2 hours 5 minutes.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'planet-of-the-apes-watch-order',
+    published: '2026-12-16',
+    modified: '2026-12-16',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/wMPb9uQjeE6CJ2fJQlYzyhvA1HN.jpg',
+    heroPosition: 'center 30%',
+    franchise: 'Planet of the Apes',
+    title: 'Planet of the Apes movies in order: release and story',
+    metaDescription: 'All ten Planet of the Apes movies in order: the Caesar films from Rise to Kingdom, the five originals from 1968 to 1973, and the separate 2001 film.',
+    h1: 'Planet of the Apes movies in order',
+    intro: [
+      'Ten films in three separate runs: five originals from 1968 to 1973, one remake in 2001, and the modern series that started with Rise of the Planet of the Apes in 2011.',
+      'New to it? Start with Rise and watch the four modern films in order. You do not need the older films first.',
+    ],
+    sections: [
+      {
+        heading: 'The modern films, the best place to start',
+        blurb: 'Release order is also story order. The first three follow Caesar.',
+        items: [
+          { title: 'Rise of the Planet of the Apes', year: 2011, tmdbId: 61791, posterPath: 'https://image.tmdb.org/t/p/w342/oqA45qMyyo1TtrnVEBKxqmTPhbN.jpg', kind: 'film' },
+          { title: 'Dawn of the Planet of the Apes', year: 2014, tmdbId: 119450, posterPath: 'https://image.tmdb.org/t/p/w342/mSmAc9G25fhOHH45SLEeagR0qi7.jpg', kind: 'film' },
+          { title: 'War for the Planet of the Apes', year: 2017, tmdbId: 281338, posterPath: 'https://image.tmdb.org/t/p/w342/3vYhLLxrTtZLysXtIWktmd57Snv.jpg', kind: 'film' },
+          { title: 'Kingdom of the Planet of the Apes', year: 2024, tmdbId: 653346, posterPath: 'https://image.tmdb.org/t/p/w342/gKkl37BQuKTanygYQG1pyYgLVgf.jpg', kind: 'film', note: 'set generations after Caesar' },
+        ],
+      },
+      {
+        heading: 'The original films, in release order',
+        blurb: 'The order to watch them in. The third film sends the story back in time.',
+        items: [
+          { title: 'Planet of the Apes', year: 1968, tmdbId: 871, posterPath: 'https://image.tmdb.org/t/p/w342/2r9iKnlSYEk4daQadsXfcjHfIjQ.jpg', kind: 'film' },
+          { title: 'Beneath the Planet of the Apes', year: 1970, tmdbId: 1685, posterPath: 'https://image.tmdb.org/t/p/w342/szHCeYwi4ubewuYnlnz0YGqWnQC.jpg', kind: 'film' },
+          { title: 'Escape from the Planet of the Apes', year: 1971, tmdbId: 1687, posterPath: 'https://image.tmdb.org/t/p/w342/vqD7qjBRizY7sPVIHbFRUZwgEXL.jpg', kind: 'film' },
+          { title: 'Conquest of the Planet of the Apes', year: 1972, tmdbId: 1688, posterPath: 'https://image.tmdb.org/t/p/w342/tzKZRY2opw5MruSkevffgT5ocun.jpg', kind: 'film' },
+          { title: 'Battle for the Planet of the Apes', year: 1973, tmdbId: 1705, posterPath: 'https://image.tmdb.org/t/p/w342/dP5dYjLp5p2CG103cJMio4Nj29d.jpg', kind: 'film' },
+        ],
+      },
+      {
+        heading: 'The original films, in story order',
+        blurb: 'For a rewatch only: this order gives away the ending of the 1968 film.',
+        items: [
+          { title: 'Escape from the Planet of the Apes', year: 1971, tmdbId: 1687, posterPath: 'https://image.tmdb.org/t/p/w342/vqD7qjBRizY7sPVIHbFRUZwgEXL.jpg', kind: 'film' },
+          { title: 'Conquest of the Planet of the Apes', year: 1972, tmdbId: 1688, posterPath: 'https://image.tmdb.org/t/p/w342/tzKZRY2opw5MruSkevffgT5ocun.jpg', kind: 'film' },
+          { title: 'Battle for the Planet of the Apes', year: 1973, tmdbId: 1705, posterPath: 'https://image.tmdb.org/t/p/w342/dP5dYjLp5p2CG103cJMio4Nj29d.jpg', kind: 'film' },
+          { title: 'Planet of the Apes', year: 1968, tmdbId: 871, posterPath: 'https://image.tmdb.org/t/p/w342/2r9iKnlSYEk4daQadsXfcjHfIjQ.jpg', kind: 'film' },
+          { title: 'Beneath the Planet of the Apes', year: 1970, tmdbId: 1685, posterPath: 'https://image.tmdb.org/t/p/w342/szHCeYwi4ubewuYnlnz0YGqWnQC.jpg', kind: 'film' },
+        ],
+      },
+      {
+        heading: 'The 2001 remake',
+        blurb: 'Tim Burton\'s film stands alone and connects to none of the others.',
+        items: [
+          { title: 'Planet of the Apes', year: 2001, tmdbId: 869, posterPath: 'https://image.tmdb.org/t/p/w342/3ZWsuP5rExMSji7erxnb1P5SK6F.jpg', kind: 'film' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Which Planet of the Apes movie should I watch first?',
+        a: [
+          'Rise of the Planet of the Apes (2011). It starts the modern story from the beginning. If you would rather start with the classic, watch Planet of the Apes (1968).',
+        ],
+      },
+      {
+        q: 'Are the new Planet of the Apes movies connected to the old ones?',
+        a: [
+          'Not directly. Rise of the Planet of the Apes starts its own story. It borrows names and nods from the originals, such as Caesar, and it makes sense without them.',
+        ],
+      },
+      {
+        q: 'Do I need to watch the Caesar films before Kingdom?',
+        a: [
+          'It helps, though you can follow Kingdom without them. It is set generations later with new characters, in a world that remembers Caesar.',
+        ],
+      },
+      {
+        q: 'Is there another Planet of the Apes movie coming?',
+        a: [
+          'One is in development, with Matt Shakman set to direct. It has no title and no release date yet.',
+        ],
+      },
+      {
+        q: 'How long are the Planet of the Apes movies?',
+        a: [
+          'The four modern films run 8 hours 40 minutes in total, and the five originals 8 hours 6 minutes. The 2001 film is another 2 hours.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'insidious-watch-order',
+    published: '2026-12-16',
+    modified: '2026-12-16',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/i2GVEvltEu3BXn5crBSxgKuTaca.jpg',
+    heroPosition: 'center 35%',
+    franchise: 'Insidious',
+    title: 'Insidious movies in order: release and story order',
+    metaDescription: 'All six Insidious movies in release order and story order, from Insidious (2011) to Out of the Further (2026), and which ones follow the Lambert family.',
+    h1: 'Insidious movies in order',
+    intro: [
+      'Six films from 2011 to 2026. The order they came out in is not the order they happen in: Chapter 3 and The Last Key are both set before the first film.',
+      'Watch in release order the first time. Story order is better kept for a rewatch.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'The films in the order they came out.',
+        items: [
+          { title: 'Insidious', year: 2011, tmdbId: 49018, posterPath: 'https://image.tmdb.org/t/p/w342/tmlDFIUpGRKiuWm9Ixc6CYDk4y0.jpg', kind: 'film' },
+          { title: 'Insidious: Chapter 2', year: 2013, tmdbId: 91586, posterPath: 'https://image.tmdb.org/t/p/w342/w5JjiB3O1CLDXbTJe1QpU5RHmlU.jpg', kind: 'film', note: 'follows straight on from the first film' },
+          { title: 'Insidious: Chapter 3', year: 2015, tmdbId: 280092, posterPath: 'https://image.tmdb.org/t/p/w342/iDdGfdNvY1EX0uDdA4Ru77fwMfc.jpg', kind: 'film', note: 'prequel' },
+          { title: 'Insidious: The Last Key', year: 2018, tmdbId: 406563, posterPath: 'https://image.tmdb.org/t/p/w342/6c9ti2JcR3dHyR3qFXoZqVMx0SH.jpg', kind: 'film', note: 'prequel' },
+          { title: 'Insidious: The Red Door', year: 2023, tmdbId: 614479, posterPath: 'https://image.tmdb.org/t/p/w342/d07phJqCx6z5wILDYqkyraorDPi.jpg', kind: 'film' },
+          { title: 'Insidious: Out of the Further', year: 2026, tmdbId: 1291595, posterPath: 'https://image.tmdb.org/t/p/w342/8cT4UySP5VmojUyntoBhkQlfxVw.jpg', kind: 'film', note: 'new lead characters' },
+        ],
+      },
+      {
+        heading: 'Story order',
+        blurb: 'The two prequels first, then the Lambert family, then Gemma Hall.',
+        items: [
+          { title: 'Insidious: Chapter 3', year: 2015, tmdbId: 280092, posterPath: 'https://image.tmdb.org/t/p/w342/iDdGfdNvY1EX0uDdA4Ru77fwMfc.jpg', kind: 'film', note: 'before the Lamberts' },
+          { title: 'Insidious: The Last Key', year: 2018, tmdbId: 406563, posterPath: 'https://image.tmdb.org/t/p/w342/6c9ti2JcR3dHyR3qFXoZqVMx0SH.jpg', kind: 'film', note: 'before the Lamberts' },
+          { title: 'Insidious', year: 2011, tmdbId: 49018, posterPath: 'https://image.tmdb.org/t/p/w342/tmlDFIUpGRKiuWm9Ixc6CYDk4y0.jpg', kind: 'film' },
+          { title: 'Insidious: Chapter 2', year: 2013, tmdbId: 91586, posterPath: 'https://image.tmdb.org/t/p/w342/w5JjiB3O1CLDXbTJe1QpU5RHmlU.jpg', kind: 'film' },
+          { title: 'Insidious: The Red Door', year: 2023, tmdbId: 614479, posterPath: 'https://image.tmdb.org/t/p/w342/d07phJqCx6z5wILDYqkyraorDPi.jpg', kind: 'film', note: 'years later, with Dalton at college' },
+          { title: 'Insidious: Out of the Further', year: 2026, tmdbId: 1291595, posterPath: 'https://image.tmdb.org/t/p/w342/8cT4UySP5VmojUyntoBhkQlfxVw.jpg', kind: 'film', note: 'after The Red Door' },
+        ],
+      },
+      {
+        heading: 'Only the Lambert family',
+        blurb: 'The short version: the three films about Josh, Renai and Dalton Lambert.',
+        items: [
+          { title: 'Insidious', year: 2011, tmdbId: 49018, posterPath: 'https://image.tmdb.org/t/p/w342/tmlDFIUpGRKiuWm9Ixc6CYDk4y0.jpg', kind: 'film' },
+          { title: 'Insidious: Chapter 2', year: 2013, tmdbId: 91586, posterPath: 'https://image.tmdb.org/t/p/w342/w5JjiB3O1CLDXbTJe1QpU5RHmlU.jpg', kind: 'film' },
+          { title: 'Insidious: The Red Door', year: 2023, tmdbId: 614479, posterPath: 'https://image.tmdb.org/t/p/w342/d07phJqCx6z5wILDYqkyraorDPi.jpg', kind: 'film' },
+        ],
+      },
+    ],
+    related: [
+      { href: '/conjuring-universe-watch-order', label: 'The Conjuring movies in order, also with Patrick Wilson' },
+    ],
+    faqs: [
+      {
+        q: 'Should I watch Insidious: Chapter 3 first?',
+        a: [
+          'Not on a first watch. It is a prequel, made for people who already know Elise Rainier from the first two films.',
+        ],
+      },
+      {
+        q: 'Where does Insidious: Out of the Further fit?',
+        a: [
+          'Last in both orders. It came out in August 2026 and is set after The Red Door, with a new family and Lin Shaye back as Elise.',
+        ],
+      },
+      {
+        q: 'Can I skip Chapter 3 and The Last Key?',
+        a: [
+          'Yes, if you are here for the Lambert family. Both prequels are about Elise, and The Red Door picks up from Chapter 2.',
+        ],
+      },
+      {
+        q: 'Are Insidious and The Conjuring connected?',
+        a: [
+          'No. James Wan directed the first films of both, and Patrick Wilson stars in both, but as different characters in separate stories.',
+        ],
+      },
+      {
+        q: 'How long are the Insidious movies?',
+        a: [
+          'The six films run 10 hours 21 minutes in total.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'the-mummy-watch-order',
+    published: '2026-12-16',
+    modified: '2026-12-16',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/gmHaeFsDrsi4xj2nPsPrI23eaPt.jpg',
+    heroPosition: 'center 38%',
+    franchise: 'The Mummy',
+    title: 'The Mummy movies in order, before Book of the Dead',
+    metaDescription: 'The Brendan Fraser Mummy movies in order, where the Scorpion King films fit, which Mummy films are separate, and when Book of the Dead (2027) comes out.',
+    h1: 'The Mummy movies in order',
+    intro: [
+      'Three Brendan Fraser films from 1999 to 2008, and a fourth, The Mummy: Book of the Dead, in October 2027. Release order is also story order.',
+      'Five Scorpion King films branch off from The Mummy Returns. Other films called The Mummy, from 1932, 2017 and 2026, are separate stories.',
+    ],
+    sections: [
+      {
+        heading: 'The Brendan Fraser films',
+        blurb: 'The main series, in release order and story order.',
+        items: [
+          { title: 'The Mummy', year: 1999, tmdbId: 564, posterPath: 'https://image.tmdb.org/t/p/w342/yhIsVvcUm7QxzLfT6HW2wLf5ajY.jpg', kind: 'film' },
+          { title: 'The Mummy Returns', year: 2001, tmdbId: 1734, posterPath: 'https://image.tmdb.org/t/p/w342/kdJsW7hcy1lrj7tdMPycTAQPAiR.jpg', kind: 'film' },
+          { title: 'The Mummy: Tomb of the Dragon Emperor', year: 2008, tmdbId: 1735, posterPath: 'https://image.tmdb.org/t/p/w342/A3acM1lX5PNWQa6r5qeMAJOxbnT.jpg', kind: 'film', note: 'Maria Bello plays Evelyn' },
+          { title: 'The Mummy: Book of the Dead', year: 2027, tmdbId: 1574840, posterPath: 'https://image.tmdb.org/t/p/w342/pTr2Y0uGQeNEUdCgffbXeWk7fNk.jpg', kind: 'film', note: 'in cinemas October 2027' },
+        ],
+      },
+      {
+        heading: 'The Scorpion King films, optional',
+        blurb: 'In story order, set thousands of years before the main films. Of the five, only the 2002 film stars Dwayne Johnson.',
+        items: [
+          { title: 'The Scorpion King 2: Rise of a Warrior', year: 2008, tmdbId: 13486, posterPath: 'https://image.tmdb.org/t/p/w342/osZ6HJJBPwptZLTXFYbGQ0Jc7WB.jpg', kind: 'film', note: 'prequel' },
+          { title: 'The Scorpion King', year: 2002, tmdbId: 9334, posterPath: 'https://image.tmdb.org/t/p/w342/aITIsX20tACn6jgtyDcCYpRT216.jpg', kind: 'film' },
+          { title: 'The Scorpion King 3: Battle for Redemption', year: 2012, tmdbId: 78049, posterPath: 'https://image.tmdb.org/t/p/w342/mFckPp0eU02Rqix62sqZDkIxFXd.jpg', kind: 'film' },
+          { title: 'The Scorpion King 4: Quest for Power', year: 2015, tmdbId: 297291, posterPath: 'https://image.tmdb.org/t/p/w342/yIvSKp0zM9AwmEdCataPogrBp31.jpg', kind: 'film' },
+          { title: 'Scorpion King: Book of Souls', year: 2018, tmdbId: 522417, posterPath: 'https://image.tmdb.org/t/p/w342/mSviUMejPmerwoQxdj7wR4Ky1Fd.jpg', kind: 'film' },
+        ],
+      },
+      {
+        heading: 'Other films called The Mummy',
+        blurb: 'Three separate stories. None of them connects to the Brendan Fraser films.',
+        items: [
+          { title: 'The Mummy', year: 1932, tmdbId: 15849, posterPath: 'https://image.tmdb.org/t/p/w342/vSKpbZVvzqQcw6htiyEinbCY9vq.jpg', kind: 'film', note: 'Boris Karloff; the original' },
+          { title: 'The Mummy', year: 2017, tmdbId: 282035, posterPath: 'https://image.tmdb.org/t/p/w342/zxkY8byBnCsXodEYpK8tmwEGXBI.jpg', kind: 'film', note: 'Tom Cruise' },
+          { title: 'Lee Cronin\'s The Mummy', year: 2026, tmdbId: 1304313, posterPath: 'https://image.tmdb.org/t/p/w342/lTQoEczVEnkuxHFEGgWYfJB98tL.jpg', kind: 'film', note: 'horror' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'What should I watch before The Mummy: Book of the Dead?',
+        a: [
+          'The Mummy (1999) and The Mummy Returns (2001). Brendan Fraser, Rachel Weisz, John Hannah, Oded Fehr and Arnold Vosloo are all back from those two. The story of the new film has not been revealed.',
+        ],
+      },
+      {
+        q: 'When does The Mummy: Book of the Dead come out?',
+        a: [
+          'In US cinemas on October 15, 2027.',
+        ],
+      },
+      {
+        q: 'Is the Tom Cruise Mummy part of the same series?',
+        a: [
+          'No. The Mummy (2017) is a reboot with a new story and a new mummy, played by Sofia Boutella.',
+        ],
+      },
+      {
+        q: 'Is Lee Cronin\'s The Mummy connected to the Brendan Fraser films?',
+        a: [
+          'No. It is a horror film from April 2026 about a family whose missing daughter comes back. You can watch it on its own.',
+        ],
+      },
+      {
+        q: 'How long are the Mummy movies?',
+        a: [
+          'The three Brendan Fraser films out so far run 6 hours 6 minutes in total. The five Scorpion King films are another 8 hours 34 minutes.',
+        ],
+      },
+    ],
+  },
 ];
 
 /**
