@@ -33,4 +33,12 @@ export const COVERAGE: Coverage[] = [
     url: 'https://start-up.ro/ce-film-vedem-pana-nu-se-raceste-mancarea-un-roman-din-olanda-a-creat-i-like-movies-aplicatia-care-cauta-raspunsul-cu-ai/',
     note: 'translated from Romanian',
   },
+  {
+    quote:
+      'Best for: planning a movie night as a couple, with family or with friends, with a shared list.',
+    outlet: 'Composed.fr',
+    piece: 'TV Time alternatives, updated 16 December 2026',
+    url: 'https://composed.fr/actualites/tv-time-annonce-sa-fermeture-pour-le-15-juillet-2026/#i-like-movies--pour-choisir-un-film-ensemble',
+    note: 'translated from French',
+  },
 ];
