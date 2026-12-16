@@ -434,7 +434,7 @@ export const ROUNDUPS: Roundup[] = [
     h1: 'Best Letterboxd alternatives for Android in 2026 (we compared 5)',
     query: 'What are the best Letterboxd alternatives for Android?',
     published: '2026-09-01',
-    modified: '2026-11-17',
+    modified: '2026-12-16',
     intro: [
       'Letterboxd is the film-diary social network, and nothing else matches it for reviews, lists and community. People go looking for an alternative for one of a few specific reasons: they also want to track TV, they want a more native Android app, they want statistics without a subscription, or they want something more private than a public review feed.',
       'This page compares the five worth knowing, and is honest about the one thing none of them replaces.',
@@ -477,9 +477,9 @@ export const ROUNDUPS: Roundup[] = [
         pros: [
           'Films, TV and anime in one tracker',
           'Automatic tracking and broad imports',
-          'Free',
         ],
         cons: [
+          'Ads on the free plan',
           'Busier interface than Letterboxd',
           'Leans anime and TV as much as film',
         ],
@@ -489,8 +489,8 @@ export const ROUNDUPS: Roundup[] = [
         name: 'Moviebase',
         bestFor: 'the most polished native Android tracker',
         blurb: [
-          'Moviebase is a clean, Material-design Android app built on TMDB and Trakt data, with watchlists, statistics and episode tracking, and it syncs with Trakt. It is the nicest to use day to day on an Android phone.',
-          'Its free tier carries ads, and it does not try to be a social or review community.',
+          'Moviebase is a clean, Material-design Android app built on TMDB and Trakt data, with watchlists, statistics and episode tracking, and it syncs with Trakt. It imports a Letterboxd export too, and it is the nicest to use day to day on an Android phone.',
+          'Its free tier carries ads. It has comments, friends to follow and an activity feed, but not the film writing Letterboxd is known for.',
         ],
         pros: [
           'Polished native Android experience',
@@ -498,7 +498,7 @@ export const ROUNDUPS: Roundup[] = [
         ],
         cons: [
           'Ads on the free tier',
-          'No film-writing community',
+          'Comments and a friends feed, but little film writing',
         ],
       },
       {
@@ -515,7 +515,7 @@ export const ROUNDUPS: Roundup[] = [
         ],
         cons: [
           'Best used through a third-party Android client',
-          'Some features require VIP',
+          'Ads on the free tier, and some features require VIP',
         ],
       },
       {
@@ -544,11 +544,11 @@ export const ROUNDUPS: Roundup[] = [
       },
       {
         feature: 'Imports a Letterboxd export',
-        cells: ['Yes, .zip', 'Yes', 'Via Trakt', 'Yes'],
+        cells: ['Yes, .zip', 'Yes', 'Yes', 'Yes'],
       },
       {
-        feature: 'Notes',
-        cells: ['For friends or just you', 'Mixed', 'Private', 'Private'],
+        feature: 'Notes and comments',
+        cells: ['For friends or just you', 'Comments and memos', 'Public comments', 'Public comments'],
       },
       {
         feature: 'Watch groups (chat and shared lists)',
@@ -556,11 +556,11 @@ export const ROUNDUPS: Roundup[] = [
       },
       {
         feature: 'Ads',
-        cells: ['None', 'None', 'Free tier has ads', 'None'],
+        cells: ['None', 'On the free plan', 'On the free tier', 'On the free tier'],
       },
       {
         feature: 'Price',
-        cells: ['Free', 'Free', 'Free with ads', 'Free plus VIP'],
+        cells: ['Free', 'Free plus paid plans', 'Free plus Premium', 'Free plus VIP'],
       },
     ],
     verdict: [
@@ -582,13 +582,13 @@ export const ROUNDUPS: Roundup[] = [
       {
         q: 'Can I move my Letterboxd data to another app?',
         a: [
-          'Yes. Letterboxd lets you export your data as a .zip, and apps like I Like Movies and Simkl import it directly, ratings and watchlist included. Your Letterboxd account is unaffected, so you can try an alternative without losing anything.',
+          'Yes. Letterboxd lets you export your data as a .zip, and apps like I Like Movies, Simkl and Moviebase import it directly, ratings and watchlist included. Your Letterboxd account is unaffected, so you can try an alternative without losing anything.',
         ],
       },
       {
         q: 'What is the best free Letterboxd alternative?',
         a: [
-          'For a free, ad-free option, I Like Movies and Simkl both qualify and both import your Letterboxd export. Moviebase is free too but shows ads on its free tier. Which is best depends on whether you want privacy and watch groups (I Like Movies) or the widest catalogue coverage (Simkl).',
+          'I Like Movies is free with no ads and imports your Letterboxd export. Simkl, Moviebase and Trakt are free too, with ads on their free plans. Which is best depends on whether you want tracking away from a public feed and watch groups (I Like Movies) or the widest coverage, anime included (Simkl).',
         ],
       },
     ],
@@ -602,7 +602,7 @@ export const ROUNDUPS: Roundup[] = [
     query: 'What is the best movie tracker app for Android?',
     linksWatchOrders: true,
     published: '2026-09-01',
-    modified: '2026-11-17',
+    modified: '2026-12-16',
     intro: [
       'A tracker’s job is to keep an honest record of what you have watched and what you mean to, films and TV, without becoming a chore. The field splits three ways: film-first social apps, all-in-one trackers, and portability layers that other apps plug into.',
       'This page compares the five worth knowing on Android, by how completely they track and how little work they ask of you.',
@@ -648,7 +648,7 @@ export const ROUNDUPS: Roundup[] = [
         ],
         cons: [
           'Official app is basic; a third-party client is better',
-          'Some features require VIP',
+          'Ads on the free tier, and some features require VIP',
         ],
       },
       {
@@ -661,9 +661,10 @@ export const ROUNDUPS: Roundup[] = [
         ],
         pros: [
           'Films, TV and anime in one tracker',
-          'Automatic tracking and broad imports; free',
+          'Automatic tracking and broad imports',
         ],
         cons: [
+          'Ads on the free plan',
           'Busier interface',
           'Anime-forward feel',
         ],
@@ -679,6 +680,7 @@ export const ROUNDUPS: Roundup[] = [
         pros: [
           'Polished native Android design',
           'Trakt sync and episode tracking',
+          'Imports TV Time, Letterboxd, IMDb, Trakt and Simkl',
         ],
         cons: [
           'Ads on the free tier',
@@ -716,15 +718,15 @@ export const ROUNDUPS: Roundup[] = [
       },
       {
         feature: 'Imports Letterboxd or IMDb',
-        cells: ['Yes', 'Yes', 'Yes', 'Via Trakt'],
+        cells: ['Yes', 'Yes', 'Yes', 'Yes'],
       },
       {
         feature: 'Ads',
-        cells: ['None', 'None', 'None', 'Free tier has ads'],
+        cells: ['None', 'On the free tier', 'On the free plan', 'On the free tier'],
       },
       {
         feature: 'Price',
-        cells: ['Free', 'Free plus VIP', 'Free', 'Free with ads'],
+        cells: ['Free', 'Free plus VIP', 'Free plus paid plans', 'Free plus Premium'],
       },
     ],
     verdict: [
@@ -734,7 +736,7 @@ export const ROUNDUPS: Roundup[] = [
       {
         q: 'What is the best free movie tracker for Android?',
         a: [
-          'For a free, ad-free tracker of films and TV, I Like Movies and Simkl both qualify. Trakt has a capable free tier too. Moviebase is free but shows ads. The best one depends on whether you want watch groups (I Like Movies), automatic scrobbling (Trakt) or the widest coverage (Simkl).',
+          'For a free tracker of films and TV with no ads, I Like Movies. Trakt, Simkl and Moviebase all have capable free versions that show ads. The best one depends on whether you want watch groups (I Like Movies), automatic scrobbling (Trakt) or the widest coverage (Simkl).',
         ],
       },
       {
@@ -765,13 +767,13 @@ export const ROUNDUPS: Roundup[] = [
     h1: 'Best free movie and TV apps with no ads in 2026 (we compared 5)',
     query: 'best free movie app no ads',
     published: '2026-09-01',
-    modified: '2026-11-17',
+    modified: '2026-12-16',
     intro: [
       'Free hides a lot. Some apps are free but ad-supported, some are free until a paywall, some are free but sell your attention with sponsored rows. This page is about apps for finding, tracking and deciding what to watch that are genuinely usable for nothing, and it flags the ads and limits honestly.',
       'A note on what this is not: these are apps to organise and choose what to watch, not to stream films for free. For that, legal free services like Tubi exist and are a different category, and we do not cover piracy.',
     ],
     methodology: [
-      'We judged each app on how much you get for free and how it pays for itself: whether it shows ads, whether core features are gated behind a subscription, and whether it pushes sponsored recommendations. We assessed what each app ships today.',
+      'We judged each app on how much you get for free and how it pays for itself: whether it shows ads, whether core features are gated behind a subscription, and whether it pushes sponsored recommendations. The facts come from each app’s own site and store listings, checked in December 2026. An app that shows ads until you pay is not ranked here, however good it is.',
       'We make one of these apps and say so. Where another free app is the better fit, we say that.',
     ],
     disclosure:
@@ -798,100 +800,106 @@ export const ROUNDUPS: Roundup[] = [
       },
       {
         rank: 2,
-        name: 'Simkl',
-        bestFor: 'a free all-in-one tracker without ads on the core',
+        name: 'Cinopsys',
+        bestFor: 'a free tracker that works with the service you already use',
         blurb: [
-          'Simkl tracks films, TV and anime for free, with the core experience free of ads, and imports from many services. It is the broadest free tracker if your watching spans all three.',
+          'Cinopsys tracks films and TV down to the episode on iPhone and Android, with a release calendar, alerts and viewing statistics. It syncs with Trakt and Simkl, or works without any account. Google Play lists no ads.',
+          'It is built by one developer and paid for by supporters: a subscription, a lifetime purchase or a tip. Supporters get the premium app icons.',
         ],
         pros: [
-          'Free core covering films, TV and anime',
-          'No ads on the core experience',
+          'Google Play lists no ads',
+          'Works without an account, or syncs with Trakt and Simkl',
         ],
         cons: [
-          'Busier interface',
-          'Some extras sit behind a paid tier',
+          'What you can rate and list depends on the service you connect',
         ],
       },
       {
         rank: 3,
-        name: 'JustWatch',
-        bestFor: 'finding where to stream, for free',
+        name: 'SeriesGuide',
+        bestFor: 'an open source tracker for Android',
         blurb: [
-          'JustWatch is the free, near-ad-free way to see what a title streams on in your country and to filter by the services you already pay for. It is a search engine, not a tracker, but it answers the other half of what to watch.',
+          'SeriesGuide tracks TV episodes and films on Android, shows what to watch next and where a title streams, and can connect to Trakt. It is open source, needs no account, and says it is supported by its subscribers, not by advertisers or investors.',
         ],
         pros: [
-          'Free streaming search across services',
-          'Light on ads, cross-platform',
+          'Open source, with no ads',
+          'No account needed',
         ],
         cons: [
-          'No tracking or recommendations',
-          'It finds titles, it does not choose for you',
+          'Android only',
+          'Syncing between devices through its own cloud is a paid extra',
         ],
       },
       {
         rank: 4,
-        name: 'Letterboxd',
-        bestFor: 'a free, ad-free film diary',
+        name: 'Bingers',
+        bestFor: 'a social tracker from a co-founder of TV Time',
         blurb: [
-          'Letterboxd’s free tier is ad-free and covers logging, rating, reviews and lists for films. Its statistics and a few extras sit behind Letterboxd Pro, but the core social diary costs nothing and shows no ads.',
+          'Bingers tracks films and TV on iPhone, Android and in the browser, with episode ratings, reactions and spoiler-free comments. The app says it stays free, and Google Play lists no ads. Optional supporter plans add extras such as automatic tracking from Plex.',
         ],
         pros: [
-          'Ad-free free tier',
-          'The best film community anywhere',
+          'Free, and Google Play lists no ads',
+          'A community around each episode',
         ],
         cons: [
-          'Statistics require a paid subscription',
-          'Film only, no TV',
+          'New: it launched in August 2026',
+          'Automatic tracking from Plex is part of a paid plan',
         ],
       },
       {
         rank: 5,
-        name: 'Trakt',
-        bestFor: 'free tracking with an optional paid upgrade',
+        name: 'MovieLens',
+        bestFor: 'film recommendations with nothing to sell',
         blurb: [
-          'Trakt’s free tier tracks films and TV and scrobbles from connected players, without ads. Its advanced statistics and some conveniences sit behind VIP, but the core tracking is free.',
+          'MovieLens is a recommendation website run by GroupLens, a research lab at the University of Minnesota. It describes itself as non-commercial and free of advertisements. You rate films, and it suggests others from those ratings.',
         ],
         pros: [
-          'Free, ad-free core tracking',
-          'Automatic scrobbling',
+          'Non-commercial, with no advertising',
+          'Recommendations from your own ratings',
         ],
         cons: [
-          'Advanced features require VIP',
-          'Best through a third-party client',
+          'A website, not a phone app',
+          'Films only, with no episode tracking',
         ],
       },
     ],
-    tableCols: ['I Like Movies', 'Simkl', 'Letterboxd', 'JustWatch'],
+    tableCols: ['I Like Movies', 'Cinopsys', 'SeriesGuide', 'Bingers'],
     table: [
       {
         feature: 'Advertising',
-        cells: ['None', 'None on core', 'None', 'Minimal'],
+        cells: ['None', 'None', 'None', 'None'],
       },
       {
-        feature: 'Core features behind a paywall',
-        cells: ['No', 'No', 'Statistics are paid', 'No'],
+        feature: 'What costs extra',
+        cells: ['Nothing today', 'Premium app icons', 'Cloud sync between devices', 'Supporter extras, Plex tracking'],
       },
       {
         feature: 'Tracks films and TV',
-        cells: ['Yes', 'Yes', 'Film only', 'No, search only'],
+        cells: ['Yes', 'Yes', 'Yes', 'Yes'],
       },
       {
-        feature: 'Recommends from your taste',
-        cells: ['Yes, AI assistant', 'Yes', 'No', 'No'],
+        feature: 'Platforms',
+        cells: ['iPhone, Android', 'iPhone, Android', 'Android', 'iPhone, Android, web'],
       },
       {
         feature: 'Price',
-        cells: ['Free', 'Free', 'Free plus Pro', 'Free'],
+        cells: ['Free', 'Free, optional support', 'Free, optional subscription', 'Free, optional supporter plans'],
       },
     ],
     verdict: [
-      'For a genuinely free, ad-free app that actually tracks and recommends, I Like Movies and Simkl lead. Letterboxd’s free tier is ad-free but pushes its statistics behind Pro, and JustWatch is the free, near-ad-free way to find where to stream. The thing to watch for is a tracker whose free tier quietly carries ads or sponsored rows, which several popular Android ones do; none of the five above does on its core.',
+      'For a free app with no ads that tracks films and TV, recommends from your own taste and has lists to share, I Like Movies fits best. Cinopsys suits someone who already keeps a Trakt or Simkl account, SeriesGuide is the open source choice on Android, Bingers has the community, and MovieLens is for recommendations alone. Some of the best-known names are missing for one reason: Letterboxd, Trakt, Simkl and JustWatch are all free to use, but they show ads unless you pay.',
     ],
     faqs: [
       {
         q: 'Are there movie apps with genuinely no ads?',
         a: [
-          'Yes. I Like Movies shows no ads at all, and Simkl, Letterboxd and Trakt keep their core experiences ad-free. Be careful with some other popular trackers whose free tiers are ad-supported; the listing usually says, and the reviews always do.',
+          'Yes. I Like Movies shows no ads, Google Play lists none for Cinopsys, SeriesGuide or Bingers, and MovieLens is non-commercial. Google Play marks an app that carries advertising with “Contains ads” near the install button, so check there before you install.',
+        ],
+      },
+      {
+        q: 'Do Letterboxd, Trakt, Simkl and JustWatch have ads?',
+        a: [
+          'Yes, on their free plans. Letterboxd Pro removes third-party ads, Trakt lists no ads as a VIP benefit, Simkl says free users see occasional advertisements, and JustWatch Pro removes ads. All four are good at what they do, and free if you do not mind the ads.',
         ],
       },
       {
@@ -1365,7 +1373,7 @@ export const ROUNDUPS: Roundup[] = [
     query: 'What is the best movie tracker app for iPhone?',
     linksWatchOrders: true,
     published: '2026-09-14',
-    modified: '2026-11-26',
+    modified: '2026-12-16',
     intro: [
       'A tracker keeps an honest record of what you have watched and what you mean to, films and TV, without turning into a chore. On iPhone the field runs from polished single-purpose trackers to cross-platform apps that also live on the web, and they differ most in how your history is stored and synced.',
       'This page compares the five worth knowing on iPhone, by how completely they track, how they sync across your devices, and how little work they ask of you.',
@@ -1410,7 +1418,7 @@ export const ROUNDUPS: Roundup[] = [
         ],
         cons: [
           'Official iPhone app is basic; a third-party client is better',
-          'Some features require VIP',
+          'Ads on the free tier, and some features require VIP',
         ],
       },
       {
@@ -1422,9 +1430,10 @@ export const ROUNDUPS: Roundup[] = [
         ],
         pros: [
           'Films, TV and anime in one tracker',
-          'Automatic tracking and broad imports; free core',
+          'Automatic tracking and broad imports',
         ],
         cons: [
+          'Ads on the free plan',
           'Busier interface',
           'Anime-forward feel',
         ],
@@ -1483,11 +1492,11 @@ export const ROUNDUPS: Roundup[] = [
       },
       {
         feature: 'Ads',
-        cells: ['None', 'None', 'None on the core', 'Free tier has ads'],
+        cells: ['None', 'On the free tier', 'On the free plan', 'On the free tier'],
       },
       {
         feature: 'Price',
-        cells: ['Free', 'Free plus VIP', 'Free', 'Free with ads, optional Pro'],
+        cells: ['Free', 'Free plus VIP', 'Free plus paid plans', 'Free plus Pro'],
       },
     ],
     verdict: [
@@ -1497,7 +1506,7 @@ export const ROUNDUPS: Roundup[] = [
       {
         q: 'What is the best free movie tracker for iPhone?',
         a: [
-          'For a free, ad-free tracker of films and TV, I Like Movies and Simkl both qualify, and Cronica is free too. Trakt has a capable free tier; Matinee is free with ads. The best one depends on whether you want watch groups (I Like Movies), automatic scrobbling (Trakt), the widest coverage (Simkl) or a minimalist iCloud app (Cronica).',
+          'For a free tracker of films and TV with no ads, I Like Movies, and Cronica is free too. Trakt, Simkl and Matinee all have capable free versions that show ads. The best one depends on whether you want watch groups (I Like Movies), automatic scrobbling (Trakt), the widest coverage (Simkl) or a minimalist iCloud app (Cronica).',
         ],
       },
       {
@@ -1689,13 +1698,13 @@ export const ROUNDUPS: Roundup[] = [
     h1: 'Best TV show tracker apps in 2026: TV Time alternatives compared',
     query: 'What is the best TV show tracker app now that TV Time is gone?',
     published: '2026-10-18',
-    modified: '2026-10-18',
+    modified: '2026-12-16',
     intro: [
       "TV Time closed on 15 July 2026 and deleted its users' data, leaving millions of people who logged every episode with nowhere to log the next one. A TV show tracker's job is simple to state: remember where you are in every series, tell you when something new airs, and ask as little of you as possible.",
       'This page compares the five worth knowing in 2026, by how they track episodes, whether they read a TV Time export, and what they cost.',
     ],
     methodology: [
-      "We judged each app on the tracking itself: episode-level progress, how episodes get marked watched, alerts for new episodes, whether it imports a TV Time export, platforms and price. Facts come from each app's own site and store listings as of October 2026; we assessed what each app ships today.",
+      "We judged each app on the tracking itself: episode-level progress, how episodes get marked watched, alerts for new episodes, whether it imports a TV Time export, platforms and price. Facts come from each app's own site and store listings as of December 2026; we assessed what each app ships today.",
       'We make one of these apps and say so. Where another app does a job better, automatic tracking above all, we say that.',
     ],
     disclosure:
@@ -1763,7 +1772,7 @@ export const ROUNDUPS: Roundup[] = [
         name: 'Serializd',
         bestFor: 'rating and reviewing TV, the way Letterboxd does film',
         blurb: [
-          'Serializd is built around TV reviews: you rate individual episodes, seasons or whole series, keep a diary, follow people and read discussion, and it also works as a next-episode tracker. It is completely free, runs on the web, iPhone and Android, and imports TV Time and Trakt data.',
+          'Serializd is built around TV reviews: you rate individual episodes, seasons or whole series, keep a diary, follow people and read discussion, and it also works as a next-episode tracker. It is free, with optional supporter plans, runs on the web, iPhone and Android, and imports TV Time and Trakt data.',
           'It covers TV only, so films need a second app.',
         ],
         pros: [
@@ -1781,7 +1790,7 @@ export const ROUNDUPS: Roundup[] = [
         bestFor: "TV Time's community features, rebuilt by one of its co-founders",
         blurb: [
           'Bingers was launched in August 2026 by a co-founder of TV Time to bring back what its users miss: episode and film ratings, votes on characters and emotions, spoiler-free comments, stats and new-episode alerts. Its TV Time import is the fullest we found: it brings everything across, comments included.',
-          'It is very new, still on version 0.2, free with no in-app purchases so far, and how it will pay for its servers is not yet settled.',
+          'It is still new. The app says it stays free, and optional supporter plans, from $1.99 a month, add extras such as automatic tracking from Plex. It also runs in the browser.',
         ],
         pros: [
           "Brings back TV Time's community features",
@@ -1789,8 +1798,8 @@ export const ROUNDUPS: Roundup[] = [
           'Free',
         ],
         cons: [
-          'Very new (version 0.2)',
-          'Business model still unsettled',
+          'New: it launched in August 2026',
+          'Automatic tracking from Plex is part of a paid plan',
         ],
       },
     ],
@@ -1806,7 +1815,7 @@ export const ROUNDUPS: Roundup[] = [
       },
       {
         feature: 'Automatic tracking',
-        cells: ['No, you mark it', 'Yes, from players and servers', 'Yes, via browser extension', 'No, you mark it'],
+        cells: ['No, you mark it', 'Yes, from players and servers', 'Yes, via browser extension', 'From Plex, on a paid plan'],
       },
       {
         feature: 'Imports a TV Time export',
@@ -1818,7 +1827,7 @@ export const ROUNDUPS: Roundup[] = [
       },
       {
         feature: 'Price',
-        cells: ['Free', 'Free, VIP about $60 a year', 'Free, paid tiers', 'Free'],
+        cells: ['Free', 'Free, VIP about $60 a year', 'Free, paid tiers', 'Free, optional supporter plans'],
       },
     ],
     verdict: [
@@ -1840,13 +1849,13 @@ export const ROUNDUPS: Roundup[] = [
       {
         q: 'Which TV show trackers track episodes automatically?',
         a: [
-          'Trakt and Simkl. Trakt logs what you play in Plex, Kodi and other connected players, and from streaming services with VIP; Simkl uses a browser extension for streaming sites. I Like Movies, Serializd and Bingers ask you to mark episodes yourself, as TV Time did.',
+          'Trakt and Simkl. Trakt logs what you play in Plex, Kodi and other connected players, and from streaming services with VIP; Simkl uses a browser extension for streaming sites. Bingers can track from Plex on a paid plan. I Like Movies and Serializd ask you to mark episodes yourself, as TV Time did.',
         ],
       },
       {
         q: 'Is there a free TV show tracker with no ads?',
         a: [
-          'Yes. Google Play lists no ads for I Like Movies, Trakt, Simkl, Serializd or Bingers. Trakt and Simkl also sell paid tiers for extra features, so check what sits behind them before you move years of history.',
+          'Yes. Google Play lists no ads for I Like Movies, Trakt, Simkl, Serializd or Bingers. That label covers the app only: Simkl says its free plan shows occasional ads, and Trakt lists no ads as a VIP benefit, so you may see some outside the app.',
         ],
       },
     ],
