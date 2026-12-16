@@ -61,7 +61,7 @@ if (!featured) {
   }
 
   /* The separator is an empty box with a background, not a "·" character,
-     so a screen reader reads three links and nothing between them. */
+     so a screen reader reads the links and nothing between them. */
   .outlets li + li::before {
     content: '';
     display: inline-block;
@@ -82,6 +82,20 @@ if (!featured) {
   .outlets a:hover,
   .outlets a:focus-visible {
     text-decoration: underline;
+  }
+
+  /* Four names do not fit on one phone-width row, and a wrapped row would
+     open with a stray separator: two columns and no separators instead. */
+  @media (max-width: 540px) {
+    .outlets {
+      display: grid;
+      grid-template-columns: repeat(2, auto);
+      gap: 8px 36px;
+    }
+
+    .outlets li + li::before {
+      content: none;
+    }
   }
 
   figure {
