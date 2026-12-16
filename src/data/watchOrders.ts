@@ -63,7 +63,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
   {
     slug: 'marvel-watch-order',
     published: '2026-08-18',
-    modified: '2026-12-03',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/9BBTo63ANSmhC4e6r62OJFuK2GL.jpg',
     heroPosition: 'center 35%',
     franchise: 'Marvel Cinematic Universe',
@@ -245,12 +245,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'As of 2026 the list above carries around forty films and specials and close to twenty Disney+ series, and it keeps growing. The count is exactly what renders on this page, which is updated as new titles arrive.',
         ],
       },
+      {
+        q: 'How long does it take to watch every Marvel movie?',
+        a: [
+          'The 38 MCU films before Avengers: Doomsday, from Iron Man to Spider-Man: Brand New Day, run 83 hours 14 minutes in total. The Disney+ series on this page add about 99 hours more.',
+        ],
+      },
     ],
   },
   {
     slug: 'x-men-watch-order',
     published: '2026-11-25',
-    modified: '2026-12-13',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/s8ftvFvafWWEhApISamHx32bx6h.jpg',
     heroPosition: 'center 12%',
     franchise: 'X-Men',
@@ -314,12 +320,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'No. It continues X-Men, the animated series that ran from 1992 to 1997. You do not need the films to follow it.',
         ],
       },
+      {
+        q: 'How long are the X-Men movies?',
+        a: [
+          'The 14 films run 28 hours 3 minutes in total.',
+        ],
+      },
     ],
   },
   {
     slug: 'star-wars-watch-order',
     published: '2026-08-18',
-    modified: '2026-12-13',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/8BTsTfln4jlQrLXUBquXJ0ASQy9.jpg',
     heroPosition: 'center 40%',
     franchise: 'Star Wars',
@@ -424,12 +436,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'Star Wars: Starfighter, in US cinemas on May 28, 2027. Shawn Levy directs and Ryan Gosling stars in a standalone story set about five years after The Rise of Skywalker.',
         ],
       },
+      {
+        q: 'How long does it take to watch all of Star Wars?',
+        a: [
+          'The nine saga films, Episodes I to IX, run 20 hours 25 minutes, and all 12 live-action films on this page run 27 hours 5 minutes. The series add about 221 hours as of December 2026.',
+        ],
+      },
     ],
   },
   {
     slug: 'lord-of-the-rings-watch-order',
     published: '2026-08-18',
-    modified: '2026-09-21',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/oiwc338EoBgS4sEI2ixAny4KQKg.jpg',
     heroPosition: 'center 60%',
     franchise: 'Middle-earth',
@@ -507,12 +525,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'The Hunt for Gollum, a live-action film with Andy Serkis, has been announced for December 2027. This page will pick it up when it arrives.',
         ],
       },
+      {
+        q: 'How long are the Lord of the Rings and Hobbit movies?',
+        a: [
+          'In their cinema versions, The Lord of the Rings trilogy runs 9 hours 19 minutes and the three Hobbit films run 7 hours 54 minutes. The extended editions are longer. The first three seasons of The Rings of Power add about 27 hours.',
+        ],
+      },
     ],
   },
   {
     slug: 'dune-watch-order',
     published: '2026-08-18',
-    modified: '2026-12-03',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/zRKQW58MBEY078AxkHxEJzUskCl.jpg',
     heroPosition: 'center 30%',
     franchise: 'Dune',
@@ -581,12 +605,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'December 18, 2026 in the US, Canada and the UK. It opens on December 16 in Australia, France, Italy and the Netherlands, among others, and on December 17 in Germany, Brazil, Mexico and much of Latin America. It continues directly from Dune: Part Two.',
         ],
       },
+      {
+        q: 'How long are the Dune movies?',
+        a: [
+          'Dune (2021) runs 2 hours 35 minutes and Dune: Part Two 2 hours 47 minutes. With Dune: Part Three, the trilogy comes to just under 8 hours. The first season of Dune: Prophecy adds about six and a half hours.',
+        ],
+      },
     ],
   },
   {
     slug: 'harry-potter-watch-order',
     published: '2026-08-26',
-    modified: '2026-09-21',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/cbcpDn6XJaIGoOil1bKuskU8ds4.jpg',
     heroPosition: 'center 30%',
     franchise: 'Wizarding World',
@@ -685,21 +715,27 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'HBO has a television adaptation of the novels in production, planned as one season per book. It is a retelling of the same story rather than a continuation, so it will not change the film order above. This page will pick it up when it airs.',
         ],
       },
+      {
+        q: 'How long are the Harry Potter movies?',
+        a: [
+          'The eight Harry Potter films run 19 hours 38 minutes in total. The three Fantastic Beasts films run 6 hours 49 minutes, which makes 26 hours 27 minutes for all 11.',
+        ],
+      },
     ],
   },
   {
     slug: 'fast-and-furious-watch-order',
     published: '2026-08-26',
-    modified: '2026-09-21',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/c1Q8jLoaruQ9m5lCrVlXOaJJtu7.jpg',
     heroPosition: 'center 25%',
     franchise: 'Fast & Furious',
-    title: 'Fast & Furious movies in order: release and chronological, Tokyo Drift explained',
+    title: 'Fast and Furious movies in order: where Tokyo Drift fits',
     metaDescription:
-      'All 11 Fast & Furious films in order: release order, the chronological timeline that moves Tokyo Drift to ninth, and where the Hobbs & Shaw spinoff fits.',
+      'All 11 Fast and Furious movies in release order and story order. Tokyo Drift came out third but happens sixth, between Fast & Furious 6 and Furious 7.',
     h1: 'Fast & Furious movies in order',
     intro: [
-      'Eleven films: ten mainline entries plus the Hobbs & Shaw spinoff. The only real question in this franchise is Tokyo Drift, which was released third but happens ninth; its story catches up with the main saga at the end of Fast & Furious 6.',
+      'Eleven films: ten mainline entries plus the Hobbs & Shaw spinoff. The only real question in this franchise is Tokyo Drift, which was released third but happens sixth; its story catches up with the main saga at the end of Fast & Furious 6.',
       'Release order works fine for a first watch, because the saga itself circles back and explains Tokyo Drift when the timelines merge. The chronological order below is for anyone who wants the story straight.',
     ],
     sections: [
@@ -713,7 +749,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
             title: 'The Fast and the Furious: Tokyo Drift',
             year: 2006, tmdbId: 9615, posterPath: 'https://image.tmdb.org/t/p/w342/46xqGOwHbh2TH2avWSw3SMXph4E.jpg',
             kind: 'film',
-            note: 'chronologically ninth; see the timeline order below',
+            note: 'chronologically sixth; see the timeline order below',
           },
           { title: 'Fast & Furious', year: 2009, tmdbId: 13804, posterPath: 'https://image.tmdb.org/t/p/w342/lUtVoRukW7WNtUySwd8hWlByBds.jpg', kind: 'film' },
           { title: 'Fast Five', year: 2011, tmdbId: 51497, posterPath: 'https://image.tmdb.org/t/p/w342/gEfQjjQwY7fh5bI4GlG0RrBu7Pz.jpg', kind: 'film' },
@@ -763,13 +799,13 @@ export const WATCH_ORDERS: WatchOrder[] = [
       {
         q: 'What is the order of the Fast and Furious movies?',
         a: [
-          'In release order: The Fast and the Furious (2001), 2 Fast 2 Furious (2003), Tokyo Drift (2006), Fast & Furious (2009), Fast Five (2011), Fast & Furious 6 (2013), Furious 7 (2015), The Fate of the Furious (2017), Hobbs & Shaw (2019), F9 (2021) and Fast X (2023). That is the order to watch for a first time. The chronological timeline runs the same, except Tokyo Drift moves to ninth, after Fast & Furious 6, whose ending overlaps it.',
+          'In release order: The Fast and the Furious (2001), 2 Fast 2 Furious (2003), Tokyo Drift (2006), Fast & Furious (2009), Fast Five (2011), Fast & Furious 6 (2013), Furious 7 (2015), The Fate of the Furious (2017), Hobbs & Shaw (2019), F9 (2021) and Fast X (2023). That is the order to watch for a first time. The chronological timeline runs the same, except Tokyo Drift moves to sixth, after Fast & Furious 6, whose ending overlaps it.',
         ],
       },
       {
         q: 'Where does Tokyo Drift fit in the Fast and Furious timeline?',
         a: [
-          'Ninth: after Fast & Furious 6 and before Furious 7. It was released third, but its story happens years later, and the ending of Fast & Furious 6 replays a scene from it to stitch the timelines together. If you watch chronologically, slot it between those two films.',
+          'Sixth: after Fast & Furious 6 and before Furious 7. It was released third, but its story happens years later, and the ending of Fast & Furious 6 replays a scene from it to stitch the timelines together. If you watch chronologically, slot it between those two films.',
         ],
       },
       {
@@ -787,7 +823,13 @@ export const WATCH_ORDERS: WatchOrder[] = [
       {
         q: 'Is Fast X the last film?',
         a: [
-          'No. Fast X ends on a cliffhanger and a concluding film has been announced. It has no confirmed release date; this page will add it when it arrives.',
+          'No. Fast X ends on a cliffhanger, and the next film, Fast Forever, is set for US cinemas on March 17, 2028. It is billed as the end of the main saga.',
+        ],
+      },
+      {
+        q: 'How long are the Fast and Furious movies?',
+        a: [
+          'The 11 films run 23 hours 2 minutes in total.',
         ],
       },
     ],
@@ -795,7 +837,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
   {
     slug: 'alien-watch-order',
     published: '2026-08-26',
-    modified: '2026-09-21',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/AmR3JG1VQVxU8TfAvljUhfSFUOx.jpg',
     heroPosition: 'center 35%',
     franchise: 'Alien',
@@ -878,12 +920,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'They sit outside this continuity: the prequel films and Alien: Earth tell a history the crossovers contradict. They are omitted here, and from the app\'s Alien track, for that reason.',
         ],
       },
+      {
+        q: 'How long are the Alien movies?',
+        a: [
+          'The seven films run 14 hours 2 minutes in total. The first season of Alien: Earth adds about 8 hours.',
+        ],
+      },
     ],
   },
   {
     slug: 'dragon-ball-watch-order',
     published: '2026-08-26',
-    modified: '2026-09-21',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/felXFRjJXF40NPzK1IPib8ojF2X.jpg',
     heroPosition: 'center 30%',
     franchise: 'Dragon Ball',
@@ -998,12 +1046,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'No, watch it after. DAIMA is set earlier on the timeline, but it was made a decade after Super and leans on ideas Super established. Release order is the intended experience.',
         ],
       },
+      {
+        q: 'How long does it take to watch all of Dragon Ball?',
+        a: [
+          'Dragon Ball takes about 64 hours (153 episodes), Dragon Ball Z about 122 hours (291 episodes), Dragon Ball Super about 52 hours (131 episodes), Dragon Ball DAIMA about 8 hours (20 episodes) and Dragon Ball GT about 27 hours (64 episodes). The films on this page add about 21 hours.',
+        ],
+      },
     ],
   },
   {
     slug: 'naruto-watch-order',
     published: '2026-08-26',
-    modified: '2026-09-21',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/z0YhJvomqedHF85bplUJEotkN5l.jpg',
     heroPosition: 'center 25%',
     franchise: 'Naruto',
@@ -1090,12 +1144,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'After the Fourth Great Ninja War arc and before the final episodes of Shippuden: it is the bridge between the war and the epilogue, and the finale assumes it happened.',
         ],
       },
+      {
+        q: 'How long does it take to watch all of Naruto?',
+        a: [
+          'Naruto takes about 88 hours (220 episodes), Naruto: Shippuden about 192 hours (500 episodes) and Boruto about 117 hours (293 episodes). The 11 films add 17 hours 44 minutes.',
+        ],
+      },
     ],
   },
   {
     slug: 'evangelion-watch-order',
     published: '2026-08-26',
-    modified: '2026-09-21',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/1EAxNqdkVnp48a7NUuNBHGflowM.jpg',
     heroPosition: 'center 35%',
     franchise: 'Neon Genesis Evangelion',
@@ -1172,18 +1232,24 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'Yes. Thrice Upon a Time concludes the Rebuild story, and its creator has called the Evangelion story finished. Nothing further is in production.',
         ],
       },
+      {
+        q: 'How long is Evangelion?',
+        a: [
+          'The 26-episode series takes about 10 hours and The End of Evangelion 1 hour 27 minutes. The four Rebuild films run 7 hours 44 minutes in total.',
+        ],
+      },
     ],
   },
   {
     slug: 'james-bond-watch-order',
     published: '2026-10-18',
-    modified: '2026-12-03',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/wkA622CCN2X0uwpgqYEOnUYEDf5.jpg',
     heroPosition: 'center 20%',
     franchise: 'James Bond',
-    title: 'James Bond movies in order: all 25 official films, from Dr. No to No Time to Die',
+    title: 'James Bond movies in order: all 25 films, 1962 to 2021',
     metaDescription:
-      'All 25 official James Bond films in release order, from Dr. No (1962) to No Time to Die (2021), with the six actors who played 007 and where the Craig reboot starts.',
+      'All 25 official James Bond movies in order, with the film where each actor takes over, where the Daniel Craig story starts and who plays 007 next.',
     h1: 'James Bond movies in order',
     intro: [
       "Twenty-five official films across six decades, made by Eon Productions and led by six actors: Sean Connery, George Lazenby, Roger Moore, Timothy Dalton, Pierce Brosnan and Daniel Craig. Release order is the only order: the films swap actors without restarting the story, until Casino Royale (2006) begins again with Bond's first mission as 007.",
@@ -1307,12 +1373,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'There is no date yet. Robert Pattinson plays Bond and Denis Villeneuve directs, but the film has no title or confirmed release date. This page will add it when it has one.',
         ],
       },
+      {
+        q: 'How long are all the James Bond movies?',
+        a: [
+          'The 25 official films run 53 hours 28 minutes in total. The five Daniel Craig films alone run 11 hours 44 minutes.',
+        ],
+      },
     ],
   },
   {
     slug: 'mission-impossible-watch-order',
     published: '2026-10-18',
-    modified: '2026-10-18',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/hqyjzDRCs1N5gEsh2gklzPdsEFD.jpg',
     heroPosition: 'center 25%',
     franchise: 'Mission: Impossible',
@@ -1386,18 +1458,24 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'No. The films take the title, the theme music and the Impossible Missions Force from the 1966 TV series, but they tell their own story from the first film on.',
         ],
       },
+      {
+        q: 'How long are the Mission: Impossible movies?',
+        a: [
+          'The eight films run 18 hours 25 minutes in total.',
+        ],
+      },
     ],
   },
   {
     slug: 'john-wick-watch-order',
     published: '2026-10-18',
-    modified: '2026-10-18',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/7I6VUdPj6tQECNHdviJkUHD2u89.jpg',
     heroPosition: 'center 30%',
     franchise: 'John Wick',
-    title: 'John Wick in order: the films, Ballerina and The Continental, by release and by story',
+    title: 'John Wick watch order, and where Ballerina fits',
     metaDescription:
-      'Every John Wick film and spinoff in order: the four Keanu Reeves films, Ballerina and The Continental series, in release order and in story order.',
+      'The John Wick movies in order, by release and by story: four films, Ballerina between Chapters 3 and 4, and The Continental. The films run 10 hours 49 min.',
     h1: 'John Wick movies in order',
     intro: [
       'Four films starring Keanu Reeves, released from 2014 to 2023, plus two spinoffs: The Continental, a three-episode series about a young Winston in 1970s New York, and Ballerina, a 2025 film with Ana de Armas set during and after Chapter 3.',
@@ -1475,18 +1553,24 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'A fifth film and more spinoffs have been reported, but none has a confirmed release date. This page will add them when they arrive.',
         ],
       },
+      {
+        q: 'How long are the John Wick movies?',
+        a: [
+          'The four John Wick films run 8 hours 44 minutes in total, or 10 hours 49 minutes with Ballerina. The three episodes of The Continental add another 4 hours 25 minutes.',
+        ],
+      },
     ],
   },
   {
     slug: 'one-piece-watch-order',
     published: '2026-11-11',
-    modified: '2026-11-11',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/2rmK7mnchw9Xr3XdiTFSxTTLXqv.jpg',
     heroPosition: 'center 30%',
     franchise: 'One Piece',
-    title: 'One Piece watch order: the anime and every movie, with where each one fits',
+    title: 'One Piece watch order: where every movie fits',
     metaDescription:
-      'The One Piece watch order: the TV anime from episode 1, then the 13 original films in release order, with where each one fits and which recap films to skip.',
+      'Start One Piece at episode 1, then add the movies: where each of the 13 fits in the series, which crew is aboard, and the two recap films you can skip.',
     h1: 'One Piece watch order',
     intro: [
       "One Piece is one long TV series, more than 1,100 episodes since 1999, so the main order needs no puzzling out: start at episode 1 and keep going. The films are where the questions are. None of them is part of the manga's story, and each slots in at a point in the series where the right crew is aboard.",
@@ -1566,12 +1650,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           "No. It is a separate adaptation that retells the story from the start with a live cast: its first season covers the East Blue saga, and its second, released in March 2026, enters the Grand Line. It is not part of the anime's order or the app's track.",
         ],
       },
+      {
+        q: 'How long does it take to watch One Piece?',
+        a: [
+          'About 473 hours for the more than 1,100 episodes out by December 2026, at roughly 24 minutes each. The 13 films add 18 hours 52 minutes.',
+        ],
+      },
     ],
   },
   {
     slug: 'jujutsu-kaisen-watch-order',
     published: '2026-11-11',
-    modified: '2026-11-11',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/3US5UXJSStOVozc6EwhGSMDguol.jpg',
     heroPosition: 'center 30%',
     franchise: 'Jujutsu Kaisen',
@@ -1635,12 +1725,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'Three so far: Season 1 (2020 to 2021, 24 episodes), Season 2 (2023, 23 episodes covering Hidden Inventory / Premature Death and the Shibuya Incident) and Season 3, The Culling Game Part 1 (2026, 12 episodes). The Culling Game continues in Part 2, announced without a date.',
         ],
       },
+      {
+        q: 'How long does it take to watch Jujutsu Kaisen?',
+        a: [
+          'About 24 hours for the 59 episodes of the first three seasons, plus 1 hour 45 minutes for Jujutsu Kaisen 0.',
+        ],
+      },
     ],
   },
   {
     slug: 'demon-slayer-watch-order',
     published: '2026-11-11',
-    modified: '2026-11-11',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/nTvM4mhqNlHIvUkI1gVnW6XP7GG.jpg',
     heroPosition: 'center 30%',
     franchise: 'Demon Slayer',
@@ -1704,12 +1800,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'No release date has been announced for either. Part 1 opened in Japan in July 2025, and this page will add the next parts when they are dated.',
         ],
       },
+      {
+        q: 'How long does it take to watch Demon Slayer?',
+        a: [
+          'The series takes about 27 hours (63 episodes), and the two films, Mugen Train and Infinity Castle, run 4 hours 33 minutes in total.',
+        ],
+      },
     ],
   },
   {
     slug: 'attack-on-titan-watch-order',
     published: '2026-11-11',
-    modified: '2026-11-11',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/rqbCbjB19amtOtFQbb3K2lgm2zv.jpg',
     heroPosition: 'center 30%',
     franchise: 'Attack on Titan',
@@ -1768,12 +1870,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           "No. The two live-action films from 2015 are a separate adaptation of the manga, not part of this order or the app's track.",
         ],
       },
+      {
+        q: 'How long does it take to watch Attack on Titan?',
+        a: [
+          'About 35 hours for the 87 regular episodes, plus 2 hours 25 minutes for the ending in its film version, The Last Attack.',
+        ],
+      },
     ],
   },
   {
     slug: 'star-trek-watch-order',
     published: '2026-11-11',
-    modified: '2026-11-11',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/ywK4VrR7vL56mDGXDLMtFypwqA8.jpg',
     heroPosition: 'center 30%',
     franchise: 'Star Trek',
@@ -1870,12 +1978,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'In a way. Star Trek (2009), Into Darkness (2013) and Beyond (2016) follow the original crew, with a new cast, in an alternate timeline, the Kelvin timeline, so they do not change the events of the other series and films.',
         ],
       },
+      {
+        q: 'How long does it take to watch all of Star Trek?',
+        a: [
+          'The 14 films run 26 hours 49 minutes in total. The 11 series take about 700 hours as of December 2026.',
+        ],
+      },
     ],
   },
   {
     slug: 'jurassic-park-watch-order',
     published: '2026-11-11',
-    modified: '2026-11-11',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/f082quUW2kAtZXFZVGEfhwacZoG.jpg',
     heroPosition: 'center 30%',
     franchise: 'Jurassic Park',
@@ -1963,12 +2077,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'It starts during Jurassic World (2015): Season 1 runs alongside the film, Season 2 is set six months before the opening of Fallen Kingdom, and Season 3 reaches that opening. Chaos Theory then starts three years after Fallen Kingdom and runs into the events of Dominion.',
         ],
       },
+      {
+        q: 'How long are the Jurassic Park movies?',
+        a: [
+          'The seven films run 14 hours 42 minutes in total. The two animated series add about 35 hours.',
+        ],
+      },
     ],
   },
   {
     slug: 'indiana-jones-watch-order',
     published: '2026-12-03',
-    modified: '2026-12-03',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/f3XrGXd34Ru7o39LUwWvk5igEV7.jpg',
     heroPosition: 'center 18%',
     franchise: 'Indiana Jones',
@@ -2032,12 +2152,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'No sixth film has been announced. Indiana Jones and the Dial of Destiny (2023) is the most recent, and this page will add a new film when one is confirmed.',
         ],
       },
+      {
+        q: 'How long are the Indiana Jones movies?',
+        a: [
+          'The five films run 10 hours 37 minutes in total.',
+        ],
+      },
     ],
   },
   {
     slug: 'pirates-of-the-caribbean-watch-order',
     published: '2026-12-03',
-    modified: '2026-12-03',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/uRNgkJSkNBFbbn9fPsEjDIy8Sh3.jpg',
     heroPosition: 'center 22%',
     franchise: 'Pirates of the Caribbean',
@@ -2088,12 +2214,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'A sixth film is in development at Disney, but it has no title or release date yet. This page will add it when one is confirmed.',
         ],
       },
+      {
+        q: 'How long are the Pirates of the Caribbean movies?',
+        a: [
+          'The five films run 12 hours 8 minutes in total.',
+        ],
+      },
     ],
   },
   {
     slug: 'bourne-watch-order',
     published: '2026-12-03',
-    modified: '2026-12-03',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/993GuvsSHR1vgE7ihX4m5stL7cO.jpg',
     heroPosition: 'center 15%',
     franchise: 'Bourne',
@@ -2155,12 +2287,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'A new Bourne film has been in development at Universal since 2023, with Edward Berger reported as director, but it has no release date. This page will add it when it is confirmed.',
         ],
       },
+      {
+        q: 'How long are the Bourne movies?',
+        a: [
+          'The five films run 10 hours in total. The ten episodes of Treadstone add about 7 hours.',
+        ],
+      },
     ],
   },
   {
     slug: 'rocky-and-creed-watch-order',
     published: '2026-12-03',
-    modified: '2026-12-03',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/7CMEq379F9gQYOYxQOz4SWax5WW.jpg',
     heroPosition: 'center 6%',
     franchise: 'Rocky and Creed',
@@ -2215,12 +2353,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'A fourth Creed film was announced in 2023, with Michael B. Jordan set to direct again, but it has no release date. This page will add it when it is confirmed.',
         ],
       },
+      {
+        q: 'How long are the Rocky and Creed movies?',
+        a: [
+          'The nine films run 16 hours 53 minutes in total.',
+        ],
+      },
     ],
   },
   {
     slug: 'terminator-watch-order',
     published: '2026-12-03',
-    modified: '2026-12-03',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/xKb6mtdfI5Qsggc44Hr9CCUDvaj.jpg',
     heroPosition: 'center 12%',
     franchise: 'Terminator',
@@ -2302,12 +2446,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'James Cameron has said he is writing a new Terminator film, but it has no release date. This page will add it when it is confirmed.',
         ],
       },
+      {
+        q: 'How long are the Terminator movies?',
+        a: [
+          'The six films run 12 hours 3 minutes in total. The Sarah Connor Chronicles adds about 23 hours and Terminator Zero about 4 hours.',
+        ],
+      },
     ],
   },
   {
     slug: 'back-to-the-future-watch-order',
     published: '2026-12-03',
-    modified: '2026-12-03',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/qskzmLTbarKnXDbo2HRj4NJ3vcW.jpg',
     heroPosition: 'center 25%',
     franchise: 'Back to the Future',
@@ -2356,12 +2506,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'No fourth film has been made or announced, and the films\' creators, Robert Zemeckis and Bob Gale, have long said they do not want one.',
         ],
       },
+      {
+        q: 'How long are the Back to the Future movies?',
+        a: [
+          'The three films run 5 hours 43 minutes in total.',
+        ],
+      },
     ],
   },
   {
     slug: 'matrix-watch-order',
     published: '2026-12-03',
-    modified: '2026-12-03',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/ncEsesgOJDNrTUED89hYbA117wo.jpg',
     heroPosition: 'center 5%',
     franchise: 'The Matrix',
@@ -2411,12 +2567,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'A fifth film was announced in 2024, with Drew Goddard writing and directing, but it has no release date. This page will add it when it is confirmed.',
         ],
       },
+      {
+        q: 'How long are the Matrix movies?',
+        a: [
+          'The four films run 9 hours 11 minutes in total.',
+        ],
+      },
     ],
   },
   {
     slug: 'mad-max-watch-order',
     published: '2026-12-03',
-    modified: '2026-12-03',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/gqrnQA6Xppdl8vIb2eJc58VC1tW.jpg',
     heroPosition: 'center 22%',
     franchise: 'Mad Max',
@@ -2478,12 +2640,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'George Miller has developed another film, Mad Max: The Wasteland, but it has no release date. This page will add it when it is confirmed.',
         ],
       },
+      {
+        q: 'How long are the Mad Max movies?',
+        a: [
+          'The five films run 9 hours 24 minutes in total.',
+        ],
+      },
     ],
   },
   {
     slug: 'dceu-watch-order',
     published: '2026-12-03',
-    modified: '2026-12-03',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/mX3WOJPBzzl4kj4xU5lL7qfD6C3.jpg',
     heroPosition: 'center 15%',
     franchise: 'DCEU',
@@ -2583,12 +2751,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'Yes. Aquaman and the Lost Kingdom (2023) was its last film. DC Studios, then led by James Gunn and Peter Safran, started a new DC Universe with Creature Commandos (2024) and Superman (2025).',
         ],
       },
+      {
+        q: 'How long are the DCEU movies?',
+        a: [
+          'The 15 films run 33 hours 16 minutes in total. Zack Snyder\'s Justice League adds another 4 hours 2 minutes.',
+        ],
+      },
     ],
   },
   {
     slug: 'predator-watch-order',
     published: '2026-12-03',
-    modified: '2026-12-03',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/YL3GPOiDcNraIJOVDCZsoOBoDy.jpg',
     heroPosition: 'center 25%',
     franchise: 'Predator',
@@ -2654,12 +2828,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'They sit outside the Predator films\' own order. Alien vs. Predator (2004) and Aliens vs. Predator: Requiem (2007) are crossovers, and the app\'s Predator track leaves them out, as its Alien track does.',
         ],
       },
+      {
+        q: 'How long are the Predator movies?',
+        a: [
+          'The seven films run 12 hours 1 minute in total.',
+        ],
+      },
     ],
   },
   {
     slug: 'game-of-thrones-watch-order',
     published: '2026-12-03',
-    modified: '2026-12-03',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/jJojoFmsuLPQz8AOdkeV0b686RN.jpg',
     heroPosition: 'center 12%',
     franchise: 'Game of Thrones',
@@ -2717,12 +2897,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'House of the Dragon will end with its fourth season, expected in 2028, and a second season of A Knight of the Seven Kingdoms is planned for 2027. Neither has a release date yet.',
         ],
       },
+      {
+        q: 'How long does it take to watch Game of Thrones?',
+        a: [
+          'About 71 hours for the 73 episodes. The first three seasons of House of the Dragon take about 27 hours, and the first season of A Knight of the Seven Kingdoms about three and a half hours.',
+        ],
+      },
     ],
   },
   {
     slug: 'breaking-bad-watch-order',
     published: '2026-12-03',
-    modified: '2026-12-03',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/tsRy63Mu5cu8etL1X7ZLyf7UP1M.jpg',
     heroPosition: 'center 30%',
     franchise: 'Breaking Bad',
@@ -2780,12 +2966,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'Mostly in 2002 to 2004, six years before Breaking Bad, with glimpses of Saul\'s life after Breaking Bad ends, a story its final season brings to a close.',
         ],
       },
+      {
+        q: 'How long does it take to watch Breaking Bad and Better Call Saul?',
+        a: [
+          'Breaking Bad takes about 50 hours (62 episodes), Better Call Saul about 53 hours (63 episodes) and El Camino 2 hours 3 minutes.',
+        ],
+      },
     ],
   },
   {
     slug: 'conjuring-universe-watch-order',
     published: '2026-12-03',
-    modified: '2026-12-13',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/6HkIkXERJHl2Eab1zLrof8EYsBR.jpg',
     heroPosition: 'center 20%',
     franchise: 'The Conjuring Universe',
@@ -2867,12 +3059,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'It was billed as the final Conjuring film for Patrick Wilson and Vera Farmiga as the Warrens. A prequel, The Conjuring: First Communion, with Garrett Wareing and Amanda Fix as the young Ed and Lorraine, opens in US cinemas on September 10, 2027. A Conjuring TV series is also in development at HBO Max, with no release date yet.',
         ],
       },
+      {
+        q: 'How long are the Conjuring movies?',
+        a: [
+          'The ten films run 18 hours 27 minutes in total.',
+        ],
+      },
     ],
   },
   {
     slug: 'walking-dead-watch-order',
     published: '2026-12-03',
-    modified: '2026-12-03',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/j0WWIhJzMazd876qG7hf8adwc4s.jpg',
     heroPosition: 'center 25%',
     franchise: 'The Walking Dead',
@@ -2934,12 +3132,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'The Walking Dead: Daryl Dixon will end with its fourth season, due in 2027. This page will add any new series once it has a date.',
         ],
       },
+      {
+        q: 'How long does it take to watch The Walking Dead?',
+        a: [
+          'The main series takes about 137 hours (177 episodes). All seven series together come to about 287 hours as of December 2026.',
+        ],
+      },
     ],
   },
   {
     slug: 'hannibal-lecter-watch-order',
     published: '2026-12-03',
-    modified: '2026-12-03',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/lDJx0ZKbfYbGoe8mwWmVKSQr0ub.jpg',
     heroPosition: 'center 20%',
     franchise: 'Hannibal Lecter',
@@ -3004,12 +3208,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'Yes. The 2021 CBS series follows Clarice Starling a year after The Silence of the Lambs. Hannibal Lecter does not appear, because the rights to the character sat elsewhere, and it ran for one season.',
         ],
       },
+      {
+        q: 'How long are the Hannibal Lecter movies?',
+        a: [
+          'The five films run 10 hours 15 minutes in total. The series Hannibal takes about 28 hours (39 episodes) and Clarice about 9 hours (13 episodes).',
+        ],
+      },
     ],
   },
   {
     slug: 'dcu-watch-order',
     published: '2026-12-03',
-    modified: '2026-12-03',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/g62G6aBcAcJv3ClCKmJgmHarHvq.jpg',
     heroPosition: 'center 8%',
     franchise: 'DCU',
@@ -3064,12 +3274,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'Man of Tomorrow, the sequel to Superman, written and directed by James Gunn, is due in cinemas on July 9, 2027.',
         ],
       },
+      {
+        q: 'How long are the DCU movies?',
+        a: [
+          'The three films so far, Superman, Supergirl and Clayface, run 5 hours 47 minutes in total. The first season of Creature Commandos adds about 3 hours and Lanterns about 7 hours.',
+        ],
+      },
     ],
   },
   {
     slug: 'stranger-things-watch-order',
     published: '2026-12-03',
-    modified: '2026-12-03',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/kiFJZHRyTV207BhLRtUu3sAsJKh.jpg',
     heroPosition: 'center 14%',
     franchise: 'Stranger Things',
@@ -3117,12 +3333,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'No. It is an animated side story with the same kids, set in the winter of 1985, and the main series does not depend on it.',
         ],
       },
+      {
+        q: 'How long does it take to watch Stranger Things?',
+        a: [
+          'About 45 hours for the five seasons (42 episodes). Tales from \'85 adds about 9 hours.',
+        ],
+      },
     ],
   },
   {
     slug: 'the-boys-watch-order',
     published: '2026-12-03',
-    modified: '2026-12-03',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/bI37vIHSH7o4IVkq37P8cfxQGMx.jpg',
     heroPosition: 'center 4%',
     franchise: 'The Boys',
@@ -3180,12 +3402,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'The Boys ended with its fifth season in 2026. The prequel Vought Rising, set in the 1950s with Jensen Ackles and Aya Cash, is due on Prime Video in 2027.',
         ],
       },
+      {
+        q: 'How long does it take to watch The Boys?',
+        a: [
+          'About 42 hours for the five seasons (40 episodes). Gen V adds about 13 hours and Diabolical about 2 hours.',
+        ],
+      },
     ],
   },
   {
     slug: 'peaky-blinders-watch-order',
     published: '2026-12-03',
-    modified: '2026-12-03',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/wiE9doxiLwq3WCGamDIOb2PqBqc.jpg',
     heroPosition: 'center 20%',
     franchise: 'Peaky Blinders',
@@ -3233,12 +3461,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'Yes. Netflix and the BBC have ordered a sequel series of two six-episode seasons, set in Birmingham in 1953, ten years after the film. It has no release date yet.',
         ],
       },
+      {
+        q: 'How long does it take to watch Peaky Blinders?',
+        a: [
+          'About 35 hours for the six seasons (36 episodes), plus 1 hour 52 minutes for The Immortal Man.',
+        ],
+      },
     ],
   },
   {
     slug: 'dexter-watch-order',
     published: '2026-12-03',
-    modified: '2026-12-03',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/aSGSxGMTP893DPMCvMl9AdnEICE.jpg',
     heroPosition: 'center 28%',
     franchise: 'Dexter',
@@ -3298,12 +3532,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'Dexter: Resurrection\'s second season premiered on Paramount+ on October 30, 2026. Original Sin was canceled after one season.',
         ],
       },
+      {
+        q: 'How long does it take to watch Dexter?',
+        a: [
+          'The original series takes about 84 hours (96 episodes). New Blood and Original Sin, ten episodes each, take about 9 hours apiece. Dexter: Resurrection is still adding episodes.',
+        ],
+      },
     ],
   },
   {
     slug: 'avatar-the-last-airbender-watch-order',
     published: '2026-12-03',
-    modified: '2026-12-03',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/kU98MbVVgi72wzceyrEbClZmMFe.jpg',
     heroPosition: 'center 16%',
     franchise: 'Avatar: The Last Airbender',
@@ -3363,12 +3603,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'M. Night Shyamalan\'s 2010 film and Netflix\'s live-action series (from 2024) retell the original story. They are not part of this order, which follows the animated saga only.',
         ],
       },
+      {
+        q: 'How long does it take to watch Avatar: The Last Airbender?',
+        a: [
+          'About 25 hours for the three seasons (61 episodes). The Legend of Korra takes about 20 hours, Avatar Aang: The Last Airbender 1 hour 39 minutes, and the first 13 episodes of Seven Havens about 5 hours.',
+        ],
+      },
     ],
   },
   {
     slug: 'money-heist-watch-order',
     published: '2026-12-03',
-    modified: '2026-12-03',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/uneEmfKFbyOZsN77JAHXK1cIAmX.jpg',
     heroPosition: 'center 20%',
     franchise: 'Money Heist',
@@ -3426,12 +3672,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'Netflix released the Spanish series in five parts from 2017 to 2021. Parts 1 and 2 cover the Royal Mint of Spain heist, and parts 3 to 5 cover the Bank of Spain.',
         ],
       },
+      {
+        q: 'How long does it take to watch Money Heist?',
+        a: [
+          'About 40 hours for the 41 episodes of the original series. Money Heist: Korea adds about 14 hours.',
+        ],
+      },
     ],
   },
   {
     slug: 'narcos-watch-order',
     published: '2026-12-03',
-    modified: '2026-12-03',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/y9ekzkPFmWSqUU3Kj0wHmYUM8qu.jpg',
     heroPosition: 'center 15%',
     franchise: 'Narcos',
@@ -3479,12 +3731,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'It begins in the early 1980s in Guadalajara, with the rise of Miguel Ángel Félix Gallardo and the DEA agent Kiki Camarena, so it overlaps the years of the Colombian story.',
         ],
       },
+      {
+        q: 'How long does it take to watch Narcos?',
+        a: [
+          'Narcos takes about 26 hours and Narcos: Mexico about 29 hours, with 30 episodes each.',
+        ],
+      },
     ],
   },
   {
     slug: 'hajime-no-ippo-watch-order',
     published: '2026-12-03',
-    modified: '2026-12-03',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/uvCkSZwCTKnBtBOvDpcOvQA6xBg.jpg',
     heroPosition: 'center 5%',
     franchise: 'Hajime no Ippo',
@@ -3543,12 +3801,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'Not in anime form. Rising (2013 to 2014) is the last part adapted so far, and the manga continues well beyond it.',
         ],
       },
+      {
+        q: 'How long does it take to watch Hajime no Ippo?',
+        a: [
+          'About 50 hours for the three parts of the TV anime. The two specials from 2003 add 2 hours 30 minutes.',
+        ],
+      },
     ],
   },
   {
     slug: 'fullmetal-alchemist-watch-order',
     published: '2026-12-03',
-    modified: '2026-12-03',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/qwUfeSLA7sjPfAWnyMZEFyDHDhl.jpg',
     heroPosition: 'center 18%',
     franchise: 'Fullmetal Alchemist',
@@ -3614,12 +3878,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'No. The Japanese live-action films (2017 and 2022) retell the manga separately and are not part of either anime story.',
         ],
       },
+      {
+        q: 'How long does it take to watch Fullmetal Alchemist?',
+        a: [
+          'The 2003 series takes about 20 hours (51 episodes) and Brotherhood about 27 hours (64 episodes). The two films run 3 hours 35 minutes in total.',
+        ],
+      },
     ],
   },
   {
     slug: 'jojos-bizarre-adventure-watch-order',
     published: '2026-12-03',
-    modified: '2026-12-03',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/3fU68HROXn03dj8mBQyYSwiefq2.jpg',
     heroPosition: 'center 5%',
     franchise: 'JoJo\'s Bizarre Adventure',
@@ -3667,12 +3937,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'No. It is a separate, little-seen film version of Part 1 that was never released on home video. The 2012 anime covers the same story.',
         ],
       },
+      {
+        q: 'How long does it take to watch JoJo\'s Bizarre Adventure?',
+        a: [
+          'About 81 hours for the 202 episodes out by December 2026. Steel Ball Run is still adding episodes.',
+        ],
+      },
     ],
   },
   {
     slug: 'my-hero-academia-watch-order',
     published: '2026-12-03',
-    modified: '2026-12-03',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/3ILMlmC30QUnYkY3XEBOyJ82Dqu.jpg',
     heroPosition: 'center 10%',
     franchise: 'My Hero Academia',
@@ -3736,12 +4012,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'Yes. The eighth and final season ended in December 2025.',
         ],
       },
+      {
+        q: 'How long does it take to watch My Hero Academia?',
+        a: [
+          'About 68 hours for the eight seasons (170 episodes). The four films run 6 hours 55 minutes in total, and Vigilantes adds about 10 hours.',
+        ],
+      },
     ],
   },
   {
     slug: 'bleach-watch-order',
     published: '2026-12-03',
-    modified: '2026-12-03',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/aXO5vBpGEl2xUfhJtZyLWeLY5ZJ.jpg',
     heroPosition: 'center 15%',
     franchise: 'Bleach',
@@ -3798,12 +4080,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'The anime has adapted the whole manga. Thousand-Year Blood War ended with its fourth part, The Calamity, which began in July 2026.',
         ],
       },
+      {
+        q: 'How long does it take to watch Bleach?',
+        a: [
+          'About 165 hours for the original anime and Thousand-Year Blood War together (416 episodes). The four films run 6 hours 10 minutes in total.',
+        ],
+      },
     ],
   },
   {
     slug: 'haikyu-watch-order',
     published: '2026-12-03',
-    modified: '2026-12-03',
+    modified: '2026-12-16',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/qI2O6WusL0PVHxb8DneKMynX22J.jpg',
     heroPosition: 'center 20%',
     franchise: 'Haikyu!!',
@@ -3851,12 +4139,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'Yes. A second film, the end of the final arc, has been announced for 2027.',
         ],
       },
+      {
+        q: 'How long does it take to watch Haikyu!!?',
+        a: [
+          'About 34 hours for the four seasons (85 episodes), plus 1 hour 24 minutes for The Dumpster Battle.',
+        ],
+      },
     ],
   },
   {
     slug: 'narnia-watch-order',
     published: '2026-12-13',
-    modified: '2026-12-13',
+    modified: '2026-12-16',
     hasAppTrack: false,
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/tuDhEdza074bA497bO9WFEPs6O6.jpg',
     heroPosition: 'center 30%',
@@ -3908,12 +4202,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'You can, since its story comes first. If you already plan to watch the older films, they stand on their own and can be watched before or after it.',
         ],
       },
+      {
+        q: 'How long are the Narnia movies?',
+        a: [
+          'The three films out so far run 6 hours 46 minutes in total.',
+        ],
+      },
     ],
   },
   {
     slug: 'monsterverse-watch-order',
     published: '2026-12-13',
-    modified: '2026-12-13',
+    modified: '2026-12-16',
     hasAppTrack: false,
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/gvLG3Fnznkxl4SmYfcK8gUuqxM8.jpg',
     heroPosition: 'center 8%',
@@ -3974,12 +4274,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'No. Films such as Shin Godzilla and Godzilla Minus One are made in Japan and tell their own stories.',
         ],
       },
+      {
+        q: 'How long are the MonsterVerse movies?',
+        a: [
+          'The five films out so far run 10 hours 2 minutes in total. The first two seasons of Monarch: Legacy of Monsters add about 16 hours and Skull Island about 3 hours.',
+        ],
+      },
     ],
   },
   {
     slug: 'shrek-watch-order',
     published: '2026-12-13',
-    modified: '2026-12-13',
+    modified: '2026-12-16',
     hasAppTrack: false,
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/b33E34IywGC4NWYY3G1ck7uehNF.jpg',
     heroPosition: 'center 30%',
@@ -4034,12 +4340,18 @@ export const WATCH_ORDERS: WatchOrder[] = [
           'The four Shrek films, in release order. The two Puss in Boots films are optional.',
         ],
       },
+      {
+        q: 'How long are the Shrek movies?',
+        a: [
+          'The four Shrek films run 6 hours 8 minutes in total, or 9 hours 21 minutes with the two Puss in Boots films.',
+        ],
+      },
     ],
   },
   {
     slug: 'hunger-games-watch-order',
     published: '2026-12-13',
-    modified: '2026-12-13',
+    modified: '2026-12-16',
     hasAppTrack: false,
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/aqFZcr2dxSZ2UwWSo1WC6C0rwDf.jpg',
     heroPosition: 'center 30%',
@@ -4094,6 +4406,12 @@ export const WATCH_ORDERS: WatchOrder[] = [
         q: 'When did Sunrise on the Reaping come out?',
         a: [
           'It opened in US cinemas on November 20, 2026.',
+        ],
+      },
+      {
+        q: 'How long are the Hunger Games movies?',
+        a: [
+          'The six films run 14 hours 24 minutes in total. The four Katniss films alone run 9 hours 8 minutes.',
         ],
       },
     ],
@@ -4344,6 +4662,258 @@ export const WATCH_ORDERS: WatchOrder[] = [
         q: 'How long are the A Quiet Place movies?',
         a: [
           'The three films out so far run 4 hours 48 minutes in total.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'jumanji-watch-order',
+    published: '2026-12-16',
+    modified: '2026-12-16',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/vaYfhMuwFwsMqyMnu9amtS9hUHE.jpg',
+    heroPosition: 'center 8%',
+    franchise: 'Jumanji',
+    title: 'Jumanji movies in order, before Jumanji: Open World',
+    metaDescription: 'The Jumanji movies in order, from the 1995 original with Robin Williams to Jumanji: Open World, and which ones to watch before the new film.',
+    h1: 'Jumanji movies in order',
+    intro: [
+      'Four Jumanji films from 1995 to 2026. Release order is also story order.',
+      'The 1995 film, with Robin Williams, is about a board game that lets the jungle into a house. From Welcome to the Jungle on, it is a video game, and the same four players return in each film.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'The films in the order they came out.',
+        items: [
+          { title: 'Jumanji', year: 1995, tmdbId: 8844, posterPath: 'https://image.tmdb.org/t/p/w342/bdHG5Mo83VPobeZZdlSz0Y7HQHB.jpg', kind: 'film', note: 'Robin Williams; the board game' },
+          { title: 'Jumanji: Welcome to the Jungle', year: 2017, tmdbId: 353486, posterPath: 'https://image.tmdb.org/t/p/w342/pSgXKPU5h6U89ipF7HBYajvYt7j.jpg', kind: 'film', note: 'the video game; new players' },
+          { title: 'Jumanji: The Next Level', year: 2019, tmdbId: 512200, posterPath: 'https://image.tmdb.org/t/p/w342/2RyMYPKmlUcT4BkVmPIOUV4X2iC.jpg', kind: 'film', note: 'follows straight on from Welcome to the Jungle' },
+          { title: 'Jumanji: Open World', year: 2026, tmdbId: 1260649, posterPath: 'https://image.tmdb.org/t/p/w342/ntjF2gemedf3ZcWzARGt6cuZlnJ.jpg', kind: 'film', note: 'in cinemas December 2026' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'What should I watch before Jumanji: Open World?',
+        a: [
+          'Welcome to the Jungle (2017) and The Next Level (2019). Open World brings back the same players and the same game characters. The 1995 film is optional.',
+        ],
+      },
+      {
+        q: 'When does Jumanji: Open World come out?',
+        a: [
+          'In US cinemas on December 25, 2026, and in the UK on December 23.',
+        ],
+      },
+      {
+        q: 'Is the 1995 Jumanji connected to the newer films?',
+        a: [
+          'Yes, loosely. It is the same game, which turns itself from a board game into a video game at the start of Welcome to the Jungle. The main characters are different, so you can start with either film.',
+        ],
+      },
+      {
+        q: 'Is Zathura a Jumanji movie?',
+        a: [
+          'Not by name. Zathura: A Space Adventure (2005) is based on a picture book by Chris Van Allsburg, who also wrote Jumanji, and has the same idea with a space board game. None of the Jumanji films depend on it.',
+        ],
+      },
+      {
+        q: 'How long are the Jumanji movies?',
+        a: [
+          'The three films from 1995 to 2019 run 5 hours 46 minutes in total.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'toy-story-watch-order',
+    published: '2026-12-16',
+    modified: '2026-12-16',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/wE5JGzujfvDPMIfFjJyrhXFjZLc.jpg',
+    heroPosition: 'center 72%',
+    franchise: 'Toy Story',
+    title: 'Toy Story movies in order, with Lightyear and the specials',
+    metaDescription: 'The Toy Story movies in order, from 1995 to Toy Story 5 (2026), where the two TV specials fit, and whether Lightyear is part of the story.',
+    h1: 'Toy Story movies in order',
+    intro: [
+      'Five Toy Story films from 1995 to 2026. Release order is also story order: the toys belong to Andy in the first three and to Bonnie after that.',
+      'Two short TV specials fit between Toy Story 3 and Toy Story 4. Lightyear is a separate story and can be watched at any point.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'The five films in the order they came out.',
+        items: [
+          { title: 'Toy Story', year: 1995, tmdbId: 862, posterPath: 'https://image.tmdb.org/t/p/w342/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg', kind: 'film' },
+          { title: 'Toy Story 2', year: 1999, tmdbId: 863, posterPath: 'https://image.tmdb.org/t/p/w342/4rbcp3ng8n1MKHjpeqW0L7Fnpzz.jpg', kind: 'film' },
+          { title: 'Toy Story 3', year: 2010, tmdbId: 10193, posterPath: 'https://image.tmdb.org/t/p/w342/AbbXspMOwdvwWZgVN0nabZq03Ec.jpg', kind: 'film' },
+          { title: 'Toy Story 4', year: 2019, tmdbId: 301528, posterPath: 'https://image.tmdb.org/t/p/w342/w9kR8qbmQ01HwnvK4alvnQ2ca0L.jpg', kind: 'film' },
+          { title: 'Toy Story 5', year: 2026, tmdbId: 1084244, posterPath: 'https://image.tmdb.org/t/p/w342/sfQtVlIHljToOwYjhe21KPGzZWK.jpg', kind: 'film' },
+        ],
+      },
+      {
+        heading: 'Specials and spin-off, optional',
+        blurb: 'Two 22-minute specials set after Toy Story 3, then the Buzz Lightyear film.',
+        items: [
+          { title: 'Toy Story of Terror!', year: 2013, tmdbId: 213121, posterPath: 'https://image.tmdb.org/t/p/w342/oPBEnNP4Fg4gv9c0KBhchmtoG4H.jpg', kind: 'special', note: 'between Toy Story 3 and 4' },
+          { title: 'Toy Story That Time Forgot', year: 2014, tmdbId: 256835, posterPath: 'https://image.tmdb.org/t/p/w342/kVOaFo8RaYQceHfTqbZGmV9R80q.jpg', kind: 'special', note: 'between Toy Story 3 and 4' },
+          { title: 'Lightyear', year: 2022, tmdbId: 718789, posterPath: 'https://image.tmdb.org/t/p/w342/ox4goZd956BxqJH6iLwhWPL9ct4.jpg', kind: 'film', note: 'separate story' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is Lightyear part of the Toy Story story?',
+        a: [
+          'Not directly. Lightyear (2022) opens by saying it is the film Andy saw in 1995, the one that made him want a Buzz Lightyear toy. Chris Evans voices Buzz instead of Tim Allen, and none of the Toy Story films depend on it.',
+        ],
+      },
+      {
+        q: 'Do I need to watch the Toy Story specials?',
+        a: [
+          'No. Toy Story of Terror! (2013) and Toy Story That Time Forgot (2014) are short side stories with Bonnie\'s toys. If you want them, watch them after Toy Story 3.',
+        ],
+      },
+      {
+        q: 'Will there be a Toy Story 6?',
+        a: [
+          'Pixar has not announced one.',
+        ],
+      },
+      {
+        q: 'How long are the Toy Story movies?',
+        a: [
+          'The five films run 7 hours 58 minutes in total. Lightyear is another 1 hour 45 minutes.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'despicable-me-watch-order',
+    published: '2026-12-16',
+    modified: '2026-12-16',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/fDmuPREB3yTrelyYugguEine5Y1.jpg',
+    heroPosition: 'center 50%',
+    franchise: 'Despicable Me',
+    title: 'Despicable Me and Minions movies in order',
+    metaDescription: 'All seven Despicable Me and Minions movies in release order and story order, from Despicable Me (2010) to Minions & Monsters (2026).',
+    h1: 'Despicable Me and Minions movies in order',
+    intro: [
+      'Seven films: four Despicable Me films about Gru and his family, and three Minions films set before them.',
+      'Release order is the easiest first watch. Story order puts the three Minions films first, starting with Minions & Monsters in 1920s Hollywood.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'The films in the order they came out.',
+        items: [
+          { title: 'Despicable Me', year: 2010, tmdbId: 20352, posterPath: 'https://image.tmdb.org/t/p/w342/b1BT309QWjtFUlJPLmXmrcHOWEL.jpg', kind: 'film' },
+          { title: 'Despicable Me 2', year: 2013, tmdbId: 93456, posterPath: 'https://image.tmdb.org/t/p/w342/5Fh4NdoEnCjCK9wLjdJ9DJNFl2b.jpg', kind: 'film' },
+          { title: 'Minions', year: 2015, tmdbId: 211672, posterPath: 'https://image.tmdb.org/t/p/w342/dr02BdCNAUPVU07aOodwPYv6HCf.jpg', kind: 'film', note: 'prequel' },
+          { title: 'Despicable Me 3', year: 2017, tmdbId: 324852, posterPath: 'https://image.tmdb.org/t/p/w342/e72KCMHNkbZ6USRJmABeqwmaJ5n.jpg', kind: 'film' },
+          { title: 'Minions: The Rise of Gru', year: 2022, tmdbId: 438148, posterPath: 'https://image.tmdb.org/t/p/w342/4dBDk1LPdvdhcZdjQBmdXwiVKUA.jpg', kind: 'film', note: 'prequel' },
+          { title: 'Despicable Me 4', year: 2024, tmdbId: 519182, posterPath: 'https://image.tmdb.org/t/p/w342/wWba3TaojhK7NdycRhoQpsG0FaH.jpg', kind: 'film' },
+          { title: 'Minions & Monsters', year: 2026, tmdbId: 1315772, posterPath: 'https://image.tmdb.org/t/p/w342/4LwvU9SZc8QQzW1X1FAPhNbXnEU.jpg', kind: 'film', note: 'prequel' },
+        ],
+      },
+      {
+        heading: 'Story order',
+        blurb: 'The prequels first, then Gru\'s story.',
+        items: [
+          { title: 'Minions & Monsters', year: 2026, tmdbId: 1315772, posterPath: 'https://image.tmdb.org/t/p/w342/4LwvU9SZc8QQzW1X1FAPhNbXnEU.jpg', kind: 'film', note: 'set in 1920s Hollywood' },
+          { title: 'Minions', year: 2015, tmdbId: 211672, posterPath: 'https://image.tmdb.org/t/p/w342/dr02BdCNAUPVU07aOodwPYv6HCf.jpg', kind: 'film', note: 'set in 1968' },
+          { title: 'Minions: The Rise of Gru', year: 2022, tmdbId: 438148, posterPath: 'https://image.tmdb.org/t/p/w342/4dBDk1LPdvdhcZdjQBmdXwiVKUA.jpg', kind: 'film', note: 'set in the 1970s, with a young Gru' },
+          { title: 'Despicable Me', year: 2010, tmdbId: 20352, posterPath: 'https://image.tmdb.org/t/p/w342/b1BT309QWjtFUlJPLmXmrcHOWEL.jpg', kind: 'film' },
+          { title: 'Despicable Me 2', year: 2013, tmdbId: 93456, posterPath: 'https://image.tmdb.org/t/p/w342/5Fh4NdoEnCjCK9wLjdJ9DJNFl2b.jpg', kind: 'film' },
+          { title: 'Despicable Me 3', year: 2017, tmdbId: 324852, posterPath: 'https://image.tmdb.org/t/p/w342/e72KCMHNkbZ6USRJmABeqwmaJ5n.jpg', kind: 'film' },
+          { title: 'Despicable Me 4', year: 2024, tmdbId: 519182, posterPath: 'https://image.tmdb.org/t/p/w342/wWba3TaojhK7NdycRhoQpsG0FaH.jpg', kind: 'film' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Should I watch Minions or Despicable Me first?',
+        a: [
+          'Despicable Me. It introduces Gru, the girls and the Minions, and the Minions films were made for people who already know them. Story order works well for a rewatch.',
+        ],
+      },
+      {
+        q: 'Where does Minions & Monsters fit?',
+        a: [
+          'First in story order. It is set in 1920s Hollywood, decades before the Minions meet Gru. It came out in July 2026, as the seventh film in the series.',
+        ],
+      },
+      {
+        q: 'Do I need to watch the Minions movies?',
+        a: [
+          'No. The four Despicable Me films tell Gru\'s story on their own. The Minions films show what the Minions did before Despicable Me, and how they met him.',
+        ],
+      },
+      {
+        q: 'How long are the Despicable Me and Minions movies?',
+        a: [
+          'The four Despicable Me films run 6 hours 17 minutes and the three Minions films 4 hours 28 minutes, which makes 10 hours 45 minutes for all seven.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'twilight-watch-order',
+    published: '2026-12-16',
+    modified: '2026-12-16',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/oguoQWtQJcqIkmmUNbe3CmLx6AP.jpg',
+    heroPosition: 'center 14%',
+    franchise: 'Twilight',
+    title: 'Twilight movies in order: all five films',
+    metaDescription: 'The Twilight movies in order: Twilight, New Moon, Eclipse and the two parts of Breaking Dawn, with the total runtime and how they match the books.',
+    h1: 'Twilight movies in order',
+    intro: [
+      'Five films from 2008 to 2012, with Kristen Stewart as Bella Swan, Robert Pattinson as Edward Cullen and Taylor Lautner as Jacob Black.',
+      'There is one order, and it is the order they came out. Each film carries on from the one before.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'The films in the order they came out, which is also the order of the story.',
+        items: [
+          { title: 'Twilight', year: 2008, tmdbId: 8966, posterPath: 'https://image.tmdb.org/t/p/w342/3Gkb6jm6962ADUPaCBqzz9CTbn9.jpg', kind: 'film' },
+          { title: 'The Twilight Saga: New Moon', year: 2009, tmdbId: 18239, posterPath: 'https://image.tmdb.org/t/p/w342/k2qTooPlHffgNABNWxeJdGMglPK.jpg', kind: 'film' },
+          { title: 'The Twilight Saga: Eclipse', year: 2010, tmdbId: 24021, posterPath: 'https://image.tmdb.org/t/p/w342/dK4Gi1UdMiHzHc7r7CZQG4IQ9Sr.jpg', kind: 'film' },
+          { title: 'The Twilight Saga: Breaking Dawn, Part 1', year: 2011, tmdbId: 50619, posterPath: 'https://image.tmdb.org/t/p/w342/qs8LsHKYlVRmJbFUiSUhhRAygwj.jpg', kind: 'film' },
+          { title: 'The Twilight Saga: Breaking Dawn, Part 2', year: 2012, tmdbId: 50620, posterPath: 'https://image.tmdb.org/t/p/w342/7IGdPaKujv0BjI0Zd0m0a4CzEjJ.jpg', kind: 'film' },
+        ],
+      },
+    ],
+    related: [
+      { href: '/list/robert-pattinson-movies', label: 'Robert Pattinson movies: what to watch after Twilight' },
+    ],
+    faqs: [
+      {
+        q: 'What is the order of the Twilight movies?',
+        a: [
+          'Twilight (2008), New Moon (2009), Eclipse (2010), Breaking Dawn Part 1 (2011) and Breaking Dawn Part 2 (2012).',
+        ],
+      },
+      {
+        q: 'Do the Twilight movies follow the books?',
+        a: [
+          'Yes, in the same order. Stephenie Meyer wrote four main novels, and the last one, Breaking Dawn, was split into two films.',
+        ],
+      },
+      {
+        q: 'Is there a new Twilight series?',
+        a: [
+          'Netflix has ordered an animated series based on Midnight Sun, the book that retells Twilight from Edward\'s side. It has no release date yet.',
+        ],
+      },
+      {
+        q: 'How long are the Twilight movies?',
+        a: [
+          'The five films run 10 hours 9 minutes in total.',
         ],
       },
     ],
