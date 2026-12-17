@@ -28,6 +28,8 @@ export const CHANGELOG: ChangelogWeek[] = [
     entries: [
       'New badges for doing things with friends: make a friend, share your invite link, like a friend\'s post, send a title, share a list, or invite someone to your watch group',
       'Sharing a picture card now earns a badge too, whether it\'s a rating, a list, your stats or your Reel',
+      'On a friend\'s page, the posters in Recently watched, Watchlist and Favorites now fill their card on every phone',
+      'The picture at the top of an episode\'s details now spans the full width',
     ],
   },
   {
