@@ -26,6 +26,8 @@ export const CHANGELOG: ChangelogWeek[] = [
   {
     week: '14 December 2026',
     entries: [
+      'The Badges page is new: one card per badge with your level and what comes next, a few badges to try next, and a tap at the top to pick the badge on your profile',
+      'Every badge now has art of its own',
       'New badges for doing things with friends: make a friend, share your invite link, like a friend\'s post, send a title, share a list, or invite someone to your watch group',
       'Sharing a picture card now earns a badge too, whether it\'s a rating, a list, your stats or your Reel',
       'On a friend\'s page, the posters in Recently watched, Watchlist and Favorites now fill their card on every phone',
