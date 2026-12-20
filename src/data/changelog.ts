@@ -38,6 +38,7 @@ export const CHANGELOG: ChangelogWeek[] = [
       'Earn a badge while the app is open and a short message tells you. Tap it to see the badge',
       'When you open a badge, the button that puts it on your profile now stays in view',
       'Labels and buttons are no longer cut off on Android phones and tablets set to a wider system font',
+      'Finished all of the month\'s quests? The Badges page now folds them away and shows just your ticket. Tap the heading to see them again',
     ],
   },
   {
