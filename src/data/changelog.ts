@@ -37,6 +37,7 @@ export const CHANGELOG: ChangelogWeek[] = [
       'The badge you show on your profile now stands out: a ring in its metal around your photo, and a soft fade to match on your backdrop',
       'Earn a badge while the app is open and a short message tells you. Tap it to see the badge',
       'When you open a badge, the button that puts it on your profile now stays in view',
+      'Labels and buttons are no longer cut off on Android phones and tablets set to a wider system font',
     ],
   },
   {
