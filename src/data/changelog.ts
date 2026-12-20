@@ -32,6 +32,9 @@ export const CHANGELOG: ChangelogWeek[] = [
       'Sharing a picture card now earns a badge too, whether it\'s a rating, a list, your stats or your Reel',
       'On a friend\'s page, the posters in Recently watched, Watchlist and Favorites now fill their card on every phone',
       'The picture at the top of an episode\'s details now spans the full width',
+      'The badge you show on your profile now stands out: a ring in its metal around your photo, and a soft fade to match on your backdrop',
+      'Earn a badge while the app is open and a short message tells you. Tap it to see the badge',
+      'When you open a badge, the button that puts it on your profile now stays in view',
     ],
   },
   {
