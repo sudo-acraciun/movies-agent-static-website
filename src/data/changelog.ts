@@ -24,6 +24,13 @@ export type ChangelogWeek = {
 
 export const CHANGELOG: ChangelogWeek[] = [
   {
+    week: '21 December 2026',
+    entries: [
+      'Opening a badge you\'re still working toward now shows a button that takes you where you earn it, like Search, your lists or this week\'s theme',
+      'This week\'s theme on Discover has one link under it again: browse the past weeks. Your monthly quests stay on the Badges page',
+    ],
+  },
+  {
     week: '14 December 2026',
     entries: [
       'Monthly quests: 7 things to do each month, from watching a title from a weekly theme to asking the Assistant for ideas',
