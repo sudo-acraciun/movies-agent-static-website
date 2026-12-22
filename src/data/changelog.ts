@@ -31,6 +31,8 @@ export const CHANGELOG: ChangelogWeek[] = [
       'Sheets keep their last row above the phone\'s navigation bar, and search results stay above the keyboard',
       'A clear message and a spinner when a bulk action on a list or in the Library fails',
       'Alerts timed to your local hour now work in more countries',
+      'If a screen runs into a problem, the rest of the app keeps working and you get a clear way back',
+      'Franchise, person and studio tiles on Discover now respond when you tap them',
     ],
   },
   {
