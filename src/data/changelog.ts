@@ -28,6 +28,9 @@ export const CHANGELOG: ChangelogWeek[] = [
     entries: [
       'Opening a badge you\'re still working toward now shows a button that takes you where you earn it, like Search, your lists or this week\'s theme',
       'This week\'s theme on Discover has one link under it again: browse the past weeks. Your monthly quests stay on the Badges page',
+      'Sheets keep their last row above the phone\'s navigation bar, and search results stay above the keyboard',
+      'A clear message and a spinner when a bulk action on a list or in the Library fails',
+      'Alerts timed to your local hour now work in more countries',
     ],
   },
   {
