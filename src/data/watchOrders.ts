@@ -5256,6 +5256,271 @@ export const WATCH_ORDERS: WatchOrder[] = [
       },
     ],
   },
+  {
+    slug: 'frozen-watch-order',
+    published: '2026-12-23',
+    modified: '2026-12-23',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/xJWPZIYOEFIjZpBL7SVBGnzRYXp.jpg',
+    heroPosition: 'center 78%',
+    franchise: 'Frozen',
+    title: 'Frozen movies in order, with the shorts and Frozen 3',
+    metaDescription: 'The Frozen movies in order, where Frozen Fever, Olaf\'s Frozen Adventure and Once Upon a Snowman fit, and when Frozen 3 (2027) comes out.',
+    h1: 'Frozen movies in order',
+    intro: [
+      'Two Frozen films so far, from 2013 and 2019, and a third in November 2027. Release order is also story order.',
+      'For the story, the films are enough. Three shorts take place during or after the first film and before Frozen II. Olaf Presents can be watched at any point.',
+    ],
+    sections: [
+      {
+        heading: 'The films',
+        blurb: 'Release order, which is also story order.',
+        items: [
+          { title: 'Frozen', year: 2013, tmdbId: 109445, posterPath: 'https://image.tmdb.org/t/p/w342/itAKcobTYGpYT8Phwjd8c9hleTo.jpg', kind: 'film' },
+          { title: 'Frozen II', year: 2019, tmdbId: 330457, posterPath: 'https://image.tmdb.org/t/p/w342/mINJaa34MtknCYl5AjtNJzWj8cD.jpg', kind: 'film' },
+          { title: 'Frozen III', year: 2027, tmdbId: 1024604, posterPath: 'https://image.tmdb.org/t/p/w342/g0TIDHZoVNtMIRYVHPncMxqSlOR.jpg', kind: 'film', note: 'in cinemas November 2027' },
+        ],
+      },
+      {
+        heading: 'With the shorts, in story order',
+        blurb: 'The two films out so far, with three shorts where they belong.',
+        items: [
+          { title: 'Frozen', year: 2013, tmdbId: 109445, posterPath: 'https://image.tmdb.org/t/p/w342/itAKcobTYGpYT8Phwjd8c9hleTo.jpg', kind: 'film' },
+          { title: 'Once Upon a Snowman', year: 2020, tmdbId: 741074, posterPath: 'https://image.tmdb.org/t/p/w342/hddzYJtfYYeMDOQVcH58n8m1W3A.jpg', kind: 'special', note: 'short; Olaf\'s side of the first film' },
+          { title: 'Olaf\'s Frozen Adventure', year: 2017, tmdbId: 460793, posterPath: 'https://image.tmdb.org/t/p/w342/As8WTtxXs9e3cBit3ztTf7zoRmm.jpg', kind: 'special', note: 'short; the first Christmas after Frozen' },
+          { title: 'Frozen Fever', year: 2015, tmdbId: 326359, posterPath: 'https://image.tmdb.org/t/p/w342/mPrDJ7puYzPLG5kPM96iNszF2sM.jpg', kind: 'special', note: 'short; one year after Frozen' },
+          { title: 'Frozen II', year: 2019, tmdbId: 330457, posterPath: 'https://image.tmdb.org/t/p/w342/mINJaa34MtknCYl5AjtNJzWj8cD.jpg', kind: 'film', note: 'three years after Frozen' },
+        ],
+      },
+      {
+        heading: 'Olaf Presents, optional',
+        blurb: 'Five shorts of about 90 seconds each, in which Olaf retells other Disney films. They can be watched at any point.',
+        items: [
+          { title: 'Olaf Presents', year: 2021, tmdbId: 134297, posterPath: 'https://image.tmdb.org/t/p/w342/bO3KHoznXTiptzW9Ur5FmqWvYKc.jpg', kind: 'series' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Do I need to watch the shorts before Frozen 2?',
+        a: [
+          'No. Frozen II picks up three years after the first film, and the three shorts listed before it are side stories of 7 to 22 minutes.',
+        ],
+      },
+      {
+        q: 'Where do the Frozen shorts fit?',
+        a: [
+          'Once Upon a Snowman takes place during the first film. Olaf\'s Frozen Adventure is set at the first Christmas after it, and Frozen Fever one year after it. All three come before Frozen II.',
+        ],
+      },
+      {
+        q: 'When does Frozen 3 come out?',
+        a: [
+          'In US cinemas on November 24, 2027.',
+        ],
+      },
+      {
+        q: 'How long are the Frozen movies?',
+        a: [
+          'The two films out so far run 3 hours 25 minutes in total. Frozen Fever, Olaf\'s Frozen Adventure and Once Upon a Snowman add 37 minutes.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'scream-watch-order',
+    published: '2026-12-23',
+    modified: '2026-12-23',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/g3UTK29RMThW0OIvWTLDfSPCHSV.jpg',
+    heroPosition: 'center 25%',
+    franchise: 'Scream',
+    title: 'Scream movies in order: all seven films and the series',
+    metaDescription: 'All seven Scream movies in order, from Scream (1996) to Scream 7 (2026), which two of them share a name, and whether the TV series is connected.',
+    h1: 'Scream movies in order',
+    intro: [
+      'Seven films from 1996 to 2026. Release order is also story order.',
+      'Two of them are called just Scream: the 1996 original and the fifth film, from 2022. The TV series tells its own story and can be watched at any point.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'The films in the order they came out, which is also the order of the story.',
+        items: [
+          { title: 'Scream', year: 1996, tmdbId: 4232, posterPath: 'https://image.tmdb.org/t/p/w342/lr9ZIrmuwVmZhpZuTCW8D9g0ZJe.jpg', kind: 'film', note: 'the original' },
+          { title: 'Scream 2', year: 1997, tmdbId: 4233, posterPath: 'https://image.tmdb.org/t/p/w342/dORlVasiaDkJXTqt9bdH7nFNs6C.jpg', kind: 'film' },
+          { title: 'Scream 3', year: 2000, tmdbId: 4234, posterPath: 'https://image.tmdb.org/t/p/w342/iFrDIex06Jpgs3dTI8vXlVB1jd.jpg', kind: 'film' },
+          { title: 'Scream 4', year: 2011, tmdbId: 41446, posterPath: 'https://image.tmdb.org/t/p/w342/3cf8p2qw9qnsaaFWc64AG6U05eT.jpg', kind: 'film', note: '15 years after the first film' },
+          { title: 'Scream', year: 2022, tmdbId: 646385, posterPath: 'https://image.tmdb.org/t/p/w342/nD4M4Bx457ryLuKYpxFwQ2IBJ5w.jpg', kind: 'film', note: 'the fifth film' },
+          { title: 'Scream VI', year: 2023, tmdbId: 934433, posterPath: 'https://image.tmdb.org/t/p/w342/wDWwtvkRRlgTiUr6TyLSMX8FCuZ.jpg', kind: 'film', note: 'set in New York City' },
+          { title: 'Scream 7', year: 2026, tmdbId: 1159559, posterPath: 'https://image.tmdb.org/t/p/w342/jjyuk0edLiW8vOSnlfwWCCLpbh5.jpg', kind: 'film' },
+        ],
+      },
+      {
+        heading: 'The TV series, a separate story',
+        blurb: 'Three seasons, from 2015 to 2019. The first two follow Emma Duval in the town of Lakewood; the third starts over with a new cast.',
+        items: [
+          { title: 'Scream: The TV Series', year: 2015, tmdbId: 62823, posterPath: 'https://image.tmdb.org/t/p/w342/cb2WD75HjajBmFtPzfU5ukGqfeo.jpg', kind: 'series', note: 'new characters' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is Scream (2022) a remake?',
+        a: [
+          'No. It is the fifth film, a sequel to Scream 4, and it takes place 25 years after the murders in the first film.',
+        ],
+      },
+      {
+        q: 'Which Scream movie does not have Sidney Prescott?',
+        a: [
+          'Scream VI (2023). Neve Campbell plays Sidney in the other six.',
+        ],
+      },
+      {
+        q: 'Is the Scream TV series connected to the movies?',
+        a: [
+          'Not in its story. It is based on the films, with its own characters. The first two seasons use a different mask; the third, Scream: Resurrection (2019), uses the Ghostface mask from the films.',
+        ],
+      },
+      {
+        q: 'How long are the Scream movies?',
+        a: [
+          'The seven films run 13 hours 30 minutes in total. The three seasons of the TV series add about 20 hours.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'final-destination-watch-order',
+    published: '2026-12-23',
+    modified: '2026-12-23',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/pTAdrojhDiO3EGI2HF08Dw2Qgh2.jpg',
+    heroPosition: 'center 25%',
+    franchise: 'Final Destination',
+    title: 'Final Destination movies in order: release and story order',
+    metaDescription: 'All six Final Destination movies in release order and story order, from Final Destination (2000) to Bloodlines (2025), and which ones are connected.',
+    h1: 'Final Destination movies in order',
+    intro: [
+      'Six films from 2000 to 2025. A premonition saves a group of people from a disaster, and Death then comes for them one by one.',
+      'Watch in release order the first time. Story order is different, and it is better kept for a rewatch.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'The films in the order they came out.',
+        items: [
+          { title: 'Final Destination', year: 2000, tmdbId: 9532, posterPath: 'https://image.tmdb.org/t/p/w342/1mXhlQMnlfvJ2frxTjZSQNnA9Vp.jpg', kind: 'film', note: 'the first film' },
+          { title: 'Final Destination 2', year: 2003, tmdbId: 9358, posterPath: 'https://image.tmdb.org/t/p/w342/dg6Tf98InieJSClSKQJTQevYWmB.jpg', kind: 'film', note: 'the second film; continues the first' },
+          { title: 'Final Destination 3', year: 2006, tmdbId: 9286, posterPath: 'https://image.tmdb.org/t/p/w342/p7ARuNKUGPGvkBiDtIDvAzYzonX.jpg', kind: 'film', note: 'the third film; new characters' },
+          { title: 'The Final Destination', year: 2009, tmdbId: 19912, posterPath: 'https://image.tmdb.org/t/p/w342/5vxXrr1MqGsT4NNeRITpfDnl4Rq.jpg', kind: 'film', note: 'the fourth film; new characters' },
+          { title: 'Final Destination 5', year: 2011, tmdbId: 55779, posterPath: 'https://image.tmdb.org/t/p/w342/5zH9Qe6zaWW4LgtEA8aiTJVUSt4.jpg', kind: 'film', note: 'the fifth film; new characters' },
+          { title: 'Final Destination Bloodlines', year: 2025, tmdbId: 574475, posterPath: 'https://image.tmdb.org/t/p/w342/6WxhEvFsauuACfv8HyoVX6mZKFj.jpg', kind: 'film', note: 'the sixth film; one family' },
+        ],
+      },
+      {
+        heading: 'Story order',
+        blurb: 'For a rewatch only: this order gives away the ending of Final Destination 5.',
+        items: [
+          { title: 'Final Destination 5', year: 2011, tmdbId: 55779, posterPath: 'https://image.tmdb.org/t/p/w342/5zH9Qe6zaWW4LgtEA8aiTJVUSt4.jpg', kind: 'film', note: 'the fifth film; set before the first' },
+          { title: 'Final Destination', year: 2000, tmdbId: 9532, posterPath: 'https://image.tmdb.org/t/p/w342/1mXhlQMnlfvJ2frxTjZSQNnA9Vp.jpg', kind: 'film', note: 'the first film' },
+          { title: 'Final Destination 2', year: 2003, tmdbId: 9358, posterPath: 'https://image.tmdb.org/t/p/w342/dg6Tf98InieJSClSKQJTQevYWmB.jpg', kind: 'film', note: 'the second film; one year after the first' },
+          { title: 'Final Destination 3', year: 2006, tmdbId: 9286, posterPath: 'https://image.tmdb.org/t/p/w342/p7ARuNKUGPGvkBiDtIDvAzYzonX.jpg', kind: 'film', note: 'the third film; six years after the first' },
+          { title: 'The Final Destination', year: 2009, tmdbId: 19912, posterPath: 'https://image.tmdb.org/t/p/w342/5vxXrr1MqGsT4NNeRITpfDnl4Rq.jpg', kind: 'film', note: 'the fourth film' },
+          { title: 'Final Destination Bloodlines', year: 2025, tmdbId: 574475, posterPath: 'https://image.tmdb.org/t/p/w342/6WxhEvFsauuACfv8HyoVX6mZKFj.jpg', kind: 'film', note: 'the sixth film; 55 years after a premonition in 1969' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Which Final Destination movie should I watch first?',
+        a: [
+          'Final Destination (2000), then Final Destination 2, which continues its story with Ali Larter back as Clear Rivers.',
+        ],
+      },
+      {
+        q: 'Are the Final Destination movies connected?',
+        a: [
+          'Loosely. Final Destination 2 continues the first film, and each of the others is about new people. Tony Todd plays William Bludworth in the first two films, Final Destination 5 and Bloodlines.',
+        ],
+      },
+      {
+        q: 'Do I need to watch the other films before Bloodlines?',
+        a: [
+          'No. Bloodlines is about a new family. For some background, watch the first two films: Bludworth is in both, and Bloodlines tells more about his past.',
+        ],
+      },
+      {
+        q: 'How long are the Final Destination movies?',
+        a: [
+          'The six films run 9 hours 23 minutes in total.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'hotel-transylvania-watch-order',
+    published: '2026-12-23',
+    modified: '2026-12-23',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/5rARlA8beRAVXPYzSaF2NoS8Ry5.jpg',
+    heroPosition: 'center 40%',
+    franchise: 'Hotel Transylvania',
+    title: 'Hotel Transylvania movies in order, with the series',
+    metaDescription: 'The Hotel Transylvania movies in order: the four films, where the TV series fits, and when The Haunting of Hotel Transylvania (2027) comes out.',
+    h1: 'Hotel Transylvania movies in order',
+    intro: [
+      'Four films from 2012 to 2022, and a fifth, The Haunting of Hotel Transylvania, in October 2027. Release order is the way to watch them.',
+      'The TV series is a prequel, set four years before the first film. It is optional.',
+    ],
+    sections: [
+      {
+        heading: 'The films',
+        blurb: 'Release order, which is also story order for the four films out so far.',
+        items: [
+          { title: 'Hotel Transylvania', year: 2012, tmdbId: 76492, posterPath: 'https://image.tmdb.org/t/p/w342/eJGvzGrsfe2sqTUPv5IwLWXjVuR.jpg', kind: 'film', note: 'the first film' },
+          { title: 'Hotel Transylvania 2', year: 2015, tmdbId: 159824, posterPath: 'https://image.tmdb.org/t/p/w342/3nFnrivNgipSKZ8LZJJbRSlAcTR.jpg', kind: 'film', note: 'the second film; Mavis and Johnny have a son' },
+          { title: 'Hotel Transylvania 3: Summer Vacation', year: 2018, tmdbId: 400155, posterPath: 'https://image.tmdb.org/t/p/w342/lzE5BwGQea1nek7TPXUuC5AZ6rq.jpg', kind: 'film', note: 'the third film; on a cruise ship' },
+          { title: 'Hotel Transylvania: Transformania', year: 2022, tmdbId: 585083, posterPath: 'https://image.tmdb.org/t/p/w342/teCy1egGQa0y8ULJvlrDHQKnxBL.jpg', kind: 'film', note: 'the fourth film; Dracula turns human' },
+          { title: 'The Haunting of Hotel Transylvania', year: 2027, tmdbId: 1615938, posterPath: 'https://image.tmdb.org/t/p/w342/iuMLcyJFhWscYPSF8XplQp2bGJo.jpg', kind: 'film', note: 'the fifth film; in cinemas October 2027' },
+        ],
+      },
+      {
+        heading: 'The series, optional',
+        blurb: 'Two seasons, about Mavis and her friends while Dracula is away.',
+        items: [
+          { title: 'Hotel Transylvania: The Series', year: 2017, tmdbId: 72442, posterPath: 'https://image.tmdb.org/t/p/w342/mdPDFNqO7NWUtZIt66nMOmji7hg.jpg', kind: 'series', note: 'the TV series; four years before the first film' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'When does the fifth Hotel Transylvania movie come out?',
+        a: [
+          'The Haunting of Hotel Transylvania is due in cinemas in October 2027.',
+        ],
+      },
+      {
+        q: 'Should I watch the series before the first film?',
+        a: [
+          'Start with the film. The series is a side story set four years before it, and it came out later, in 2017.',
+        ],
+      },
+      {
+        q: 'Does Adam Sandler voice Dracula in every film?',
+        a: [
+          'In the first three. Brian Hull voices him in Hotel Transylvania: Transformania.',
+        ],
+      },
+      {
+        q: 'How long are the Hotel Transylvania movies?',
+        a: [
+          'The four films out so far run 6 hours 9 minutes in total. The two seasons of the series add about 19 hours.',
+        ],
+      },
+    ],
+  },
 ];
 
 /**
