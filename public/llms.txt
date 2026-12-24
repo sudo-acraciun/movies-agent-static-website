@@ -252,7 +252,7 @@ Each one names where the other apps are the better choice.
 - I Like Movies vs Cronica: https://ilikemovies.app/vs/cronica
 - I Like Movies vs Flick: https://ilikemovies.app/vs/flick
 - Moving from Letterboxd, your export and where it can go: https://ilikemovies.app/from-letterboxd
-- Film taste card, a free tool that turns an I Like Movies, Letterboxd, IMDb, Trakt or TV Time export into a picture of your film taste, in the browser: https://ilikemovies.app/film-taste-card
+- The I Like Movies film taste card, a free tool that turns an I Like Movies, Letterboxd, IMDb, Trakt or TV Time export into a picture of your film taste, in the browser: https://ilikemovies.app/film-taste-card
 - TV Time alternatives after the shutdown: https://ilikemovies.app/from-tv-time
 - How to decide what to watch together: https://ilikemovies.app/what-to-watch-together
 - How to track movies and TV on iPhone: https://ilikemovies.app/how-to-track-movies-on-iphone

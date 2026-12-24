@@ -9,7 +9,7 @@ import type { FilmIndex } from '../scripts/tasteCard/films';
 const path = '/film-taste-card';
 const title = 'Film taste card: Letterboxd, IMDb, Trakt, TV Time';
 const description =
-  'Drop in your I Like Movies, Letterboxd, IMDb, Trakt or TV Time export and get your film taste as a picture. Free, and the file stays on your device.';
+  'I Like Movies draws your film taste as a picture to share. Works with your Letterboxd, IMDb, Trakt or TV Time export too. Free, no account needed.';
 // PageDates rules (src/data/schema.ts): bump `modified` with a real content edit.
 const published = '2026-12-24';
 const modified = '2026-12-24';
@@ -91,7 +91,7 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
-    name: 'Film taste card',
+    name: 'I Like Movies film taste card',
     url: new URL(path, SITE.url).href,
     description,
     applicationCategory: 'EntertainmentApplication',
@@ -118,7 +118,7 @@ const jsonLd = [
   title={`${title} | I Like Movies`}
   description={description}
   path={path}
-  heading="Your film taste on one card, from I Like Movies, Letterboxd, IMDb, Trakt or TV Time"
+  heading="The I Like Movies film taste card, for Letterboxd, IMDb, Trakt and TV Time too"
   jsonLd={jsonLd}
   disclosure={false}
   shareCard={TASTE_CARD_PREVIEW}
@@ -136,16 +136,22 @@ const jsonLd = [
     }
   </script>
 
+  <a class="taste-brand" href="/">
+    <img src="/icon-180.png" alt="" width="52" height="52" />
+    <span>
+      <strong>I Like Movies</strong>
+      The free movie and TV app for iPhone and Android
+    </span>
+  </a>
   <p>
-    Choose your export and this page draws your film taste as a picture: your
-    top genre, your soft spot, your most-watched director, your average rating
-    and the films you rated highest. Five more pictures go deeper, one each for
-    your top genre, top five, genres, directors and ratings. It is free, there
-    is nothing to sign in to, and the file stays on your device.
+    I Like Movies keeps track of what you watch. This page turns that history into
+    six pictures to share: your top genre, your soft spot, your most-watched
+    directors, your top five and how you rate.
   </p>
   <p>
-    It is made by <a href="/">I Like Movies</a>, the free app that keeps track of
-    what you watch and helps you decide what to watch next, alone or together.
+    Already in the app? Choose the export from its Settings. Not yet? An export
+    from Letterboxd, IMDb, Trakt or TV Time works just as well. It is free, there
+    is nothing to sign in to, and the file stays on your device.
   </p>
 
   <noscript>
@@ -319,6 +325,29 @@ const jsonLd = [
 </script>
 
 <style is:global>
+  .article .taste-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: fit-content;
+    margin: 0 0 24px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .taste-brand img {
+    flex: none;
+    border-radius: 12px;
+  }
+
+  .taste-brand strong {
+    display: block;
+    color: var(--text);
+    font-size: 1.1rem;
+  }
+
   .taste-tool {
     margin: 28px 0;
   }
