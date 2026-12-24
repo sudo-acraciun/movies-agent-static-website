@@ -2359,7 +2359,7 @@ export const ROUNDUPS: Roundup[] = [
       },
       {
         feature: 'Stats on what you watched',
-        cells: ['Free', 'Paid plan', 'Basic free, full with VIP', 'Premium', 'Basic free'],
+        cells: ['Free', 'Paid plan, plus a free yearly email', 'Basic free, full with VIP', 'Premium', 'Basic free'],
       },
       {
         feature: 'Your history as a file',
