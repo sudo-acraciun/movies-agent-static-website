@@ -1,24 +1,40 @@
 ---
 import ArticleLayout from '../layouts/ArticleLayout.astro';
 import StoreButtons from './StoreButtons.astro';
-import HubList from './HubList.astro';
+import HubList, { type HubItem } from './HubList.astro';
+import { HOME, type NavLink } from '../data/nav';
+import type { Crumb } from '../data/schema';
 import { SITE } from '../data/site';
 
-// The index of one page type (/best, /vs, /list, /watch-orders). Each folder's
-// bare URL was a 404; this gives it a page under /guides. The visible cards
-// and the ItemList come from the same items, so they cannot drift.
+// A section page: one headed group of cards per kind of page. The visible
+// cards and the ItemList come from the same groups, so they cannot drift.
+export interface HubGroup {
+  /** Left out when the page is one plain list. */
+  heading?: string;
+  intro?: string;
+  items: HubItem[];
+  /** A link under the cards, to the rest of the group. */
+  more?: NavLink;
+}
+
 interface Props {
   path: string;
   title: string;
   description: string;
   heading: string;
-  /** This page's own breadcrumb label. */
-  crumb: string;
+  /** The trail to this page. Its own name comes last, with no href. */
+  breadcrumbs: Crumb[];
   intro: string[];
-  items: { href: string; name: string; blurb: string }[];
+  groups: HubGroup[];
+  /** Names only, no cards. */
+  compact?: boolean;
 }
 
-const { path, title, description, heading, crumb, intro, items } = Astro.props;
+const { path, title, description, heading, breadcrumbs, intro, groups, compact = false } = Astro.props;
+
+const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const headed = groups.filter((g) => g.heading);
+const items = groups.flatMap((g) => [...g.items, ...(g.more ? [{ href: g.more.href, name: g.more.label }] : [])]);
 
 const jsonLd = [
   {
@@ -39,12 +55,6 @@ const jsonLd = [
     },
   },
 ];
-
-const breadcrumbs = [
-  { label: 'Home', href: '/' },
-  { label: 'Guides', href: '/guides' },
-  { label: crumb },
-];
 ---
 
 <ArticleLayout
@@ -52,16 +62,66 @@ const breadcrumbs = [
   description={description}
   path={path}
   heading={heading}
-  breadcrumbs={breadcrumbs}
+  breadcrumbs={[HOME, ...breadcrumbs]}
   jsonLd={jsonLd}
   disclosure={false}
 >
   {intro.map((paragraph) => <p>{paragraph}</p>)}
 
-  <HubList items={items} />
+  {/* A long page needs a way past its first group, on a phone above all. */}
+  {
+    headed.length > 2 && (
+      <nav class="hub-jump" aria-label="On this page">
+        {headed.map((g) => <a href={`#${slug(g.heading!)}`}>{g.heading}</a>)}
+      </nav>
+    )
+  }
+
+  {
+    groups.map((g) => (
+      <>
+        {g.heading && <h2 id={slug(g.heading)}>{g.heading}</h2>}
+        {g.intro && <p>{g.intro}</p>}
+        <HubList items={g.items} compact={compact} />
+        {g.more && (
+          <p class="hub-more">
+            <a href={g.more.href}>{g.more.label}</a>
+          </p>
+        )}
+      </>
+    ))
+  }
 
   <div class="cta-row">
     <StoreButtons />
-    <a href="/guides">Every guide on one page</a>
+    <a href="/">More about the app</a>
   </div>
 </ArticleLayout>
+
+<style is:global>
+  .article .hub-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 24px 0 8px;
+  }
+
+  .article .hub-jump a {
+    padding: 7px 14px;
+    border: 1px solid var(--ink-border);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .article .hub-jump a:hover {
+    border-color: rgba(245, 197, 24, 0.4);
+  }
+
+  .article .hub-more {
+    font-weight: 700;
+  }
+</style>

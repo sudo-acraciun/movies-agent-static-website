@@ -1,0 +1,21 @@
+{
+  "Action": 1350,
+  "Adventure": 1036,
+  "Animation": 461,
+  "Comedy": 1627,
+  "Crime": 821,
+  "Documentary": 31,
+  "Drama": 1989,
+  "Family": 609,
+  "Fantasy": 653,
+  "History": 235,
+  "Horror": 738,
+  "Music": 103,
+  "Mystery": 493,
+  "Romance": 744,
+  "Science Fiction": 770,
+  "TV Movie": 25,
+  "Thriller": 1427,
+  "War": 142,
+  "Western": 74
+}

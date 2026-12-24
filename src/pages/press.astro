@@ -1,6 +1,6 @@
 ---
 import ArticleLayout from '../layouts/ArticleLayout.astro';
-import { SITE } from '../data/site';
+import { SITE, TASTE_CARD_PREVIEW } from '../data/site';
 import { COVERAGE } from '../data/coverage';
 import shotLibrary from '../assets/screenshots/library.png';
 import shotDiscover from '../assets/screenshots/discover.png';
@@ -107,6 +107,15 @@ const screenshots = [
   </p>
 
   <hr />
+  <h2>Film taste card, a free tool on this website</h2>
+  <p>
+    The <a href="/film-taste-card">film taste card</a> turns an export from Letterboxd, IMDb, Trakt, TV Time or
+    I Like Movies into pictures of someone's film taste, sized for Stories or the Instagram feed: top genres,
+    most-watched directors, best-rated films and how they rate. It needs no account and no app. The file is
+    read in the browser and never uploaded.
+  </p>
+
+  <hr />
   <h2>Coverage</h2>
   <ul class="coverage">
     {
@@ -145,6 +154,7 @@ const screenshots = [
   <ul>
     <li><a href="/icon-512.png" download="ilikemovies-icon-512.png">App icon, 512 x 512 PNG</a></li>
     <li><a href="/press/alexandru-craciun.jpg" download>Maker photo, Alexandru Crăciun, 400 x 400 JPEG</a></li>
+    <li><a href={TASTE_CARD_PREVIEW.path} download="film-taste-card.jpg">Film taste card, three examples, 1200 x 630 JPEG</a></li>
     {
       screenshots.map((s) => (
         <li>

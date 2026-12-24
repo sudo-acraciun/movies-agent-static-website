@@ -1,0 +1,222 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import StoreButtons from '../components/StoreButtons.astro';
+import { SITE } from '../data/comparisons';
+import { HOME, SECTIONS } from '../data/nav';
+
+const path = '/from-letterboxd';
+const title = 'Moving from Letterboxd: export your diary and where it can go';
+const description =
+  'How to export your Letterboxd diary, what I Like Movies, Bingers, Moviebase, Omniphile, Shortlist and Trakt take from the file, and what stays behind.';
+// PageDates rules (src/data/schema.ts): bump `modified` with a real content edit.
+const published = '2026-12-24';
+const modified = '2026-12-24';
+
+// What each app reads from the export comes from that app's own site, opened on
+// 2026-12-24: bingers.app/import, moviebase.app, shortlist.watch/import,
+// app.trakt.tv/welcome and omniphile.app/blog/letterboxd-alternatives. Re-check
+// them before changing a line in `destinations`. The lines about I Like Movies
+// come from the backend's importer (internal/dataimport/letterboxd): it keeps
+// the year of the latest viewing, not the day, and one row per film.
+// letterboxd.com refuses automated reads, so the export steps come from guides
+// that quote its help pages (artsvibe.app/blog/letterboxd-export and others),
+// and Matthew Buchanan's words from CineD's report of his post, 2026-12-07.
+const destinations = [
+  {
+    name: 'I Like Movies',
+    text: 'ratings, watched films with the year you last saw each one, your watchlist, your lists with their descriptions, and your reviews as notes. iPhone and Android, free, no ads. This one is ours.',
+  },
+  {
+    name: 'Bingers',
+    text: 'films, the watch dates from your diary, ratings, your watchlist and your lists.',
+  },
+  {
+    name: 'Moviebase',
+    text: 'your diary, watchlist, likes and star ratings.',
+  },
+  {
+    name: 'Omniphile',
+    text: 'watched films, half-star ratings, every diary date, your watchlist, likes and lists. Reviews and tags stay behind.',
+  },
+  {
+    name: 'Shortlist',
+    text: 'watched films, ratings, your diary, watchlist and lists. Reviews and likes stay behind.',
+  },
+  {
+    name: 'Trakt',
+    text: 'films, ratings and your watchlist.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'How do I export my Letterboxd diary?',
+    a: [
+      'Sign in to the Letterboxd website in a desktop browser, open Settings, then the Data tab, and choose Export your data. You get one .zip file with your diary, ratings, reviews, watched films, watchlist and lists in it.',
+    ],
+  },
+  {
+    q: 'Is Letterboxd closing?',
+    a: [
+      'No. The New York Times Company agreed to buy it on 7 December 2026, and the sale is expected to close in the first quarter of 2027. Letterboxd says it will stay free to use and supported by ads, with paid subscriptions as an option, as it is today.',
+    ],
+  },
+  {
+    q: 'Can I import my Letterboxd reviews into I Like Movies?',
+    a: [
+      'Yes. Each review arrives as a note on its film. Notes go to friends, not strangers, and you can set any of them to Only me. A note holds 1,000 characters, so a longer review is cut there. Keep the .zip if you want the full text.',
+    ],
+  },
+  {
+    q: 'What does not come across from Letterboxd to I Like Movies?',
+    a: [
+      'The exact day of each viewing, earlier viewings of a film you saw more than once, tags, likes, comments and the people you follow. A film you watched three times arrives once, with the year you last saw it.',
+    ],
+  },
+  {
+    q: 'Should I delete my Letterboxd account after moving?',
+    a: [
+      'There is no need to. An import only reads the file you exported, so your account there stays as it was. If you do want to close it, export first and check that everything arrived, because you cannot sign in to a closed account to make another export.',
+    ],
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description,
+    datePublished: published,
+    dateModified: modified,
+    author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+    mainEntityOfPage: new URL(path, SITE.url).href,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: { '@type': 'Answer', text: faq.a.join(' ') },
+    })),
+  },
+];
+---
+
+<ArticleLayout
+  title={`${title} | I Like Movies`}
+  description={description}
+  path={path}
+  heading="Moving from Letterboxd: your diary, and where it can go"
+  breadcrumbs={[HOME, SECTIONS.apps, { label: 'Moving from Letterboxd' }]}
+  jsonLd={jsonLd}
+  published={published}
+  modified={modified}
+>
+  <p>
+    Your film diary can move with you. Letterboxd gives you one .zip file with
+    your diary, ratings, reviews, watchlist and lists, and several apps read
+    it. This page shows how to get the file, what each app takes from it, and
+    what stays behind.
+  </p>
+
+  <div class="plain-panel">
+    <p>
+      <strong>Nothing forces you to leave.</strong> The New York Times Company
+      agreed to buy Letterboxd on 7 December 2026, and the sale is expected to
+      close in the first quarter of 2027. Letterboxd's co-founder Matthew
+      Buchanan writes that it will stay "a free-to-use, ad-supported platform
+      with subscription options, as it is today". A copy of your own diary is
+      worth having either way.
+    </p>
+  </div>
+
+  <h2>How to export your Letterboxd data</h2>
+  <ul>
+    <li>Sign in to the Letterboxd website in a desktop browser. The export is not in the phone apps.</li>
+    <li>Open Settings, then the Data tab, and choose Export your data.</li>
+    <li>Save the .zip and leave it as it is. Most of the apps below read the whole file, not the files inside it.</li>
+    <li>On a Mac, Safari may unpack the download into a folder. Compress that folder again and you have your .zip back.</li>
+    <li>If the app you are moving to runs on your phone, put the .zip where the phone can open it, such as a cloud folder.</li>
+  </ul>
+
+  <p>
+    The same file also makes a picture: the <a href="/film-taste-card">film taste card</a> draws
+    your top genres, directors and posters from it, on your own device.
+  </p>
+
+  <h2>What each app takes from the file</h2>
+  <p>
+    This is what each app says it reads, checked on its own site on 24 December
+    2026.
+  </p>
+  <ul>
+    {
+      destinations.map((d) => (
+        <li>
+          <strong>{d.name}</strong>: {d.text}
+        </li>
+      ))
+    }
+  </ul>
+  <p>
+    If the exact day of every viewing matters most to you, choose one that says
+    it keeps your diary dates, such as Omniphile or Bingers. I Like Movies keeps
+    the year only.
+  </p>
+
+  <h2>What happens in I Like Movies</h2>
+  <p>
+    Open Settings in the app, tap "Import from Letterboxd, IMDb, Trakt or TV
+    Time", and pick the .zip. You see what was found before anything is added,
+    and you can undo the whole import within a day.
+  </p>
+  <ul>
+    <li><strong>Ratings</strong> keep their half stars. A film you already rated in the app keeps the rating it has.</li>
+    <li><strong>Reviews</strong> become notes. They go to friends, not strangers, and any note can be set to Only me. A review longer than 1,000 characters is cut there.</li>
+    <li><strong>Films seen more than once</strong> arrive once, with the year you last saw them.</li>
+    <li><strong>Your friends' feed</strong> stays quiet: nothing from an import is posted there.</li>
+    <li><strong>Films the app can't match</strong> are listed at the end, so you can look them up and add them yourself.</li>
+    <li><strong>Left behind</strong>: exact viewing days, tags, likes, comments and the people you follow.</li>
+  </ul>
+
+  <h2>Who should move, and who should stay</h2>
+  <p>
+    Stay on Letterboxd if you write reviews for other people to read, or if
+    reading theirs is half the fun. Nothing on this page replaces that
+    community.
+  </p>
+  <p>
+    <a href={SITE.url}>I Like Movies</a> fits if you want films and series in
+    one library, down to the episode, and if the harder part of your evening is
+    choosing something with your partner, family or friends. A watch group has a
+    chat and lists everyone in it can edit, every title shows where it streams
+    in your country, and it is free with no ads. There is no web version and no
+    public review page.
+  </p>
+
+  <h2>Questions people ask</h2>
+  {
+    faqs.map((faq) => (
+      <details>
+        <summary>{faq.q}</summary>
+        {faq.a.map((paragraph) => <p>{paragraph}</p>)}
+      </details>
+    ))
+  }
+
+  <p>More on leaving, or adding to, Letterboxd:</p>
+  <ul>
+    <li><a href="/vs/letterboxd">I Like Movies vs Letterboxd</a></li>
+    <li><a href="/best/letterboxd-alternatives-iphone">Best Letterboxd alternatives for iPhone</a></li>
+    <li><a href="/best/letterboxd-alternatives-android">Best Letterboxd alternatives for Android</a></li>
+    <li><a href="/from-tv-time">TV Time alternatives after the shutdown</a></li>
+  </ul>
+
+  <div class="cta-row">
+    <StoreButtons />
+    <a href="/">More about the app</a>
+  </div>
+</ArticleLayout>

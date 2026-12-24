@@ -188,6 +188,16 @@ the date their first season aired.
 - Scream movies in order: https://ilikemovies.app/scream-watch-order
 - Final Destination movies in order: https://ilikemovies.app/final-destination-watch-order
 - Hotel Transylvania movies in order: https://ilikemovies.app/hotel-transylvania-watch-order
+- Resident Evil movies in order: https://ilikemovies.app/resident-evil-watch-order
+- Transformers movies in order: https://ilikemovies.app/transformers-watch-order
+- 28 Days Later movies in order: https://ilikemovies.app/28-days-later-watch-order
+- Halloween movies in order: https://ilikemovies.app/halloween-watch-order
+- Yellowstone shows in order, with 1883 and 1923: https://ilikemovies.app/yellowstone-watch-order
+- Friday the 13th movies in order: https://ilikemovies.app/friday-the-13th-watch-order
+- Batman movies in order: https://ilikemovies.app/batman-watch-order
+- Avatar movies in order: https://ilikemovies.app/avatar-watch-order
+- Saw movies in order: https://ilikemovies.app/saw-watch-order
+- Kung Fu Panda movies in order: https://ilikemovies.app/kung-fu-panda-watch-order
 - Every watch order on one page: https://ilikemovies.app/watch-orders
 
 ## Film lists
@@ -243,6 +253,8 @@ Each one names where the other apps are the better choice.
 - I Like Movies vs Matinee: https://ilikemovies.app/vs/matinee
 - I Like Movies vs Cronica: https://ilikemovies.app/vs/cronica
 - I Like Movies vs Flick: https://ilikemovies.app/vs/flick
+- Moving from Letterboxd, your export and where it can go: https://ilikemovies.app/from-letterboxd
+- The I Like Movies film taste card, a free tool that turns an I Like Movies, Letterboxd, IMDb, Trakt or TV Time export into a picture of your film taste, in the browser: https://ilikemovies.app/film-taste-card
 - TV Time alternatives after the shutdown: https://ilikemovies.app/from-tv-time
 - How to decide what to watch together: https://ilikemovies.app/what-to-watch-together
 - How to track movies and TV on iPhone: https://ilikemovies.app/how-to-track-movies-on-iphone

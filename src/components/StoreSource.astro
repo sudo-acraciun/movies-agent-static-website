@@ -15,9 +15,17 @@
 // bar at once, so a copied link never carries it. Only the names below are
 // accepted, and a page's canonical URL never has it. A reload of the second
 // page forgets the source; that visitor counts as "website" again.
+//
+// A page with a campaign of its own (the film taste card) counts as that
+// instead of "website", unless an engine or a platform sent the visitor. That
+// campaign stays on its page: it does not travel to the next one.
+interface Props {
+  campaign?: string;
+}
+const { campaign } = Astro.props;
 ---
 
-<script is:inline>
+<script is:inline data-campaign={campaign}>
   (function () {
     var ENGINES = [
       'chatgpt.com',
@@ -48,6 +56,8 @@
       here.searchParams.delete('from');
       window.history.replaceState(window.history.state, '', here.pathname + here.search + here.hash);
     }
+    var travels = source;
+    if (!source) source = document.currentScript.dataset.campaign;
     if (!source) return;
     var links = document.querySelectorAll('a[href]');
     for (var i = 0; i < links.length; i++) {
@@ -56,11 +66,17 @@
         links[i].setAttribute('href', href.replace('utm_campaign%3Dwebsite', 'utm_campaign%3D' + source));
       } else if (href.indexOf('https://apps.apple.com/') === 0) {
         links[i].setAttribute('href', href.replace('ct=website', 'ct=' + source));
-      } else if (href.charAt(0) === '/' && href.charAt(1) !== '/') {
+      } else if (travels && href.charAt(0) === '/' && href.charAt(1) !== '/') {
         var to = new URL(href, here.origin);
+        // A section of this same page: keep the address as it is, so the tap
+        // scrolls there and does not load the page again.
+        if (to.hash && to.pathname === here.pathname) {
+          links[i].setAttribute('href', here.pathname + here.search + to.hash);
+          continue;
+        }
         // Pages only: a dot means a file (llms.txt, an image).
         if (to.pathname.indexOf('.') !== -1) continue;
-        to.searchParams.set('from', source);
+        to.searchParams.set('from', travels);
         links[i].setAttribute('href', to.pathname + to.search + to.hash);
       }
     }

@@ -1,6 +1,20 @@
 ---
 import Logo from './Logo.astro';
 import { SITE } from '../data/site';
+import { NAVBAR, PHONE_MENU, SPOTLIGHT, sectionOf, spotlightOn, type NavLink } from '../data/nav';
+
+// Read once, at `astro build`: the spotlight leaves with the first publish
+// after its last day.
+const spotlight = spotlightOn(new Date().toISOString().slice(0, 10));
+
+// build.format 'file' makes the path end in .html while building, not in dev.
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1');
+const section = sectionOf(path);
+// "page" on the section's own page, "true" on a page inside it.
+const current = (link: NavLink) => {
+  if (link.href === path) return 'page' as const;
+  return link.href === section?.href ? ('true' as const) : undefined;
+};
 ---
 
 <header class="site-header">
@@ -10,20 +24,16 @@ import { SITE } from '../data/site';
       <span>I Like Movies</span>
     </a>
 
-    {/* Root-relative, not bare fragments. "#faq" resolves against whatever
-        URL the reader is on, so on /privacy it scrolls to nothing. This
-        header is shared with the legal pages. */}
+    {/* The links come from nav.ts, which also feeds the footer. They are
+        root-relative because this header is on every page: a bare "#assistant"
+        would scroll to nothing on /privacy. */}
     <nav class="primary" aria-label="Primary">
-      <a href="/#assistant">Features</a>
-      {/* "Switching" alone does not say switching from what. Two words fix
-          it, and it matches the footer link and the section heading. */}
-      <a href="/#switch">Switching apps</a>
-      {/* A real route, not a fragment: /guides is the hub for the comparison
-          and watch-order pages. Putting it in the sticky header puts every
-          one of those pages one click from anywhere on the site, which is the
-          internal-link equity the low-ranking /vs pages need. */}
-      <a href="/guides">Guides</a>
-      <a href="/#faq">FAQ</a>
+      {NAVBAR.map((link) => <a href={link.href} aria-current={current(link)}>{link.label}</a>)}
+      {spotlight && (
+        <a class:list={['spotlight', { lights: spotlight === 'festive' }]} href={SPOTLIGHT.href} aria-current={current(SPOTLIGHT)}>
+          {SPOTLIGHT.label}
+        </a>
+      )}
     </nav>
 
     {/* Routes to the store-buttons section rather than one store: with the app
@@ -31,14 +41,14 @@ import { SITE } from '../data/site';
         to Google Play. Root-relative for the same reason as the nav links. */}
     <a class="cta" href="/#get-the-app">Get the app</a>
 
-    {/* Below 860px the nav above is hidden, which left phone readers no route
-        to /guides or the FAQ. A details element opens and closes with no
-        script, so the menu works before the script below loads; the script
-        only closes it on a link tap (a same-page anchor would leave it open
-        over the section), on Escape, and on a tap outside. Same four links as
-        the desktop nav: one list, two presentations. */}
+    {/* Below 920px the nav above is hidden and this takes over. A details
+        element opens and closes with no script, so the menu works before the
+        script below loads; the script only closes it on a link tap (a
+        same-page anchor would leave it open over the section), on Escape, and
+        on a tap outside. While a spotlight runs, the button itself points at
+        it: on a phone the link is behind this button. */}
     <details class="menu">
-      <summary aria-label="Menu">
+      <summary aria-label="Menu" class:list={[spotlight, { lights: spotlight === 'festive' }]}>
         <svg class="icon-open" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
         </svg>
@@ -47,10 +57,10 @@ import { SITE } from '../data/site';
         </svg>
       </summary>
       <nav class="menu-panel" aria-label="Primary">
-        <a href="/#assistant">Features</a>
-        <a href="/#switch">Switching apps</a>
-        <a href="/guides">Guides</a>
-        <a href="/#faq">FAQ</a>
+        {spotlight && (
+          <a class="spotlight-row" href={SPOTLIGHT.href} aria-current={current(SPOTLIGHT)}>{SPOTLIGHT.label}</a>
+        )}
+        {PHONE_MENU.map((link) => <a href={link.href} aria-current={current(link)}>{link.label}</a>)}
       </nav>
     </details>
   </div>
@@ -107,7 +117,8 @@ import { SITE } from '../data/site';
 
   .primary {
     display: none;
-    gap: 28px;
+    align-items: center;
+    gap: 26px;
   }
 
   .primary a {
@@ -118,8 +129,74 @@ import { SITE } from '../data/site';
     transition: color 0.15s ease;
   }
 
-  .primary a:hover {
+  .primary a:hover,
+  .primary a[aria-current] {
     color: var(--text);
+  }
+
+  .primary a[aria-current]:not(.spotlight) {
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+  }
+
+  /* The spotlight: an outline, so "Get the app" stays the one filled button. */
+  .primary .spotlight {
+    position: relative;
+    padding: 8px 16px;
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    color: var(--gold);
+    white-space: nowrap;
+    transition: background 0.15s ease;
+  }
+
+  .primary .spotlight:hover,
+  .primary .spotlight[aria-current] {
+    color: var(--gold);
+    background: rgba(245, 197, 24, 0.12);
+  }
+
+  /* Christmas lights on a border: two sets of bulbs that take turns. They
+     blink for five seconds and stay lit, because movement that never stops
+     pulls the eye off the page. Layout.astro switches the blinking off for
+     readers who asked their device for less motion. */
+  .lights::before,
+  .lights::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    pointer-events: none;
+    background-repeat: no-repeat;
+    background-size: 9px 9px;
+    animation: blink 1.25s ease-in-out 4;
+  }
+
+  .lights::after {
+    animation-delay: 0.62s;
+  }
+
+  .lights::before {
+    background-image: var(--bulb-red), var(--bulb-gold), var(--bulb-green), var(--bulb-red);
+    background-position: 14% 0, 72% 0, 28% 100%, 86% 100%;
+  }
+
+  .lights::after {
+    background-image: var(--bulb-green), var(--bulb-red), var(--bulb-gold), var(--bulb-green);
+    background-position: 43% 0, 100% 50%, 57% 100%, 0 50%;
+  }
+
+  .lights {
+    --bulb-red: radial-gradient(circle, #ff6a5c 0 28%, rgba(255, 90, 74, 0.45) 36%, transparent 70%);
+    --bulb-green: radial-gradient(circle, #3ddc97 0 28%, rgba(31, 174, 120, 0.5) 36%, transparent 70%);
+    --bulb-gold: radial-gradient(circle, #ffe27a 0 28%, rgba(245, 197, 24, 0.5) 36%, transparent 70%);
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0.15;
+    }
   }
 
   .cta {
@@ -145,6 +222,7 @@ import { SITE } from '../data/site';
   }
 
   .menu summary {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -159,6 +237,18 @@ import { SITE } from '../data/site';
 
   .menu summary::-webkit-details-marker {
     display: none;
+  }
+
+  /* Color on the button while a spotlight runs: crimson over Christmas, a gold
+     outline after it. */
+  .menu summary.festive {
+    background: var(--crim);
+    border-color: var(--crim);
+  }
+
+  .menu summary.plain {
+    border-color: var(--gold);
+    color: var(--gold);
   }
 
   .menu .icon-close,
@@ -197,6 +287,11 @@ import { SITE } from '../data/site';
     border-top: 1px solid var(--ink-border);
   }
 
+  .menu-panel a[aria-current],
+  .menu-panel .spotlight-row {
+    color: var(--gold);
+  }
+
   /* Logo, wordmark, "Get the app" and the menu button share one 68px row.
      Under 480px the spacing tightens so all four fit a 390px phone; under
      380px the wordmark goes and the logo carries the brand, because the
@@ -223,7 +318,7 @@ import { SITE } from '../data/site';
     }
   }
 
-  @media (min-width: 860px) {
+  @media (min-width: 920px) {
     .primary {
       display: flex;
     }

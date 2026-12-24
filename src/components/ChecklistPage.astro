@@ -2,7 +2,10 @@
 import ArticleLayout from '../layouts/ArticleLayout.astro';
 import { SITE } from '../data/site';
 import { CHECKLISTS, type Checklist, type ChecklistItem } from '../data/checklists';
+import { HOME, SECTIONS, shortName } from '../data/nav';
 import { SYNOPSES } from '../data/synopses';
+import OpenTrackButton from './OpenTrackButton.astro';
+import SharedFilms from './SharedFilms.astro';
 import StoreButtons from './StoreButtons.astro';
 
 interface Props {
@@ -72,6 +75,7 @@ const jsonLd = [
   description={c.metaDescription}
   path={path}
   heading={c.h1}
+  breadcrumbs={[HOME, SECTIONS.lists, { label: shortName(c.h1) }]}
   jsonLd={jsonLd}
   disclosure={false}
   heroImage={c.heroBackdrop}
@@ -80,6 +84,8 @@ const jsonLd = [
   modified={c.modified}
 >
   {c.intro.map((paragraph) => <p>{paragraph}</p>)}
+
+  <OpenTrackButton slug={c.slug} />
 
   <h2>{c.listHeading}</h2>
   <div class="checklist" data-checklist={c.slug}>
@@ -143,6 +149,7 @@ const jsonLd = [
 
   <h2>Keep your place</h2>
   <p>{c.appNote}</p>
+  <OpenTrackButton slug={c.slug} />
 
   <h2>Questions people ask</h2>
   {
@@ -153,6 +160,8 @@ const jsonLd = [
       </details>
     ))
   }
+
+  <SharedFilms path={path} />
 
   {others.length > 0 && (
     <>
@@ -167,8 +176,7 @@ const jsonLd = [
     </>
   )}
   <p>
-    See <a href="/list">every film list and checklist</a>, or browse
-    <a href="/guides">every guide, watch order and comparison</a>.
+    See <a href={SECTIONS.lists.href}>every film list and checklist</a>.
   </p>
 
   <div class="cta-row">

@@ -1,7 +1,9 @@
 ---
 import ArticleLayout from '../layouts/ArticleLayout.astro';
 import { SITE } from '../data/site';
-import { MAIN_WATCH_ORDERS, WATCH_ORDERS, type WatchOrder } from '../data/watchOrders';
+import { HOME, SECTIONS } from '../data/nav';
+import { MAIN_WATCH_ORDERS, WATCH_ORDERS, WATCH_ORDER_GROUPS, type WatchOrder } from '../data/watchOrders';
+import OpenTrackButton from './OpenTrackButton.astro';
 import StoreButtons from './StoreButtons.astro';
 import PosterCardStyles from './PosterCardStyles.astro';
 import RoundupLinks from './RoundupLinks.astro';
@@ -13,7 +15,16 @@ interface Props {
 const { order: o } = Astro.props;
 const path = `/${o.slug}`;
 
-// Cross-links: the main watch orders, linked directly because a reader
+// Cross-links: first the next ones of the same group, counted on from this
+// page and round again, so every page of a group is linked equally often and
+// none depends on the franchise being a big one.
+const SIBLINGS_SHOWN = 6;
+const group = WATCH_ORDER_GROUPS.find((g) => g.key === o.group)!;
+const inGroup = WATCH_ORDERS.filter((w) => w.group === o.group);
+const at = inGroup.findIndex((w) => w.slug === o.slug);
+const siblings = [...inGroup.slice(at + 1), ...inGroup.slice(0, at)].slice(0, SIBLINGS_SHOWN);
+
+// Then the main watch orders, linked directly because a reader
 // mid-franchise wants the big siblings in one click; all the others are one
 // more click away on /watch-orders. Resolved at build time, so an unknown or
 // repeated slug fails the build instead of shipping a dead or doubled link.
@@ -26,10 +37,10 @@ const mainOrders = MAIN_WATCH_ORDERS.map((slug) => {
   if (!w) throw new Error(`MAIN_WATCH_ORDERS: no watch order with slug "${slug}"`);
   return w;
 });
-// A sibling this page already links under "Related" is not repeated below it.
-const relatedHrefs = new Set((o.related ?? []).map((r) => r.href));
+// One this page already links, under "Related" or in its group, is not repeated.
+const linked = new Set([...(o.related ?? []).map((r) => r.href), ...siblings.map((w) => `/${w.slug}`)]);
 const others = mainOrders
-  .filter((w) => w.slug !== o.slug && !relatedHrefs.has(`/${w.slug}`))
+  .filter((w) => w.slug !== o.slug && !linked.has(`/${w.slug}`))
   .slice(0, MORE_ORDERS_SHOWN);
 
 // Article + FAQPage as on the /vs pages, plus ItemList for the primary
@@ -78,6 +89,7 @@ const KIND_LABEL = { film: 'Film', series: 'Series', special: 'Special' } as con
   description={o.metaDescription}
   path={path}
   heading={o.h1}
+  breadcrumbs={[HOME, SECTIONS.watchOrders, { label: o.franchise }]}
   jsonLd={jsonLd}
   disclosure={false}
   heroImage={o.heroBackdrop}
@@ -87,6 +99,8 @@ const KIND_LABEL = { film: 'Film', series: 'Series', special: 'Special' } as con
 >
   <PosterCardStyles />
   {o.intro.map((paragraph) => <p>{paragraph}</p>)}
+
+  <OpenTrackButton slug={o.slug} />
 
   {
     o.sections.map((section) => (
@@ -137,6 +151,7 @@ const KIND_LABEL = { film: 'Film', series: 'Series', special: 'Special' } as con
       </p>
     )
   }
+  <OpenTrackButton slug={o.slug} />
 
   <h2>Questions people ask</h2>
   {
@@ -167,7 +182,15 @@ const KIND_LABEL = { film: 'Film', series: 'Series', special: 'Special' } as con
       </ul>
     </>
   )}
-  <p class="more-orders-label">More watch orders</p>
+  <p class="more-orders-label">{group.more}</p>
+  <ul class="more-orders">
+    {siblings.map((w) => (
+      <li>
+        <a href={`/${w.slug}`}>{w.franchise}</a>
+      </li>
+    ))}
+  </ul>
+  <p class="more-orders-label">The big franchises</p>
   <ul class="more-orders">
     {others.map((w) => (
       <li>
@@ -178,7 +201,6 @@ const KIND_LABEL = { film: 'Film', series: 'Series', special: 'Special' } as con
       <a href="/watch-orders">All {WATCH_ORDERS.length} watch orders</a>
     </li>
   </ul>
-  <p>Or browse <a href="/guides">every guide and comparison</a>.</p>
 
   <div class="cta-row">
     <StoreButtons />
@@ -187,7 +209,7 @@ const KIND_LABEL = { film: 'Film', series: 'Series', special: 'Special' } as con
 </ArticleLayout>
 
 <style is:global>
-  /* Only watch-order pages render a "More watch orders" list; the poster grid
+  /* Only watch-order pages render these lists of watch orders; the poster grid
      and card styles are shared (PosterCardStyles). Same look as the "More
      lists" and "More roundups" blocks. */
   .article .more-orders-label {

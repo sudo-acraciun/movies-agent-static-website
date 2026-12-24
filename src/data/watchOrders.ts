@@ -40,9 +40,28 @@ export type OrderSection = {
   items: OrderItem[];
 };
 
+/**
+ * The groups of /watch-orders, in the order that page shows them. `more` heads
+ * the list of siblings on each page of the group.
+ */
+export const WATCH_ORDER_GROUPS = [
+  { key: 'superhero', name: 'Superheroes', more: 'More superhero watch orders' },
+  { key: 'scifi', name: 'Science fiction', more: 'More science fiction watch orders' },
+  { key: 'action', name: 'Action and adventure', more: 'More action and adventure watch orders' },
+  { key: 'fantasy', name: 'Fantasy', more: 'More fantasy watch orders' },
+  { key: 'horror', name: 'Horror', more: 'More horror watch orders' },
+  { key: 'family', name: 'Family and animation', more: 'More family watch orders' },
+  { key: 'tv', name: 'TV series', more: 'More TV series watch orders' },
+  { key: 'anime', name: 'Anime and animated series', more: 'More anime and animated series' },
+] as const;
+
+export type WatchOrderGroup = (typeof WATCH_ORDER_GROUPS)[number]['key'];
+
 export type WatchOrder = PageDates & {
   slug: string;
   franchise: string;
+  /** The group on /watch-orders; its other pages are linked from this one. */
+  group: WatchOrderGroup;
   title: string;
   metaDescription: string;
   h1: string;
@@ -67,6 +86,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/9BBTo63ANSmhC4e6r62OJFuK2GL.jpg',
     heroPosition: 'center 35%',
     franchise: 'Marvel Cinematic Universe',
+    group: 'superhero',
     title: 'Marvel watch order: MCU films and series, release and story order',
     metaDescription:
       'The full MCU watch order: every film and Disney+ series in release order, plus the films in story (chronological) order. Updated as new titles arrive.',
@@ -262,6 +282,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/s8ftvFvafWWEhApISamHx32bx6h.jpg',
     heroPosition: 'center 12%',
     franchise: 'X-Men',
+    group: 'superhero',
     title: 'X-Men movies in order, before Avengers: Doomsday',
     metaDescription:
       'All 14 X-Men films and X-Men \'97 in release order, plus what to watch before Avengers: Doomsday on December 18.',
@@ -337,6 +358,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/8BTsTfln4jlQrLXUBquXJ0ASQy9.jpg',
     heroPosition: 'center 40%',
     franchise: 'Star Wars',
+    group: 'scifi',
     title: 'Star Wars watch order: films and series, release and timeline order',
     metaDescription:
       'The full Star Wars watch order: every film and series in release order, plus the complete in-universe timeline order from The Acolyte to The Rise of Skywalker.',
@@ -453,6 +475,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/oiwc338EoBgS4sEI2ixAny4KQKg.jpg',
     heroPosition: 'center 60%',
     franchise: 'Middle-earth',
+    group: 'fantasy',
     title: 'Lord of the Rings watch order: films and series in the right order',
     metaDescription:
       'The Lord of the Rings watch order: both trilogies, The War of the Rohirrim and The Rings of Power, in release order and in Middle-earth timeline order.',
@@ -542,6 +565,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/zRKQW58MBEY078AxkHxEJzUskCl.jpg',
     heroPosition: 'center 30%',
     franchise: 'Dune',
+    group: 'scifi',
     title: 'Dune watch order: the films and series in the right order',
     metaDescription:
       'The Dune watch order: Denis Villeneuve\'s films, the Dune: Prophecy series, the earlier adaptations, and where each one fits. Now with Dune: Part Three.',
@@ -622,6 +646,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/cbcpDn6XJaIGoOil1bKuskU8ds4.jpg',
     heroPosition: 'center 30%',
     franchise: 'Wizarding World',
+    group: 'fantasy',
     title: 'Harry Potter watch order: all 11 films in release and story order',
     metaDescription:
       'The full Harry Potter watch order: all eight Harry Potter films plus the three Fantastic Beasts prequels, in release order and in story (chronological) order.',
@@ -732,6 +757,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/c1Q8jLoaruQ9m5lCrVlXOaJJtu7.jpg',
     heroPosition: 'center 25%',
     franchise: 'Fast & Furious',
+    group: 'action',
     title: 'Fast and Furious movies in order: where Tokyo Drift fits',
     metaDescription:
       'All 11 Fast and Furious movies in release order and story order. Tokyo Drift came out third but happens sixth, between Fast & Furious 6 and Furious 7.',
@@ -843,6 +869,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/AmR3JG1VQVxU8TfAvljUhfSFUOx.jpg',
     heroPosition: 'center 35%',
     franchise: 'Alien',
+    group: 'scifi',
     title: 'Alien movies in order: release order and timeline order',
     metaDescription:
       'Every Alien film and series in order: the four original films, the Prometheus prequels, Alien: Romulus and the Alien: Earth series, in release and timeline order.',
@@ -937,6 +964,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/felXFRjJXF40NPzK1IPib8ojF2X.jpg',
     heroPosition: 'center 30%',
     franchise: 'Dragon Ball',
+    group: 'anime',
     title: 'Dragon Ball watch order: every series and movie in order, canon explained',
     metaDescription:
       'The full Dragon Ball watch order: Dragon Ball, Z, Super, Daima and GT in order, the four canon films, and where the classic movies fit as side stories.',
@@ -1063,6 +1091,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/z0YhJvomqedHF85bplUJEotkN5l.jpg',
     heroPosition: 'center 25%',
     franchise: 'Naruto',
+    group: 'anime',
     title: 'Naruto watch order: Naruto, Shippuden, Boruto and all 11 movies',
     metaDescription:
       'The full Naruto watch order: the original series, Shippuden and Boruto in order, all eleven films with where each one fits, and which two movies are canon.',
@@ -1161,6 +1190,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/1EAxNqdkVnp48a7NUuNBHGflowM.jpg',
     heroPosition: 'center 35%',
     franchise: 'Neon Genesis Evangelion',
+    group: 'anime',
     title: 'Evangelion watch order: the series, The End of Evangelion and the Rebuild films',
     metaDescription:
       'The Evangelion watch order explained: the 1995 series, The End of Evangelion, and the four Rebuild films, with the two valid routes through them.',
@@ -1249,6 +1279,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/wkA622CCN2X0uwpgqYEOnUYEDf5.jpg',
     heroPosition: 'center 20%',
     franchise: 'James Bond',
+    group: 'action',
     title: 'James Bond movies in order: all 25 films, 1962 to 2021',
     metaDescription:
       'All 25 official James Bond movies in order, with the film where each actor takes over, where the Daniel Craig story starts and who plays 007 next.',
@@ -1390,6 +1421,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/hqyjzDRCs1N5gEsh2gklzPdsEFD.jpg',
     heroPosition: 'center 25%',
     franchise: 'Mission: Impossible',
+    group: 'action',
     title: 'Mission: Impossible movies in order: all 8 films, from 1996 to The Final Reckoning',
     metaDescription:
       "All 8 Mission: Impossible films in order, from Brian De Palma's 1996 original to The Final Reckoning (2025), and which ones tell a two-part story.",
@@ -1475,6 +1507,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/7I6VUdPj6tQECNHdviJkUHD2u89.jpg',
     heroPosition: 'center 30%',
     franchise: 'John Wick',
+    group: 'action',
     title: 'John Wick watch order, and where Ballerina fits',
     metaDescription:
       'The John Wick movies in order, by release and by story: four films, Ballerina between Chapters 3 and 4, and The Continental. The films run 10 hours 49 min.',
@@ -1570,6 +1603,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/2rmK7mnchw9Xr3XdiTFSxTTLXqv.jpg',
     heroPosition: 'center 30%',
     franchise: 'One Piece',
+    group: 'anime',
     title: 'One Piece watch order: where every movie fits',
     metaDescription:
       'Start One Piece at episode 1, then add the movies: where each of the 13 fits in the series, which crew is aboard, and the two recap films you can skip.',
@@ -1667,6 +1701,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/3US5UXJSStOVozc6EwhGSMDguol.jpg',
     heroPosition: 'center 30%',
     franchise: 'Jujutsu Kaisen',
+    group: 'anime',
     title: 'Jujutsu Kaisen watch order: the series, JJK 0 and where the film fits',
     metaDescription:
       'The Jujutsu Kaisen watch order: Season 1, then the prequel film Jujutsu Kaisen 0, then Seasons 2 and 3, plus the story order and which cinema releases are recaps.',
@@ -1742,6 +1777,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/nTvM4mhqNlHIvUkI1gVnW6XP7GG.jpg',
     heroPosition: 'center 30%',
     franchise: 'Demon Slayer',
+    group: 'anime',
     title: 'Demon Slayer watch order: every arc, Mugen Train and Infinity Castle',
     metaDescription:
       'The Demon Slayer watch order: Season 1, the Mugen Train film, the Entertainment District, Swordsmith Village and Hashira Training arcs, then Infinity Castle, and which films are recaps.',
@@ -1817,6 +1853,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/rqbCbjB19amtOtFQbb3K2lgm2zv.jpg',
     heroPosition: 'center 30%',
     franchise: 'Attack on Titan',
+    group: 'anime',
     title: 'Attack on Titan watch order: all four seasons, The Last Attack, the OVAs and the recaps',
     metaDescription:
       'The Attack on Titan watch order: Seasons 1 to 4 including The Final Chapters, The Last Attack, where the OVAs fit, and which films are recaps to skip.',
@@ -1887,6 +1924,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/ywK4VrR7vL56mDGXDLMtFypwqA8.jpg',
     heroPosition: 'center 30%',
     franchise: 'Star Trek',
+    group: 'scifi',
     title: 'Star Trek watch order: every series and movie, in release order',
     metaDescription:
       'The Star Trek watch order: all 11 series and 14 movies from 1966 to 2026 in release order, the movies on their own, and how the timeline fits together.',
@@ -1995,6 +2033,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/f082quUW2kAtZXFZVGEfhwacZoG.jpg',
     heroPosition: 'center 30%',
     franchise: 'Jurassic Park',
+    group: 'scifi',
     title: 'Jurassic Park movies in order: all 7 films and the two animated series',
     metaDescription:
       'All 7 Jurassic Park and Jurassic World films in order, from 1993 to Rebirth (2025), plus where the animated series Camp Cretaceous and Chaos Theory fit.',
@@ -2094,6 +2133,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/f3XrGXd34Ru7o39LUwWvk5igEV7.jpg',
     heroPosition: 'center 18%',
     franchise: 'Indiana Jones',
+    group: 'action',
     title: 'Indiana Jones movies in order: release order, story order and The Young Indiana Jones Chronicles',
     metaDescription:
       'Every Indiana Jones film in order, from Raiders of the Lost Ark to Dial of Destiny, plus The Young Indiana Jones Chronicles, in release order and in story order.',
@@ -2169,6 +2209,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/uRNgkJSkNBFbbn9fPsEjDIy8Sh3.jpg',
     heroPosition: 'center 22%',
     franchise: 'Pirates of the Caribbean',
+    group: 'action',
     title: 'Pirates of the Caribbean movies in order: all five films, from The Curse of the Black Pearl',
     metaDescription:
       'All five Pirates of the Caribbean films in order, from The Curse of the Black Pearl (2003) to Dead Men Tell No Tales (2017), with where the story breaks and picks up again.',
@@ -2231,6 +2272,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/993GuvsSHR1vgE7ihX4m5stL7cO.jpg',
     heroPosition: 'center 15%',
     franchise: 'Bourne',
+    group: 'action',
     title: 'Bourne movies in order: the five films and the Treadstone series',
     metaDescription:
       'Every Bourne film in order, from The Bourne Identity (2002) to Jason Bourne (2016), with The Bourne Legacy and the Treadstone series placed, plus the four Matt Damon films on their own.',
@@ -2304,6 +2346,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/7CMEq379F9gQYOYxQOz4SWax5WW.jpg',
     heroPosition: 'center 6%',
     franchise: 'Rocky and Creed',
+    group: 'action',
     title: 'Rocky and Creed movies in order: all nine films, from Rocky to Creed III',
     metaDescription:
       'All nine Rocky and Creed films in order, from Rocky (1976) to Creed III (2023), with which earlier films to watch before Creed and Creed II.',
@@ -2370,6 +2413,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/xKb6mtdfI5Qsggc44Hr9CCUDvaj.jpg',
     heroPosition: 'center 12%',
     franchise: 'Terminator',
+    group: 'scifi',
     title: 'Terminator movies in order: release order and the three timelines',
     metaDescription:
       'Every Terminator film and series in order, from The Terminator (1984) to Terminator Zero (2024), plus the three timelines that split after Terminator 2.',
@@ -2463,6 +2507,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/qskzmLTbarKnXDbo2HRj4NJ3vcW.jpg',
     heroPosition: 'center 25%',
     franchise: 'Back to the Future',
+    group: 'scifi',
     title: 'Back to the Future movies in order: the trilogy, and where each film travels',
     metaDescription:
       'The three Back to the Future films in order, from 1985 to 1990, with the years Marty and Doc travel to in each one.',
@@ -2523,6 +2568,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/ncEsesgOJDNrTUED89hYbA117wo.jpg',
     heroPosition: 'center 5%',
     franchise: 'The Matrix',
+    group: 'scifi',
     title: 'The Matrix movies in order: all four films, from The Matrix to Resurrections',
     metaDescription:
       'The four Matrix films in order, from The Matrix (1999) to The Matrix Resurrections (2021), with where The Animatrix fits and what is known about a fifth film.',
@@ -2584,6 +2630,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/gqrnQA6Xppdl8vIb2eJc58VC1tW.jpg',
     heroPosition: 'center 22%',
     franchise: 'Mad Max',
+    group: 'scifi',
     title: 'Mad Max movies in order: release order and story order, from Mad Max to Furiosa',
     metaDescription:
       'The five Mad Max films in order, from Mad Max (1979) to Furiosa: A Mad Max Saga (2024), in release order and in story order, with Furiosa placed before Fury Road.',
@@ -2657,6 +2704,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/mX3WOJPBzzl4kj4xU5lL7qfD6C3.jpg',
     heroPosition: 'center 15%',
     franchise: 'DCEU',
+    group: 'superhero',
     title: 'DCEU movies in order: every DC Extended Universe film, by release and by story',
     metaDescription:
       'Every DC Extended Universe film in order, from Man of Steel (2013) to Aquaman and the Lost Kingdom (2023), with Peacemaker, Zack Snyder\'s Justice League and where The Batman fits.',
@@ -2768,6 +2816,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/YL3GPOiDcNraIJOVDCZsoOBoDy.jpg',
     heroPosition: 'center 25%',
     franchise: 'Predator',
+    group: 'scifi',
     title: 'Predator movies in order: release order and story order, from Predator to Badlands',
     metaDescription:
       'Every Predator film in order, from Predator (1987) to Predator: Badlands (2025), with Prey and the animated Killer of Killers, in release order and in story order.',
@@ -2845,6 +2894,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/jJojoFmsuLPQz8AOdkeV0b686RN.jpg',
     heroPosition: 'center 12%',
     franchise: 'Game of Thrones',
+    group: 'tv',
     title: 'Game of Thrones watch order: Game of Thrones, House of the Dragon and A Knight of the Seven Kingdoms',
     metaDescription:
       'How to watch the Game of Thrones shows in order: Game of Thrones, House of the Dragon and A Knight of the Seven Kingdoms, in release order and in Westeros story order.',
@@ -2914,6 +2964,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/tsRy63Mu5cu8etL1X7ZLyf7UP1M.jpg',
     heroPosition: 'center 30%',
     franchise: 'Breaking Bad',
+    group: 'tv',
     title: 'Breaking Bad watch order: Breaking Bad, El Camino and Better Call Saul',
     metaDescription:
       'How to watch Breaking Bad, Better Call Saul and El Camino in order, in release order and in story order, and which one to start with.',
@@ -2983,6 +3034,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/6HkIkXERJHl2Eab1zLrof8EYsBR.jpg',
     heroPosition: 'center 20%',
     franchise: 'The Conjuring Universe',
+    group: 'horror',
     title: 'The Conjuring movies in order: all ten films, by release and by the year they are set',
     metaDescription:
       'All ten Conjuring Universe films in order, from The Nun to The Conjuring: Last Rites, in release order and story order, with the four main Conjuring films on their own.',
@@ -3076,6 +3128,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/j0WWIhJzMazd876qG7hf8adwc4s.jpg',
     heroPosition: 'center 25%',
     franchise: 'The Walking Dead',
+    group: 'tv',
     title: 'The Walking Dead watch order: the main series and every spinoff',
     metaDescription:
       'How to watch The Walking Dead and its six spinoff series in order, from The Walking Dead (2010) to The Ones Who Live (2024), and which spinoffs follow the finale.',
@@ -3149,6 +3202,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/lDJx0ZKbfYbGoe8mwWmVKSQr0ub.jpg',
     heroPosition: 'center 20%',
     franchise: 'Hannibal Lecter',
+    group: 'horror',
     title: 'Hannibal Lecter movies in order: the films and both TV series, by release and by story',
     metaDescription:
       'Every Hannibal Lecter film and series in order, from Manhunter (1986) to Clarice (2021), with The Silence of the Lambs and Red Dragon placed in story order.',
@@ -3225,6 +3279,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/g62G6aBcAcJv3ClCKmJgmHarHvq.jpg',
     heroPosition: 'center 8%',
     franchise: 'DCU',
+    group: 'superhero',
     title: 'DCU watch order: every DC Universe film and series in order, from Creature Commandos to Clayface',
     metaDescription:
       'Every film and series in the new DC Universe in order, from Creature Commandos and Superman to Supergirl, Lanterns and Clayface, with where Peacemaker fits.',
@@ -3291,6 +3346,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/kiFJZHRyTV207BhLRtUu3sAsJKh.jpg',
     heroPosition: 'center 14%',
     franchise: 'Stranger Things',
+    group: 'tv',
     title: 'Stranger Things watch order: the series and Tales from \'85, with every season\'s year',
     metaDescription:
       'How to watch Stranger Things in order: all five seasons, set from 1983 to 1987, and where the animated Tales from \'85 fits between seasons 2 and 3.',
@@ -3350,6 +3406,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/bI37vIHSH7o4IVkq37P8cfxQGMx.jpg',
     heroPosition: 'center 4%',
     franchise: 'The Boys',
+    group: 'tv',
     title: 'The Boys watch order: The Boys, Gen V and Diabolical, and when to watch each',
     metaDescription:
       'How to watch The Boys and its spinoffs in order: all five seasons of The Boys, when to fit in the two seasons of Gen V, and where the animated Diabolical belongs.',
@@ -3419,6 +3476,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/wiE9doxiLwq3WCGamDIOb2PqBqc.jpg',
     heroPosition: 'center 20%',
     franchise: 'Peaky Blinders',
+    group: 'tv',
     title: 'Peaky Blinders watch order: the six seasons and The Immortal Man',
     metaDescription:
       'How to watch Peaky Blinders in order: the six seasons, set from 1919 to the early 1930s, then the film Peaky Blinders: The Immortal Man, set during the Second World War.',
@@ -3478,6 +3536,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/aSGSxGMTP893DPMCvMl9AdnEICE.jpg',
     heroPosition: 'center 28%',
     franchise: 'Dexter',
+    group: 'tv',
     title: 'Dexter watch order: Dexter, New Blood, Original Sin and Resurrection, by release and by story',
     metaDescription:
       'How to watch every Dexter series in order, from Dexter (2006) to Dexter: Resurrection, with the prequel Original Sin placed in story order.',
@@ -3549,6 +3608,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/kU98MbVVgi72wzceyrEbClZmMFe.jpg',
     heroPosition: 'center 16%',
     franchise: 'Avatar: The Last Airbender',
+    group: 'anime',
     title: 'Avatar: The Last Airbender watch order: Aang, Korra, the Avatar Aang film and Seven Havens',
     metaDescription:
       'How to watch the animated Avatar saga in order: Avatar: The Last Airbender, the Avatar Aang film, The Legend of Korra and Avatar: Seven Havens, by release and by story.',
@@ -3620,6 +3680,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/uneEmfKFbyOZsN77JAHXK1cIAmX.jpg',
     heroPosition: 'center 20%',
     franchise: 'Money Heist',
+    group: 'tv',
     title: 'Money Heist watch order: La casa de papel, Berlin and the Korean remake',
     metaDescription:
       'How to watch Money Heist in order: the Spanish original, the prequel Berlin and Money Heist: Korea, with where each one fits in the story.',
@@ -3689,6 +3750,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/y9ekzkPFmWSqUU3Kj0wHmYUM8qu.jpg',
     heroPosition: 'center 15%',
     franchise: 'Narcos',
+    group: 'tv',
     title: 'Narcos watch order: Narcos and Narcos: Mexico',
     metaDescription:
       'How to watch Narcos in order: the three seasons of Narcos, from Pablo Escobar to the Cali Cartel, then the three seasons of Narcos: Mexico.',
@@ -3748,6 +3810,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/uvCkSZwCTKnBtBOvDpcOvQA6xBg.jpg',
     heroPosition: 'center 5%',
     franchise: 'Hajime no Ippo',
+    group: 'anime',
     title: 'Hajime no Ippo watch order: The Fighting!, Champion Road, Mashiba vs. Kimura, New Challenger and Rising',
     metaDescription:
       'How to watch Hajime no Ippo in order: the three parts of the TV anime, The Fighting!, New Challenger and Rising, with the specials Champion Road and Mashiba vs. Kimura in place.',
@@ -3818,6 +3881,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/qwUfeSLA7sjPfAWnyMZEFyDHDhl.jpg',
     heroPosition: 'center 18%',
     franchise: 'Fullmetal Alchemist',
+    group: 'anime',
     title: 'Fullmetal Alchemist watch order: the 2003 anime, Brotherhood and both films',
     metaDescription:
       'How to watch Fullmetal Alchemist in order: the 2003 anime and Conqueror of Shamballa, then Brotherhood and The Sacred Star of Milos, and which series to start with.',
@@ -3895,6 +3959,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/3fU68HROXn03dj8mBQyYSwiefq2.jpg',
     heroPosition: 'center 5%',
     franchise: 'JoJo\'s Bizarre Adventure',
+    group: 'anime',
     title: 'JoJo\'s Bizarre Adventure watch order: every part in order, from Phantom Blood to Steel Ball Run',
     metaDescription:
       'How to watch JoJo\'s Bizarre Adventure in order: the anime\'s seven parts, from Phantom Blood (2012) to Steel Ball Run (2026), plus the 2007 Phantom Blood film.',
@@ -3954,6 +4019,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/3ILMlmC30QUnYkY3XEBOyJ82Dqu.jpg',
     heroPosition: 'center 10%',
     franchise: 'My Hero Academia',
+    group: 'anime',
     title: 'My Hero Academia watch order: all eight seasons, the four movies and Vigilantes',
     metaDescription:
       'How to watch My Hero Academia in order: the eight seasons from 2016 to 2025, where each of the four movies fits, and the spin-off My Hero Academia: Vigilantes.',
@@ -4029,6 +4095,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/aXO5vBpGEl2xUfhJtZyLWeLY5ZJ.jpg',
     heroPosition: 'center 15%',
     franchise: 'Bleach',
+    group: 'anime',
     title: 'Bleach watch order: the original series, Thousand-Year Blood War and the four movies',
     metaDescription:
       'How to watch Bleach in order: the original anime from 2004 to 2012, the Thousand-Year Blood War finale from 2022, and where the four movies fit.',
@@ -4097,6 +4164,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/qI2O6WusL0PVHxb8DneKMynX22J.jpg',
     heroPosition: 'center 20%',
     franchise: 'Haikyu!!',
+    group: 'anime',
     title: 'Haikyu!! watch order: the four seasons and The Dumpster Battle',
     metaDescription:
       'How to watch Haikyu!! in order: the four seasons from 2014 to 2020, then the film The Dumpster Battle (2024), with what comes next.',
@@ -4157,6 +4225,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/tuDhEdza074bA497bO9WFEPs6O6.jpg',
     heroPosition: 'center 30%',
     franchise: 'Narnia',
+    group: 'fantasy',
     title: 'Narnia movies in order, before The Magician\'s Nephew',
     metaDescription: 'The Narnia movies in order: the three films, where The Magician\'s Nephew (2027) fits, the earlier TV versions and the order of the seven books.',
     h1: 'Narnia movies in order',
@@ -4220,6 +4289,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/gvLG3Fnznkxl4SmYfcK8gUuqxM8.jpg',
     heroPosition: 'center 8%',
     franchise: 'MonsterVerse',
+    group: 'scifi',
     title: 'Godzilla x Kong movies in order: the MonsterVerse',
     metaDescription: 'The MonsterVerse in release and story order: every Godzilla and Kong film, Monarch and Skull Island, up to Godzilla x Kong: Supernova (2027).',
     h1: 'MonsterVerse movies in order',
@@ -4292,6 +4362,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/b33E34IywGC4NWYY3G1ck7uehNF.jpg',
     heroPosition: 'center 30%',
     franchise: 'Shrek',
+    group: 'family',
     title: 'Shrek movies in order, with Puss in Boots and Shrek 5',
     metaDescription: 'The Shrek movies in order: the four films, both Puss in Boots films, the TV specials and series, and where Shrek 5 (2027) fits.',
     h1: 'Shrek movies in order',
@@ -4358,6 +4429,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/aqFZcr2dxSZ2UwWSo1WC6C0rwDf.jpg',
     heroPosition: 'center 30%',
     franchise: 'The Hunger Games',
+    group: 'fantasy',
     title: 'Hunger Games movies in order, with Sunrise on the Reaping',
     metaDescription: 'The Hunger Games movies in release order and story order, including The Ballad of Songbirds & Snakes and Sunrise on the Reaping.',
     h1: 'Hunger Games movies in order',
@@ -4426,6 +4498,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/rBEH34dgPMy1WuqZ0AFXR2ThmNo.jpg',
     heroPosition: 'center 22%',
     franchise: 'Ice Age',
+    group: 'family',
     title: 'Ice Age movies in order, before Ice Age: Boiling Point',
     metaDescription: 'The Ice Age movies in order: the five films, the Buck Wild spin-off, the TV specials and Scrat Tales, and where Ice Age: Boiling Point (2027) fits.',
     h1: 'Ice Age movies in order',
@@ -4486,6 +4559,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/zOpe0eHsq0A2NvNyBbtT6sj53qV.jpg',
     heroPosition: 'center 30%',
     franchise: 'Sonic the Hedgehog',
+    group: 'family',
     title: 'Sonic movies in order, with Knuckles and Sonic 4',
     metaDescription: 'The Sonic the Hedgehog movies in order: the three films, where the Knuckles series fits, and when Sonic the Hedgehog 4 (2027) comes out.',
     h1: 'Sonic movies in order',
@@ -4535,6 +4609,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/jHxCeXnSchAuwHnmVatTgqMYdX8.jpg',
     heroPosition: 'center 15%',
     franchise: 'Spider-Man',
+    group: 'superhero',
     title: 'Spider-Man movies in order, before Beyond the Spider-Verse',
     metaDescription: 'The Spider-Man movies in release order, from Tobey Maguire to Tom Holland and the animated Spider-Verse films, plus Tom Holland\'s Marvel appearances in order.',
     h1: 'Spider-Man movies in order',
@@ -4619,6 +4694,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/nHRUtBwFNnNN70vcQ7lAsjc2T6S.jpg',
     heroPosition: 'center 38%',
     franchise: 'A Quiet Place',
+    group: 'horror',
     title: 'A Quiet Place movies in order, before Part III',
     metaDescription: 'The A Quiet Place movies in release order and story order, from A Quiet Place to the Day One prequel, and when A Quiet Place Part III (2027) comes out.',
     h1: 'A Quiet Place movies in order',
@@ -4676,6 +4752,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/vaYfhMuwFwsMqyMnu9amtS9hUHE.jpg',
     heroPosition: 'center 8%',
     franchise: 'Jumanji',
+    group: 'action',
     title: 'Jumanji movies in order, before Jumanji: Open World',
     metaDescription: 'The Jumanji movies in order, from the 1995 original with Robin Williams to Jumanji: Open World, and which ones to watch before the new film.',
     h1: 'Jumanji movies in order',
@@ -4736,6 +4813,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/wE5JGzujfvDPMIfFjJyrhXFjZLc.jpg',
     heroPosition: 'center 72%',
     franchise: 'Toy Story',
+    group: 'family',
     title: 'Toy Story movies in order, with Lightyear and the specials',
     metaDescription: 'The Toy Story movies in order, from 1995 to Toy Story 5 (2026), where the two TV specials fit, and whether Lightyear is part of the story.',
     h1: 'Toy Story movies in order',
@@ -4800,6 +4878,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/fDmuPREB3yTrelyYugguEine5Y1.jpg',
     heroPosition: 'center 50%',
     franchise: 'Despicable Me',
+    group: 'family',
     title: 'Despicable Me and Minions movies in order',
     metaDescription: 'All seven Despicable Me and Minions movies in release order and story order, from Despicable Me (2010) to Minions & Monsters (2026).',
     h1: 'Despicable Me and Minions movies in order',
@@ -4870,6 +4949,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/oguoQWtQJcqIkmmUNbe3CmLx6AP.jpg',
     heroPosition: 'center 14%',
     franchise: 'Twilight',
+    group: 'fantasy',
     title: 'Twilight movies in order: all five films',
     metaDescription: 'The Twilight movies in order: Twilight, New Moon, Eclipse and the two parts of Breaking Dawn, with the total runtime and how they match the books.',
     h1: 'Twilight movies in order',
@@ -4928,6 +5008,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/kxklJL1v8MYEU5xdU6W5VvmBwVz.jpg',
     heroPosition: 'center 30%',
     franchise: 'How to Train Your Dragon',
+    group: 'family',
     title: 'How to Train Your Dragon movies and shows in order',
     metaDescription: 'The How to Train Your Dragon movies in order, where the series and specials fit between them, and when the live-action How to Train Your Dragon 2 comes out.',
     h1: 'How to Train Your Dragon movies and shows in order',
@@ -5011,6 +5092,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/wMPb9uQjeE6CJ2fJQlYzyhvA1HN.jpg',
     heroPosition: 'center 30%',
     franchise: 'Planet of the Apes',
+    group: 'scifi',
     title: 'Planet of the Apes movies in order: release and story',
     metaDescription: 'All ten Planet of the Apes movies in order: the Caesar films from Rise to Kingdom, the five originals from 1968 to 1973, and the separate 2001 film.',
     h1: 'Planet of the Apes movies in order',
@@ -5100,6 +5182,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/i2GVEvltEu3BXn5crBSxgKuTaca.jpg',
     heroPosition: 'center 35%',
     franchise: 'Insidious',
+    group: 'horror',
     title: 'Insidious movies in order: release and story order',
     metaDescription: 'All six Insidious movies in release order and story order, from Insidious (2011) to Out of the Further (2026), and which ones follow the Lambert family.',
     h1: 'Insidious movies in order',
@@ -5186,6 +5269,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/gmHaeFsDrsi4xj2nPsPrI23eaPt.jpg',
     heroPosition: 'center 38%',
     franchise: 'The Mummy',
+    group: 'action',
     title: 'The Mummy movies in order, before Book of the Dead',
     metaDescription: 'The Brendan Fraser Mummy movies in order, where the Scorpion King films fit, which Mummy films are separate, and when Book of the Dead (2027) comes out.',
     h1: 'The Mummy movies in order',
@@ -5266,6 +5350,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/xJWPZIYOEFIjZpBL7SVBGnzRYXp.jpg',
     heroPosition: 'center 78%',
     franchise: 'Frozen',
+    group: 'family',
     title: 'Frozen movies in order, with the shorts and Frozen 3',
     metaDescription: 'The Frozen movies in order, where Frozen Fever, Olaf\'s Frozen Adventure and Once Upon a Snowman fit, and when Frozen 3 (2027) comes out.',
     h1: 'Frozen movies in order',
@@ -5337,6 +5422,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/g3UTK29RMThW0OIvWTLDfSPCHSV.jpg',
     heroPosition: 'center 25%',
     franchise: 'Scream',
+    group: 'horror',
     title: 'Scream movies in order: all seven films and the series',
     metaDescription: 'All seven Scream movies in order, from Scream (1996) to Scream 7 (2026), which two of them share a name, and whether the TV series is connected.',
     h1: 'Scream movies in order',
@@ -5401,6 +5487,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/pTAdrojhDiO3EGI2HF08Dw2Qgh2.jpg',
     heroPosition: 'center 25%',
     franchise: 'Final Destination',
+    group: 'horror',
     title: 'Final Destination movies in order: release and story order',
     metaDescription: 'All six Final Destination movies in release order and story order, from Final Destination (2000) to Bloodlines (2025), and which ones are connected.',
     h1: 'Final Destination movies in order',
@@ -5469,6 +5556,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/5rARlA8beRAVXPYzSaF2NoS8Ry5.jpg',
     heroPosition: 'center 40%',
     franchise: 'Hotel Transylvania',
+    group: 'family',
     title: 'Hotel Transylvania movies in order, with the series',
     metaDescription: 'The Hotel Transylvania movies in order: the four films, where the TV series fits, and when The Haunting of Hotel Transylvania (2027) comes out.',
     h1: 'Hotel Transylvania movies in order',
@@ -5519,6 +5607,768 @@ export const WATCH_ORDERS: WatchOrder[] = [
         q: 'How long are the Hotel Transylvania movies?',
         a: [
           'The four films out so far run 6 hours 9 minutes in total. The two seasons of the series add about 19 hours.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'resident-evil-watch-order',
+    published: '2026-12-24',
+    modified: '2026-12-24',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/1CIaRYKf3zg2Xyce1CSfCMg2Vfw.jpg',
+    heroPosition: 'center 4%',
+    franchise: 'Resident Evil',
+    group: 'horror',
+    title: 'Resident Evil movies in order: live-action and animated',
+    metaDescription: 'All eight live-action Resident Evil movies in order, from 2002 to the 2026 reboot, plus the animated films in story order and how they connect.',
+    h1: 'Resident Evil movies in order',
+    intro: [
+      'Eight live-action films from 2002 to 2026, in three separate stories. The first six follow Alice and belong together; the films of 2021 and 2026 each start over.',
+      'The animated films are a line of their own, set in the world of the games.',
+    ],
+    sections: [
+      {
+        heading: 'Live-action films, release order',
+        blurb: 'Watch the first six in this order. The last two are new starts and need nothing before them.',
+        items: [
+          { title: 'Resident Evil', year: 2002, tmdbId: 1576, posterPath: 'https://image.tmdb.org/t/p/w342/lYz5UzMJX6pNtu8yAOBxQ32L9Nm.jpg', kind: 'film', note: 'the first film with Alice' },
+          { title: 'Resident Evil: Apocalypse', year: 2004, tmdbId: 1577, posterPath: 'https://image.tmdb.org/t/p/w342/qZkjglcHFEy58KZeFRMXtTLGeWd.jpg', kind: 'film' },
+          { title: 'Resident Evil: Extinction', year: 2007, tmdbId: 7737, posterPath: 'https://image.tmdb.org/t/p/w342/AjZl19aWAE9zb14uCmxfnFDcxgE.jpg', kind: 'film' },
+          { title: 'Resident Evil: Afterlife', year: 2010, tmdbId: 35791, posterPath: 'https://image.tmdb.org/t/p/w342/qZHDnt8bnsD2cSJfIbjWbCkIq3G.jpg', kind: 'film' },
+          { title: 'Resident Evil: Retribution', year: 2012, tmdbId: 71679, posterPath: 'https://image.tmdb.org/t/p/w342/kGUkaJIybr1tLJa1UYaREACWJS3.jpg', kind: 'film' },
+          { title: 'Resident Evil: The Final Chapter', year: 2016, tmdbId: 173897, posterPath: 'https://image.tmdb.org/t/p/w342/xPGDyzKROsyPtrky9U6OwUP5k5n.jpg', kind: 'film', note: 'the last film with Alice' },
+          { title: 'Resident Evil: Welcome to Raccoon City', year: 2021, tmdbId: 460458, posterPath: 'https://image.tmdb.org/t/p/w342/7uRbWOXxpWDMtnsd2PF3clu65jc.jpg', kind: 'film', note: 'first reboot' },
+          { title: 'Resident Evil', year: 2026, tmdbId: 1423191, posterPath: 'https://image.tmdb.org/t/p/w342/gAgWJhUSQWCgtKR8170nMkYlBda.jpg', kind: 'film', note: 'second reboot' },
+        ],
+      },
+      {
+        heading: 'Animated, in story order',
+        blurb: 'Set in the world of the games, with Leon S. Kennedy in all of them. The story runs from 2005 to 2015.',
+        items: [
+          { title: 'Resident Evil: Degeneration', year: 2008, tmdbId: 13648, posterPath: 'https://image.tmdb.org/t/p/w342/1x5OaFOo38JAwR5yXxeuvQg3VWH.jpg', kind: 'film', note: 'set in 2005' },
+          { title: 'Resident Evil: Infinite Darkness', year: 2021, tmdbId: 110642, posterPath: 'https://image.tmdb.org/t/p/w342/wWwTjKER5a8LRUGHrw86VU0gUy1.jpg', kind: 'series', note: 'four episodes, set in 2006' },
+          { title: 'Resident Evil: Damnation', year: 2012, tmdbId: 133121, posterPath: 'https://image.tmdb.org/t/p/w342/zkHSURVCrt7rpvDDgUXO75CV1v4.jpg', kind: 'film', note: 'set in 2011' },
+          { title: 'Resident Evil: Vendetta', year: 2017, tmdbId: 400136, posterPath: 'https://image.tmdb.org/t/p/w342/kdiMtgjWXEH9QZ85hgmWaSwshjf.jpg', kind: 'film', note: 'set in 2014' },
+          { title: 'Resident Evil: Death Island', year: 2023, tmdbId: 1083862, posterPath: 'https://image.tmdb.org/t/p/w342/qayga07ICNDswm0cMJ8P3VwklFZ.jpg', kind: 'film', note: 'set in 2015' },
+        ],
+      },
+      {
+        heading: 'The Netflix series, a separate story',
+        blurb: 'One season of eight episodes, with its own main characters. It takes the story of the games as its past.',
+        items: [
+          { title: 'Resident Evil', year: 2022, tmdbId: 108296, posterPath: 'https://image.tmdb.org/t/p/w342/rmLvn4w4HMdxobPkjmIqrhJiXDO.jpg', kind: 'series', note: 'one season' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Do I need to see the older films before Resident Evil (2026)?',
+        a: [
+          'No. It is a reboot with a new main character, a medical courier caught in an outbreak in Raccoon City.',
+        ],
+      },
+      {
+        q: 'Is Welcome to Raccoon City connected to the Milla Jovovich films?',
+        a: [
+          'No. It starts the story again, based on the first two games, with Claire and Chris Redfield, Jill Valentine and Leon S. Kennedy.',
+        ],
+      },
+      {
+        q: 'Are the animated films connected to the live-action ones?',
+        a: [
+          'No. The animated films take place in the same world as the video games. The live-action films tell their own stories.',
+        ],
+      },
+      {
+        q: 'How long are the Resident Evil movies?',
+        a: [
+          'The six films with Alice run 9 hours 47 minutes in total, and all eight live-action films 13 hours 8 minutes. The four animated films add 6 hours 25 minutes.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'transformers-watch-order',
+    published: '2026-12-24',
+    modified: '2026-12-24',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/iCDMBi6WLjUBnt24dNwHqqF81UL.jpg',
+    heroPosition: 'center 40%',
+    franchise: 'Transformers',
+    group: 'scifi',
+    title: 'Transformers movies in order: release and story order',
+    metaDescription: 'All seven live-action Transformers movies in release order and story order, where Bumblebee and Rise of the Beasts fit, and the two animated films.',
+    h1: 'Transformers movies in order',
+    intro: [
+      'Seven live-action films from 2007 to 2023, plus two animated ones. Release order is the simple choice for a first watch.',
+      'Story order starts with Bumblebee, set in 1987, and Rise of the Beasts, set in 1994. Both take place before the 2007 film.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'The live-action films in the order they came out.',
+        items: [
+          { title: 'Transformers', year: 2007, tmdbId: 1858, posterPath: 'https://image.tmdb.org/t/p/w342/lkZ9gqCEjzX85lKR6Jjd1uGAXNp.jpg', kind: 'film', note: 'the first film' },
+          { title: 'Transformers: Revenge of the Fallen', year: 2009, tmdbId: 8373, posterPath: 'https://image.tmdb.org/t/p/w342/pLBb0whOzVDtJvyD4DPeQyQNOqp.jpg', kind: 'film' },
+          { title: 'Transformers: Dark of the Moon', year: 2011, tmdbId: 38356, posterPath: 'https://image.tmdb.org/t/p/w342/28YlCLrFhONteYSs9hKjD1Km0Cj.jpg', kind: 'film' },
+          { title: 'Transformers: Age of Extinction', year: 2014, tmdbId: 91314, posterPath: 'https://image.tmdb.org/t/p/w342/jyzrfx2WaeY60kYZpPYepSjGz4S.jpg', kind: 'film', note: 'new lead, Mark Wahlberg' },
+          { title: 'Transformers: The Last Knight', year: 2017, tmdbId: 335988, posterPath: 'https://image.tmdb.org/t/p/w342/s5HQf2Gb3lIO2cRcFwNL9sn1o1o.jpg', kind: 'film' },
+          { title: 'Bumblebee', year: 2018, tmdbId: 424783, posterPath: 'https://image.tmdb.org/t/p/w342/fw02ONlDhrYjTSZV8XO6hhU3ds3.jpg', kind: 'film', note: 'set in 1987' },
+          { title: 'Transformers: Rise of the Beasts', year: 2023, tmdbId: 667538, posterPath: 'https://image.tmdb.org/t/p/w342/gPbM0MK8CP8A174rmUwGsADNYKD.jpg', kind: 'film', note: 'set in 1994' },
+        ],
+      },
+      {
+        heading: 'Story order',
+        blurb: 'The same seven films, by the year they are set in.',
+        items: [
+          { title: 'Bumblebee', year: 2018, tmdbId: 424783, posterPath: 'https://image.tmdb.org/t/p/w342/fw02ONlDhrYjTSZV8XO6hhU3ds3.jpg', kind: 'film', note: 'set in 1987' },
+          { title: 'Transformers: Rise of the Beasts', year: 2023, tmdbId: 667538, posterPath: 'https://image.tmdb.org/t/p/w342/gPbM0MK8CP8A174rmUwGsADNYKD.jpg', kind: 'film', note: 'set in 1994, follows Bumblebee' },
+          { title: 'Transformers', year: 2007, tmdbId: 1858, posterPath: 'https://image.tmdb.org/t/p/w342/lkZ9gqCEjzX85lKR6Jjd1uGAXNp.jpg', kind: 'film' },
+          { title: 'Transformers: Revenge of the Fallen', year: 2009, tmdbId: 8373, posterPath: 'https://image.tmdb.org/t/p/w342/pLBb0whOzVDtJvyD4DPeQyQNOqp.jpg', kind: 'film' },
+          { title: 'Transformers: Dark of the Moon', year: 2011, tmdbId: 38356, posterPath: 'https://image.tmdb.org/t/p/w342/28YlCLrFhONteYSs9hKjD1Km0Cj.jpg', kind: 'film' },
+          { title: 'Transformers: Age of Extinction', year: 2014, tmdbId: 91314, posterPath: 'https://image.tmdb.org/t/p/w342/jyzrfx2WaeY60kYZpPYepSjGz4S.jpg', kind: 'film', note: 'five years after Dark of the Moon' },
+          { title: 'Transformers: The Last Knight', year: 2017, tmdbId: 335988, posterPath: 'https://image.tmdb.org/t/p/w342/s5HQf2Gb3lIO2cRcFwNL9sn1o1o.jpg', kind: 'film' },
+        ],
+      },
+      {
+        heading: 'Animated films',
+        blurb: 'The 1986 film belongs to the TV series of the 1980s. Transformers One tells how Optimus Prime and Megatron began, on Cybertron.',
+        items: [
+          { title: 'The Transformers: The Movie', year: 1986, tmdbId: 1857, posterPath: 'https://image.tmdb.org/t/p/w342/xJ5W0mOAWCVaXmU0pBZh4NjSRv2.jpg', kind: 'film', note: 'follows the 1980s TV series' },
+          { title: 'Transformers One', year: 2024, tmdbId: 698687, posterPath: 'https://image.tmdb.org/t/p/w342/iRCgqpdVE4wyLQvGYU3ZP7pAtUc.jpg', kind: 'film', note: 'an origin story' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can I watch Bumblebee first?',
+        a: [
+          'Yes. It is set 20 years before the 2007 film and needs nothing before it. Rise of the Beasts is its sequel, so keep those two in order.',
+        ],
+      },
+      {
+        q: 'Where does Transformers One fit?',
+        a: [
+          'Before all the others. It is an animated origin story about Optimus Prime and Megatron, set on their home planet, and it can be watched at any point.',
+        ],
+      },
+      {
+        q: 'Which Transformers movies did Michael Bay direct?',
+        a: [
+          'The first five, from Transformers (2007) to The Last Knight (2017). Travis Knight directed Bumblebee, and Steven Caple Jr. directed Rise of the Beasts.',
+        ],
+      },
+      {
+        q: 'How long are the Transformers movies?',
+        a: [
+          'The seven live-action films run 16 hours 48 minutes in total. Transformers One adds 1 hour 44 minutes, and the 1986 film 1 hour 25 minutes.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: '28-days-later-watch-order',
+    published: '2026-12-24',
+    modified: '2026-12-24',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/x085XrfEmU31QeXgMFttmuoGr0Y.jpg',
+    heroPosition: 'center 60%',
+    franchise: '28 Days Later',
+    group: 'horror',
+    title: '28 Days Later movies in order, up to The Bone Temple',
+    metaDescription: 'The four 28 Days Later movies in order: 28 Days Later, 28 Weeks Later, 28 Years Later and The Bone Temple, which ones you need, and what comes next.',
+    h1: '28 Days Later movies in order',
+    intro: [
+      'Four films from 2002 to 2026, set in a Britain hit by the Rage Virus. Release order is also story order.',
+      'For the shortest route, watch 28 Days Later, then 28 Years Later and The Bone Temple. 28 Weeks Later tells a story of its own.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'The films in the order they came out, which is also the order of the story.',
+        items: [
+          { title: '28 Days Later', year: 2002, tmdbId: 170, posterPath: 'https://image.tmdb.org/t/p/w342/sQckQRt17VaWbo39GIu0TMOiszq.jpg', kind: 'film', note: 'the first outbreak' },
+          { title: '28 Weeks Later', year: 2007, tmdbId: 1562, posterPath: 'https://image.tmdb.org/t/p/w342/oix0aNv1lvW3nUGspUyvSIBlpbs.jpg', kind: 'film', note: 'seven months later, new characters' },
+          { title: '28 Years Later', year: 2025, tmdbId: 1100988, posterPath: 'https://image.tmdb.org/t/p/w342/n5FygjEppOvac6yEaowi26nTyw3.jpg', kind: 'film', note: '28 years after the outbreak' },
+          { title: '28 Years Later: The Bone Temple', year: 2026, tmdbId: 1272837, posterPath: 'https://image.tmdb.org/t/p/w342/kK1BGkG3KAvWB0WMV1DfOx9yTMZ.jpg', kind: 'film', note: 'continues 28 Years Later' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Do I need to watch 28 Weeks Later?',
+        a: [
+          'Not to follow the later films. It is a standalone sequel with its own characters. 28 Years Later only mentions that the virus had reached mainland Europe and was driven back.',
+        ],
+      },
+      {
+        q: 'Can I start with 28 Years Later?',
+        a: [
+          'Yes. It has new characters and is set 28 years after the outbreak, which 28 Days Later shows from the start. The Bone Temple is its direct sequel, so keep those two in order.',
+        ],
+      },
+      {
+        q: 'Will there be another film after The Bone Temple?',
+        a: [
+          'Yes. Sony approved a third film of the new trilogy in December 2025, with Danny Boyle directing and Alex Garland writing. It has no release date yet.',
+        ],
+      },
+      {
+        q: 'How long are the 28 Days Later movies?',
+        a: [
+          'The four films run 7 hours 16 minutes in total.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'halloween-watch-order',
+    published: '2026-12-24',
+    modified: '2026-12-24',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/aRka9neADW1M0Zf9lF8kW2jEgXe.jpg',
+    heroPosition: 'center 25%',
+    franchise: 'Halloween',
+    group: 'horror',
+    title: 'Halloween movies in order: 13 films and their timelines',
+    metaDescription: 'All 13 Halloween movies in release order, then each timeline on its own, so you know which films belong together and which ones you can skip.',
+    h1: 'Halloween movies in order',
+    intro: [
+      'Thirteen films from 1978 to 2022, and the later ones often ignore the earlier ones. After the release order, this page lists each timeline on its own.',
+      'The shortest route is four films: Halloween (1978), Halloween (2018), Halloween Kills and Halloween Ends.',
+    ],
+    sections: [
+      {
+        heading: 'Release order, all 13 films',
+        blurb: 'Every film in the order it came out.',
+        items: [
+          { title: 'Halloween', year: 1978, tmdbId: 948, posterPath: 'https://image.tmdb.org/t/p/w342/wijlZ3HaYMvlDTPqJoTCWKFkCPU.jpg', kind: 'film', note: 'the original' },
+          { title: 'Halloween II', year: 1981, tmdbId: 11281, posterPath: 'https://image.tmdb.org/t/p/w342/3nX5HHGgOKaVMxXwMLT9DHO1Ne6.jpg', kind: 'film' },
+          { title: 'Halloween III: Season of the Witch', year: 1982, tmdbId: 10676, posterPath: 'https://image.tmdb.org/t/p/w342/WABfdeaThFYXCySGIOvRNv2sSW.jpg', kind: 'film', note: 'a separate story' },
+          { title: 'Halloween 4: The Return of Michael Myers', year: 1988, tmdbId: 11357, posterPath: 'https://image.tmdb.org/t/p/w342/eFSOkXF9n9hsfGv45MDsPixiOyx.jpg', kind: 'film' },
+          { title: 'Halloween 5: The Revenge of Michael Myers', year: 1989, tmdbId: 11361, posterPath: 'https://image.tmdb.org/t/p/w342/rYvP6yMXCIVHnkVtwGaAXFmpzkB.jpg', kind: 'film' },
+          { title: 'Halloween: The Curse of Michael Myers', year: 1995, tmdbId: 10987, posterPath: 'https://image.tmdb.org/t/p/w342/noCnM8nEI2bEDSdKHh0RKbwBwbC.jpg', kind: 'film' },
+          { title: 'Halloween H20: 20 Years Later', year: 1998, tmdbId: 11675, posterPath: 'https://image.tmdb.org/t/p/w342/lqLXUm3oK59sGJKRH2Zjj2m3iMg.jpg', kind: 'film' },
+          { title: 'Halloween: Resurrection', year: 2002, tmdbId: 11442, posterPath: 'https://image.tmdb.org/t/p/w342/1mlKwbNzJCGzqe4i0ZEJtUUL290.jpg', kind: 'film' },
+          { title: 'Halloween', year: 2007, tmdbId: 2082, posterPath: 'https://image.tmdb.org/t/p/w342/cD8JrfSEI4j7WVnKM1GdiYzMoUh.jpg', kind: 'film', note: 'remake' },
+          { title: 'Halloween II', year: 2009, tmdbId: 24150, posterPath: 'https://image.tmdb.org/t/p/w342/vSHPM4LQDpWdQrD5KZWK6wNqSOD.jpg', kind: 'film', note: 'sequel to the remake' },
+          { title: 'Halloween', year: 2018, tmdbId: 424139, posterPath: 'https://image.tmdb.org/t/p/w342/f7JAX5EGk4GgsEnus6OxyzwpFp7.jpg', kind: 'film', note: 'sequel to the 1978 film' },
+          { title: 'Halloween Kills', year: 2021, tmdbId: 610253, posterPath: 'https://image.tmdb.org/t/p/w342/4CclCDyQXBBgz62Qtp3CoflQE5g.jpg', kind: 'film' },
+          { title: 'Halloween Ends', year: 2022, tmdbId: 616820, posterPath: 'https://image.tmdb.org/t/p/w342/q06saepaXeBdkMibuN4R2fXmgIw.jpg', kind: 'film' },
+        ],
+      },
+      {
+        heading: 'The 2018 timeline',
+        blurb: 'Four films. The 2018 film continues the original and ignores everything in between.',
+        items: [
+          { title: 'Halloween', year: 1978, tmdbId: 948, posterPath: 'https://image.tmdb.org/t/p/w342/wijlZ3HaYMvlDTPqJoTCWKFkCPU.jpg', kind: 'film' },
+          { title: 'Halloween', year: 2018, tmdbId: 424139, posterPath: 'https://image.tmdb.org/t/p/w342/f7JAX5EGk4GgsEnus6OxyzwpFp7.jpg', kind: 'film', note: '40 years later' },
+          { title: 'Halloween Kills', year: 2021, tmdbId: 610253, posterPath: 'https://image.tmdb.org/t/p/w342/4CclCDyQXBBgz62Qtp3CoflQE5g.jpg', kind: 'film' },
+          { title: 'Halloween Ends', year: 2022, tmdbId: 616820, posterPath: 'https://image.tmdb.org/t/p/w342/q06saepaXeBdkMibuN4R2fXmgIw.jpg', kind: 'film' },
+        ],
+      },
+      {
+        heading: 'The first timeline',
+        blurb: 'Five films, from the original to The Curse of Michael Myers.',
+        items: [
+          { title: 'Halloween', year: 1978, tmdbId: 948, posterPath: 'https://image.tmdb.org/t/p/w342/wijlZ3HaYMvlDTPqJoTCWKFkCPU.jpg', kind: 'film' },
+          { title: 'Halloween II', year: 1981, tmdbId: 11281, posterPath: 'https://image.tmdb.org/t/p/w342/3nX5HHGgOKaVMxXwMLT9DHO1Ne6.jpg', kind: 'film' },
+          { title: 'Halloween 4: The Return of Michael Myers', year: 1988, tmdbId: 11357, posterPath: 'https://image.tmdb.org/t/p/w342/eFSOkXF9n9hsfGv45MDsPixiOyx.jpg', kind: 'film' },
+          { title: 'Halloween 5: The Revenge of Michael Myers', year: 1989, tmdbId: 11361, posterPath: 'https://image.tmdb.org/t/p/w342/rYvP6yMXCIVHnkVtwGaAXFmpzkB.jpg', kind: 'film' },
+          { title: 'Halloween: The Curse of Michael Myers', year: 1995, tmdbId: 10987, posterPath: 'https://image.tmdb.org/t/p/w342/noCnM8nEI2bEDSdKHh0RKbwBwbC.jpg', kind: 'film' },
+        ],
+      },
+      {
+        heading: 'The H20 timeline',
+        blurb: 'Four films. H20 continues Halloween II and leaves out the fourth, fifth and sixth film.',
+        items: [
+          { title: 'Halloween', year: 1978, tmdbId: 948, posterPath: 'https://image.tmdb.org/t/p/w342/wijlZ3HaYMvlDTPqJoTCWKFkCPU.jpg', kind: 'film' },
+          { title: 'Halloween II', year: 1981, tmdbId: 11281, posterPath: 'https://image.tmdb.org/t/p/w342/3nX5HHGgOKaVMxXwMLT9DHO1Ne6.jpg', kind: 'film' },
+          { title: 'Halloween H20: 20 Years Later', year: 1998, tmdbId: 11675, posterPath: 'https://image.tmdb.org/t/p/w342/lqLXUm3oK59sGJKRH2Zjj2m3iMg.jpg', kind: 'film', note: '20 years later' },
+          { title: 'Halloween: Resurrection', year: 2002, tmdbId: 11442, posterPath: 'https://image.tmdb.org/t/p/w342/1mlKwbNzJCGzqe4i0ZEJtUUL290.jpg', kind: 'film' },
+        ],
+      },
+      {
+        heading: 'The remakes',
+        blurb: 'Two films by Rob Zombie that start the story again.',
+        items: [
+          { title: 'Halloween', year: 2007, tmdbId: 2082, posterPath: 'https://image.tmdb.org/t/p/w342/cD8JrfSEI4j7WVnKM1GdiYzMoUh.jpg', kind: 'film' },
+          { title: 'Halloween II', year: 2009, tmdbId: 24150, posterPath: 'https://image.tmdb.org/t/p/w342/vSHPM4LQDpWdQrD5KZWK6wNqSOD.jpg', kind: 'film' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Which films do I need before Halloween (2018)?',
+        a: [
+          'Only the 1978 original. The 2018 film is a sequel to it and ignores all the others.',
+        ],
+      },
+      {
+        q: 'Why is Michael Myers not in Halloween III?',
+        a: [
+          'John Carpenter and Debra Hill agreed to a third film only if it was not a sequel to Halloween II. Season of the Witch tells a separate story, and Michael Myers came back in the fourth film.',
+        ],
+      },
+      {
+        q: 'Will there be another Halloween movie?',
+        a: [
+          'A new film was reported in June 2026, planned for 2028, fifty years after the first one.',
+        ],
+      },
+      {
+        q: 'How long are the Halloween movies?',
+        a: [
+          'All 13 films run 21 hours 7 minutes in total. The four films of the 2018 timeline take 6 hours 53 minutes.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'yellowstone-watch-order',
+    published: '2026-12-24',
+    modified: '2026-12-24',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/ynSOcgDLZfdLCZfRSYZGiTgYJVo.jpg',
+    heroPosition: 'center 20%',
+    franchise: 'Yellowstone',
+    group: 'tv',
+    title: 'Yellowstone in order: 1883, 1923 and the sequels',
+    metaDescription: 'Yellowstone, 1883, 1923, Marshals and Dutton Ranch in release order and story order, where to start, and why The Madison is not on the list.',
+    h1: 'Yellowstone shows in order',
+    intro: [
+      'Five series about the Dutton family. Yellowstone came first, in 2018; two prequels and two sequels followed.',
+      'Start with Yellowstone or with 1883. Marshals and Dutton Ranch take place after Yellowstone ends, so keep those two for last.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'The series in the order they started.',
+        items: [
+          { title: 'Yellowstone', year: 2018, tmdbId: 73586, posterPath: 'https://image.tmdb.org/t/p/w342/peNC0eyc3TQJa6x4TdKcBPNP4t0.jpg', kind: 'series', note: 'the main series, five seasons' },
+          { title: '1883', year: 2021, tmdbId: 118357, posterPath: 'https://image.tmdb.org/t/p/w342/waLbm384SQDwLTCn6ttPqQS5kfV.jpg', kind: 'series', note: 'prequel, one season' },
+          { title: '1923', year: 2022, tmdbId: 157744, posterPath: 'https://image.tmdb.org/t/p/w342/zgZRJZvZn5cpsWAB0zMUdad3iZd.jpg', kind: 'series', note: 'prequel, two seasons' },
+          { title: 'Marshals', year: 2026, tmdbId: 290856, posterPath: 'https://image.tmdb.org/t/p/w342/zV1MRb6eqx6Uj3NSXquZFfz75pa.jpg', kind: 'series', note: 'sequel, with Kayce Dutton' },
+          { title: 'Dutton Ranch', year: 2026, tmdbId: 299167, posterPath: 'https://image.tmdb.org/t/p/w342/xsiecCxd8lkcAluw0wWwbW5CwSv.jpg', kind: 'series', note: 'sequel, with Beth and Rip' },
+        ],
+      },
+      {
+        heading: 'Story order',
+        blurb: 'The prequels first. Marshals and Dutton Ranch both take place after Yellowstone and follow different members of the family.',
+        items: [
+          { title: '1883', year: 2021, tmdbId: 118357, posterPath: 'https://image.tmdb.org/t/p/w342/waLbm384SQDwLTCn6ttPqQS5kfV.jpg', kind: 'series', note: 'set in 1883' },
+          { title: '1923', year: 2022, tmdbId: 157744, posterPath: 'https://image.tmdb.org/t/p/w342/zgZRJZvZn5cpsWAB0zMUdad3iZd.jpg', kind: 'series', note: 'set in 1923' },
+          { title: 'Yellowstone', year: 2018, tmdbId: 73586, posterPath: 'https://image.tmdb.org/t/p/w342/peNC0eyc3TQJa6x4TdKcBPNP4t0.jpg', kind: 'series', note: 'present day' },
+          { title: 'Marshals', year: 2026, tmdbId: 290856, posterPath: 'https://image.tmdb.org/t/p/w342/zV1MRb6eqx6Uj3NSXquZFfz75pa.jpg', kind: 'series', note: 'after Yellowstone' },
+          { title: 'Dutton Ranch', year: 2026, tmdbId: 299167, posterPath: 'https://image.tmdb.org/t/p/w342/xsiecCxd8lkcAluw0wWwbW5CwSv.jpg', kind: 'series', note: 'after Yellowstone' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Should I watch 1883 before Yellowstone?',
+        a: [
+          'You do not have to. It tells how the Duttons came to Montana, with other characters, and it is complete in ten episodes. James and Margaret Dutton from 1883 appear in flashbacks in the fourth season of Yellowstone, so it also fits in before that season.',
+        ],
+      },
+      {
+        q: 'Is The Madison part of Yellowstone?',
+        a: [
+          'No. It was first announced as a sequel to Yellowstone and became a series of its own, about another family, the Clyburns.',
+        ],
+      },
+      {
+        q: 'Are Marshals and Dutton Ranch finished?',
+        a: [
+          'No. The second season of Marshals started in October 2026, and Dutton Ranch has been renewed for a second season.',
+        ],
+      },
+      {
+        q: 'How long is Yellowstone?',
+        a: [
+          'Its five seasons are 53 episodes, about 45 hours. 1883 adds about 9 hours in 10 episodes, and 1923 about 15 hours in 15 episodes.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'friday-the-13th-watch-order',
+    published: '2026-12-24',
+    modified: '2026-12-24',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/j1PzqAMU4LzUnz60q9EEqmeX24n.jpg',
+    heroPosition: 'center 18%',
+    franchise: 'Friday the 13th',
+    group: 'horror',
+    title: 'Friday the 13th movies in order, with Crystal Lake',
+    metaDescription: 'All 12 Friday the 13th movies in release order and story order, where Freddy vs. Jason and Jason X fit, and the prequel series Crystal Lake.',
+    h1: 'Friday the 13th movies in order',
+    intro: [
+      'Twelve films from 1980 to 2009, and Crystal Lake, a prequel series that started in October 2026. A new film, Jason, is due in 2027.',
+      'Release order works for a first watch. Story order changes three things: Crystal Lake goes first, Freddy vs. Jason moves before Jason X, and the 2009 film stands alone.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'The films in the order they came out.',
+        items: [
+          { title: 'Friday the 13th', year: 1980, tmdbId: 4488, posterPath: 'https://image.tmdb.org/t/p/w342/uGGpnWHOmWTARVN9wbC1nPxNgps.jpg', kind: 'film', note: 'the first film' },
+          { title: 'Friday the 13th Part 2', year: 1981, tmdbId: 9725, posterPath: 'https://image.tmdb.org/t/p/w342/92rGctBMTv4uaSlIBVnhz01kRWL.jpg', kind: 'film' },
+          { title: 'Friday the 13th Part III', year: 1982, tmdbId: 9728, posterPath: 'https://image.tmdb.org/t/p/w342/9kukTSlgFgXnQGdpcHvHcpTDiUc.jpg', kind: 'film', note: 'the hockey mask appears' },
+          { title: 'Friday the 13th: The Final Chapter', year: 1984, tmdbId: 9730, posterPath: 'https://image.tmdb.org/t/p/w342/1J7zudfR3VLPwAf9lK5YPfSu0n6.jpg', kind: 'film' },
+          { title: 'Friday the 13th: A New Beginning', year: 1985, tmdbId: 9731, posterPath: 'https://image.tmdb.org/t/p/w342/ewnIs4aCuWnKQ13Eaj8f3ybrQc8.jpg', kind: 'film' },
+          { title: 'Friday the 13th Part VI: Jason Lives', year: 1986, tmdbId: 10225, posterPath: 'https://image.tmdb.org/t/p/w342/6vdUpHvkspQonXBdWcLWW5ciEPJ.jpg', kind: 'film' },
+          { title: 'Friday the 13th Part VII: The New Blood', year: 1988, tmdbId: 10281, posterPath: 'https://image.tmdb.org/t/p/w342/rUzk9Qnyz2FZGxHMBrq6DYIQZkO.jpg', kind: 'film' },
+          { title: 'Friday the 13th Part VIII: Jason Takes Manhattan', year: 1989, tmdbId: 10283, posterPath: 'https://image.tmdb.org/t/p/w342/6ezOsZ9UzqGnbDokaatxdOWP6e9.jpg', kind: 'film' },
+          { title: 'Jason Goes to Hell: The Final Friday', year: 1993, tmdbId: 10285, posterPath: 'https://image.tmdb.org/t/p/w342/Aacq05foqiWdXqetFv02HBvMoJy.jpg', kind: 'film' },
+          { title: 'Jason X', year: 2001, tmdbId: 11470, posterPath: 'https://image.tmdb.org/t/p/w342/ggOND0hfoE0f3K857joSzEeIchb.jpg', kind: 'film', note: 'set in the future' },
+          { title: 'Freddy vs. Jason', year: 2003, tmdbId: 6466, posterPath: 'https://image.tmdb.org/t/p/w342/ffoBCQ7y63Tvo48HsJqr1XOiqiV.jpg', kind: 'film', note: 'crossover with A Nightmare on Elm Street' },
+          { title: 'Friday the 13th', year: 2009, tmdbId: 13207, posterPath: 'https://image.tmdb.org/t/p/w342/3Ppxf9tQEkDgVS2JmdQ47LD56jG.jpg', kind: 'film', note: 'a new start' },
+        ],
+      },
+      {
+        heading: 'Story order',
+        blurb: 'The prequel series and the first eleven films. The 2009 film is not part of this story.',
+        items: [
+          { title: 'Crystal Lake', year: 2026, tmdbId: 213562, posterPath: 'https://image.tmdb.org/t/p/w342/3ENhExiD2fcjk5FX0AcAXcvLu9N.jpg', kind: 'series', note: 'one season so far, set in 1972' },
+          { title: 'Friday the 13th', year: 1980, tmdbId: 4488, posterPath: 'https://image.tmdb.org/t/p/w342/uGGpnWHOmWTARVN9wbC1nPxNgps.jpg', kind: 'film' },
+          { title: 'Friday the 13th Part 2', year: 1981, tmdbId: 9725, posterPath: 'https://image.tmdb.org/t/p/w342/92rGctBMTv4uaSlIBVnhz01kRWL.jpg', kind: 'film' },
+          { title: 'Friday the 13th Part III', year: 1982, tmdbId: 9728, posterPath: 'https://image.tmdb.org/t/p/w342/9kukTSlgFgXnQGdpcHvHcpTDiUc.jpg', kind: 'film' },
+          { title: 'Friday the 13th: The Final Chapter', year: 1984, tmdbId: 9730, posterPath: 'https://image.tmdb.org/t/p/w342/1J7zudfR3VLPwAf9lK5YPfSu0n6.jpg', kind: 'film' },
+          { title: 'Friday the 13th: A New Beginning', year: 1985, tmdbId: 9731, posterPath: 'https://image.tmdb.org/t/p/w342/ewnIs4aCuWnKQ13Eaj8f3ybrQc8.jpg', kind: 'film' },
+          { title: 'Friday the 13th Part VI: Jason Lives', year: 1986, tmdbId: 10225, posterPath: 'https://image.tmdb.org/t/p/w342/6vdUpHvkspQonXBdWcLWW5ciEPJ.jpg', kind: 'film' },
+          { title: 'Friday the 13th Part VII: The New Blood', year: 1988, tmdbId: 10281, posterPath: 'https://image.tmdb.org/t/p/w342/rUzk9Qnyz2FZGxHMBrq6DYIQZkO.jpg', kind: 'film' },
+          { title: 'Friday the 13th Part VIII: Jason Takes Manhattan', year: 1989, tmdbId: 10283, posterPath: 'https://image.tmdb.org/t/p/w342/6ezOsZ9UzqGnbDokaatxdOWP6e9.jpg', kind: 'film' },
+          { title: 'Jason Goes to Hell: The Final Friday', year: 1993, tmdbId: 10285, posterPath: 'https://image.tmdb.org/t/p/w342/Aacq05foqiWdXqetFv02HBvMoJy.jpg', kind: 'film' },
+          { title: 'Freddy vs. Jason', year: 2003, tmdbId: 6466, posterPath: 'https://image.tmdb.org/t/p/w342/ffoBCQ7y63Tvo48HsJqr1XOiqiV.jpg', kind: 'film', note: 'set before Jason X' },
+          { title: 'Jason X', year: 2001, tmdbId: 11470, posterPath: 'https://image.tmdb.org/t/p/w342/ggOND0hfoE0f3K857joSzEeIchb.jpg', kind: 'film', note: 'most of it set around the year 2455' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'When does Jason get his hockey mask?',
+        a: [
+          'In Friday the 13th Part III (1982). He takes it from one of his victims and wears it from then on.',
+        ],
+      },
+      {
+        q: 'Should I watch Crystal Lake first?',
+        a: [
+          'Not on a first watch. The 1980 film keeps a secret, and a prequel about Pamela Voorhees, Jason\'s mother, can spoil it. The series has one season of eight episodes, and a second was ordered in December 2026.',
+        ],
+      },
+      {
+        q: 'Is there a new Friday the 13th movie?',
+        a: [
+          'Yes. It is called Jason, Steve Miner directs, and its release date is August 13, 2027. Miner also directed Part 2 and Part III.',
+        ],
+      },
+      {
+        q: 'Do I need the Nightmare on Elm Street films for Freddy vs. Jason?',
+        a: [
+          'It helps to know who Freddy Krueger is, and the first A Nightmare on Elm Street (1984) is enough for that. The film explains the rest.',
+        ],
+      },
+      {
+        q: 'How long are the Friday the 13th movies?',
+        a: [
+          'The twelve films run 18 hours 26 minutes in total.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'batman-watch-order',
+    published: '2026-12-24',
+    modified: '2026-12-24',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/IYUD7rAIXzBM91TT3Z5fILUS7n.jpg',
+    heroPosition: 'center 45%',
+    franchise: 'Batman',
+    group: 'superhero',
+    title: 'Batman movies in order: which ones belong together',
+    metaDescription: 'The Batman movies in order, sorted by the story they belong to: The Dark Knight trilogy, The Batman and The Penguin, and the films of 1989 to 1997.',
+    h1: 'Batman movies in order',
+    intro: [
+      'The Batman films are several separate stories, not one long series. Pick one, watch it in order, and skip the rest if you like.',
+      'New to all of them? Start with The Dark Knight trilogy, or with The Batman (2022) if you want to be ready for its sequel in 2028.',
+    ],
+    sections: [
+      {
+        heading: 'The Dark Knight trilogy',
+        blurb: 'Christopher Nolan\'s three films with Christian Bale. One story with a beginning and an end.',
+        items: [
+          { title: 'Batman Begins', year: 2005, tmdbId: 272, posterPath: 'https://image.tmdb.org/t/p/w342/sPX89Td70IDDjVr85jdSBb4rWGr.jpg', kind: 'film', note: 'how Bruce Wayne becomes Batman' },
+          { title: 'The Dark Knight', year: 2008, tmdbId: 155, posterPath: 'https://image.tmdb.org/t/p/w342/qJ2tW6WMUDux911r6m7haRef0WH.jpg', kind: 'film', note: 'with Heath Ledger as the Joker' },
+          { title: 'The Dark Knight Rises', year: 2012, tmdbId: 49026, posterPath: 'https://image.tmdb.org/t/p/w342/hr0L2aueqlP2BYUblTTjmtn0hw4.jpg', kind: 'film', note: 'the ending' },
+        ],
+      },
+      {
+        heading: 'The Batman and The Penguin',
+        blurb: 'Matt Reeves\'s films with Robert Pattinson. The Penguin follows the events of the film and leads into the sequel.',
+        items: [
+          { title: 'The Batman', year: 2022, tmdbId: 414906, posterPath: 'https://image.tmdb.org/t/p/w342/74xTEgt7R36Fpooo50r9T25onhq.jpg', kind: 'film' },
+          { title: 'The Penguin', year: 2024, tmdbId: 194764, posterPath: 'https://image.tmdb.org/t/p/w342/vOWcqC4oDQws1doDWLO7d3dh5qc.jpg', kind: 'series', note: 'one season of eight episodes' },
+        ],
+      },
+      {
+        heading: 'The films of 1989 to 1997',
+        blurb: 'Four films with three Batmen: Michael Keaton in the first two, then Val Kilmer, then George Clooney.',
+        items: [
+          { title: 'Batman', year: 1989, tmdbId: 268, posterPath: 'https://image.tmdb.org/t/p/w342/cij4dd21v2Rk2YtUQbV5kW69WB2.jpg', kind: 'film', note: 'with Jack Nicholson as the Joker' },
+          { title: 'Batman Returns', year: 1992, tmdbId: 364, posterPath: 'https://image.tmdb.org/t/p/w342/jKBjeXM7iBBV9UkUcOXx3m7FSHY.jpg', kind: 'film', note: 'with Catwoman and the Penguin' },
+          { title: 'Batman Forever', year: 1995, tmdbId: 414, posterPath: 'https://image.tmdb.org/t/p/w342/i0fJS8M5UKoETjjJ0zwUiKaR8tr.jpg', kind: 'film', note: 'with Val Kilmer' },
+          { title: 'Batman & Robin', year: 1997, tmdbId: 415, posterPath: 'https://image.tmdb.org/t/p/w342/i7hEUpDuMN2LOrCEifFyGSHZQSY.jpg', kind: 'film', note: 'with George Clooney' },
+        ],
+      },
+      {
+        heading: 'Films that stand alone',
+        blurb: 'Each of these can be watched without any other.',
+        items: [
+          { title: 'Batman', year: 1966, tmdbId: 2661, posterPath: 'https://image.tmdb.org/t/p/w342/zzoPxWHnPa0eyfkMLgwbNvdEcVF.jpg', kind: 'film', note: 'with Adam West, from the 1960s TV series' },
+          { title: 'Batman: Mask of the Phantasm', year: 1993, tmdbId: 14919, posterPath: 'https://image.tmdb.org/t/p/w342/hT4ehUteagUrhUOHAtmYiY7mp5l.jpg', kind: 'film', note: 'animated, from Batman: The Animated Series' },
+          { title: 'The Lego Batman Movie', year: 2017, tmdbId: 324849, posterPath: 'https://image.tmdb.org/t/p/w342/e1TliRWOdXQ73pRunbpFiGst6Kd.jpg', kind: 'film', note: 'animated comedy, a spin-off of The Lego Movie' },
+        ],
+      },
+    ],
+    related: [
+      { href: '/dceu-watch-order', label: 'DCEU movies in order, with Ben Affleck\'s Batman' },
+      { href: '/dcu-watch-order', label: 'DC Universe watch order, the current one' },
+    ],
+    faqs: [
+      {
+        q: 'Which Batman movie should I watch first?',
+        a: [
+          'Batman Begins (2005). It tells how Bruce Wayne becomes Batman, and The Dark Knight and The Dark Knight Rises continue it.',
+        ],
+      },
+      {
+        q: 'Is The Batman (2022) connected to The Dark Knight?',
+        a: [
+          'No. It is a new start with Robert Pattinson. It also stands apart from the films with Ben Affleck.',
+        ],
+      },
+      {
+        q: 'When does The Batman: Part II come out?',
+        a: [
+          'In US cinemas on February 18, 2028. The Penguin sets up its story, so watch the series between the two films.',
+        ],
+      },
+      {
+        q: 'Where are the Ben Affleck films?',
+        a: [
+          'They belong to the DC Extended Universe, next to Superman and Wonder Woman, and start with Batman v Superman: Dawn of Justice (2016). Our DCEU page has them in order.',
+        ],
+      },
+      {
+        q: 'How long is The Dark Knight trilogy?',
+        a: [
+          'The three films run 7 hours 37 minutes in total. The four films of 1989 to 1997 run 8 hours 18 minutes.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'avatar-watch-order',
+    published: '2026-12-24',
+    modified: '2026-12-24',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/cd8YDn7M0lfaHhZdU6MvCDxPalP.jpg',
+    heroPosition: 'center 40%',
+    franchise: 'Avatar',
+    group: 'scifi',
+    title: 'Avatar movies in order, up to Fire and Ash',
+    metaDescription: 'James Cameron\'s Avatar movies in order: Avatar, The Way of Water and Fire and Ash, how long they are, and when Avatar 4 and Avatar 5 come out.',
+    h1: 'Avatar movies in order',
+    intro: [
+      'Three films from 2009 to 2025, all directed by James Cameron and set on the moon Pandora. Release order is also story order.',
+      'Two more are planned, for 2029 and 2031.',
+    ],
+    sections: [
+      {
+        heading: 'Release and story order',
+        blurb: 'One order for both.',
+        items: [
+          { title: 'Avatar', year: 2009, tmdbId: 19995, posterPath: 'https://image.tmdb.org/t/p/w342/gKY6q7SjCkAU6FqvqWybDYgUKIF.jpg', kind: 'film', note: 'set in 2154' },
+          { title: 'Avatar: The Way of Water', year: 2022, tmdbId: 76600, posterPath: 'https://image.tmdb.org/t/p/w342/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg', kind: 'film', note: 'set 16 years after the first film' },
+          { title: 'Avatar: Fire and Ash', year: 2025, tmdbId: 83533, posterPath: 'https://image.tmdb.org/t/p/w342/bRBeSHfGHwkEpImlhxPmOcUsaeg.jpg', kind: 'film', note: 'starts shortly after The Way of Water' },
+        ],
+      },
+    ],
+    related: [
+      { href: '/avatar-the-last-airbender-watch-order', label: 'Avatar: The Last Airbender in order, the animated series' },
+    ],
+    faqs: [
+      {
+        q: 'Do I need to watch The Way of Water before Fire and Ash?',
+        a: [
+          'Yes. Fire and Ash starts shortly after it ends and continues the story of the same family, the Sullys.',
+        ],
+      },
+      {
+        q: 'When does Avatar 4 come out?',
+        a: [
+          'It is planned for December 21, 2029, and Avatar 5 for December 19, 2031. About a third of Avatar 4 is already filmed.',
+        ],
+      },
+      {
+        q: 'Is Avatar connected to Avatar: The Last Airbender?',
+        a: [
+          'No. They only share a word in the title. The Last Airbender is an animated series from Nickelodeon, and it has its own page here.',
+        ],
+      },
+      {
+        q: 'How long are the Avatar movies?',
+        a: [
+          'Avatar runs 2 hours 42 minutes, The Way of Water 3 hours 12 minutes and Fire and Ash 3 hours 18 minutes. That is 9 hours 12 minutes in total.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'saw-watch-order',
+    published: '2026-12-24',
+    modified: '2026-12-24',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/nUxj07TNO7BqWNo4breBreN5QdR.jpg',
+    heroPosition: 'center 40%',
+    franchise: 'Saw',
+    group: 'horror',
+    title: 'Saw movies in order: release and story order',
+    metaDescription: 'All ten Saw movies in release order and story order, from Saw (2004) to Saw X, where Saw X, Jigsaw and Spiral fit, and what is known about the next film.',
+    h1: 'Saw movies in order',
+    intro: [
+      'Ten films from 2004 to 2023 about John Kramer, the killer known as Jigsaw, and the people who carry on his work.',
+      'Watch in release order the first time. The films jump back and forth in time, and the later ones give away the endings of the earlier ones. Story order moves only one film, Saw X, and is for a rewatch.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'The films in the order they came out.',
+        items: [
+          { title: 'Saw', year: 2004, tmdbId: 176, posterPath: 'https://image.tmdb.org/t/p/w342/4da0TS3iQ1IzuyhDS8elgkmOfrN.jpg', kind: 'film', note: 'the first film' },
+          { title: 'Saw II', year: 2005, tmdbId: 215, posterPath: 'https://image.tmdb.org/t/p/w342/gTnaTysN8HsvVQqTRUh8m35mmUA.jpg', kind: 'film' },
+          { title: 'Saw III', year: 2006, tmdbId: 214, posterPath: 'https://image.tmdb.org/t/p/w342/4iO9n24Rb10peXV0JH2EldIOrAp.jpg', kind: 'film' },
+          { title: 'Saw IV', year: 2007, tmdbId: 663, posterPath: 'https://image.tmdb.org/t/p/w342/ku1QdCXOU4ckz3zxLLlis8MIJVm.jpg', kind: 'film' },
+          { title: 'Saw V', year: 2008, tmdbId: 11917, posterPath: 'https://image.tmdb.org/t/p/w342/rKl79KqLXg60KFyKsLe4wSSjQ08.jpg', kind: 'film' },
+          { title: 'Saw VI', year: 2009, tmdbId: 22804, posterPath: 'https://image.tmdb.org/t/p/w342/aitPLjQ47emKTsYZ6Jdar1yw6X1.jpg', kind: 'film' },
+          { title: 'Saw 3D', year: 2010, tmdbId: 41439, posterPath: 'https://image.tmdb.org/t/p/w342/qHCZ6LjtmqWDfXXN28TlIC9OppK.jpg', kind: 'film' },
+          { title: 'Jigsaw', year: 2017, tmdbId: 298250, posterPath: 'https://image.tmdb.org/t/p/w342/7RwHxhdUNS996JPFNB9a7CJtlwR.jpg', kind: 'film', note: 'set about ten years after Saw III' },
+          { title: 'Spiral: From the Book of Saw', year: 2021, tmdbId: 602734, posterPath: 'https://image.tmdb.org/t/p/w342/cTvSDfBuXTZTdRCNduGMANd7VEP.jpg', kind: 'film', note: 'spin-off with Chris Rock' },
+          { title: 'Saw X', year: 2023, tmdbId: 951491, posterPath: 'https://image.tmdb.org/t/p/w342/u7Lp1Hi8aBS73jv4KRMIv5aK4ax.jpg', kind: 'film', note: 'set between Saw and Saw II' },
+        ],
+      },
+      {
+        heading: 'Story order',
+        blurb: 'For a rewatch. Several films also hold scenes from earlier years, so this goes by the main story of each.',
+        items: [
+          { title: 'Saw', year: 2004, tmdbId: 176, posterPath: 'https://image.tmdb.org/t/p/w342/4da0TS3iQ1IzuyhDS8elgkmOfrN.jpg', kind: 'film' },
+          { title: 'Saw X', year: 2023, tmdbId: 951491, posterPath: 'https://image.tmdb.org/t/p/w342/u7Lp1Hi8aBS73jv4KRMIv5aK4ax.jpg', kind: 'film', note: 'between the first two films' },
+          { title: 'Saw II', year: 2005, tmdbId: 215, posterPath: 'https://image.tmdb.org/t/p/w342/gTnaTysN8HsvVQqTRUh8m35mmUA.jpg', kind: 'film' },
+          { title: 'Saw III', year: 2006, tmdbId: 214, posterPath: 'https://image.tmdb.org/t/p/w342/4iO9n24Rb10peXV0JH2EldIOrAp.jpg', kind: 'film' },
+          { title: 'Saw IV', year: 2007, tmdbId: 663, posterPath: 'https://image.tmdb.org/t/p/w342/ku1QdCXOU4ckz3zxLLlis8MIJVm.jpg', kind: 'film', note: 'at the same time as Saw III' },
+          { title: 'Saw V', year: 2008, tmdbId: 11917, posterPath: 'https://image.tmdb.org/t/p/w342/rKl79KqLXg60KFyKsLe4wSSjQ08.jpg', kind: 'film' },
+          { title: 'Saw VI', year: 2009, tmdbId: 22804, posterPath: 'https://image.tmdb.org/t/p/w342/aitPLjQ47emKTsYZ6Jdar1yw6X1.jpg', kind: 'film' },
+          { title: 'Saw 3D', year: 2010, tmdbId: 41439, posterPath: 'https://image.tmdb.org/t/p/w342/qHCZ6LjtmqWDfXXN28TlIC9OppK.jpg', kind: 'film' },
+          { title: 'Jigsaw', year: 2017, tmdbId: 298250, posterPath: 'https://image.tmdb.org/t/p/w342/7RwHxhdUNS996JPFNB9a7CJtlwR.jpg', kind: 'film', note: 'about ten years after Saw III' },
+          { title: 'Spiral: From the Book of Saw', year: 2021, tmdbId: 602734, posterPath: 'https://image.tmdb.org/t/p/w342/cTvSDfBuXTZTdRCNduGMANd7VEP.jpg', kind: 'film', note: 'after John Kramer\'s death, no year given' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can I watch Saw X without the others?',
+        a: [
+          'See the first two films before it. Saw X takes place between them, but it gives away the ending of Saw II. The story is its own: John Kramer goes to Mexico for a cancer treatment that turns out to be a fraud.',
+        ],
+      },
+      {
+        q: 'Do I need the other films for Spiral?',
+        a: [
+          'No. It is a spin-off about a new detective and a copycat killer. It helps to know who Jigsaw was, and the first film tells you that.',
+        ],
+      },
+      {
+        q: 'Will there be a Saw XI?',
+        a: [
+          'Yes, a new film is in development. Mike P. Nelson directs, and James Wan and Leigh Whannell, who created the series, produce it. It has no release date yet.',
+        ],
+      },
+      {
+        q: 'How long are the Saw movies?',
+        a: [
+          'The ten films run 16 hours 14 minutes in total.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'kung-fu-panda-watch-order',
+    published: '2026-12-24',
+    modified: '2026-12-24',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/qdthf9WrRDSaIkGVQGhhJ9pz1hn.jpg',
+    heroPosition: 'center 12%',
+    franchise: 'Kung Fu Panda',
+    group: 'family',
+    title: 'Kung Fu Panda movies in order, with the series',
+    metaDescription: 'The four Kung Fu Panda movies in order, and where the three animated series and the holiday special fit between them.',
+    h1: 'Kung Fu Panda movies in order',
+    intro: [
+      'Four films from 2008 to 2024, three animated series and a few short films. The films tell one story, so watch them in release order.',
+      'You can skip the series and still follow every film.',
+    ],
+    sections: [
+      {
+        heading: 'The films',
+        blurb: 'Release order is also story order.',
+        items: [
+          { title: 'Kung Fu Panda', year: 2008, tmdbId: 9502, posterPath: 'https://image.tmdb.org/t/p/w342/wWt4JYXTg5Wr3xBW2phBrMKgp3x.jpg', kind: 'film', note: 'Po becomes the Dragon Warrior' },
+          { title: 'Kung Fu Panda 2', year: 2011, tmdbId: 49444, posterPath: 'https://image.tmdb.org/t/p/w342/mtqqD00vB4PGRt20gWtGqFhrkd0.jpg', kind: 'film' },
+          { title: 'Kung Fu Panda 3', year: 2016, tmdbId: 140300, posterPath: 'https://image.tmdb.org/t/p/w342/oajNi4Su39WAByHI6EONu8G8HYn.jpg', kind: 'film' },
+          { title: 'Kung Fu Panda 4', year: 2024, tmdbId: 1011985, posterPath: 'https://image.tmdb.org/t/p/w342/kDp1vUBnMpe8ak4rjgl3cLELqjU.jpg', kind: 'film' },
+        ],
+      },
+      {
+        heading: 'The films and series, in story order',
+        blurb: 'For fans who want everything. The series fill the time between the films.',
+        items: [
+          { title: 'Kung Fu Panda', year: 2008, tmdbId: 9502, posterPath: 'https://image.tmdb.org/t/p/w342/wWt4JYXTg5Wr3xBW2phBrMKgp3x.jpg', kind: 'film' },
+          { title: 'Kung Fu Panda: Legends of Awesomeness', year: 2011, tmdbId: 39898, posterPath: 'https://image.tmdb.org/t/p/w342/rkq5Jt7boR5v65bDbELHz3DW7sv.jpg', kind: 'series', note: 'three seasons, between the first two films' },
+          { title: 'Kung Fu Panda 2', year: 2011, tmdbId: 49444, posterPath: 'https://image.tmdb.org/t/p/w342/mtqqD00vB4PGRt20gWtGqFhrkd0.jpg', kind: 'film' },
+          { title: 'Kung Fu Panda 3', year: 2016, tmdbId: 140300, posterPath: 'https://image.tmdb.org/t/p/w342/oajNi4Su39WAByHI6EONu8G8HYn.jpg', kind: 'film' },
+          { title: 'Kung Fu Panda: The Paws of Destiny', year: 2018, tmdbId: 82747, posterPath: 'https://image.tmdb.org/t/p/w342/x4yvmIVuXxYKfTlgRtSJnGC1Izs.jpg', kind: 'series', note: '26 episodes, Po teaches four young pandas' },
+          { title: 'Kung Fu Panda: The Dragon Knight', year: 2022, tmdbId: 129959, posterPath: 'https://image.tmdb.org/t/p/w342/7C9TKvU5dNyhvoG9kQvRFsg6vlA.jpg', kind: 'series', note: 'three seasons, between the third and fourth films' },
+          { title: 'Kung Fu Panda 4', year: 2024, tmdbId: 1011985, posterPath: 'https://image.tmdb.org/t/p/w342/kDp1vUBnMpe8ak4rjgl3cLELqjU.jpg', kind: 'film' },
+        ],
+      },
+      {
+        heading: 'A special',
+        blurb: 'Short, and fine at any point after the first film.',
+        items: [
+          { title: 'Kung Fu Panda Holiday', year: 2010, tmdbId: 50393, posterPath: 'https://image.tmdb.org/t/p/w342/vJv3pI8pyS13rLjy0ok7a3BiE0a.jpg', kind: 'film', note: '21 minutes, for the winter holidays' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Do I need to watch the Kung Fu Panda series?',
+        a: [
+          'No. The films do not depend on them. The Dragon Knight is the closest to the films: Jack Black is the voice of Po in it, as he is in the films.',
+        ],
+      },
+      {
+        q: 'Do I need the first three films before Kung Fu Panda 4?',
+        a: [
+          'Not strictly. It has a new villain and a new partner for Po. The first film is worth seeing before it, because its villain Tai Lung returns.',
+        ],
+      },
+      {
+        q: 'How long are the Kung Fu Panda movies?',
+        a: [
+          'The four films run 6 hours 10 minutes in total, each about an hour and a half.',
         ],
       },
     ],

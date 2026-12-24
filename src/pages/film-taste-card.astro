@@ -1,0 +1,621 @@
+---
+import { readFileSync } from 'node:fs';
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import StoreButtons from '../components/StoreButtons.astro';
+import { SITE, TASTE_CARD_PREVIEW } from '../data/site';
+import { organizationRef } from '../data/schema';
+import type { FilmIndex } from '../scripts/tasteCard/films';
+
+const path = '/film-taste-card';
+const title = 'Film taste card: Letterboxd, IMDb, Trakt, TV Time';
+const description =
+  'I Like Movies draws your film taste as a picture to share. Works with your Letterboxd, IMDb, Trakt or TV Time export too. Free, no account needed.';
+// PageDates rules (src/data/schema.ts): bump `modified` with a real content edit.
+const published = '2026-12-24';
+const modified = '2026-12-24';
+
+// How many films the index knows, rounded down so the page never says more
+// than it holds.
+const index: FilmIndex = JSON.parse(readFileSync('public/taste-card/films.json', 'utf8'));
+const knownFilms = (Math.floor(index.titles.length / 100) * 100).toLocaleString('en-US');
+
+// PageKey in src/scripts/tasteCard/pages.ts.
+const PAGES = [
+  { value: 'summary', name: 'In short' },
+  { value: 'taste', name: 'Top genre' },
+  { value: 'top', name: 'Top 5' },
+  { value: 'genres', name: 'Genres' },
+  { value: 'directors', name: 'Directors' },
+  { value: 'ratings', name: 'Ratings' },
+];
+const SIZES = [
+  { value: 'story', name: 'Tall', use: 'Stories, Reels, TikTok' },
+  { value: 'feed', name: '4:5', use: 'Instagram feed' },
+];
+const BACKGROUNDS = [
+  { value: 'posters', name: 'Your posters' },
+  { value: 'plain', name: 'Plain' },
+];
+// The dots repeat COLOURS in src/scripts/tasteCard/draw.ts.
+const COLOURS = [
+  { value: 'gold', name: 'Gold', dot: '#f5c518' },
+  { value: 'crimson', name: 'Crimson', dot: '#ff5a4a' },
+  { value: 'green', name: 'Green', dot: '#1fae78' },
+  { value: 'violet', name: 'Violet', dot: '#8a5cf6' },
+];
+
+const faqs = [
+  {
+    q: 'Is my file uploaded anywhere?',
+    a: [
+      'No. The page opens the file inside your browser and works everything out there. We never receive it, and nothing from it is stored. The posters and faces on the card are loaded from the image server of TMDB, the film database, the way any film page loads its pictures.',
+    ],
+  },
+  {
+    q: 'Do I need the I Like Movies app?',
+    a: [
+      'No. An export from Letterboxd, IMDb, Trakt or TV Time works just as well, and the page asks for no account. If you track your films in I Like Movies, the export is in Settings, under Export your data.',
+    ],
+  },
+  {
+    q: 'Can I see my Letterboxd taste without a paid plan?',
+    a: [
+      'Yes. The card is made from the data export in your Letterboxd settings, so all it needs is that file. It shows your genres, your most-watched directors, your top five and how you rate.',
+    ],
+  },
+  {
+    q: 'Does it work on a phone?',
+    a: [
+      'Yes, once the file is on the phone, and the Share button then sends the picture straight to another app. I Like Movies saves its export on the phone, so there it all happens in one place. Letterboxd gives out its export in a desktop browser only, so there it is often quickest to make the card on a computer and send yourself the picture.',
+    ],
+  },
+  {
+    q: 'Why does the card count fewer films than I have logged?',
+    a: [
+      `A film you saw three times counts once. Most exports hold titles and years but no genres or directors, so those come from a list of the ${knownFilms} best-known films. A film outside it still counts in your total, decade and ratings, but not in the genres and directors. The page tells you how many of yours it knew.`,
+    ],
+  },
+  {
+    q: 'What does the soft spot mean?',
+    a: [
+      "Drama is the top genre for most people, because so many films carry it. So the card also looks for the genre that takes up a much larger share of your films than it does among the best-known ones, by at least 40 percent. If no genre stands out that far, the line is left off.",
+    ],
+  },
+  {
+    q: 'Are series counted?',
+    a: ['No, the card is about films. Series and episodes in an export are skipped.'],
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'I Like Movies film taste card',
+    url: new URL(path, SITE.url).href,
+    description,
+    applicationCategory: 'EntertainmentApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript',
+    isAccessibleForFree: true,
+    datePublished: published,
+    dateModified: modified,
+    publisher: organizationRef,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: { '@type': 'Answer', text: faq.a.join(' ') },
+    })),
+  },
+];
+---
+
+<ArticleLayout
+  title={`${title} | I Like Movies`}
+  description={description}
+  path={path}
+  heading="The I Like Movies film taste card, for Letterboxd, IMDb, Trakt and TV Time too"
+  jsonLd={jsonLd}
+  disclosure={false}
+  shareCard={TASTE_CARD_PREVIEW}
+  storeCampaign="taste-card"
+  published={published}
+  modified={modified}
+>
+  {/* The app opens this page with the person's own numbers after the "#".
+      Taken out of the address here, before the analytics script starts, so
+      they are never recorded with the visit. */}
+  <script is:inline>
+    if (/^#[\w-]{60,}$/.test(location.hash)) {
+      window.tasteCardData = location.hash;
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  </script>
+
+  <a class="taste-brand" href="/">
+    <img src="/icon-180.png" alt="" width="52" height="52" />
+    <span>
+      <strong>I Like Movies</strong>
+      The free movie and TV app for iPhone and Android
+    </span>
+  </a>
+  <p>
+    I Like Movies keeps track of what you watch. This page turns that history into
+    six pictures to share: your top genre, your soft spot, your most-watched
+    directors, your top five and how you rate.
+  </p>
+  <p>
+    Already in the app? Choose the export from its Settings. Not yet? An export
+    from Letterboxd, IMDb, Trakt or TV Time works just as well. It is free, there
+    is nothing to sign in to, and the file stays on your device.
+  </p>
+
+  <noscript>
+    <p class="plain-panel">Your browser has JavaScript turned off. The card is drawn on your own device, so it needs JavaScript to work.</p>
+  </noscript>
+
+  {/* Hidden until the script runs: without it a chosen file would do nothing. */}
+  <div class="taste-tool" data-taste-tool hidden>
+    <label class="taste-drop" data-drop>
+      <input type="file" data-file accept=".zip,.csv,.json,application/zip,text/csv,application/json" multiple />
+      <span class="taste-drop-button">Choose your export</span>
+      <span class="taste-drop-hint">or drop it here: the .zip from I Like Movies, Letterboxd, Trakt or TV Time, or the ratings .csv from IMDb</span>
+    </label>
+    <p class="taste-status" data-status role="status"></p>
+
+    <div class="taste-result" data-result hidden>
+      <img class="taste-preview" data-preview alt="" />
+      <div class="taste-side">
+        <form data-look>
+          <label class="taste-name">
+            Name on the card
+            <input type="text" name="name" maxlength="24" autocomplete="off" placeholder="My film taste" />
+          </label>
+          <fieldset>
+            <legend>Picture</legend>
+            {PAGES.map(({ value, name }, i) => (
+              <label class="taste-chip">
+                <input type="radio" name="page" value={value} checked={i === 0} />
+                <span>{name}</span>
+              </label>
+            ))}
+          </fieldset>
+          <fieldset>
+            <legend>Size</legend>
+            {SIZES.map(({ value, name, use }, i) => (
+              <label class="taste-chip">
+                <input type="radio" name="size" value={value} checked={i === 0} />
+                <span>{name} <small>{use}</small></span>
+              </label>
+            ))}
+          </fieldset>
+          <fieldset>
+            <legend>Background</legend>
+            {BACKGROUNDS.map(({ value, name }, i) => (
+              <label class="taste-chip">
+                <input type="radio" name="background" value={value} checked={i === 0} />
+                <span>{name}</span>
+              </label>
+            ))}
+          </fieldset>
+          <fieldset>
+            <legend>Color</legend>
+            {COLOURS.map(({ value, name, dot }, i) => (
+              <label class="taste-chip">
+                <input type="radio" name="colour" value={value} checked={i === 0} />
+                <span><i style={`background:${dot}`} aria-hidden="true"></i>{name}</span>
+              </label>
+            ))}
+          </fieldset>
+        </form>
+        <div class="taste-actions">
+          <button type="button" class="cta-button" data-share hidden>Share</button>
+          <a class="taste-save" data-save download>Save picture</a>
+        </div>
+        <p class="taste-note" data-note></p>
+        <div class="taste-offer" data-offer hidden>
+          <p>
+            <strong>This card stops at today. I Like Movies keeps going.</strong>
+            The free app reads the same file, so your films and ratings are there
+            from the first day, and your stats grow with every film you watch.
+          </p>
+          <StoreButtons />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <figure class="taste-examples">
+    <img src="/taste-card/example-story.jpg" alt="Example of a tall film taste card: five posters in a fan, the number of films, average rating and favorite decade, then top genre, soft spot, top director and top pick" width="540" height="960" />
+    <img src="/taste-card/example-feed.jpg" alt="Example in the 4:5 size for the Instagram feed: three directors with their photos and three posters, in violet" width="540" height="675" />
+    <figcaption>Two examples, made from an invented history.</figcaption>
+  </figure>
+
+  <h2>How to get your file</h2>
+  <div class="taste-sources">
+    <h3>From I Like Movies</h3>
+    <ul>
+      <li>Open Settings in the app and tap Export your data. You get one .zip, saved on your phone.</li>
+      <li>Choose that .zip here, on the same phone or on a computer.</li>
+      <li>If you unpack it, watched.csv is the file the card needs.</li>
+    </ul>
+    <h3>From Letterboxd</h3>
+    <ul>
+      <li>Sign in to the Letterboxd website in a desktop browser. The export is not in the phone apps.</li>
+      <li>Open Settings, then the Data tab, and choose Export your data.</li>
+      <li>Drop the .zip on this page as it is.</li>
+      <li>If Safari on a Mac unpacked it into a folder, choose ratings.csv, watched.csv and diary.csv from that folder together.</li>
+    </ul>
+    <h3>From IMDb</h3>
+    <ul>
+      <li>Sign in to IMDb and open Your Ratings from your profile menu.</li>
+      <li>Choose Export at the top of the page, and save the .csv when IMDb has it ready.</li>
+      <li>Drop it here. The Watchlist and your lists export to a file of their own, which this page does not read.</li>
+    </ul>
+    <h3>From Trakt</h3>
+    <ul>
+      <li>Sign in to Trakt in a browser and open Settings, then Data, then choose Export now.</li>
+      <li>Drop the .zip here as it is. Watched films and film ratings are read from it.</li>
+    </ul>
+    <h3>From TV Time</h3>
+    <ul>
+      <li>TV Time closed on 15 July 2026, so this works only with an export you saved before that.</li>
+      <li>Drop the .zip here. If it has a password, unpack it and choose tracking-prod-records.csv and ratings-live-votes.csv together.</li>
+      <li>Only the films in it count. If you used TV Time for series alone, there is nothing to draw.</li>
+    </ul>
+  </div>
+
+  <h2>The six pictures</h2>
+  <ul>
+    <li><strong>In short</strong>: how many films, your average rating and favorite decade, then your top genre, soft spot, top director and top pick.</li>
+    <li><strong>Top genre</strong>: the genre you watch most as a headline, and the one you have a soft spot for.</li>
+    <li><strong>Top 5</strong>: the five films you rated highest. Of two with the same rating, the one you saw last comes first.</li>
+    <li><strong>Genres</strong>: up to six, each circle as large as its share, with a film of yours inside.</li>
+    <li><strong>Directors</strong>: the three you have watched most, from two films up.</li>
+    <li><strong>Ratings</strong>: how many films got each rating, in stars out of five, or out of ten if you come from IMDb or Trakt.</li>
+  </ul>
+  <p>
+    Behind them stand the posters you rated highest, or a plain background if you
+    prefer, and there are four colors. The tall card is 1080 by 1920 pixels, for
+    Stories, Reels and TikTok. The 4:5 card is 1080 by 1350, for the Instagram
+    feed. It is a picture on your device and nothing else: no page is made for it,
+    so nobody sees it unless you share it.
+  </p>
+
+  <h2>Take the whole history with you</h2>
+  <p>
+    Not in the app yet? The same file fills your library there.
+    <a href={SITE.url}>I Like Movies</a> reads the exports of Letterboxd, IMDb,
+    Trakt and TV Time, series included: open
+    Settings in the app and tap "Import from Letterboxd, IMDb, Trakt or TV Time".
+    Your ratings and what you watched arrive with it, you see what was found before
+    anything is added, and you can undo the import within a day. The app draws a
+    film taste picture of its own from your stats, and it keeps up as you watch.
+  </p>
+  <StoreButtons />
+
+  <h2>Questions people ask</h2>
+  {
+    faqs.map((faq) => (
+      <details>
+        <summary>{faq.q}</summary>
+        {faq.a.map((paragraph) => <p>{paragraph}</p>)}
+      </details>
+    ))
+  }
+
+  <p>More for people with a film diary:</p>
+  <ul>
+    <li><a href="/from-letterboxd">Moving from Letterboxd: the export and where it can go</a></li>
+    <li><a href="/from-tv-time">After TV Time: where to track now, and what your export is still good for</a></li>
+    <li><a href="/list">Checklists: tick off the Oscar winners, the Palme d'Or and more</a></li>
+    <li><a href="/data/most-watched-movies-2026">The most-watched films of 2026 in the app</a></li>
+  </ul>
+
+  <p class="taste-credit">
+    Film data and pictures come from TMDB. This page is not affiliated with
+    Letterboxd, IMDb, Trakt or TV Time.
+  </p>
+</ArticleLayout>
+
+<script>
+  import '../scripts/tasteCard/main.ts';
+</script>
+
+<style is:global>
+  .article .taste-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: fit-content;
+    margin: 0 0 24px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .taste-brand img {
+    flex: none;
+    border-radius: 12px;
+  }
+
+  .taste-brand strong {
+    display: block;
+    color: var(--text);
+    font-size: 1.1rem;
+  }
+
+  .taste-tool {
+    margin: 28px 0;
+  }
+
+  /* A line between one service and the next. */
+  .taste-sources h3:not(:first-child) {
+    margin-top: 28px;
+    padding-top: 28px;
+    border-top: 1px solid var(--ink-border);
+  }
+
+  .taste-drop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 34px 20px;
+    border: 2px dashed var(--ink-border);
+    border-radius: var(--radius);
+    background: var(--ink-raised);
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .taste-drop:hover,
+  .taste-drop[data-over] {
+    border-color: var(--ember);
+  }
+
+  /* Off screen, not display:none, so the keyboard still reaches it. */
+  .taste-drop input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .taste-drop:focus-within {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  .taste-drop-button {
+    font-weight: 700;
+    line-height: 1.15;
+    padding: 14px 24px;
+    border-radius: 999px;
+    color: var(--ink);
+    background: linear-gradient(135deg, var(--gold), var(--ember));
+  }
+
+  .taste-drop-hint {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+  }
+
+  .article .taste-status {
+    margin: 14px 0 0;
+    min-height: 1.65em;
+    text-align: center;
+    color: var(--text-secondary);
+  }
+
+  .article .taste-status[data-problem] {
+    color: var(--gold);
+  }
+
+  .taste-result {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+    margin-top: 20px;
+  }
+
+  .taste-result[hidden] {
+    display: none;
+  }
+
+  .taste-preview {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid var(--ink-border);
+  }
+
+  .taste-side fieldset {
+    border: 0;
+    margin: 18px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .taste-side legend,
+  .taste-name {
+    padding: 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .taste-side legend {
+    margin-bottom: 8px;
+  }
+
+  .taste-name input {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px 14px;
+    border: 1px solid var(--ink-border);
+    border-radius: 10px;
+    background: var(--ink-raised);
+    color: var(--text);
+    /* Under 16px iOS zooms the page when the box is tapped. */
+    font: inherit;
+    font-size: 16px;
+    font-weight: 400;
+  }
+
+  .taste-chip input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  .taste-chip span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border: 1px solid var(--ink-border);
+    border-radius: 999px;
+    background: var(--ink-raised);
+    font-size: 0.95rem;
+    line-height: 1.2;
+    cursor: pointer;
+  }
+
+  .taste-chip small {
+    color: var(--text-secondary);
+    font-size: 0.85em;
+  }
+
+  .taste-chip i {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+
+  .taste-chip input:checked + span {
+    border-color: var(--gold);
+    box-shadow: inset 0 0 0 1px var(--gold);
+  }
+
+  .taste-chip input:focus-visible + span,
+  .taste-name input:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  .taste-chip input:disabled + span {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .taste-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    margin-top: 26px;
+  }
+
+  .taste-actions .cta-button {
+    border: 0;
+    font: inherit;
+    font-weight: 700;
+    line-height: 1.15;
+    cursor: pointer;
+  }
+
+  .taste-actions .cta-button[hidden] {
+    display: none;
+  }
+
+  .article .taste-save {
+    display: inline-block;
+    padding: 13px 22px;
+    border: 1px solid var(--ember);
+    border-radius: 999px;
+    color: var(--text);
+    font-weight: 700;
+    line-height: 1.15;
+    text-decoration: none;
+  }
+
+  .article .taste-save:hover {
+    background: var(--ink-border);
+  }
+
+  .article .taste-note,
+  .article .taste-credit {
+    margin: 18px 0 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  .taste-offer {
+    margin-top: 22px;
+    padding: 16px 18px;
+    border: 1px solid var(--ink-border);
+    border-radius: 12px;
+    background: var(--ink-raised);
+  }
+
+  .taste-offer[hidden] {
+    display: none;
+  }
+
+  .article .taste-offer p {
+    margin: 0 0 14px;
+    font-size: 0.95rem;
+  }
+
+  .taste-examples {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 260px));
+    justify-content: center;
+    align-items: center;
+    gap: 16px 24px;
+    margin: 36px 0;
+  }
+
+  /* The person's own card says more than the examples do. */
+  .taste-tool:has(.taste-result:not([hidden])) + .taste-examples {
+    display: none;
+  }
+
+  .taste-examples img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid var(--ink-border);
+  }
+
+  .taste-examples figcaption {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 640px) {
+    .taste-result {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .taste-preview {
+      max-width: 300px;
+      margin: 0 auto;
+    }
+
+    .taste-examples {
+      gap: 12px;
+    }
+  }
+</style>

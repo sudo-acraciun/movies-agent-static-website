@@ -3,6 +3,7 @@ import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import StoreButtons from '../../components/StoreButtons.astro';
 import { SITE } from '../../data/site';
 import { organizationNode, organizationRef, appStubNode, appRef, webSiteRef } from '../../data/schema';
+import { HOME, SECTIONS } from '../../data/nav';
 
 // A data page, not an editorial one: the ranking is a straight tally pulled from
 // the production database (distinct members with each film on their live
@@ -141,8 +142,8 @@ const jsonLd = [
 ];
 
 const breadcrumbs = [
-  { label: 'Home', href: '/' },
-  { label: 'Guides', href: '/guides' },
+  HOME,
+  SECTIONS.lists,
   { label: h1 },
 ];
 ---
@@ -240,7 +241,7 @@ const breadcrumbs = [
   </p>
 
   <p>
-    Browse <a href="/guides">every guide, watch order and comparison</a>, or see
+    Browse <a href={SECTIONS.lists.href}>every film list and checklist</a>, or see
     the app's <a href="/themes">weekly themes</a>.
   </p>
 

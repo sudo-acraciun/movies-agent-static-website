@@ -1,6 +1,7 @@
 ---
 import HubIndexPage from '../../components/HubIndexPage.astro';
 import { COMPARISONS } from '../../data/comparisons';
+import { SECTIONS } from '../../data/nav';
 ---
 
 <HubIndexPage
@@ -8,9 +9,9 @@ import { COMPARISONS } from '../../data/comparisons';
   title="I Like Movies compared with Letterboxd, Trakt, IMDb and other movie apps"
   description={`Comparisons of I Like Movies with ${COMPARISONS.length} other movie and TV apps, including Letterboxd, Trakt, IMDb, Simkl and JustWatch. Each one names where the other app is the better choice.`}
   heading="I Like Movies compared"
-  crumb="Comparisons"
+  breadcrumbs={[SECTIONS.apps, { label: SECTIONS.comparisons.label }]}
   intro={[
     'Each comparison is written by the developer of I Like Movies, and says so near the top. It names where the other app is the better choice, and it scores nothing.',
   ]}
-  items={COMPARISONS.map((c) => ({ href: `/vs/${c.slug}`, name: c.h1, blurb: c.metaDescription }))}
+  groups={[{ items: COMPARISONS.map((c) => ({ href: `/vs/${c.slug}`, name: c.h1, blurb: c.metaDescription })) }]}
 />

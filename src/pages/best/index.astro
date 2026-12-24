@@ -1,5 +1,8 @@
 ---
 import HubIndexPage from '../../components/HubIndexPage.astro';
+import { COMPARISONS } from '../../data/comparisons';
+import { GUIDES, TASTE_CARD_PAGE } from '../../data/guides';
+import { SECTIONS } from '../../data/nav';
 import { ROUNDUPS } from '../../data/roundups';
 ---
 
@@ -7,10 +10,25 @@ import { ROUNDUPS } from '../../data/roundups';
   path="/best"
   title="Best movie and TV apps, compared for each job | I Like Movies"
   description={`${ROUNDUPS.length} roundups of the best movie and TV apps, one job each: tracking on iPhone or Android, deciding together, AI picks, anime and TV episodes. Written by the developer of I Like Movies, who says so on every page.`}
-  heading="Best movie and TV apps, by job"
-  crumb="Best apps"
+  heading="Movie and TV apps, compared"
+  breadcrumbs={[{ label: SECTIONS.apps.label }]}
   intro={[
-    'Each roundup ranks the apps worth knowing for one job, with a comparison table and the places where another app is the better choice. They are written by the developer of I Like Movies, and every page says so at the top.',
+    'Which app fits, for one job at a time or next to one other app, and how to take your film history with you. All of it is written by the developer of I Like Movies, and every page that compares apps says so.',
   ]}
-  items={ROUNDUPS.map((r) => ({ href: `/best/${r.slug}`, name: r.h1, blurb: r.metaDescription }))}
+  groups={[
+    {
+      heading: 'Best apps by job',
+      intro: 'Each roundup ranks the apps worth knowing for one job, with a comparison table and the places where another app is the better choice.',
+      items: ROUNDUPS.map((r) => ({ href: `/best/${r.slug}`, name: r.h1, blurb: r.metaDescription })),
+    },
+    {
+      heading: SECTIONS.comparisons.label,
+      intro: 'I Like Movies next to one other app. Each page names where the other app is the better choice, and scores nothing.',
+      items: COMPARISONS.map((c) => ({ href: `/vs/${c.slug}`, name: c.h1, blurb: c.metaDescription })),
+    },
+    {
+      heading: 'Moving over and getting started',
+      items: [...GUIDES, TASTE_CARD_PAGE],
+    },
+  ]}
 />

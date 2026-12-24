@@ -81,7 +81,7 @@ export const SITE = {
   // store link without being repeated anywhere.
   //
   // Contract with the page scripts: referrer stays the LAST query param and
-  // utm_campaign%3Dwebsite stays inside it. /invite and /share append to the
+  // utm_campaign%3Dwebsite stays inside it. /invite, /share and /open append to the
   // end of the href, and the StoreSource script swaps the campaign for the
   // AI engine or social platform that sent the visitor.
   //
@@ -237,6 +237,26 @@ export const FEATURES: Feature[] = [
       'The Streaming tab in I Like Movies search, browsing the best films on one streaming service sorted by IMDb rating',
   },
 ];
+
+// The film taste card's block on the homepage. The tool itself is
+// src/pages/film-taste-card.astro.
+export const TASTE_CARD = {
+  id: 'film-taste-card',
+  title: 'Your film taste on one card.',
+  body: 'Drop in your export from Letterboxd, IMDb, Trakt, TV Time or I Like Movies, and this website draws your taste as a picture to share.',
+  bullets: [
+    'Your top genre, most-watched director and the films you rated highest',
+    'Six pictures in four colors, sized for Stories or the Instagram feed',
+    'Free, with no account, and the file stays on your device',
+  ],
+  link: { href: '/film-taste-card', text: 'Make yours' },
+};
+
+// The picture a shared link to that page unfurls into, 1200 x 630.
+export const TASTE_CARD_PREVIEW = {
+  path: '/taste-card/preview.jpg',
+  alt: 'Your film taste on one card. Three example cards side by side, with posters, genres and directors.',
+};
 
 // Secondary features, rendered as small cards. This grid carries the tracking
 // vocabulary that used to sit in its own section: "movie tracking", "episode

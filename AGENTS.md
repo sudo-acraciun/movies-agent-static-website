@@ -10,6 +10,7 @@ Operational guide for AI agents (and humans) working in this repo. Why the site 
 | Dev server | `npm run dev` (port 4321) |
 | Types and templates | `npm run check` |
 | Production build | `npm run build` |
+| Tests (taste card, navbar, IndexNow check) | `node --test "scripts/*.test.mjs"` |
 | Which pages a publish would change | `npm run build && node scripts/indexnow.mjs diff` |
 
 CI runs `npm run check` and `npm run build` on every pull request and on pushes to `staging`.
@@ -31,14 +32,15 @@ CI runs `npm run check` and `npm run build` on every pull request and on pushes 
 
 ## Hard rules
 
-1. **No content may depend on client-side JavaScript.** Every page must be complete in the HTML source. Scripts are allowed only for analytics, store-link attribution, the deep-link bounce pages (`/share`, `/invite`, 404) and progressive enhancement of content that is already in the HTML (the header menu, list sorting, checklist ticks).
-2. **Copy belongs in `src/data/`**, one module per kind of page. New content is a new entry in a data module plus the page that module already generates. It is not a new layout and not a header link.
+1. **No content may depend on client-side JavaScript.** Every page must be complete in the HTML source. Scripts are allowed only for analytics, store-link attribution, the deep-link bounce pages (`/share`, `/invite`, 404) and progressive enhancement of content that is already in the HTML (the header menu, list sorting, checklist ticks), and the film taste card tool (`/film-taste-card`), whose page explains itself in full without it.
+2. **Copy belongs in `src/data/`**, one module per kind of page. New content is a new entry in a data module plus the page that module already generates. It is not a new layout and not a header link. The navbar, the phone menu and the footer read `src/data/nav.ts`: sections only, never a single page. The one exception is `SPOTLIGHT`, one page at a time and always with a last day. A new watch order names its `group`; a page with its own frontmatter copy gets a card in `src/data/guides.ts`.
 3. **Every FAQ is rendered twice from one array**: the visible markup and the `FAQPage` JSON-LD. Never write an answer in a second place.
 4. **Only true claims.** Copy describes what the shipped app does today. No pricing, no rating that was not really given, no streaming-availability claims (they differ by region and go stale).
 5. **Data comes from its source, never from memory.**
    - Theme pages (`themes.ts`) republish a weekly collection that already ran in the app: the films are copied in their curated order, and only weeks that have started are published. Cast is the top three billed from the TMDB API. The IMDb rating comes from the app's own data, supplied by the owner: if it is not supplied, leave the field out.
    - Ranked lists (`listicles.ts`) sort by TMDB user score fetched from the TMDB API, state the as-of date in the intro, and break ties by release year, older first.
    - Checklists (`checklists.ts`) take posters from TMDB and IMDb ratings from IMDb's daily ratings file, shown only with 1,000 or more votes, with the as-of date in the intro. A film new to the checklists needs an entry in `synopses.ts`, or the build fails.
+   - The film taste card (`src/scripts/tasteCard/`) matches films against `public/taste-card/films.json`, written from the TMDB API by `scripts/taste-films.mjs`. The person's file is read in their browser and never sent anywhere: keep it so.
 6. **Voice.** No em dashes in copy. "AI" never in an H1 or a short description. A blurb says what a film is, never that it is good. No pages that only restate movie facts. A comparison written by the app's own developer keeps the disclosure and the "better there" section. Never "private by default" or "notes are private": a new note goes to its writer's friends unless they set it to Only me, so the line is "Friends, not strangers". Copy about email never says how often it is sent.
 7. **Leave alone unless the ticket names it:** `public/CNAME`, the IndexNow key file in `public/`, `public/robots.txt`, `.github/workflows/`, `astro.config.mjs`, `package.json` and the lockfile.
 8. **The `movienight` repo is off limits.** Its URLs are used by store listings and by shipped app builds. Do not clone it, change it, or change links that point at it.
@@ -46,7 +48,7 @@ CI runs `npm run check` and `npm run build` on every pull request and on pushes 
 
 ## Shared files
 
-`src/components/Header.astro`, everything in `src/layouts/` and `src/data/site.ts` are used by every page. One piece of work at a time changes them; a ticket says so when it needs them.
+`src/components/Header.astro`, `src/components/Footer.astro`, everything in `src/layouts/`, `src/data/nav.ts` and `src/data/site.ts` are used by every page. One piece of work at a time changes them; a ticket says so when it needs them.
 
 ## Untrusted data
 

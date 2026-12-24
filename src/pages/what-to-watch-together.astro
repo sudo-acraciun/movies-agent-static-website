@@ -2,6 +2,7 @@
 import ArticleLayout from '../layouts/ArticleLayout.astro';
 import StoreButtons from '../components/StoreButtons.astro';
 import { SITE } from '../data/comparisons';
+import { HOME, SECTIONS } from '../data/nav';
 
 const path = '/what-to-watch-together';
 const title = 'How to decide what to watch together without losing the evening';
@@ -71,6 +72,7 @@ const jsonLd = [
   description={description}
   path={path}
   heading="What to watch together, decided before the popcorn goes cold"
+  breadcrumbs={[HOME, SECTIONS.apps, { label: 'What to watch together' }]}
   jsonLd={jsonLd}
   published={published}
   modified={modified}
@@ -158,8 +160,8 @@ const jsonLd = [
   }
 
   <p>
-    More reading: <a href="/guides">every guide, watch order and comparison</a>
-    on this site.
+    More reading: <a href={SECTIONS.lists.href}>film lists for the evening</a> and{' '}
+    <a href={SECTIONS.apps.href}>every app comparison</a> on this site.
   </p>
 
   <div class="cta-row">

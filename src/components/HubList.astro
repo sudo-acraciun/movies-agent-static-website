@@ -1,20 +1,25 @@
 ---
-// The card grid of the hub (/guides) and the index pages (/best, /vs, /list,
-// /watch-orders). One component so every hub reads as one system and a style
-// change lands everywhere at once.
+// The cards of every section page (/watch-orders, /list, /themes, /best, /vs).
+// One component so every hub reads as one system and a style change lands
+// everywhere at once. `compact` drops the cards and shows names only, for the
+// map of the whole site on /guides.
+export type HubItem = { href: string; name: string; blurb?: string; /** A short line above the blurb. */ note?: string };
+
 interface Props {
-  items: { href: string; name: string; blurb: string }[];
+  items: HubItem[];
+  compact?: boolean;
 }
 
-const { items } = Astro.props;
+const { items, compact = false } = Astro.props;
 ---
 
-<ul class="hub-list">
+<ul class={compact ? 'hub-names' : 'hub-list'}>
   {
     items.map((item) => (
       <li>
         <a href={item.href}>{item.name}</a>
-        <p>{item.blurb}</p>
+        {!compact && item.note && <p class="hub-note">{item.note}</p>}
+        {!compact && item.blurb && <p>{item.blurb}</p>}
       </li>
     ))
   }
@@ -74,5 +79,33 @@ const { items } = Astro.props;
     margin: 8px 0 0;
     font-size: 0.92rem;
     color: var(--text-secondary);
+  }
+
+  .article .hub-list .hub-note {
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .article .hub-names {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+    columns: 2 260px;
+    column-gap: 32px;
+  }
+
+  .article .hub-names li {
+    margin: 0;
+    padding: 5px 0;
+    break-inside: avoid;
+  }
+
+  .article .hub-names a {
+    text-decoration: none;
+  }
+
+  .article .hub-names a:hover {
+    text-decoration: underline;
   }
 </style>

@@ -2,6 +2,7 @@
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import { SITE } from '../../data/site';
 import { POSTS, fmtDate } from '../../data/blog';
+import { HOME, SECTIONS } from '../../data/nav';
 
 const path = '/blog';
 const title = 'The I Like Movies blog: build notes and how it works | I Like Movies';
@@ -34,6 +35,7 @@ const jsonLd = [
   description={description}
   path={path}
   heading="Blog"
+  breadcrumbs={[HOME, { label: SECTIONS.blog.label }]}
   jsonLd={jsonLd}
   disclosure={false}
 >

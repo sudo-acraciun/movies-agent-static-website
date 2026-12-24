@@ -23,7 +23,9 @@ const description =
         <h2>{week.week}</h2>
         <ul>
           {week.entries.map((entry) => (
-            <li>{entry}</li>
+            <li>
+              {typeof entry === 'string' ? entry : <>{`${entry.text} `}<a href={entry.link.href}>{entry.link.label}</a></>}
+            </li>
           ))}
         </ul>
       </>
