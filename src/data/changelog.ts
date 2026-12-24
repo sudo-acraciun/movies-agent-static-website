@@ -33,6 +33,9 @@ export const CHANGELOG: ChangelogWeek[] = [
       'Alerts timed to your local hour now work in more countries',
       'If a screen runs into a problem, the rest of the app keeps working and you get a clear way back',
       'Franchise, person and studio tiles on Discover now respond when you tap them',
+      'With Watched & ratings set to "Only me", your new ratings now stay out of friends\' reviews and out of Last rated on your profile',
+      'Inviting friends to a watch group now waits for your friends to load, and says so when they could not be loaded',
+      'Searching for a title to add a note now tells you when nothing matches',
     ],
   },
   {
