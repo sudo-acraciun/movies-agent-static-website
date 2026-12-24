@@ -32,9 +32,9 @@ const GENRE_NAMES: Record<string, string> = {
   'Sci-Fi': 'Science Fiction',
   Musical: 'Music',
 };
-// IMDb genres with no TMDB twin. Left out, so that a film the index lacks is
-// counted the way the others are.
-const NOT_GENRES = ['Biography', 'Film-Noir', 'Sport', 'News', 'Short', 'Adult', 'Reality-TV', 'Talk-Show', 'Game-Show'];
+// IMDb genres with no TMDB twin, left out so that a film the index lacks is
+// counted the way the others are, and TMDB's "TV Movie", which is no taste.
+const NOT_GENRES = ['TV Movie', 'Biography', 'Film-Noir', 'Sport', 'News', 'Short', 'Adult', 'Reality-TV', 'Talk-Show', 'Game-Show'];
 
 // A director seen once is a name that sorts first, not a taste.
 const MIN_FILMS = 2;
@@ -52,7 +52,7 @@ export function tasteOf(
       const known = find(film);
       return {
         ...film,
-        genres: known?.genres ?? ownGenres(film),
+        genres: (known?.genres ?? film.genres ?? []).filter((name) => !NOT_GENRES.includes(name)).map((name) => GENRE_NAMES[name] ?? name),
         directors: known?.directors ?? (film.directors ?? []).map((name) => ({ name, photo: '' })),
         poster: known?.poster ?? '',
       };
@@ -112,10 +112,6 @@ function withPictures(genres: { name: string; count: number }[], films: { genres
     used.add(poster);
     return { ...genre, poster, still: '' };
   });
-}
-
-function ownGenres(film: Film): string[] {
-  return (film.genres ?? []).filter((name) => !NOT_GENRES.includes(name)).map((name) => GENRE_NAMES[name] ?? name);
 }
 
 function tally(names: string[]): { name: string; count: number }[] {

@@ -17,7 +17,7 @@ const modified = '2026-12-24';
 // How many films the index knows, rounded down so the page never says more
 // than it holds.
 const index: FilmIndex = JSON.parse(readFileSync('public/taste-card/films.json', 'utf8'));
-const knownFilms = (Math.floor(index.titles.length / 1000) * 1000).toLocaleString('en-US');
+const knownFilms = (Math.floor(index.titles.length / 100) * 100).toLocaleString('en-US');
 
 // PageKey in src/scripts/tasteCard/pages.ts.
 const PAGES = [

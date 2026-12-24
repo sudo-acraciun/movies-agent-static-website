@@ -117,13 +117,13 @@ test('a file the card cannot use is refused with the reason', async () => {
 });
 
 const INDEX = {
-  genres: ['Crime', 'Drama', 'Horror'],
+  genres: ['Crime', 'Drama', 'Horror', 'TV Movie'],
   people: [['Michael Mann', 'mannPhoto1'], ['Ridley Scott', '']],
   titles: ['Heat', 'Heat', 'Alien', 'WALL·E'],
   years: [1995, 1995, 1979, 2008],
   imdb: [113277, 5, 78748, 910970],
   posters: ['heat', 'other', 'alien', 'walle'],
-  filmGenres: [[0, 1], [1], [2], []],
+  filmGenres: [[0, 1], [1], [2, 3], []],
   filmDirectors: [[0], [], [1], []],
 };
 const film = (title, year, more = {}) => ({ title, year, rating: null, day: '', ...more });
@@ -147,6 +147,7 @@ test('the taste counts genres and directors and puts the best rated posters firs
   assert.deepEqual(taste.average, { rating: 4, ratings: 2 });
   assert.deepEqual(taste.spread, [0, 0, 0, 0, 0, 1, 0, 0, 0, 1]);
   assert.deepEqual(taste.top.map(({ title }) => title), ['Alien', 'Heat'], 'only what they rated');
+  assert.deepEqual(taste.genres.map(({ name }) => name), ['Crime', 'Drama', 'Horror'], 'no TV Movie');
   assert.equal(taste.seen, 3);
   assert.equal(taste.decade, 1970, 'the earlier of decades seen equally often');
   assert.deepEqual(taste.directors, [], 'one film is not a taste');

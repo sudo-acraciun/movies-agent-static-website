@@ -5,9 +5,10 @@
 // The shape is FilmIndex in src/scripts/tasteCard/films.ts.
 //
 // Run with TMDB_READ_TOKEN or TMDB_API_KEY in the environment:
-//   node scripts/taste-films.mjs --min-votes 100 [--cache <folder>]
-// Both files are committed, so this does not run in CI. Run it again every few
-// months: TMDB replaces posters, and new films are missing until then.
+//   node scripts/taste-films.mjs [--films 12000] [--cache <folder>]
+// Both files are committed, so this does not run in CI. It takes about ten
+// minutes. Run it again at least twice a year: TMDB replaces posters, and new
+// films are missing until then.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -18,14 +19,15 @@ const option = (name, otherwise) => {
   const at = process.argv.indexOf(`--${name}`);
   return at < 0 ? otherwise : process.argv[at + 1];
 };
-const minVotes = Number(option('min-votes', '100'));
+const most = Number(option('films', '12000'));
 const cache = option('cache', null);
 const token = process.env.TMDB_READ_TOKEN;
 const key = process.env.TMDB_API_KEY;
 if (!token && !key) throw new Error('Set TMDB_READ_TOKEN or TMDB_API_KEY.');
 
-// TMDB allows about 50 requests a second.
-const PER_SECOND = 40;
+// TMDB refuses more than about 40 requests a second from one address. Half of
+// that, as the app's backend does.
+const PER_SECOND = 20;
 // TMDB answers no page above this one, so a longer list is read in stretches,
 // each from the vote count the last one ended on.
 const LAST_PAGE = 500;
@@ -60,19 +62,20 @@ async function eachOf(list, atOnce, work) {
 async function knownFilms() {
   const films = new Map();
   for (let ceiling = null; ; ) {
-    const params = { sort_by: 'vote_count.desc', include_adult: 'false', 'vote_count.gte': minVotes };
+    const params = { sort_by: 'vote_count.desc', include_adult: 'false' };
     if (ceiling != null) params['vote_count.lte'] = ceiling;
     const first = await api('/discover/movie', { ...params, page: 1 });
-    const pages = Math.min(first.total_pages, LAST_PAGE);
+    // A page holds 20. Two more, for the films the last stretch already gave.
+    const pages = Math.min(first.total_pages, LAST_PAGE, Math.ceil((most - films.size) / 20) + 2);
     const results = [...first.results];
     await eachOf(Array.from({ length: pages - 1 }, (_, i) => i + 2), 20, async (page) => {
       results.push(...(await api('/discover/movie', { ...params, page })).results);
     });
     for (const film of results) films.set(film.id, film.vote_count);
-    if (first.total_pages <= LAST_PAGE) break;
+    if (films.size >= most || first.total_pages <= LAST_PAGE) break;
     ceiling = Math.min(...results.map((film) => film.vote_count));
   }
-  return [...films].sort((a, b) => b[1] - a[1]).map(([id]) => id);
+  return [...films].sort((a, b) => b[1] - a[1]).slice(0, most).map(([id]) => id);
 }
 
 async function details(id) {
@@ -96,7 +99,7 @@ async function details(id) {
 
 if (cache) await mkdir(cache, { recursive: true });
 const ids = await knownFilms();
-console.log(`${ids.length} films with ${minVotes} votes or more`);
+console.log(`${ids.length} films listed`);
 const found = new Map();
 let failed = 0;
 await eachOf(ids, 40, async (id) => {
