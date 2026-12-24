@@ -5523,6 +5523,382 @@ export const WATCH_ORDERS: WatchOrder[] = [
       },
     ],
   },
+  {
+    slug: 'resident-evil-watch-order',
+    published: '2026-12-24',
+    modified: '2026-12-24',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/1CIaRYKf3zg2Xyce1CSfCMg2Vfw.jpg',
+    heroPosition: 'center 4%',
+    franchise: 'Resident Evil',
+    title: 'Resident Evil movies in order: live-action and animated',
+    metaDescription: 'All eight live-action Resident Evil movies in order, from 2002 to the 2026 reboot, plus the animated films in story order and how they connect.',
+    h1: 'Resident Evil movies in order',
+    intro: [
+      'Eight live-action films from 2002 to 2026, in three separate stories. The first six follow Alice and belong together; the films of 2021 and 2026 each start over.',
+      'The animated films are a line of their own, set in the world of the games.',
+    ],
+    sections: [
+      {
+        heading: 'Live-action films, release order',
+        blurb: 'Watch the first six in this order. The last two are new starts and need nothing before them.',
+        items: [
+          { title: 'Resident Evil', year: 2002, tmdbId: 1576, posterPath: 'https://image.tmdb.org/t/p/w342/lYz5UzMJX6pNtu8yAOBxQ32L9Nm.jpg', kind: 'film', note: 'the first film with Alice' },
+          { title: 'Resident Evil: Apocalypse', year: 2004, tmdbId: 1577, posterPath: 'https://image.tmdb.org/t/p/w342/qZkjglcHFEy58KZeFRMXtTLGeWd.jpg', kind: 'film' },
+          { title: 'Resident Evil: Extinction', year: 2007, tmdbId: 7737, posterPath: 'https://image.tmdb.org/t/p/w342/AjZl19aWAE9zb14uCmxfnFDcxgE.jpg', kind: 'film' },
+          { title: 'Resident Evil: Afterlife', year: 2010, tmdbId: 35791, posterPath: 'https://image.tmdb.org/t/p/w342/qZHDnt8bnsD2cSJfIbjWbCkIq3G.jpg', kind: 'film' },
+          { title: 'Resident Evil: Retribution', year: 2012, tmdbId: 71679, posterPath: 'https://image.tmdb.org/t/p/w342/kGUkaJIybr1tLJa1UYaREACWJS3.jpg', kind: 'film' },
+          { title: 'Resident Evil: The Final Chapter', year: 2016, tmdbId: 173897, posterPath: 'https://image.tmdb.org/t/p/w342/xPGDyzKROsyPtrky9U6OwUP5k5n.jpg', kind: 'film', note: 'the last film with Alice' },
+          { title: 'Resident Evil: Welcome to Raccoon City', year: 2021, tmdbId: 460458, posterPath: 'https://image.tmdb.org/t/p/w342/7uRbWOXxpWDMtnsd2PF3clu65jc.jpg', kind: 'film', note: 'first reboot' },
+          { title: 'Resident Evil', year: 2026, tmdbId: 1423191, posterPath: 'https://image.tmdb.org/t/p/w342/gAgWJhUSQWCgtKR8170nMkYlBda.jpg', kind: 'film', note: 'second reboot' },
+        ],
+      },
+      {
+        heading: 'Animated, in story order',
+        blurb: 'Set in the world of the games, with Leon S. Kennedy in all of them. The story runs from 2005 to 2015.',
+        items: [
+          { title: 'Resident Evil: Degeneration', year: 2008, tmdbId: 13648, posterPath: 'https://image.tmdb.org/t/p/w342/1x5OaFOo38JAwR5yXxeuvQg3VWH.jpg', kind: 'film', note: 'set in 2005' },
+          { title: 'Resident Evil: Infinite Darkness', year: 2021, tmdbId: 110642, posterPath: 'https://image.tmdb.org/t/p/w342/wWwTjKER5a8LRUGHrw86VU0gUy1.jpg', kind: 'series', note: 'four episodes, set in 2006' },
+          { title: 'Resident Evil: Damnation', year: 2012, tmdbId: 133121, posterPath: 'https://image.tmdb.org/t/p/w342/zkHSURVCrt7rpvDDgUXO75CV1v4.jpg', kind: 'film', note: 'set in 2011' },
+          { title: 'Resident Evil: Vendetta', year: 2017, tmdbId: 400136, posterPath: 'https://image.tmdb.org/t/p/w342/kdiMtgjWXEH9QZ85hgmWaSwshjf.jpg', kind: 'film', note: 'set in 2014' },
+          { title: 'Resident Evil: Death Island', year: 2023, tmdbId: 1083862, posterPath: 'https://image.tmdb.org/t/p/w342/qayga07ICNDswm0cMJ8P3VwklFZ.jpg', kind: 'film', note: 'set in 2015' },
+        ],
+      },
+      {
+        heading: 'The Netflix series, a separate story',
+        blurb: 'One season of eight episodes, with its own main characters. It takes the story of the games as its past.',
+        items: [
+          { title: 'Resident Evil', year: 2022, tmdbId: 108296, posterPath: 'https://image.tmdb.org/t/p/w342/rmLvn4w4HMdxobPkjmIqrhJiXDO.jpg', kind: 'series', note: 'one season' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Do I need to see the older films before Resident Evil (2026)?',
+        a: [
+          'No. It is a reboot with a new main character, a medical courier caught in an outbreak in Raccoon City.',
+        ],
+      },
+      {
+        q: 'Is Welcome to Raccoon City connected to the Milla Jovovich films?',
+        a: [
+          'No. It starts the story again, based on the first two games, with Claire and Chris Redfield, Jill Valentine and Leon S. Kennedy.',
+        ],
+      },
+      {
+        q: 'Are the animated films connected to the live-action ones?',
+        a: [
+          'No. The animated films take place in the same world as the video games. The live-action films tell their own stories.',
+        ],
+      },
+      {
+        q: 'How long are the Resident Evil movies?',
+        a: [
+          'The six films with Alice run 9 hours 47 minutes in total, and all eight live-action films 13 hours 8 minutes. The four animated films add 6 hours 25 minutes.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'transformers-watch-order',
+    published: '2026-12-24',
+    modified: '2026-12-24',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/iCDMBi6WLjUBnt24dNwHqqF81UL.jpg',
+    heroPosition: 'center 40%',
+    franchise: 'Transformers',
+    title: 'Transformers movies in order: release and story order',
+    metaDescription: 'All seven live-action Transformers movies in release order and story order, where Bumblebee and Rise of the Beasts fit, and the two animated films.',
+    h1: 'Transformers movies in order',
+    intro: [
+      'Seven live-action films from 2007 to 2023, plus two animated ones. Release order is the simple choice for a first watch.',
+      'Story order starts with Bumblebee, set in 1987, and Rise of the Beasts, set in 1994. Both take place before the 2007 film.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'The live-action films in the order they came out.',
+        items: [
+          { title: 'Transformers', year: 2007, tmdbId: 1858, posterPath: 'https://image.tmdb.org/t/p/w342/lkZ9gqCEjzX85lKR6Jjd1uGAXNp.jpg', kind: 'film', note: 'the first film' },
+          { title: 'Transformers: Revenge of the Fallen', year: 2009, tmdbId: 8373, posterPath: 'https://image.tmdb.org/t/p/w342/pLBb0whOzVDtJvyD4DPeQyQNOqp.jpg', kind: 'film' },
+          { title: 'Transformers: Dark of the Moon', year: 2011, tmdbId: 38356, posterPath: 'https://image.tmdb.org/t/p/w342/28YlCLrFhONteYSs9hKjD1Km0Cj.jpg', kind: 'film' },
+          { title: 'Transformers: Age of Extinction', year: 2014, tmdbId: 91314, posterPath: 'https://image.tmdb.org/t/p/w342/jyzrfx2WaeY60kYZpPYepSjGz4S.jpg', kind: 'film', note: 'new lead, Mark Wahlberg' },
+          { title: 'Transformers: The Last Knight', year: 2017, tmdbId: 335988, posterPath: 'https://image.tmdb.org/t/p/w342/s5HQf2Gb3lIO2cRcFwNL9sn1o1o.jpg', kind: 'film' },
+          { title: 'Bumblebee', year: 2018, tmdbId: 424783, posterPath: 'https://image.tmdb.org/t/p/w342/fw02ONlDhrYjTSZV8XO6hhU3ds3.jpg', kind: 'film', note: 'set in 1987' },
+          { title: 'Transformers: Rise of the Beasts', year: 2023, tmdbId: 667538, posterPath: 'https://image.tmdb.org/t/p/w342/gPbM0MK8CP8A174rmUwGsADNYKD.jpg', kind: 'film', note: 'set in 1994' },
+        ],
+      },
+      {
+        heading: 'Story order',
+        blurb: 'The same seven films, by the year they are set in.',
+        items: [
+          { title: 'Bumblebee', year: 2018, tmdbId: 424783, posterPath: 'https://image.tmdb.org/t/p/w342/fw02ONlDhrYjTSZV8XO6hhU3ds3.jpg', kind: 'film', note: 'set in 1987' },
+          { title: 'Transformers: Rise of the Beasts', year: 2023, tmdbId: 667538, posterPath: 'https://image.tmdb.org/t/p/w342/gPbM0MK8CP8A174rmUwGsADNYKD.jpg', kind: 'film', note: 'set in 1994, follows Bumblebee' },
+          { title: 'Transformers', year: 2007, tmdbId: 1858, posterPath: 'https://image.tmdb.org/t/p/w342/lkZ9gqCEjzX85lKR6Jjd1uGAXNp.jpg', kind: 'film' },
+          { title: 'Transformers: Revenge of the Fallen', year: 2009, tmdbId: 8373, posterPath: 'https://image.tmdb.org/t/p/w342/pLBb0whOzVDtJvyD4DPeQyQNOqp.jpg', kind: 'film' },
+          { title: 'Transformers: Dark of the Moon', year: 2011, tmdbId: 38356, posterPath: 'https://image.tmdb.org/t/p/w342/28YlCLrFhONteYSs9hKjD1Km0Cj.jpg', kind: 'film' },
+          { title: 'Transformers: Age of Extinction', year: 2014, tmdbId: 91314, posterPath: 'https://image.tmdb.org/t/p/w342/jyzrfx2WaeY60kYZpPYepSjGz4S.jpg', kind: 'film', note: 'five years after Dark of the Moon' },
+          { title: 'Transformers: The Last Knight', year: 2017, tmdbId: 335988, posterPath: 'https://image.tmdb.org/t/p/w342/s5HQf2Gb3lIO2cRcFwNL9sn1o1o.jpg', kind: 'film' },
+        ],
+      },
+      {
+        heading: 'Animated films',
+        blurb: 'The 1986 film belongs to the TV series of the 1980s. Transformers One tells how Optimus Prime and Megatron began, on Cybertron.',
+        items: [
+          { title: 'The Transformers: The Movie', year: 1986, tmdbId: 1857, posterPath: 'https://image.tmdb.org/t/p/w342/xJ5W0mOAWCVaXmU0pBZh4NjSRv2.jpg', kind: 'film', note: 'follows the 1980s TV series' },
+          { title: 'Transformers One', year: 2024, tmdbId: 698687, posterPath: 'https://image.tmdb.org/t/p/w342/iRCgqpdVE4wyLQvGYU3ZP7pAtUc.jpg', kind: 'film', note: 'an origin story' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can I watch Bumblebee first?',
+        a: [
+          'Yes. It is set 20 years before the 2007 film and needs nothing before it. Rise of the Beasts is its sequel, so keep those two in order.',
+        ],
+      },
+      {
+        q: 'Where does Transformers One fit?',
+        a: [
+          'Before all the others. It is an animated origin story about Optimus Prime and Megatron, set on their home planet, and it can be watched at any point.',
+        ],
+      },
+      {
+        q: 'Which Transformers movies did Michael Bay direct?',
+        a: [
+          'The first five, from Transformers (2007) to The Last Knight (2017). Travis Knight directed Bumblebee, and Steven Caple Jr. directed Rise of the Beasts.',
+        ],
+      },
+      {
+        q: 'How long are the Transformers movies?',
+        a: [
+          'The seven live-action films run 16 hours 48 minutes in total. Transformers One adds 1 hour 44 minutes, and the 1986 film 1 hour 25 minutes.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: '28-days-later-watch-order',
+    published: '2026-12-24',
+    modified: '2026-12-24',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/x085XrfEmU31QeXgMFttmuoGr0Y.jpg',
+    heroPosition: 'center 60%',
+    franchise: '28 Days Later',
+    title: '28 Days Later movies in order, up to The Bone Temple',
+    metaDescription: 'The four 28 Days Later movies in order: 28 Days Later, 28 Weeks Later, 28 Years Later and The Bone Temple, which ones you need, and what comes next.',
+    h1: '28 Days Later movies in order',
+    intro: [
+      'Four films from 2002 to 2026, set in a Britain hit by the Rage Virus. Release order is also story order.',
+      'For the shortest route, watch 28 Days Later, then 28 Years Later and The Bone Temple. 28 Weeks Later tells a story of its own.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'The films in the order they came out, which is also the order of the story.',
+        items: [
+          { title: '28 Days Later', year: 2002, tmdbId: 170, posterPath: 'https://image.tmdb.org/t/p/w342/sQckQRt17VaWbo39GIu0TMOiszq.jpg', kind: 'film', note: 'the first outbreak' },
+          { title: '28 Weeks Later', year: 2007, tmdbId: 1562, posterPath: 'https://image.tmdb.org/t/p/w342/oix0aNv1lvW3nUGspUyvSIBlpbs.jpg', kind: 'film', note: 'seven months later, new characters' },
+          { title: '28 Years Later', year: 2025, tmdbId: 1100988, posterPath: 'https://image.tmdb.org/t/p/w342/n5FygjEppOvac6yEaowi26nTyw3.jpg', kind: 'film', note: '28 years after the outbreak' },
+          { title: '28 Years Later: The Bone Temple', year: 2026, tmdbId: 1272837, posterPath: 'https://image.tmdb.org/t/p/w342/kK1BGkG3KAvWB0WMV1DfOx9yTMZ.jpg', kind: 'film', note: 'continues 28 Years Later' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Do I need to watch 28 Weeks Later?',
+        a: [
+          'Not to follow the later films. It is a standalone sequel with its own characters. 28 Years Later only mentions that the virus had reached mainland Europe and was driven back.',
+        ],
+      },
+      {
+        q: 'Can I start with 28 Years Later?',
+        a: [
+          'Yes. It has new characters and is set 28 years after the outbreak, which 28 Days Later shows from the start. The Bone Temple is its direct sequel, so keep those two in order.',
+        ],
+      },
+      {
+        q: 'Will there be another film after The Bone Temple?',
+        a: [
+          'Yes. Sony approved a third film of the new trilogy in December 2025, with Danny Boyle directing and Alex Garland writing. It has no release date yet.',
+        ],
+      },
+      {
+        q: 'How long are the 28 Days Later movies?',
+        a: [
+          'The four films run 7 hours 16 minutes in total.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'halloween-watch-order',
+    published: '2026-12-24',
+    modified: '2026-12-24',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/aRka9neADW1M0Zf9lF8kW2jEgXe.jpg',
+    heroPosition: 'center 25%',
+    franchise: 'Halloween',
+    title: 'Halloween movies in order: 13 films and their timelines',
+    metaDescription: 'All 13 Halloween movies in release order, then each timeline on its own, so you know which films belong together and which ones you can skip.',
+    h1: 'Halloween movies in order',
+    intro: [
+      'Thirteen films from 1978 to 2022, and the later ones often ignore the earlier ones. After the release order, this page lists each timeline on its own.',
+      'The shortest route is four films: Halloween (1978), Halloween (2018), Halloween Kills and Halloween Ends.',
+    ],
+    sections: [
+      {
+        heading: 'Release order, all 13 films',
+        blurb: 'Every film in the order it came out.',
+        items: [
+          { title: 'Halloween', year: 1978, tmdbId: 948, posterPath: 'https://image.tmdb.org/t/p/w342/wijlZ3HaYMvlDTPqJoTCWKFkCPU.jpg', kind: 'film', note: 'the original' },
+          { title: 'Halloween II', year: 1981, tmdbId: 11281, posterPath: 'https://image.tmdb.org/t/p/w342/3nX5HHGgOKaVMxXwMLT9DHO1Ne6.jpg', kind: 'film' },
+          { title: 'Halloween III: Season of the Witch', year: 1982, tmdbId: 10676, posterPath: 'https://image.tmdb.org/t/p/w342/WABfdeaThFYXCySGIOvRNv2sSW.jpg', kind: 'film', note: 'a separate story' },
+          { title: 'Halloween 4: The Return of Michael Myers', year: 1988, tmdbId: 11357, posterPath: 'https://image.tmdb.org/t/p/w342/eFSOkXF9n9hsfGv45MDsPixiOyx.jpg', kind: 'film' },
+          { title: 'Halloween 5: The Revenge of Michael Myers', year: 1989, tmdbId: 11361, posterPath: 'https://image.tmdb.org/t/p/w342/rYvP6yMXCIVHnkVtwGaAXFmpzkB.jpg', kind: 'film' },
+          { title: 'Halloween: The Curse of Michael Myers', year: 1995, tmdbId: 10987, posterPath: 'https://image.tmdb.org/t/p/w342/noCnM8nEI2bEDSdKHh0RKbwBwbC.jpg', kind: 'film' },
+          { title: 'Halloween H20: 20 Years Later', year: 1998, tmdbId: 11675, posterPath: 'https://image.tmdb.org/t/p/w342/lqLXUm3oK59sGJKRH2Zjj2m3iMg.jpg', kind: 'film' },
+          { title: 'Halloween: Resurrection', year: 2002, tmdbId: 11442, posterPath: 'https://image.tmdb.org/t/p/w342/1mlKwbNzJCGzqe4i0ZEJtUUL290.jpg', kind: 'film' },
+          { title: 'Halloween', year: 2007, tmdbId: 2082, posterPath: 'https://image.tmdb.org/t/p/w342/cD8JrfSEI4j7WVnKM1GdiYzMoUh.jpg', kind: 'film', note: 'remake' },
+          { title: 'Halloween II', year: 2009, tmdbId: 24150, posterPath: 'https://image.tmdb.org/t/p/w342/vSHPM4LQDpWdQrD5KZWK6wNqSOD.jpg', kind: 'film', note: 'sequel to the remake' },
+          { title: 'Halloween', year: 2018, tmdbId: 424139, posterPath: 'https://image.tmdb.org/t/p/w342/f7JAX5EGk4GgsEnus6OxyzwpFp7.jpg', kind: 'film', note: 'sequel to the 1978 film' },
+          { title: 'Halloween Kills', year: 2021, tmdbId: 610253, posterPath: 'https://image.tmdb.org/t/p/w342/4CclCDyQXBBgz62Qtp3CoflQE5g.jpg', kind: 'film' },
+          { title: 'Halloween Ends', year: 2022, tmdbId: 616820, posterPath: 'https://image.tmdb.org/t/p/w342/q06saepaXeBdkMibuN4R2fXmgIw.jpg', kind: 'film' },
+        ],
+      },
+      {
+        heading: 'The 2018 timeline',
+        blurb: 'Four films. The 2018 film continues the original and ignores everything in between.',
+        items: [
+          { title: 'Halloween', year: 1978, tmdbId: 948, posterPath: 'https://image.tmdb.org/t/p/w342/wijlZ3HaYMvlDTPqJoTCWKFkCPU.jpg', kind: 'film' },
+          { title: 'Halloween', year: 2018, tmdbId: 424139, posterPath: 'https://image.tmdb.org/t/p/w342/f7JAX5EGk4GgsEnus6OxyzwpFp7.jpg', kind: 'film', note: '40 years later' },
+          { title: 'Halloween Kills', year: 2021, tmdbId: 610253, posterPath: 'https://image.tmdb.org/t/p/w342/4CclCDyQXBBgz62Qtp3CoflQE5g.jpg', kind: 'film' },
+          { title: 'Halloween Ends', year: 2022, tmdbId: 616820, posterPath: 'https://image.tmdb.org/t/p/w342/q06saepaXeBdkMibuN4R2fXmgIw.jpg', kind: 'film' },
+        ],
+      },
+      {
+        heading: 'The first timeline',
+        blurb: 'Five films, from the original to The Curse of Michael Myers.',
+        items: [
+          { title: 'Halloween', year: 1978, tmdbId: 948, posterPath: 'https://image.tmdb.org/t/p/w342/wijlZ3HaYMvlDTPqJoTCWKFkCPU.jpg', kind: 'film' },
+          { title: 'Halloween II', year: 1981, tmdbId: 11281, posterPath: 'https://image.tmdb.org/t/p/w342/3nX5HHGgOKaVMxXwMLT9DHO1Ne6.jpg', kind: 'film' },
+          { title: 'Halloween 4: The Return of Michael Myers', year: 1988, tmdbId: 11357, posterPath: 'https://image.tmdb.org/t/p/w342/eFSOkXF9n9hsfGv45MDsPixiOyx.jpg', kind: 'film' },
+          { title: 'Halloween 5: The Revenge of Michael Myers', year: 1989, tmdbId: 11361, posterPath: 'https://image.tmdb.org/t/p/w342/rYvP6yMXCIVHnkVtwGaAXFmpzkB.jpg', kind: 'film' },
+          { title: 'Halloween: The Curse of Michael Myers', year: 1995, tmdbId: 10987, posterPath: 'https://image.tmdb.org/t/p/w342/noCnM8nEI2bEDSdKHh0RKbwBwbC.jpg', kind: 'film' },
+        ],
+      },
+      {
+        heading: 'The H20 timeline',
+        blurb: 'Four films. H20 continues Halloween II and leaves out the fourth, fifth and sixth film.',
+        items: [
+          { title: 'Halloween', year: 1978, tmdbId: 948, posterPath: 'https://image.tmdb.org/t/p/w342/wijlZ3HaYMvlDTPqJoTCWKFkCPU.jpg', kind: 'film' },
+          { title: 'Halloween II', year: 1981, tmdbId: 11281, posterPath: 'https://image.tmdb.org/t/p/w342/3nX5HHGgOKaVMxXwMLT9DHO1Ne6.jpg', kind: 'film' },
+          { title: 'Halloween H20: 20 Years Later', year: 1998, tmdbId: 11675, posterPath: 'https://image.tmdb.org/t/p/w342/lqLXUm3oK59sGJKRH2Zjj2m3iMg.jpg', kind: 'film', note: '20 years later' },
+          { title: 'Halloween: Resurrection', year: 2002, tmdbId: 11442, posterPath: 'https://image.tmdb.org/t/p/w342/1mlKwbNzJCGzqe4i0ZEJtUUL290.jpg', kind: 'film' },
+        ],
+      },
+      {
+        heading: 'The remakes',
+        blurb: 'Two films by Rob Zombie that start the story again.',
+        items: [
+          { title: 'Halloween', year: 2007, tmdbId: 2082, posterPath: 'https://image.tmdb.org/t/p/w342/cD8JrfSEI4j7WVnKM1GdiYzMoUh.jpg', kind: 'film' },
+          { title: 'Halloween II', year: 2009, tmdbId: 24150, posterPath: 'https://image.tmdb.org/t/p/w342/vSHPM4LQDpWdQrD5KZWK6wNqSOD.jpg', kind: 'film' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Which films do I need before Halloween (2018)?',
+        a: [
+          'Only the 1978 original. The 2018 film is a sequel to it and ignores all the others.',
+        ],
+      },
+      {
+        q: 'Why is Michael Myers not in Halloween III?',
+        a: [
+          'John Carpenter and Debra Hill agreed to a third film only if it was not a sequel to Halloween II. Season of the Witch tells a separate story, and Michael Myers came back in the fourth film.',
+        ],
+      },
+      {
+        q: 'Will there be another Halloween movie?',
+        a: [
+          'A new film was reported in June 2026, planned for 2028, fifty years after the first one.',
+        ],
+      },
+      {
+        q: 'How long are the Halloween movies?',
+        a: [
+          'All 13 films run 21 hours 7 minutes in total. The four films of the 2018 timeline take 6 hours 53 minutes.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'yellowstone-watch-order',
+    published: '2026-12-24',
+    modified: '2026-12-24',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/ynSOcgDLZfdLCZfRSYZGiTgYJVo.jpg',
+    heroPosition: 'center 20%',
+    franchise: 'Yellowstone',
+    title: 'Yellowstone in order: 1883, 1923 and the sequels',
+    metaDescription: 'Yellowstone, 1883, 1923, Marshals and Dutton Ranch in release order and story order, where to start, and why The Madison is not on the list.',
+    h1: 'Yellowstone shows in order',
+    intro: [
+      'Five series about the Dutton family. Yellowstone came first, in 2018; two prequels and two sequels followed.',
+      'Start with Yellowstone or with 1883. Marshals and Dutton Ranch take place after Yellowstone ends, so keep those two for last.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'The series in the order they started.',
+        items: [
+          { title: 'Yellowstone', year: 2018, tmdbId: 73586, posterPath: 'https://image.tmdb.org/t/p/w342/peNC0eyc3TQJa6x4TdKcBPNP4t0.jpg', kind: 'series', note: 'the main series, five seasons' },
+          { title: '1883', year: 2021, tmdbId: 118357, posterPath: 'https://image.tmdb.org/t/p/w342/waLbm384SQDwLTCn6ttPqQS5kfV.jpg', kind: 'series', note: 'prequel, one season' },
+          { title: '1923', year: 2022, tmdbId: 157744, posterPath: 'https://image.tmdb.org/t/p/w342/zgZRJZvZn5cpsWAB0zMUdad3iZd.jpg', kind: 'series', note: 'prequel, two seasons' },
+          { title: 'Marshals', year: 2026, tmdbId: 290856, posterPath: 'https://image.tmdb.org/t/p/w342/zV1MRb6eqx6Uj3NSXquZFfz75pa.jpg', kind: 'series', note: 'sequel, with Kayce Dutton' },
+          { title: 'Dutton Ranch', year: 2026, tmdbId: 299167, posterPath: 'https://image.tmdb.org/t/p/w342/xsiecCxd8lkcAluw0wWwbW5CwSv.jpg', kind: 'series', note: 'sequel, with Beth and Rip' },
+        ],
+      },
+      {
+        heading: 'Story order',
+        blurb: 'The prequels first. Marshals and Dutton Ranch both take place after Yellowstone and follow different members of the family.',
+        items: [
+          { title: '1883', year: 2021, tmdbId: 118357, posterPath: 'https://image.tmdb.org/t/p/w342/waLbm384SQDwLTCn6ttPqQS5kfV.jpg', kind: 'series', note: 'set in 1883' },
+          { title: '1923', year: 2022, tmdbId: 157744, posterPath: 'https://image.tmdb.org/t/p/w342/zgZRJZvZn5cpsWAB0zMUdad3iZd.jpg', kind: 'series', note: 'set in 1923' },
+          { title: 'Yellowstone', year: 2018, tmdbId: 73586, posterPath: 'https://image.tmdb.org/t/p/w342/peNC0eyc3TQJa6x4TdKcBPNP4t0.jpg', kind: 'series', note: 'present day' },
+          { title: 'Marshals', year: 2026, tmdbId: 290856, posterPath: 'https://image.tmdb.org/t/p/w342/zV1MRb6eqx6Uj3NSXquZFfz75pa.jpg', kind: 'series', note: 'after Yellowstone' },
+          { title: 'Dutton Ranch', year: 2026, tmdbId: 299167, posterPath: 'https://image.tmdb.org/t/p/w342/xsiecCxd8lkcAluw0wWwbW5CwSv.jpg', kind: 'series', note: 'after Yellowstone' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Should I watch 1883 before Yellowstone?',
+        a: [
+          'You do not have to. It tells how the Duttons came to Montana, with other characters, and it is complete in ten episodes. James and Margaret Dutton from 1883 appear in flashbacks in the fourth season of Yellowstone, so it also fits in before that season.',
+        ],
+      },
+      {
+        q: 'Is The Madison part of Yellowstone?',
+        a: [
+          'No. It was first announced as a sequel to Yellowstone and became a series of its own, about another family, the Clyburns.',
+        ],
+      },
+      {
+        q: 'Are Marshals and Dutton Ranch finished?',
+        a: [
+          'No. The second season of Marshals started in October 2026, and Dutton Ranch has been renewed for a second season.',
+        ],
+      },
+      {
+        q: 'How long is Yellowstone?',
+        a: [
+          'Its five seasons are 53 episodes, about 45 hours. 1883 adds about 9 hours in 10 episodes, and 1923 about 15 hours in 15 episodes.',
+        ],
+      },
+    ],
+  },
 ];
 
 /**

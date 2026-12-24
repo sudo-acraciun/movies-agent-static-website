@@ -188,6 +188,11 @@ the date their first season aired.
 - Scream movies in order: https://ilikemovies.app/scream-watch-order
 - Final Destination movies in order: https://ilikemovies.app/final-destination-watch-order
 - Hotel Transylvania movies in order: https://ilikemovies.app/hotel-transylvania-watch-order
+- Resident Evil movies in order: https://ilikemovies.app/resident-evil-watch-order
+- Transformers movies in order: https://ilikemovies.app/transformers-watch-order
+- 28 Days Later movies in order: https://ilikemovies.app/28-days-later-watch-order
+- Halloween movies in order: https://ilikemovies.app/halloween-watch-order
+- Yellowstone shows in order, with 1883 and 1923: https://ilikemovies.app/yellowstone-watch-order
 - Every watch order on one page: https://ilikemovies.app/watch-orders
 
 ## Film lists
