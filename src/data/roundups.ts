@@ -2199,4 +2199,404 @@ export const ROUNDUPS: Roundup[] = [
       },
     ],
   },
+  {
+    slug: 'movie-tracker-apps',
+    title: 'Best movie tracker apps in 2027 | I Like Movies',
+    metaDescription:
+      'Seven movie tracker apps compared by what you need: a film diary, TV episodes, automatic tracking, watching together, no ads, and taking your history with you.',
+    h1: 'Best movie tracker apps in 2027 (we compared 7)',
+    query: 'What is the best movie tracker app?',
+    linksWatchOrders: true,
+    published: '2026-12-28',
+    modified: '2026-12-28',
+    related: { href: '/best/movie-stats-apps', label: 'best apps for watch stats' },
+    intro: [
+      'There is no single best movie tracker, because people mean different things by the word. For some it is a diary of films with reviews to share. For others it is one list of every film and episode, or a history that fills itself in while they watch.',
+      'So this page starts from the need. If you only track films and like to write about them, Letterboxd is the one to beat. If you want films and TV in one free app with no ads, and lists you can fill with other people, that is what we built I Like Movies for. If you never want to press a button, look at Trakt.',
+    ],
+    methodology: [
+      'We compared the apps on five things: whether films and TV live together, how a title gets marked as watched, what the free version leaves out, whether the app shows ads, and whether you can take your history with you. The last one matters more since TV Time closed on 15 July 2026 and deleted what people had not exported.',
+      'Facts come from each app’s own site, help pages and store listings, read in December 2026. We did not score the apps, and we make one of them.',
+    ],
+    disclosure:
+      'This roundup is published by the makers of I Like Movies, which ' + OUR_DISCLOSURE_TAIL,
+    apps: [
+      {
+        rank: 1,
+        name: 'I Like Movies',
+        isUs: true,
+        bestFor: 'films and TV in one free app with no ads, shared with the people you watch with',
+        blurb: [
+          'I Like Movies is a movie and TV tracker for iPhone and Android. It keeps films and series in one library, down to the episode, with ratings, notes, rewatches and a stats page. It reads an export from Letterboxd, IMDb, Trakt or TV Time, so an old history does not have to be typed in again.',
+          'What sets it apart is what happens around the record. A watch group gives your partner, family or friends a chat and lists you can all edit, and the assistant suggests titles from your own ratings that you have not seen yet. Nothing is held back for a paid version, because there is none.',
+        ],
+        pros: [
+          'Films and TV in one library, tracked by episode',
+          'Free, with no ads and no paid tier',
+          'Watch groups with shared lists and a chat',
+          'Exports everything as a zip of spreadsheet files',
+        ],
+        cons: [
+          'No automatic tracking: you mark things watched yourself',
+          'No web app, and no public reviews',
+        ],
+      },
+      {
+        rank: 2,
+        name: 'Letterboxd',
+        bestFor: 'a film diary with a large community around it',
+        blurb: [
+          'Letterboxd is where people who love film keep their diary: log it, rate it, review it, make lists, follow others. Films, diary entries, reviews and lists are unlimited on a free account.',
+          'It covers films only. The New York Times Company agreed to buy it in December 2026, and TV is planned but not part of it yet. Stats pages, filtering by your streaming services and an ad-free app come with a paid plan.',
+        ],
+        pros: [
+          'The strongest community and reviews of any film app',
+          'Unlimited diary, reviews and lists for free',
+          'Works on the web, iPhone and Android',
+        ],
+        cons: [
+          'No TV series yet',
+          'Ads on the free version, and stats need a paid plan',
+        ],
+      },
+      {
+        rank: 3,
+        name: 'Trakt',
+        bestFor: 'tracking that happens by itself',
+        blurb: [
+          'Trakt can log what you play in Plex, Kodi and other players without you doing anything, and many other apps read and write the same history. It tracks films and episodes, has a calendar, and imports from IMDb, Letterboxd, Plex and TV Time.',
+          'A free account limits how much your lists and watchlist can hold. All-time stats and a year in review are part of VIP.',
+        ],
+        pros: [
+          'Automatic tracking from players and media servers',
+          'Works together with many other apps',
+          'Films and TV, on phones, the web and TVs',
+        ],
+        cons: [
+          'Free accounts have limits on lists and the watchlist',
+          'More to set up than a simple tracker',
+        ],
+      },
+      {
+        rank: 4,
+        name: 'Moviebase',
+        bestFor: 'a release calendar that syncs with Trakt',
+        blurb: [
+          'Moviebase tracks films and episodes on Android and iPhone, with a release calendar and reminders. It syncs both ways with Trakt and imports from TV Time, Letterboxd, IMDb, Simkl and SeriesGuide.',
+          'The free version shows ads. Removing them, the statistics and a backup file are part of Premium.',
+        ],
+        pros: [
+          'Two-way Trakt sync',
+          'Imports from six other trackers',
+          'Calendar and reminders for films and episodes',
+        ],
+        cons: [
+          'Ads on the free version',
+          'Statistics need Premium',
+        ],
+      },
+      {
+        rank: 5,
+        name: 'Simkl',
+        bestFor: 'films, TV and anime in one place',
+        blurb: [
+          'Simkl gives anime a place of its own, next to films and TV. A browser extension can log what you watch on streaming sites. It imports from Trakt, Letterboxd, IMDb, MyAnimeList, Netflix and others, and puts no limit on how many titles you track.',
+          'Much of it lives on the website; the phone app is a companion to it. The free plan shows occasional ads, and downloading your history as a file is for paying members.',
+        ],
+        pros: [
+          'Films, TV and anime together',
+          'Automatic tracking through a browser extension',
+          'Imports from more than 20 services',
+        ],
+        cons: [
+          'Occasional ads on the free plan',
+          'A backup file of your history needs a paid plan',
+        ],
+      },
+      {
+        rank: 6,
+        name: 'Bingers',
+        bestFor: 'people who miss TV Time',
+        blurb: [
+          'Bingers was launched in August 2026 by a co-founder of TV Time. It tracks films as well as shows, with episode ratings, votes on characters and spoiler-free comments, and it imports a TV Time export.',
+          'It is free, and says it will stay free. Optional supporter plans add extras such as automatic tracking from Plex.',
+        ],
+        pros: [
+          'Ratings, votes and comments around every episode',
+          'Films and TV, free',
+        ],
+        cons: [
+          'New: it launched in August 2026',
+          'Built around series first, films second',
+        ],
+      },
+      {
+        rank: 7,
+        name: 'Sofa Time',
+        bestFor: 'iPhone and iPad owners who want widgets',
+        blurb: [
+          'Sofa Time tracks films and episodes on iPhone and iPad, shows where titles stream, and syncs through iCloud, Trakt or Simkl. Widgets and reminders keep the next premiere in view.',
+        ],
+        pros: [
+          'Syncs through iCloud, Trakt or Simkl',
+          'Widgets and reminders',
+        ],
+        cons: [
+          'Apple devices only, no Android app',
+          'Built around series first, films second',
+        ],
+      },
+    ],
+    tableCols: ['I Like Movies', 'Letterboxd', 'Trakt', 'Moviebase', 'Simkl'],
+    table: [
+      {
+        feature: 'Films and TV together',
+        cells: ['Yes, per episode', 'Films only', 'Yes, per episode', 'Yes, per episode', 'Yes, plus anime'],
+      },
+      {
+        feature: 'Tracks by itself',
+        cells: ['No, you mark it', 'No, you mark it', 'Yes, from players', 'Through Trakt', 'Yes, in the browser'],
+      },
+      {
+        feature: 'Stats on what you watched',
+        cells: ['Free', 'Paid plan', 'Basic free, full with VIP', 'Premium', 'Basic free'],
+      },
+      {
+        feature: 'Your history as a file',
+        cells: ['Yes, free', 'Yes', 'Yes', 'Backup with Premium', 'With a paid plan'],
+      },
+      {
+        feature: 'Ads',
+        cells: ['None', 'On the free version', 'On the free version', 'On the free version', 'On the free version'],
+      },
+    ],
+    verdict: [
+      'For films only, with reviews and a community, choose Letterboxd. For films and TV in one free app with no ads, with lists you fill together, choose I Like Movies. For tracking that runs by itself, choose Trakt, and add Moviebase if you want its release calendar on top. Simkl is the pick when anime is a big part of what you watch, Bingers is the closest to the old TV Time, and Sofa Time suits people who live on Apple devices.',
+      'We also have separate pages for Android and for iPhone, linked below, with the apps that exist on only one of them.',
+    ],
+    faqs: [
+      {
+        q: 'What is the best movie tracker app?',
+        a: [
+          'For a film diary with reviews, Letterboxd. For films and TV together in a free app with no ads, I Like Movies. For automatic tracking, Trakt. Those three cover what most people mean by a movie tracker.',
+        ],
+      },
+      {
+        q: 'What is the best free movie tracker with no ads?',
+        a: [
+          'I Like Movies is free on iPhone and Android, shows no ads and has no paid version, so the stats, shared lists and imports are open to everyone. Letterboxd, Trakt, Moviebase and Simkl are free to use too, and all four sell a plan that removes ads.',
+        ],
+      },
+      {
+        q: 'Which app tracks both movies and TV shows?',
+        a: [
+          'I Like Movies, Trakt, Moviebase, Simkl, Bingers and Sofa Time all track films and individual episodes. Letterboxd is films only for now.',
+        ],
+      },
+      {
+        q: 'Can I move my history from one tracker to another?',
+        a: [
+          'Usually, through an export file. I Like Movies reads exports from Letterboxd, IMDb, Trakt and TV Time, shows you everything before it is added, and lets you undo an import within a day. Moviebase and Simkl read a longer list of services.',
+        ],
+      },
+      {
+        q: 'What happens to my history if a tracker shuts down?',
+        a: [
+          'It can disappear. TV Time closed on 15 July 2026, and only people who had saved an export kept theirs. Whatever app you choose, export a copy now and then. In I Like Movies it is in Settings and saves a zip of spreadsheet files with your ratings, watched titles, watchlist, lists and notes.',
+        ],
+      },
+      {
+        q: 'Is there a movie tracker I can use with my partner?',
+        a: [
+          'Yes. In I Like Movies you make a watch group with your partner, family or friends. It has its own chat and a Watch next list that everyone in it can edit, while your own ratings and watchlist stay yours. Trakt members can invite others to edit one of their lists.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'movie-stats-apps',
+    title: 'Best apps for movie and TV watch stats in 2027 | I Like Movies',
+    metaDescription:
+      'Which app shows stats about the movies and shows you have watched? Six compared: what each one counts, whether TV is included, and which stats are free or paid.',
+    h1: 'Best apps for movie and TV watch stats in 2027 (we compared 6)',
+    query: 'Which app shows stats about the movies and shows I have watched?',
+    published: '2026-12-28',
+    modified: '2026-12-28',
+    related: { href: '/best/movie-tracker-apps', label: 'best movie tracker apps' },
+    intro: [
+      'How many films did you watch this year, how many hours was that, and which director do you keep coming back to? A tracker can answer all of it, but most apps put the good part of the answer behind a paid plan.',
+      'So this page looks at two things first: which stats you get for free, and whether they cover films and TV or only one of the two.',
+    ],
+    methodology: [
+      'We compared what each app says it counts, whether films and series are both included, which stats need a paid plan, and whether you can bring an old history with you, since stats are only as good as the record behind them.',
+      'Facts come from each app’s own site, help pages and store listings, read in December 2026, and for Bingers also from a TechRadar review of August 2026. We make one of these apps. Others go deeper if you pay, and we say which.',
+    ],
+    disclosure:
+      'This roundup is published by the makers of I Like Movies, which ' + OUR_DISCLOSURE_TAIL,
+    apps: [
+      {
+        rank: 1,
+        name: 'I Like Movies',
+        isUs: true,
+        bestFor: 'free stats on films and TV together',
+        blurb: [
+          'I Like Movies is a free movie and TV tracker for iPhone and Android with a stats page open to everyone. It shows your total watch time, films and series watched, this year’s count, rewatches, how you spread your ratings and how your average compares with everyone else’s, and the genres, directors, actors, decades and countries you watch most.',
+          'You do not have to start from zero. Import a Letterboxd, IMDb, Trakt or TV Time export and the page fills in from the history you already have.',
+        ],
+        pros: [
+          'Every stat is free, with no ads',
+          'Films and TV in one set of numbers',
+          'Works on an imported history from day one',
+        ],
+        cons: [
+          'Lighter than Trakt VIP or Letterboxd Pro for people who love charts',
+          'Counts only what you mark or import, with no automatic tracking',
+          'In the app only, not in a browser',
+        ],
+      },
+      {
+        rank: 2,
+        name: 'Trakt',
+        bestFor: 'the most detailed record of films and TV',
+        blurb: [
+          'Trakt logs what you play in Plex, Kodi and other players by itself, so its numbers can be more complete than any you keep by hand. Free accounts get personal stats about their watching habits.',
+          'The big pages are for VIP members: all-time stats, a year in review for each year you have tracked, and a month in review.',
+        ],
+        pros: [
+          'Automatic tracking makes the numbers complete',
+          'All-time, yearly and monthly reviews',
+        ],
+        cons: [
+          'The detailed stats need VIP',
+          'Ads on the free version',
+        ],
+      },
+      {
+        rank: 3,
+        name: 'Letterboxd',
+        bestFor: 'the best stats if you only watch films',
+        blurb: [
+          'Letterboxd Pro turns your film diary into yearly and all-time stats pages, with the directors, actors, countries and genres behind them. For films, it goes further than anything else here.',
+          'It does not cover TV, and the stats pages come with the paid plans. Free members who logged at least ten films in a year can get a summary by email in January, if they accept its news emails.',
+        ],
+        pros: [
+          'Yearly and all-time pages for films',
+          'A free yearly email for members who log enough',
+        ],
+        cons: [
+          'Stats pages need Pro or Patron',
+          'Films only',
+        ],
+      },
+      {
+        rank: 4,
+        name: 'Moviebase',
+        bestFor: 'watch time and habits next to a Trakt account',
+        blurb: [
+          'Moviebase shows how much you have watched, your total watch time and your favorite genres, for films and TV. It syncs with Trakt in both directions, so the numbers can include what other apps logged.',
+          'By its own description, the statistics are part of Premium, as is removing ads.',
+        ],
+        pros: [
+          'Films and TV, with watch time and genres',
+          'Includes your Trakt history',
+        ],
+        cons: [
+          'Statistics need Premium',
+          'Ads on the free version',
+        ],
+      },
+      {
+        rank: 5,
+        name: 'Simkl',
+        bestFor: 'stats that keep anime separate',
+        blurb: [
+          'Simkl tracks films, TV and anime as three kinds of watching, and its website has profile statistics and charts. The free plan includes what it calls basic statistics.',
+          'The charts are on the website rather than in the phone app.',
+        ],
+        pros: [
+          'Films, TV and anime in one profile',
+          'Basic statistics for free',
+        ],
+        cons: [
+          'Occasional ads on the free plan',
+          'You need the website for the charts',
+        ],
+      },
+      {
+        rank: 6,
+        name: 'Bingers',
+        bestFor: 'a few numbers with a community around them',
+        blurb: [
+          'Bingers, from a co-founder of TV Time, shows your total watched time and number of episodes, and how your votes on characters compare with other people’s. It tracks films too.',
+          'TechRadar’s reviewer liked the app and asked for more stats. It launched in August 2026, so that may change.',
+        ],
+        pros: [
+          'Free, films and TV',
+          'Compare your votes with other fans',
+        ],
+        cons: [
+          'Few stats so far',
+          'New: it launched in August 2026',
+        ],
+      },
+    ],
+    tableCols: ['I Like Movies', 'Trakt', 'Letterboxd', 'Moviebase', 'Simkl'],
+    table: [
+      {
+        feature: 'Covers',
+        cells: ['Films and TV', 'Films and TV', 'Films only', 'Films and TV', 'Films, TV and anime'],
+      },
+      {
+        feature: 'Free stats',
+        cells: ['All of them', 'Basic', 'Yearly email', 'Not without Premium', 'Basic'],
+      },
+      {
+        feature: 'Paid stats',
+        cells: ['None, there is no paid plan', 'All-time, yearly, monthly', 'Yearly and all-time pages', 'Statistics are Premium', 'More with a paid plan'],
+      },
+      {
+        feature: 'Fills in by itself',
+        cells: ['No, you mark it', 'Yes, from players', 'No, you mark it', 'Through Trakt', 'Yes, in the browser'],
+      },
+      {
+        feature: 'Ads',
+        cells: ['None', 'On the free version', 'On the free version', 'On the free version', 'On the free version'],
+      },
+    ],
+    verdict: [
+      'If you want to see your watch time, top genres, directors and actors across films and TV without paying, I Like Movies does it for free and can start from a history you import. If stats are the reason you track, and you are happy to pay, Trakt VIP is the most complete for films and TV together, and Letterboxd Pro is the best for films alone. Moviebase makes sense if you already use it with Trakt, Simkl if you watch a lot of anime.',
+    ],
+    faqs: [
+      {
+        q: 'Which app shows stats about the movies and shows I have watched?',
+        a: [
+          'I Like Movies, Trakt, Moviebase, Simkl and Bingers show stats for both films and TV. In I Like Movies all of them are free. Trakt and Moviebase keep their detailed stats for paying members. Letterboxd has excellent stats for films only, on its paid plans.',
+        ],
+      },
+      {
+        q: 'Can I see my movie stats for free?',
+        a: [
+          'Yes. I Like Movies has a free stats page with watch time, counts, rating spread, genres, directors, actors, decades and countries, and no ads. Trakt and Simkl have basic stats on their free plans, and Letterboxd emails free members a yearly summary if they logged at least ten films.',
+        ],
+      },
+      {
+        q: 'How do I see how many hours of movies and TV I have watched?',
+        a: [
+          'You need an app that knows what you have seen. Mark titles as you go, or import an export file from Letterboxd, IMDb, Trakt or a saved TV Time archive into I Like Movies, and your profile shows the total watch time.',
+        ],
+      },
+      {
+        q: 'Can I get Letterboxd stats without Pro?',
+        a: [
+          'Not the stats pages on Letterboxd itself. You can export your Letterboxd history and import the .zip into I Like Movies, which shows genres, directors, actors, decades, countries and your rating spread for free. It is a copy made once, not a sync.',
+        ],
+      },
+      {
+        q: 'Does Netflix show how many hours I have watched?',
+        a: [
+          'Not as a stats page. Netflix lets you see and download a list of what a profile has watched, but it does not add up the hours, and it knows nothing about your other services. A separate tracker covers everything you watch, wherever you watch it.',
+        ],
+      },
+    ],
+  },
 ];
