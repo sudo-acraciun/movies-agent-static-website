@@ -5899,6 +5899,382 @@ export const WATCH_ORDERS: WatchOrder[] = [
       },
     ],
   },
+  {
+    slug: 'friday-the-13th-watch-order',
+    published: '2026-12-24',
+    modified: '2026-12-24',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/j1PzqAMU4LzUnz60q9EEqmeX24n.jpg',
+    heroPosition: 'center 18%',
+    franchise: 'Friday the 13th',
+    title: 'Friday the 13th movies in order, with Crystal Lake',
+    metaDescription: 'All 12 Friday the 13th movies in release order and story order, where Freddy vs. Jason and Jason X fit, and the prequel series Crystal Lake.',
+    h1: 'Friday the 13th movies in order',
+    intro: [
+      'Twelve films from 1980 to 2009, and Crystal Lake, a prequel series that started in October 2026. A new film, Jason, is due in 2027.',
+      'Release order works for a first watch. Story order changes three things: Crystal Lake goes first, Freddy vs. Jason moves before Jason X, and the 2009 film stands alone.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'The films in the order they came out.',
+        items: [
+          { title: 'Friday the 13th', year: 1980, tmdbId: 4488, posterPath: 'https://image.tmdb.org/t/p/w342/uGGpnWHOmWTARVN9wbC1nPxNgps.jpg', kind: 'film', note: 'the first film' },
+          { title: 'Friday the 13th Part 2', year: 1981, tmdbId: 9725, posterPath: 'https://image.tmdb.org/t/p/w342/92rGctBMTv4uaSlIBVnhz01kRWL.jpg', kind: 'film' },
+          { title: 'Friday the 13th Part III', year: 1982, tmdbId: 9728, posterPath: 'https://image.tmdb.org/t/p/w342/9kukTSlgFgXnQGdpcHvHcpTDiUc.jpg', kind: 'film', note: 'the hockey mask appears' },
+          { title: 'Friday the 13th: The Final Chapter', year: 1984, tmdbId: 9730, posterPath: 'https://image.tmdb.org/t/p/w342/1J7zudfR3VLPwAf9lK5YPfSu0n6.jpg', kind: 'film' },
+          { title: 'Friday the 13th: A New Beginning', year: 1985, tmdbId: 9731, posterPath: 'https://image.tmdb.org/t/p/w342/ewnIs4aCuWnKQ13Eaj8f3ybrQc8.jpg', kind: 'film' },
+          { title: 'Friday the 13th Part VI: Jason Lives', year: 1986, tmdbId: 10225, posterPath: 'https://image.tmdb.org/t/p/w342/6vdUpHvkspQonXBdWcLWW5ciEPJ.jpg', kind: 'film' },
+          { title: 'Friday the 13th Part VII: The New Blood', year: 1988, tmdbId: 10281, posterPath: 'https://image.tmdb.org/t/p/w342/rUzk9Qnyz2FZGxHMBrq6DYIQZkO.jpg', kind: 'film' },
+          { title: 'Friday the 13th Part VIII: Jason Takes Manhattan', year: 1989, tmdbId: 10283, posterPath: 'https://image.tmdb.org/t/p/w342/6ezOsZ9UzqGnbDokaatxdOWP6e9.jpg', kind: 'film' },
+          { title: 'Jason Goes to Hell: The Final Friday', year: 1993, tmdbId: 10285, posterPath: 'https://image.tmdb.org/t/p/w342/Aacq05foqiWdXqetFv02HBvMoJy.jpg', kind: 'film' },
+          { title: 'Jason X', year: 2001, tmdbId: 11470, posterPath: 'https://image.tmdb.org/t/p/w342/ggOND0hfoE0f3K857joSzEeIchb.jpg', kind: 'film', note: 'set in the future' },
+          { title: 'Freddy vs. Jason', year: 2003, tmdbId: 6466, posterPath: 'https://image.tmdb.org/t/p/w342/ffoBCQ7y63Tvo48HsJqr1XOiqiV.jpg', kind: 'film', note: 'crossover with A Nightmare on Elm Street' },
+          { title: 'Friday the 13th', year: 2009, tmdbId: 13207, posterPath: 'https://image.tmdb.org/t/p/w342/3Ppxf9tQEkDgVS2JmdQ47LD56jG.jpg', kind: 'film', note: 'a new start' },
+        ],
+      },
+      {
+        heading: 'Story order',
+        blurb: 'The prequel series and the first eleven films. The 2009 film is not part of this story.',
+        items: [
+          { title: 'Crystal Lake', year: 2026, tmdbId: 213562, posterPath: 'https://image.tmdb.org/t/p/w342/3ENhExiD2fcjk5FX0AcAXcvLu9N.jpg', kind: 'series', note: 'one season so far, set in 1972' },
+          { title: 'Friday the 13th', year: 1980, tmdbId: 4488, posterPath: 'https://image.tmdb.org/t/p/w342/uGGpnWHOmWTARVN9wbC1nPxNgps.jpg', kind: 'film' },
+          { title: 'Friday the 13th Part 2', year: 1981, tmdbId: 9725, posterPath: 'https://image.tmdb.org/t/p/w342/92rGctBMTv4uaSlIBVnhz01kRWL.jpg', kind: 'film' },
+          { title: 'Friday the 13th Part III', year: 1982, tmdbId: 9728, posterPath: 'https://image.tmdb.org/t/p/w342/9kukTSlgFgXnQGdpcHvHcpTDiUc.jpg', kind: 'film' },
+          { title: 'Friday the 13th: The Final Chapter', year: 1984, tmdbId: 9730, posterPath: 'https://image.tmdb.org/t/p/w342/1J7zudfR3VLPwAf9lK5YPfSu0n6.jpg', kind: 'film' },
+          { title: 'Friday the 13th: A New Beginning', year: 1985, tmdbId: 9731, posterPath: 'https://image.tmdb.org/t/p/w342/ewnIs4aCuWnKQ13Eaj8f3ybrQc8.jpg', kind: 'film' },
+          { title: 'Friday the 13th Part VI: Jason Lives', year: 1986, tmdbId: 10225, posterPath: 'https://image.tmdb.org/t/p/w342/6vdUpHvkspQonXBdWcLWW5ciEPJ.jpg', kind: 'film' },
+          { title: 'Friday the 13th Part VII: The New Blood', year: 1988, tmdbId: 10281, posterPath: 'https://image.tmdb.org/t/p/w342/rUzk9Qnyz2FZGxHMBrq6DYIQZkO.jpg', kind: 'film' },
+          { title: 'Friday the 13th Part VIII: Jason Takes Manhattan', year: 1989, tmdbId: 10283, posterPath: 'https://image.tmdb.org/t/p/w342/6ezOsZ9UzqGnbDokaatxdOWP6e9.jpg', kind: 'film' },
+          { title: 'Jason Goes to Hell: The Final Friday', year: 1993, tmdbId: 10285, posterPath: 'https://image.tmdb.org/t/p/w342/Aacq05foqiWdXqetFv02HBvMoJy.jpg', kind: 'film' },
+          { title: 'Freddy vs. Jason', year: 2003, tmdbId: 6466, posterPath: 'https://image.tmdb.org/t/p/w342/ffoBCQ7y63Tvo48HsJqr1XOiqiV.jpg', kind: 'film', note: 'set before Jason X' },
+          { title: 'Jason X', year: 2001, tmdbId: 11470, posterPath: 'https://image.tmdb.org/t/p/w342/ggOND0hfoE0f3K857joSzEeIchb.jpg', kind: 'film', note: 'most of it set around the year 2455' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'When does Jason get his hockey mask?',
+        a: [
+          'In Friday the 13th Part III (1982). He takes it from one of his victims and wears it from then on.',
+        ],
+      },
+      {
+        q: 'Should I watch Crystal Lake first?',
+        a: [
+          'Not on a first watch. The 1980 film keeps a secret, and a prequel about Pamela Voorhees, Jason\'s mother, can spoil it. The series has one season of eight episodes, and a second was ordered in December 2026.',
+        ],
+      },
+      {
+        q: 'Is there a new Friday the 13th movie?',
+        a: [
+          'Yes. It is called Jason, Steve Miner directs, and its release date is August 13, 2027. Miner also directed Part 2 and Part III.',
+        ],
+      },
+      {
+        q: 'Do I need the Nightmare on Elm Street films for Freddy vs. Jason?',
+        a: [
+          'It helps to know who Freddy Krueger is, and the first A Nightmare on Elm Street (1984) is enough for that. The film explains the rest.',
+        ],
+      },
+      {
+        q: 'How long are the Friday the 13th movies?',
+        a: [
+          'The twelve films run 18 hours 26 minutes in total.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'batman-watch-order',
+    published: '2026-12-24',
+    modified: '2026-12-24',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/IYUD7rAIXzBM91TT3Z5fILUS7n.jpg',
+    heroPosition: 'center 45%',
+    franchise: 'Batman',
+    title: 'Batman movies in order: which ones belong together',
+    metaDescription: 'The Batman movies in order, sorted by the story they belong to: The Dark Knight trilogy, The Batman and The Penguin, and the films of 1989 to 1997.',
+    h1: 'Batman movies in order',
+    intro: [
+      'The Batman films are several separate stories, not one long series. Pick one, watch it in order, and skip the rest if you like.',
+      'New to all of them? Start with The Dark Knight trilogy, or with The Batman (2022) if you want to be ready for its sequel in 2028.',
+    ],
+    sections: [
+      {
+        heading: 'The Dark Knight trilogy',
+        blurb: 'Christopher Nolan\'s three films with Christian Bale. One story with a beginning and an end.',
+        items: [
+          { title: 'Batman Begins', year: 2005, tmdbId: 272, posterPath: 'https://image.tmdb.org/t/p/w342/sPX89Td70IDDjVr85jdSBb4rWGr.jpg', kind: 'film', note: 'how Bruce Wayne becomes Batman' },
+          { title: 'The Dark Knight', year: 2008, tmdbId: 155, posterPath: 'https://image.tmdb.org/t/p/w342/qJ2tW6WMUDux911r6m7haRef0WH.jpg', kind: 'film', note: 'with Heath Ledger as the Joker' },
+          { title: 'The Dark Knight Rises', year: 2012, tmdbId: 49026, posterPath: 'https://image.tmdb.org/t/p/w342/hr0L2aueqlP2BYUblTTjmtn0hw4.jpg', kind: 'film', note: 'the ending' },
+        ],
+      },
+      {
+        heading: 'The Batman and The Penguin',
+        blurb: 'Matt Reeves\'s films with Robert Pattinson. The Penguin follows the events of the film and leads into the sequel.',
+        items: [
+          { title: 'The Batman', year: 2022, tmdbId: 414906, posterPath: 'https://image.tmdb.org/t/p/w342/74xTEgt7R36Fpooo50r9T25onhq.jpg', kind: 'film' },
+          { title: 'The Penguin', year: 2024, tmdbId: 194764, posterPath: 'https://image.tmdb.org/t/p/w342/vOWcqC4oDQws1doDWLO7d3dh5qc.jpg', kind: 'series', note: 'one season of eight episodes' },
+        ],
+      },
+      {
+        heading: 'The films of 1989 to 1997',
+        blurb: 'Four films with three Batmen: Michael Keaton in the first two, then Val Kilmer, then George Clooney.',
+        items: [
+          { title: 'Batman', year: 1989, tmdbId: 268, posterPath: 'https://image.tmdb.org/t/p/w342/cij4dd21v2Rk2YtUQbV5kW69WB2.jpg', kind: 'film', note: 'with Jack Nicholson as the Joker' },
+          { title: 'Batman Returns', year: 1992, tmdbId: 364, posterPath: 'https://image.tmdb.org/t/p/w342/jKBjeXM7iBBV9UkUcOXx3m7FSHY.jpg', kind: 'film', note: 'with Catwoman and the Penguin' },
+          { title: 'Batman Forever', year: 1995, tmdbId: 414, posterPath: 'https://image.tmdb.org/t/p/w342/i0fJS8M5UKoETjjJ0zwUiKaR8tr.jpg', kind: 'film', note: 'with Val Kilmer' },
+          { title: 'Batman & Robin', year: 1997, tmdbId: 415, posterPath: 'https://image.tmdb.org/t/p/w342/i7hEUpDuMN2LOrCEifFyGSHZQSY.jpg', kind: 'film', note: 'with George Clooney' },
+        ],
+      },
+      {
+        heading: 'Films that stand alone',
+        blurb: 'Each of these can be watched without any other.',
+        items: [
+          { title: 'Batman', year: 1966, tmdbId: 2661, posterPath: 'https://image.tmdb.org/t/p/w342/zzoPxWHnPa0eyfkMLgwbNvdEcVF.jpg', kind: 'film', note: 'with Adam West, from the 1960s TV series' },
+          { title: 'Batman: Mask of the Phantasm', year: 1993, tmdbId: 14919, posterPath: 'https://image.tmdb.org/t/p/w342/hT4ehUteagUrhUOHAtmYiY7mp5l.jpg', kind: 'film', note: 'animated, from Batman: The Animated Series' },
+          { title: 'The Lego Batman Movie', year: 2017, tmdbId: 324849, posterPath: 'https://image.tmdb.org/t/p/w342/e1TliRWOdXQ73pRunbpFiGst6Kd.jpg', kind: 'film', note: 'animated comedy, a spin-off of The Lego Movie' },
+        ],
+      },
+    ],
+    related: [
+      { href: '/dceu-watch-order', label: 'DCEU movies in order, with Ben Affleck\'s Batman' },
+      { href: '/dcu-watch-order', label: 'DC Universe watch order, the current one' },
+    ],
+    faqs: [
+      {
+        q: 'Which Batman movie should I watch first?',
+        a: [
+          'Batman Begins (2005). It tells how Bruce Wayne becomes Batman, and The Dark Knight and The Dark Knight Rises continue it.',
+        ],
+      },
+      {
+        q: 'Is The Batman (2022) connected to The Dark Knight?',
+        a: [
+          'No. It is a new start with Robert Pattinson. It also stands apart from the films with Ben Affleck.',
+        ],
+      },
+      {
+        q: 'When does The Batman: Part II come out?',
+        a: [
+          'In US cinemas on February 18, 2028. The Penguin sets up its story, so watch the series between the two films.',
+        ],
+      },
+      {
+        q: 'Where are the Ben Affleck films?',
+        a: [
+          'They belong to the DC Extended Universe, next to Superman and Wonder Woman, and start with Batman v Superman: Dawn of Justice (2016). Our DCEU page has them in order.',
+        ],
+      },
+      {
+        q: 'How long is The Dark Knight trilogy?',
+        a: [
+          'The three films run 7 hours 37 minutes in total. The four films of 1989 to 1997 run 8 hours 18 minutes.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'avatar-watch-order',
+    published: '2026-12-24',
+    modified: '2026-12-24',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/cd8YDn7M0lfaHhZdU6MvCDxPalP.jpg',
+    heroPosition: 'center 40%',
+    franchise: 'Avatar',
+    title: 'Avatar movies in order, up to Fire and Ash',
+    metaDescription: 'James Cameron\'s Avatar movies in order: Avatar, The Way of Water and Fire and Ash, how long they are, and when Avatar 4 and Avatar 5 come out.',
+    h1: 'Avatar movies in order',
+    intro: [
+      'Three films from 2009 to 2025, all directed by James Cameron and set on the moon Pandora. Release order is also story order.',
+      'Two more are planned, for 2029 and 2031.',
+    ],
+    sections: [
+      {
+        heading: 'Release and story order',
+        blurb: 'One order for both.',
+        items: [
+          { title: 'Avatar', year: 2009, tmdbId: 19995, posterPath: 'https://image.tmdb.org/t/p/w342/gKY6q7SjCkAU6FqvqWybDYgUKIF.jpg', kind: 'film', note: 'set in 2154' },
+          { title: 'Avatar: The Way of Water', year: 2022, tmdbId: 76600, posterPath: 'https://image.tmdb.org/t/p/w342/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg', kind: 'film', note: 'set 16 years after the first film' },
+          { title: 'Avatar: Fire and Ash', year: 2025, tmdbId: 83533, posterPath: 'https://image.tmdb.org/t/p/w342/bRBeSHfGHwkEpImlhxPmOcUsaeg.jpg', kind: 'film', note: 'starts shortly after The Way of Water' },
+        ],
+      },
+    ],
+    related: [
+      { href: '/avatar-the-last-airbender-watch-order', label: 'Avatar: The Last Airbender in order, the animated series' },
+    ],
+    faqs: [
+      {
+        q: 'Do I need to watch The Way of Water before Fire and Ash?',
+        a: [
+          'Yes. Fire and Ash starts shortly after it ends and continues the story of the same family, the Sullys.',
+        ],
+      },
+      {
+        q: 'When does Avatar 4 come out?',
+        a: [
+          'It is planned for December 21, 2029, and Avatar 5 for December 19, 2031. About a third of Avatar 4 is already filmed.',
+        ],
+      },
+      {
+        q: 'Is Avatar connected to Avatar: The Last Airbender?',
+        a: [
+          'No. They only share a word in the title. The Last Airbender is an animated series from Nickelodeon, and it has its own page here.',
+        ],
+      },
+      {
+        q: 'How long are the Avatar movies?',
+        a: [
+          'Avatar runs 2 hours 42 minutes, The Way of Water 3 hours 12 minutes and Fire and Ash 3 hours 18 minutes. That is 9 hours 12 minutes in total.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'saw-watch-order',
+    published: '2026-12-24',
+    modified: '2026-12-24',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/nUxj07TNO7BqWNo4breBreN5QdR.jpg',
+    heroPosition: 'center 40%',
+    franchise: 'Saw',
+    title: 'Saw movies in order: release and story order',
+    metaDescription: 'All ten Saw movies in release order and story order, from Saw (2004) to Saw X, where Saw X, Jigsaw and Spiral fit, and what is known about the next film.',
+    h1: 'Saw movies in order',
+    intro: [
+      'Ten films from 2004 to 2023 about John Kramer, the killer known as Jigsaw, and the people who carry on his work.',
+      'Watch in release order the first time. The films jump back and forth in time, and the later ones give away the endings of the earlier ones. Story order moves only one film, Saw X, and is for a rewatch.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'The films in the order they came out.',
+        items: [
+          { title: 'Saw', year: 2004, tmdbId: 176, posterPath: 'https://image.tmdb.org/t/p/w342/4da0TS3iQ1IzuyhDS8elgkmOfrN.jpg', kind: 'film', note: 'the first film' },
+          { title: 'Saw II', year: 2005, tmdbId: 215, posterPath: 'https://image.tmdb.org/t/p/w342/gTnaTysN8HsvVQqTRUh8m35mmUA.jpg', kind: 'film' },
+          { title: 'Saw III', year: 2006, tmdbId: 214, posterPath: 'https://image.tmdb.org/t/p/w342/4iO9n24Rb10peXV0JH2EldIOrAp.jpg', kind: 'film' },
+          { title: 'Saw IV', year: 2007, tmdbId: 663, posterPath: 'https://image.tmdb.org/t/p/w342/ku1QdCXOU4ckz3zxLLlis8MIJVm.jpg', kind: 'film' },
+          { title: 'Saw V', year: 2008, tmdbId: 11917, posterPath: 'https://image.tmdb.org/t/p/w342/rKl79KqLXg60KFyKsLe4wSSjQ08.jpg', kind: 'film' },
+          { title: 'Saw VI', year: 2009, tmdbId: 22804, posterPath: 'https://image.tmdb.org/t/p/w342/aitPLjQ47emKTsYZ6Jdar1yw6X1.jpg', kind: 'film' },
+          { title: 'Saw 3D', year: 2010, tmdbId: 41439, posterPath: 'https://image.tmdb.org/t/p/w342/qHCZ6LjtmqWDfXXN28TlIC9OppK.jpg', kind: 'film' },
+          { title: 'Jigsaw', year: 2017, tmdbId: 298250, posterPath: 'https://image.tmdb.org/t/p/w342/7RwHxhdUNS996JPFNB9a7CJtlwR.jpg', kind: 'film', note: 'set about ten years after Saw III' },
+          { title: 'Spiral: From the Book of Saw', year: 2021, tmdbId: 602734, posterPath: 'https://image.tmdb.org/t/p/w342/cTvSDfBuXTZTdRCNduGMANd7VEP.jpg', kind: 'film', note: 'spin-off with Chris Rock' },
+          { title: 'Saw X', year: 2023, tmdbId: 951491, posterPath: 'https://image.tmdb.org/t/p/w342/u7Lp1Hi8aBS73jv4KRMIv5aK4ax.jpg', kind: 'film', note: 'set between Saw and Saw II' },
+        ],
+      },
+      {
+        heading: 'Story order',
+        blurb: 'For a rewatch. Several films also hold scenes from earlier years, so this goes by the main story of each.',
+        items: [
+          { title: 'Saw', year: 2004, tmdbId: 176, posterPath: 'https://image.tmdb.org/t/p/w342/4da0TS3iQ1IzuyhDS8elgkmOfrN.jpg', kind: 'film' },
+          { title: 'Saw X', year: 2023, tmdbId: 951491, posterPath: 'https://image.tmdb.org/t/p/w342/u7Lp1Hi8aBS73jv4KRMIv5aK4ax.jpg', kind: 'film', note: 'between the first two films' },
+          { title: 'Saw II', year: 2005, tmdbId: 215, posterPath: 'https://image.tmdb.org/t/p/w342/gTnaTysN8HsvVQqTRUh8m35mmUA.jpg', kind: 'film' },
+          { title: 'Saw III', year: 2006, tmdbId: 214, posterPath: 'https://image.tmdb.org/t/p/w342/4iO9n24Rb10peXV0JH2EldIOrAp.jpg', kind: 'film' },
+          { title: 'Saw IV', year: 2007, tmdbId: 663, posterPath: 'https://image.tmdb.org/t/p/w342/ku1QdCXOU4ckz3zxLLlis8MIJVm.jpg', kind: 'film', note: 'at the same time as Saw III' },
+          { title: 'Saw V', year: 2008, tmdbId: 11917, posterPath: 'https://image.tmdb.org/t/p/w342/rKl79KqLXg60KFyKsLe4wSSjQ08.jpg', kind: 'film' },
+          { title: 'Saw VI', year: 2009, tmdbId: 22804, posterPath: 'https://image.tmdb.org/t/p/w342/aitPLjQ47emKTsYZ6Jdar1yw6X1.jpg', kind: 'film' },
+          { title: 'Saw 3D', year: 2010, tmdbId: 41439, posterPath: 'https://image.tmdb.org/t/p/w342/qHCZ6LjtmqWDfXXN28TlIC9OppK.jpg', kind: 'film' },
+          { title: 'Jigsaw', year: 2017, tmdbId: 298250, posterPath: 'https://image.tmdb.org/t/p/w342/7RwHxhdUNS996JPFNB9a7CJtlwR.jpg', kind: 'film', note: 'about ten years after Saw III' },
+          { title: 'Spiral: From the Book of Saw', year: 2021, tmdbId: 602734, posterPath: 'https://image.tmdb.org/t/p/w342/cTvSDfBuXTZTdRCNduGMANd7VEP.jpg', kind: 'film', note: 'after John Kramer\'s death, no year given' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can I watch Saw X without the others?',
+        a: [
+          'See the first two films before it. Saw X takes place between them, but it gives away the ending of Saw II. The story is its own: John Kramer goes to Mexico for a cancer treatment that turns out to be a fraud.',
+        ],
+      },
+      {
+        q: 'Do I need the other films for Spiral?',
+        a: [
+          'No. It is a spin-off about a new detective and a copycat killer. It helps to know who Jigsaw was, and the first film tells you that.',
+        ],
+      },
+      {
+        q: 'Will there be a Saw XI?',
+        a: [
+          'Yes, a new film is in development. Mike P. Nelson directs, and James Wan and Leigh Whannell, who created the series, produce it. It has no release date yet.',
+        ],
+      },
+      {
+        q: 'How long are the Saw movies?',
+        a: [
+          'The ten films run 16 hours 14 minutes in total.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'kung-fu-panda-watch-order',
+    published: '2026-12-24',
+    modified: '2026-12-24',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/qdthf9WrRDSaIkGVQGhhJ9pz1hn.jpg',
+    heroPosition: 'center 12%',
+    franchise: 'Kung Fu Panda',
+    title: 'Kung Fu Panda movies in order, with the series',
+    metaDescription: 'The four Kung Fu Panda movies in order, and where the three animated series and the holiday special fit between them.',
+    h1: 'Kung Fu Panda movies in order',
+    intro: [
+      'Four films from 2008 to 2024, three animated series and a few short films. The films tell one story, so watch them in release order.',
+      'You can skip the series and still follow every film.',
+    ],
+    sections: [
+      {
+        heading: 'The films',
+        blurb: 'Release order is also story order.',
+        items: [
+          { title: 'Kung Fu Panda', year: 2008, tmdbId: 9502, posterPath: 'https://image.tmdb.org/t/p/w342/wWt4JYXTg5Wr3xBW2phBrMKgp3x.jpg', kind: 'film', note: 'Po becomes the Dragon Warrior' },
+          { title: 'Kung Fu Panda 2', year: 2011, tmdbId: 49444, posterPath: 'https://image.tmdb.org/t/p/w342/mtqqD00vB4PGRt20gWtGqFhrkd0.jpg', kind: 'film' },
+          { title: 'Kung Fu Panda 3', year: 2016, tmdbId: 140300, posterPath: 'https://image.tmdb.org/t/p/w342/oajNi4Su39WAByHI6EONu8G8HYn.jpg', kind: 'film' },
+          { title: 'Kung Fu Panda 4', year: 2024, tmdbId: 1011985, posterPath: 'https://image.tmdb.org/t/p/w342/kDp1vUBnMpe8ak4rjgl3cLELqjU.jpg', kind: 'film' },
+        ],
+      },
+      {
+        heading: 'The films and series, in story order',
+        blurb: 'For fans who want everything. The series fill the time between the films.',
+        items: [
+          { title: 'Kung Fu Panda', year: 2008, tmdbId: 9502, posterPath: 'https://image.tmdb.org/t/p/w342/wWt4JYXTg5Wr3xBW2phBrMKgp3x.jpg', kind: 'film' },
+          { title: 'Kung Fu Panda: Legends of Awesomeness', year: 2011, tmdbId: 39898, posterPath: 'https://image.tmdb.org/t/p/w342/rkq5Jt7boR5v65bDbELHz3DW7sv.jpg', kind: 'series', note: 'three seasons, between the first two films' },
+          { title: 'Kung Fu Panda 2', year: 2011, tmdbId: 49444, posterPath: 'https://image.tmdb.org/t/p/w342/mtqqD00vB4PGRt20gWtGqFhrkd0.jpg', kind: 'film' },
+          { title: 'Kung Fu Panda 3', year: 2016, tmdbId: 140300, posterPath: 'https://image.tmdb.org/t/p/w342/oajNi4Su39WAByHI6EONu8G8HYn.jpg', kind: 'film' },
+          { title: 'Kung Fu Panda: The Paws of Destiny', year: 2018, tmdbId: 82747, posterPath: 'https://image.tmdb.org/t/p/w342/x4yvmIVuXxYKfTlgRtSJnGC1Izs.jpg', kind: 'series', note: '26 episodes, Po teaches four young pandas' },
+          { title: 'Kung Fu Panda: The Dragon Knight', year: 2022, tmdbId: 129959, posterPath: 'https://image.tmdb.org/t/p/w342/7C9TKvU5dNyhvoG9kQvRFsg6vlA.jpg', kind: 'series', note: 'three seasons, between the third and fourth films' },
+          { title: 'Kung Fu Panda 4', year: 2024, tmdbId: 1011985, posterPath: 'https://image.tmdb.org/t/p/w342/kDp1vUBnMpe8ak4rjgl3cLELqjU.jpg', kind: 'film' },
+        ],
+      },
+      {
+        heading: 'A special',
+        blurb: 'Short, and fine at any point after the first film.',
+        items: [
+          { title: 'Kung Fu Panda Holiday', year: 2010, tmdbId: 50393, posterPath: 'https://image.tmdb.org/t/p/w342/vJv3pI8pyS13rLjy0ok7a3BiE0a.jpg', kind: 'film', note: '21 minutes, for the winter holidays' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Do I need to watch the Kung Fu Panda series?',
+        a: [
+          'No. The films do not depend on them. The Dragon Knight is the closest to the films: Jack Black is the voice of Po in it, as he is in the films.',
+        ],
+      },
+      {
+        q: 'Do I need the first three films before Kung Fu Panda 4?',
+        a: [
+          'Not strictly. It has a new villain and a new partner for Po. The first film is worth seeing before it, because its villain Tai Lung returns.',
+        ],
+      },
+      {
+        q: 'How long are the Kung Fu Panda movies?',
+        a: [
+          'The four films run 6 hours 10 minutes in total, each about an hour and a half.',
+        ],
+      },
+    ],
+  },
 ];
 
 /**
