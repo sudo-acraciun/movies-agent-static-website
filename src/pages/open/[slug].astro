@@ -1,0 +1,145 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import StoreButtons from '../../components/StoreButtons.astro';
+import { APP_SCHEME } from '../../data/appLink';
+import { APP_TRACKS, type AppTrack } from '../../data/appTracks';
+import { SITE } from '../../data/site';
+
+// Where "Open this track in I Like Movies" leads: one page per track, complete
+// without scripts. It never opens the app by itself, unlike /share: most
+// people who come here from a search do not have the app yet, and iOS answers
+// a scheme that nothing handles with an error over the page.
+//
+// noindex + the sitemap filter in astro.config.mjs keep these pages out of
+// search results.
+export function getStaticPaths() {
+  return APP_TRACKS.map((track) => ({ params: { slug: track.slug }, props: { track } }));
+}
+
+interface Props {
+  track: AppTrack;
+}
+
+const { track } = Astro.props;
+const path = `/open/${track.slug}`;
+---
+
+<Layout
+  title={`Open ${track.name} in ${SITE.name}`}
+  description={`Open the ${track.name} track in the I Like Movies app, or get the app for iPhone and Android.`}
+  path={path}
+  noindex
+>
+  <main class="open-wrap">
+    <div class="card">
+      <img src="/icon-180.png" alt="" width="72" height="72" />
+      <h1>{track.name}</h1>
+      <p class="line phone">This track is in the I Like Movies app, with your progress marked.</p>
+      <a class="open-btn phone" href={`${APP_SCHEME}://${track.appPath}`} data-app-path={track.appPath}>
+        Open the track
+      </a>
+      <p class="line computer">
+        This track opens on a phone. Go to <strong>{SITE.domain}{path}</strong> on yours.
+      </p>
+      <p class="small">New here? The app is free. Install it, then come back to this page.</p>
+      <StoreButtons align="center" />
+      <a class="back" href={track.pagePath}>Back to the list</a>
+    </div>
+  </main>
+
+  {/* is:inline: it changes the App Store badge that stands above it. An
+      install from this page reads "track" as its source; the Play badge gets
+      the same mark at the end of its referrer (see SITE.playUrl). */}
+  <script is:inline>
+    (function () {
+      var play = document.querySelector('a.badge-play');
+      if (play) play.href += '%26utm_medium%3Dtrack';
+      var apple = document.querySelector('a.badge-apple');
+      if (apple) apple.href = apple.href.replace('ct=website', 'ct=track');
+    })();
+  </script>
+</Layout>
+
+<script>
+  import '../../scripts/openTrack';
+</script>
+
+<style>
+  .open-wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .card {
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .card img {
+    border-radius: 16px;
+  }
+
+  /* The global h1 clamp is hero-sized; this is a utility card, not a hero. */
+  .card h1 {
+    font-size: 1.6rem;
+    letter-spacing: -0.015em;
+  }
+
+  .line {
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  .line strong {
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+
+  .open-btn {
+    display: inline-block;
+    background: var(--primary);
+    color: #0a0d14;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-weight: 700;
+  }
+
+  .open-btn:active {
+    opacity: 0.85;
+  }
+
+  .small {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin: 10px 0 0;
+  }
+
+  .back {
+    color: var(--link);
+    font-size: 0.9rem;
+    margin-top: 6px;
+  }
+
+  /* A mouse means a computer, where nothing answers the app's link. */
+  .computer {
+    display: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .phone {
+      display: none;
+    }
+
+    .computer {
+      display: block;
+    }
+  }
+</style>
