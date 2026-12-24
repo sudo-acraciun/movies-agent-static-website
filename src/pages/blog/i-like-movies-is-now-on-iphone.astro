@@ -3,6 +3,7 @@ import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import StoreButtons from '../../components/StoreButtons.astro';
 import { SITE } from '../../data/site';
 import { blogPost } from '../../data/blog';
+import { HOME, SECTIONS } from '../../data/nav';
 import PostDate from '../../components/PostDate.astro';
 
 // The iPhone launch announcement. Dated post, listed on /blog. Its job is a
@@ -34,6 +35,7 @@ const jsonLd = [
   description={description}
   path={path}
   heading={title}
+  breadcrumbs={[HOME, SECTIONS.blog, { label: title }]}
   jsonLd={jsonLd}
   disclosure={false}
   published={post.published}

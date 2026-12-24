@@ -2,8 +2,10 @@
 import ArticleLayout from '../layouts/ArticleLayout.astro';
 import { SITE } from '../data/site';
 import { CHECKLISTS, type Checklist, type ChecklistItem } from '../data/checklists';
+import { HOME, SECTIONS, shortName } from '../data/nav';
 import { SYNOPSES } from '../data/synopses';
 import OpenTrackButton from './OpenTrackButton.astro';
+import SharedFilms from './SharedFilms.astro';
 import StoreButtons from './StoreButtons.astro';
 
 interface Props {
@@ -73,6 +75,7 @@ const jsonLd = [
   description={c.metaDescription}
   path={path}
   heading={c.h1}
+  breadcrumbs={[HOME, SECTIONS.lists, { label: shortName(c.h1) }]}
   jsonLd={jsonLd}
   disclosure={false}
   heroImage={c.heroBackdrop}
@@ -158,6 +161,8 @@ const jsonLd = [
     ))
   }
 
+  <SharedFilms path={path} />
+
   {others.length > 0 && (
     <>
       <p class="more-lists-label">More checklists</p>
@@ -171,8 +176,7 @@ const jsonLd = [
     </>
   )}
   <p>
-    See <a href="/list">every film list and checklist</a>, or browse
-    <a href="/guides">every guide, watch order and comparison</a>.
+    See <a href={SECTIONS.lists.href}>every film list and checklist</a>.
   </p>
 
   <div class="cta-row">

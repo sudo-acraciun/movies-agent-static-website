@@ -2,6 +2,7 @@
 import ArticleLayout from '../layouts/ArticleLayout.astro';
 import StoreButtons from '../components/StoreButtons.astro';
 import { SITE } from '../data/site';
+import { HOME, SECTIONS } from '../data/nav';
 
 // Evergreen how-to guide targeting informational iPhone intent ("how to track
 // movies on iphone", "movie tracker iphone"). Distinct from the /best roundups,
@@ -71,6 +72,7 @@ const jsonLd = [
   description={description}
   path={path}
   heading={title}
+  breadcrumbs={[HOME, SECTIONS.apps, { label: 'Tracking on iPhone' }]}
   jsonLd={jsonLd}
   disclosure={false}
   published={published}

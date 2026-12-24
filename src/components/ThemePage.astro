@@ -2,9 +2,11 @@
 import ArticleLayout from '../layouts/ArticleLayout.astro';
 import { SITE } from '../data/site';
 import { WEEKLY_THEMES, formatWeek, type WeeklyTheme } from '../data/themes';
+import { HOME, SECTIONS, shortName } from '../data/nav';
 import StoreButtons from './StoreButtons.astro';
 import PosterCardStyles from './PosterCardStyles.astro';
 import RoundupLinks from './RoundupLinks.astro';
+import SharedFilms from './SharedFilms.astro';
 
 interface Props {
   theme: WeeklyTheme;
@@ -63,6 +65,7 @@ const jsonLd = [
   description={t.metaDescription}
   path={path}
   heading={t.h1}
+  breadcrumbs={[HOME, SECTIONS.lists, SECTIONS.themes, { label: shortName(t.h1) }]}
   jsonLd={jsonLd}
   disclosure={false}
   heroImage={t.heroBackdropUrl}
@@ -131,6 +134,8 @@ const jsonLd = [
     slugs={['movie-apps-for-couples', 'apps-to-decide-what-to-watch']}
   />
 
+  <SharedFilms path={path} />
+
   {/* Prose, not a list: themes chain chronologically, so only the two
       neighbours are linked. */}
   <p class="other-lists">
@@ -144,8 +149,8 @@ const jsonLd = [
         The week after: <a href={`/themes/${later.slug}`}>{later.h1}</a>.{' '}
       </span>
     )}
-    See <a href="/themes">every weekly theme</a>, or browse{' '}
-    <a href="/guides">every guide, watch order and comparison</a>.
+    See <a href="/themes">every weekly theme</a>, or{' '}
+    <a href={SECTIONS.lists.href}>every film list and checklist</a>.
   </p>
 
   <div class="cta-row">

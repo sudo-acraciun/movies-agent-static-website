@@ -1,0 +1,41 @@
+---
+import { sharedFilmPages } from '../data/related';
+
+interface Props {
+  /** The page this sits on. */
+  path: string;
+  /** Links the page already carries elsewhere. */
+  except?: string[];
+}
+
+const { path, except } = Astro.props;
+const pages = sharedFilmPages(path, except);
+---
+
+{
+  pages.length > 0 && (
+    <>
+      <p class="shared-films-label">Some of these films are also in</p>
+      <ul class="shared-films">
+        {pages.map((p) => (
+          <li>
+            <a href={p.href}>{p.label}</a> ({p.count} films)
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+}
+
+<style is:global>
+  /* Same look as the other link lists at the end of a page (RoundupLinks). */
+  .article .shared-films-label {
+    margin: 34px 0 8px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .article ul.shared-films {
+    margin-bottom: 1rem;
+  }
+</style>

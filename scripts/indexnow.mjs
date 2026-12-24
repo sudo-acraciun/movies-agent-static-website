@@ -1,16 +1,20 @@
 // IndexNow for a site with no server. Before a deploy, `diff` lists the sitemap
-// pages whose built bytes differ from what the live site serves; after it,
-// `submit` sends exactly those. Byte equality is a sound test only because the
-// build is deterministic: an unchanged page rebuilds to the bytes already live.
+// pages whose content differs from what the live site serves; after it,
+// `submit` sends exactly those. Content is what pageContent.mjs keeps: a new
+// navbar changes every page's bytes, and is no reason to announce every page.
 //
 //   node scripts/indexnow.mjs diff             "<url> <sha256>" per changed page, "<url> -" per deleted one
 //   node scripts/indexnow.mjs submit < list    waits until each serves its new bytes, then submits
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
+import { inParallel, ownContent } from './pageContent.mjs';
 
 const SITE = 'https://ilikemovies.app';
 // Must equal the name and the content of public/<KEY>.txt, or IndexNow answers 403.
 const KEY = '1e13a1c96f725261920289de9c647fb2';
+// The deploy gives `diff` five minutes. One page at a time, a change to every
+// page ran past that, and the deploy then announced nothing at all.
+const AT_ONCE = 8;
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const locs = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
@@ -58,7 +62,7 @@ async function liveMatches(url, built) {
     if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, 1_000));
     const live = await fetchBytes(url);
     if (live.status === 404) return false;
-    if (live.status === 200 && built.equals(live.bytes)) return true;
+    if (live.status === 200 && ownContent(built.toString('utf8')) === ownContent(live.bytes.toString('utf8'))) return true;
   }
   return false;
 }
@@ -66,14 +70,13 @@ async function liveMatches(url, built) {
 // When the live answer stays unclear, the page counts as changed: an extra
 // submission costs nothing, a missed one leaves the engine on the old page.
 async function diff() {
-  for (const url of new Set([...(await distPages()), ...(await livePages())])) {
+  const urls = [...new Set([...(await distPages()), ...(await livePages())])];
+  const lines = await inParallel(urls, AT_ONCE, async (url) => {
     const built = await readFile(distFile(url)).catch(() => null);
-    if (built === null) {
-      if ((await fetchBytes(url)).status !== 404) console.log(`${url} -`);
-    } else if (!(await liveMatches(url, built))) {
-      console.log(`${url} ${sha256(built)}`);
-    }
-  }
+    if (built === null) return (await fetchBytes(url)).status === 404 ? null : `${url} -`;
+    return (await liveMatches(url, built)) ? null : `${url} ${sha256(built)}`;
+  });
+  for (const line of lines) if (line) console.log(line);
 }
 
 async function submit() {
@@ -94,12 +97,12 @@ async function submit() {
   // engine's fetch reads the new page.
   const deadline = Date.now() + 10 * 60_000;
   while (pending.size > 0 && Date.now() < deadline) {
-    for (const [url, expected] of pending) {
+    await inParallel([...pending], AT_ONCE, async ([url, expected]) => {
       const live = await fetchBytes(url);
       const fresh =
         expected === '-' ? live.status === 404 : live.status === 200 && sha256(live.bytes) === expected;
       if (fresh) pending.delete(url);
-    }
+    });
     if (pending.size > 0) await new Promise((resolve) => setTimeout(resolve, 15_000));
   }
   if (pending.size > 0) {

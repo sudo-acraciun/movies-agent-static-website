@@ -10,6 +10,7 @@ import Footer from '../components/Footer.astro';
 import { SITE, FEATURES, CAPABILITIES, FAQS, MIGRATIONS } from '../data/site';
 import { mobileApplicationNode, webSiteNode, organizationNode } from '../data/schema';
 import { LISTICLES } from '../data/listicles';
+import { SECTIONS, shortName } from '../data/nav';
 import { WATCH_ORDERS } from '../data/watchOrders';
 import { WEEKLY_THEMES } from '../data/themes';
 import { ROUNDUPS } from '../data/roundups';
@@ -37,25 +38,24 @@ const SHOTS: Record<string, ImageMetadata> = {
 
 // The site's reading pages, one card per hub, so every list, watch order and
 // theme sits two clicks from the homepage. Two blurbs read the newest entry
-// from the data, so the cards stay current with no edit here. Only the part
-// of its H1 before any colon: the rest repeats the count and reads as a
-// second sentence inside the first.
-const shortName = (h1: string) => h1.split(':')[0];
+// from the data, so the cards stay current with no edit here. Only the short
+// name: the rest of an H1 repeats the count and reads as a second sentence
+// inside the first.
 
 const EXPLORE = [
   {
-    href: '/list',
-    name: 'Film lists',
+    href: SECTIONS.lists.href,
+    name: SECTIONS.lists.label,
     blurb: `Newest: ${shortName(LISTICLES[0].h1)}. Films for the holidays, where to start with an actor, and rankings by viewer score.`,
   },
   {
-    href: '/watch-orders',
-    name: 'Watch orders',
+    href: SECTIONS.watchOrders.href,
+    name: SECTIONS.watchOrders.label,
     blurb: `${WATCH_ORDERS.length} franchises in the order to watch them, from Marvel and Star Wars to Dune and James Bond, kept current as new films arrive.`,
   },
   {
-    href: '/themes',
-    name: 'Weekly themes',
+    href: SECTIONS.themes.href,
+    name: SECTIONS.themes.label,
     blurb: `21 films around one idea, new in the app every Thursday. Latest: ${shortName(WEEKLY_THEMES[0].h1)}.`,
   },
   {
@@ -64,8 +64,8 @@ const EXPLORE = [
     blurb: 'What more than 1,000 film fans are queuing up for the year, ranked by how many watchlists each film sits on.',
   },
   {
-    href: '/best',
-    name: 'Best apps, compared',
+    href: SECTIONS.apps.href,
+    name: SECTIONS.apps.label,
     blurb: `${ROUNDUPS.length} roundups, one job each, from tracking to deciding together. Each says where another app is the better choice.`,
   },
   {

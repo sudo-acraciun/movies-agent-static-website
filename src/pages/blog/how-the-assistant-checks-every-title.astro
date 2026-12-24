@@ -2,6 +2,7 @@
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import { SITE } from '../../data/site';
 import { blogPost } from '../../data/blog';
+import { HOME, SECTIONS } from '../../data/nav';
 import PostDate from '../../components/PostDate.astro';
 
 const path = '/blog/how-the-assistant-checks-every-title';
@@ -36,6 +37,7 @@ const jsonLd = [
   description={description}
   path={path}
   heading={title}
+  breadcrumbs={[HOME, SECTIONS.blog, { label: title }]}
   jsonLd={jsonLd}
   disclosure={false}
   published={post.published}

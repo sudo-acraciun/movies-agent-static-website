@@ -1,7 +1,13 @@
 ---
 import HubIndexPage from '../../components/HubIndexPage.astro';
-import { LISTICLES } from '../../data/listicles';
 import { CHECKLISTS } from '../../data/checklists';
+import { DATA_PAGES } from '../../data/guides';
+import { LISTICLES, type Listicle } from '../../data/listicles';
+import { SECTIONS } from '../../data/nav';
+import { WEEKLY_THEMES, formatWeek } from '../../data/themes';
+
+const LATEST_THEMES = 6;
+const card = (l: Listicle) => ({ href: `/list/${l.slug}`, name: l.h1, blurb: l.metaDescription });
 ---
 
 <HubIndexPage
@@ -9,13 +15,34 @@ import { CHECKLISTS } from '../../data/checklists';
   title="Film lists: films for the season, where to start, rankings and checklists | I Like Movies"
   description="Film lists for the moment: Christmas and New Year's Eve films, where to start with Michael Caine and Robert Pattinson, Studio Ghibli and Christopher Nolan ranked, and checklists of award winners."
   heading="Film lists"
-  crumb="Film lists"
+  breadcrumbs={[{ label: SECTIONS.lists.label }]}
   intro={[
     'Lists for the season and the moment, newest first: films for the holidays, where to start with an actor or a director, and rankings by viewer score.',
-    'After them come checklists of award winners and great films, with a box to tick for each one you have seen.',
+    'After them come the weekly themes from the app, checklists of award winners and great films, and what our members watch and save.',
   ]}
-  items={[
-    ...LISTICLES.map((l) => ({ href: `/list/${l.slug}`, name: l.h1, blurb: l.metaDescription })),
-    ...CHECKLISTS.map((c) => ({ href: `/list/${c.slug}`, name: c.h1, blurb: c.metaDescription })),
+  groups={[
+    { heading: 'For the season and where to start', items: LISTICLES.filter((l) => !l.ranked).map(card) },
+    { heading: 'Ranked by viewer score', items: LISTICLES.filter((l) => l.ranked).map(card) },
+    {
+      heading: 'Weekly themes',
+      intro: 'Every Thursday the app gets a new collection of 21 hand-picked films around one idea. These are the latest.',
+      items: WEEKLY_THEMES.slice(0, LATEST_THEMES).map((t) => ({
+        href: `/themes/${t.slug}`,
+        name: t.h1,
+        note: `Week of ${formatWeek(t.weekOf)}`,
+        blurb: t.metaDescription,
+      })),
+      more: { label: `All ${WEEKLY_THEMES.length} weekly themes`, href: SECTIONS.themes.href },
+    },
+    {
+      heading: 'Award winners and great films',
+      intro: 'Every winner of an award, or every film on a famous list, with a box to tick for each one you have seen.',
+      items: CHECKLISTS.map((c) => ({ href: `/list/${c.slug}`, name: c.h1, blurb: c.metaDescription })),
+    },
+    {
+      heading: "From our members' numbers",
+      intro: 'Counted from what people do in the app, not opinion.',
+      items: DATA_PAGES,
+    },
   ]}
 />

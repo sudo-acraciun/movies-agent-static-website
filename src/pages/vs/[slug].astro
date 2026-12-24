@@ -2,6 +2,7 @@
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import StoreButtons from '../../components/StoreButtons.astro';
 import { COMPARISONS, NOT_DO, SITE } from '../../data/comparisons';
+import { HOME, SECTIONS } from '../../data/nav';
 import { ROUNDUPS, shortHeading } from '../../data/roundups';
 import { organizationNode, organizationRef, appStubNode, appRef, webSiteRef } from '../../data/schema';
 
@@ -52,9 +53,9 @@ const jsonLd = [
 ];
 
 const breadcrumbs = [
-  { label: 'Home', href: '/' },
-  { label: 'Guides', href: '/guides' },
-  { label: 'Comparisons', href: '/vs' },
+  HOME,
+  SECTIONS.apps,
+  SECTIONS.comparisons,
   { label: c.h1 },
 ];
 ---
@@ -152,7 +153,7 @@ const breadcrumbs = [
   <p>
     More comparisons: {COMPARISONS.filter((other) => other.slug !== c.slug).map((other, i) => (
       <span>{i > 0 && ', '}<a href={`/vs/${other.slug}`}>{other.competitor}</a></span>
-    ))}. Or browse <a href="/guides">every guide and watch order</a>.
+    ))}. Or browse <a href={SECTIONS.apps.href}>every app comparison</a>.
   </p>
   {c.related && (
     <p>
@@ -162,7 +163,7 @@ const breadcrumbs = [
 
   {/* The /best roundups are the pages AI answer engines cite for discovery
       questions; without this list a comparison reaches them only through
-      /guides. A list, not an inline run: the roundup titles are long, the same
+      /best. A list, not an inline run: the roundup titles are long, the same
       reason the roundup page lists its siblings. */}
   <p>The best-of roundups:</p>
   <ul>

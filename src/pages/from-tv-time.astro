@@ -2,6 +2,7 @@
 import ArticleLayout from '../layouts/ArticleLayout.astro';
 import StoreButtons from '../components/StoreButtons.astro';
 import { SITE } from '../data/comparisons';
+import { HOME, SECTIONS } from '../data/nav';
 
 const path = '/from-tv-time';
 const title = 'TV Time alternatives: where to track your shows now';
@@ -74,6 +75,7 @@ const jsonLd = [
   description={description}
   path={path}
   heading="TV Time alternatives after the shutdown"
+  breadcrumbs={[HOME, SECTIONS.apps, { label: 'After TV Time' }]}
   jsonLd={jsonLd}
   published={published}
   modified={modified}
@@ -168,7 +170,7 @@ const jsonLd = [
   </p>
 
   <p>
-    More reading: <a href="/guides">every guide, watch order and comparison</a>
+    More reading: <a href={SECTIONS.apps.href}>every app comparison</a>
     on this site, including the full <a href="/vs/trakt">Trakt</a>,{' '}
     <a href="/vs/simkl">Simkl</a> and <a href="/vs/serializd">Serializd</a>{' '}
     comparisons.

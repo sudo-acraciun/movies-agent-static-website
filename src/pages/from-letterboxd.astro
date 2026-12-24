@@ -2,6 +2,7 @@
 import ArticleLayout from '../layouts/ArticleLayout.astro';
 import StoreButtons from '../components/StoreButtons.astro';
 import { SITE } from '../data/comparisons';
+import { HOME, SECTIONS } from '../data/nav';
 
 const path = '/from-letterboxd';
 const title = 'Moving from Letterboxd: export your diary and where it can go';
@@ -109,6 +110,7 @@ const jsonLd = [
   description={description}
   path={path}
   heading="Moving from Letterboxd: your diary, and where it can go"
+  breadcrumbs={[HOME, SECTIONS.apps, { label: 'Moving from Letterboxd' }]}
   jsonLd={jsonLd}
   published={published}
   modified={modified}

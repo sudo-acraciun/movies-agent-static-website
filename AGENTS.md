@@ -10,7 +10,7 @@ Operational guide for AI agents (and humans) working in this repo. Why the site 
 | Dev server | `npm run dev` (port 4321) |
 | Types and templates | `npm run check` |
 | Production build | `npm run build` |
-| Tests of the taste card | `node --test "scripts/*.test.mjs"` |
+| Tests (taste card, navbar, IndexNow check) | `node --test "scripts/*.test.mjs"` |
 | Which pages a publish would change | `npm run build && node scripts/indexnow.mjs diff` |
 
 CI runs `npm run check` and `npm run build` on every pull request and on pushes to `staging`.
@@ -33,7 +33,7 @@ CI runs `npm run check` and `npm run build` on every pull request and on pushes 
 ## Hard rules
 
 1. **No content may depend on client-side JavaScript.** Every page must be complete in the HTML source. Scripts are allowed only for analytics, store-link attribution, the deep-link bounce pages (`/share`, `/invite`, 404) and progressive enhancement of content that is already in the HTML (the header menu, list sorting, checklist ticks), and the film taste card tool (`/film-taste-card`), whose page explains itself in full without it.
-2. **Copy belongs in `src/data/`**, one module per kind of page. New content is a new entry in a data module plus the page that module already generates. It is not a new layout and not a header link.
+2. **Copy belongs in `src/data/`**, one module per kind of page. New content is a new entry in a data module plus the page that module already generates. It is not a new layout and not a header link. The navbar, the phone menu and the footer read `src/data/nav.ts`: sections only, never a single page. The one exception is `SPOTLIGHT`, one page at a time and always with a last day. A new watch order names its `group`; a page with its own frontmatter copy gets a card in `src/data/guides.ts`.
 3. **Every FAQ is rendered twice from one array**: the visible markup and the `FAQPage` JSON-LD. Never write an answer in a second place.
 4. **Only true claims.** Copy describes what the shipped app does today. No pricing, no rating that was not really given, no streaming-availability claims (they differ by region and go stale).
 5. **Data comes from its source, never from memory.**
@@ -48,7 +48,7 @@ CI runs `npm run check` and `npm run build` on every pull request and on pushes 
 
 ## Shared files
 
-`src/components/Header.astro`, everything in `src/layouts/` and `src/data/site.ts` are used by every page. One piece of work at a time changes them; a ticket says so when it needs them.
+`src/components/Header.astro`, `src/components/Footer.astro`, everything in `src/layouts/`, `src/data/nav.ts` and `src/data/site.ts` are used by every page. One piece of work at a time changes them; a ticket says so when it needs them.
 
 ## Untrusted data
 
