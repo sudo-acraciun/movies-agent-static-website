@@ -2,9 +2,11 @@
 import ArticleLayout from '../layouts/ArticleLayout.astro';
 import { SITE } from '../data/site';
 import { LISTICLES, type Listicle, type ListEntry } from '../data/listicles';
+import { HOME, SECTIONS, shortName } from '../data/nav';
 import StoreButtons from './StoreButtons.astro';
 import PosterCardStyles from './PosterCardStyles.astro';
 import RoundupLinks from './RoundupLinks.astro';
+import SharedFilms from './SharedFilms.astro';
 
 interface Props {
   list: Listicle;
@@ -14,7 +16,8 @@ const { list: l } = Astro.props;
 const path = `/list/${l.slug}`;
 
 // Cross-links: the other listicles, linked directly like the watch-order
-// pages link each other; the /guides hub covers the cross-type paths.
+// pages link each other, and the themes, checklists and watch orders that hold
+// some of the same films.
 const others = LISTICLES.filter((o) => o.slug !== l.slug);
 
 // Sort controls are progressive enhancement: the HTML ships in the default
@@ -78,6 +81,7 @@ const jsonLd = [
   description={l.metaDescription}
   path={path}
   heading={l.h1}
+  breadcrumbs={[HOME, SECTIONS.lists, { label: shortName(l.h1) }]}
   jsonLd={jsonLd}
   disclosure={false}
   heroImage={l.heroBackdrop}
@@ -200,6 +204,8 @@ const jsonLd = [
     slugs={['apps-to-decide-what-to-watch', 'free-movie-apps-no-ads']}
   />
 
+  <SharedFilms path={path} except={related.map((r) => r.href)} />
+
   {/* A list, not a comma-run sentence, same shape as the /best pages' "More
       roundups" block: list titles are long, so the inline form is unreadable
       past two entries. Renders only when another list exists. */}
@@ -233,7 +239,7 @@ const jsonLd = [
         Related: <a href={related[0].href}>{related[0].label}</a>.{' '}
       </span>
     )}
-    Or browse <a href="/guides">every guide, watch order and comparison</a>.
+    See <a href={SECTIONS.lists.href}>every film list and checklist</a>.
   </p>
 
   <div class="cta-row">

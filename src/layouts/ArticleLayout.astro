@@ -15,7 +15,7 @@ interface Props {
   /** Extra JSON-LD blocks, forwarded to Layout. */
   jsonLd?: unknown[];
   /**
-   * Ordered breadcrumb trail (Home > Guides > this page). When passed, it
+   * Ordered breadcrumb trail (Home > Film lists > this page). When passed, it
    * renders a visible breadcrumb nav above the H1 AND a BreadcrumbList JSON-LD
    * node, both from this one array so they cannot drift. The last crumb is the
    * current page and omits its href. Pages that pass nothing are unchanged.
@@ -175,7 +175,7 @@ const allJsonLd = breadcrumbs && breadcrumbs.length ? [...jsonLd, breadcrumbList
   }
 
   /* Breadcrumb trail above the H1. Quiet by design: an orientation aid and an
-     upward link to /guides, not a second navigation. */
+     upward link to the page's section, not a second navigation. */
   .article .breadcrumbs {
     font-size: 0.85rem;
     color: var(--text-muted);

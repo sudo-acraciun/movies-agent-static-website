@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
-import { SITE, SOCIALS } from '../data/site';
+import { SOCIALS } from '../data/site';
+import { FOOTER_COLUMNS } from '../data/nav';
 
 // Runs in frontmatter, so this executes once, at `astro build`, on the build
 // machine's clock, not per request in a browser. The site is static with zero
@@ -33,64 +34,34 @@ const year = new Date().getFullYear();
       </p>
     </div>
 
-    {/* Three desktop columns (see the grid below): the two long lists get a
-        column each (Explore, Follow), and the two short groups (Legal,
-        Contact) share the third, stacked. Keeping each long list in its own
-        column is what stops one column from running far taller than the rest. */}
+    {/* Four groups, from nav.ts: what to read, choosing an app, the app, and
+        the people behind it. The hubs are linked, never single guides, so the
+        columns do not grow with the content. */}
     <nav aria-label="Footer">
-      <div class="col">
-        {/* "App" labelled a column of page anchors, which is not what an app
-            is. These are places on this page plus the store link. */}
-        <h3>Explore</h3>
-        {/* Root-relative, not bare fragments: this footer is shared with the
-            legal pages, where "#faq" would resolve against /privacy. */}
-        <a href="/#assistant">Features</a>
-        <a href="/#switch">Switching apps</a>
-        {/* The one nav entry the guide network gets. Watch orders, comparisons
-            and guides all hang off /guides; linking the hub here once is what
-            keeps every one of them within two clicks of any page without
-            growing this column per guide. */}
-        <a href="/guides">Guides</a>
-        <a href="/film-taste-card">Film taste card</a>
-        <a href="/#faq">FAQ</a>
-        <a href="/changelog">Changelog</a>
-        <a href="/press">Press</a>
-        {/* The blog hub, linked once, same as /guides above: every post hangs
-            off /blog, so linking the hub keeps each one within two clicks of
-            any page without growing this column per post. The posts are the
-            canonical targets of the Dev.to/Medium republishes; the hub keeps
-            them reachable in-site rather than through the sitemap alone. */}
-        <a href="/blog">Blog</a>
-        <a href={SITE.playUrl} target="_blank" rel="noopener">Google Play</a>
-        <a href={SITE.appStoreUrl} target="_blank" rel="noopener">App Store</a>
-      </div>
-
-      <div class="col">
-        {/* Renders only profiles that are live with content; the entry rule
-            lives on SOCIALS in site.ts. target="_blank" because these leave
-            the site, same as the Play link above. */}
-        <h3>Follow</h3>
-        {SOCIALS.map((s) => (
-          <a href={s.url} target="_blank" rel="noopener">{s.name}</a>
-        ))}
-      </div>
-
-      {/* Legal and Contact share one column: both are short, so stacking them
-          keeps the three columns close in height. The second heading takes a
-          top margin (.col h3:not(:first-of-type)) to read as its own group. */}
-      <div class="col">
-        {/* No target="_blank" since these moved onto this domain. Forcing a
-            new tab is for leaving the site, and a legal page the reader can
-            back out of is the better behaviour now that it is one of ours. */}
-        <h3>Legal</h3>
-        <a href={SITE.legal.privacy}>Privacy policy</a>
-        <a href={SITE.legal.terms}>Terms of use</a>
-        <a href={SITE.legal.deleteAccount}>Delete your account</a>
-        <h3>Contact</h3>
-        <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>
-      </div>
+      {
+        FOOTER_COLUMNS.map((column) => (
+          <div class="col">
+            <h3>{column.heading}</h3>
+            {column.links.map((link) =>
+              link.external ? (
+                <a href={link.href} target="_blank" rel="noopener">{link.label}</a>
+              ) : (
+                <a href={link.href}>{link.label}</a>
+              ),
+            )}
+          </div>
+        ))
+      }
     </nav>
   </div>
+
+  {/* Renders only profiles that are live with content; the entry rule lives on
+      SOCIALS in site.ts. target="_blank" because these leave the site, same as
+      the store links above. */}
+  <nav class="wrap follow" aria-label="Follow">
+    <h3>Follow</h3>
+    {SOCIALS.map((social) => <a href={social.url} target="_blank" rel="noopener">{social.name}</a>)}
+  </nav>
 
   <div class="wrap bottom">
     <p>&copy; {year} I Like Movies. Film and TV metadata provided by TMDB.</p>
@@ -153,30 +124,24 @@ const year = new Date().getFullYear();
     max-width: 42ch;
   }
 
-  nav {
+  .inner nav {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 32px;
   }
 
-  /* h3, not h2. These are labels for three link groups, not page sections.
+  /* h3, not h2. These are labels for link groups, not page sections.
      As h2 they sat at the same level as the real content sections and made
      "App", "Legal" and "Contact" look like major topics in the outline.
      Kept as headings rather than plain spans because screen reader users
      navigate footers by heading. */
-  .col h3 {
+  .site-footer h3 {
     font-size: 0.76rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--text-muted);
     margin: 0 0 14px;
     font-weight: 700;
-  }
-
-  /* A column holding two groups (Legal + Contact) needs air before the second
-     heading so the two do not read as one run-on list. */
-  .col h3:not(:first-of-type) {
-    margin-top: 26px;
   }
 
   .col a {
@@ -187,8 +152,28 @@ const year = new Date().getFullYear();
     overflow-wrap: anywhere;
   }
 
-  .col a:hover {
+  .col a:hover,
+  .follow a:hover {
     color: var(--gold);
+  }
+
+  /* One row, wrapping on a phone: six short names do not need a column. */
+  .follow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 22px;
+    margin-top: 40px;
+  }
+
+  .follow h3 {
+    margin: 0;
+  }
+
+  .follow a {
+    padding: 5px 0;
+    text-decoration: none;
+    transition: color 0.15s ease;
   }
 
   .bottom {
@@ -230,16 +215,15 @@ const year = new Date().getFullYear();
 
   @media (min-width: 880px) {
     .inner {
-      grid-template-columns: 1.1fr 1.4fr;
-      gap: 60px;
+      grid-template-columns: 1fr 2.7fr;
+      gap: 52px;
     }
 
-    /* Three columns, overriding the base auto-fit (which dropped a column at
-       this width and wrapped a group onto a second row). The two long lists
-       take a column each; the two short groups share the third, so the
-       columns stay close in height. */
-    nav {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* Four columns, overriding the base auto-fit, which drops one at this
+       width and wraps a group onto a second row. */
+    .inner nav {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 26px;
     }
   }
 </style>

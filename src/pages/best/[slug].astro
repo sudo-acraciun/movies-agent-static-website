@@ -4,6 +4,7 @@ import StoreButtons from '../../components/StoreButtons.astro';
 import { ROUNDUPS, shortHeading } from '../../data/roundups';
 import { COMPARISONS } from '../../data/comparisons';
 import { WATCH_ORDERS } from '../../data/watchOrders';
+import { HOME, SECTIONS } from '../../data/nav';
 import { SITE } from '../../data/site';
 import { organizationNode, organizationRef, appStubNode, appRef, webSiteRef } from '../../data/schema';
 
@@ -67,9 +68,8 @@ const jsonLd = [
 ];
 
 const breadcrumbs = [
-  { label: 'Home', href: '/' },
-  { label: 'Guides', href: '/guides' },
-  { label: 'Best apps', href: '/best' },
+  HOME,
+  SECTIONS.apps,
   { label: r.h1 },
 ];
 
@@ -177,7 +177,7 @@ const reviewed = new Date(`${r.modified}T00:00:00Z`).toLocaleDateString('en-US',
     </>
   )}
   {/* The /vs pages answer the head-to-head form of the same searches. Without
-      this line a roundup reaches them only through /guides. Same inline-join
+      this line a roundup reaches them only through /best. Same inline-join
       shape as the /vs page's own "More comparisons" line. */}
   <p>
     Compared head to head: {COMPARISONS.map((other, i) => (
@@ -202,7 +202,7 @@ const reviewed = new Date(`${r.modified}T00:00:00Z`).toLocaleDateString('en-US',
         Related: <a href={r.related.href}>{r.related.label}</a>.{' '}
       </span>
     )}
-    Browse <a href="/guides">every guide and comparison</a>.
+    Browse <a href={SECTIONS.apps.href}>every app comparison</a>.
   </p>
 
   <div class="cta-row">
