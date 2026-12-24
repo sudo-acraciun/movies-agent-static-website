@@ -3,6 +3,7 @@ import ArticleLayout from '../layouts/ArticleLayout.astro';
 import { SITE } from '../data/site';
 import { CHECKLISTS, type Checklist, type ChecklistItem } from '../data/checklists';
 import { SYNOPSES } from '../data/synopses';
+import OpenTrackButton from './OpenTrackButton.astro';
 import StoreButtons from './StoreButtons.astro';
 
 interface Props {
@@ -81,6 +82,8 @@ const jsonLd = [
 >
   {c.intro.map((paragraph) => <p>{paragraph}</p>)}
 
+  <OpenTrackButton slug={c.slug} />
+
   <h2>{c.listHeading}</h2>
   <div class="checklist" data-checklist={c.slug}>
     {/* Hidden until the script below runs: without it the boxes still tick
@@ -143,6 +146,7 @@ const jsonLd = [
 
   <h2>Keep your place</h2>
   <p>{c.appNote}</p>
+  <OpenTrackButton slug={c.slug} />
 
   <h2>Questions people ask</h2>
   {

@@ -49,9 +49,9 @@ no JavaScript, so anything rendered on the client does not exist to them. Every
 page is complete in the HTML source. Scripts are allowed only for analytics,
 store-link attribution, the deep-link bounce pages (`/share`, `/invite`, 404)
 and progressive enhancement of content that is already there (the header menu,
-list sorting, checklist ticks). The FAQ accordion uses native `<details>` for
-the same reason: the answers stay in the HTML source whether or not a section
-is open.
+list sorting, checklist ticks, "Open this track" going straight to the app on
+Android). The FAQ accordion uses native `<details>` for the same reason: the
+answers stay in the HTML source whether or not a section is open.
 
 **One source for each piece of copy.** Copy belongs in `src/data/`, one module
 per kind of page (`site.ts` for the homepage, `listicles.ts`, `checklists.ts`

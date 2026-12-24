@@ -2,6 +2,7 @@
 import ArticleLayout from '../layouts/ArticleLayout.astro';
 import { SITE } from '../data/site';
 import { MAIN_WATCH_ORDERS, WATCH_ORDERS, type WatchOrder } from '../data/watchOrders';
+import OpenTrackButton from './OpenTrackButton.astro';
 import StoreButtons from './StoreButtons.astro';
 import PosterCardStyles from './PosterCardStyles.astro';
 import RoundupLinks from './RoundupLinks.astro';
@@ -88,6 +89,8 @@ const KIND_LABEL = { film: 'Film', series: 'Series', special: 'Special' } as con
   <PosterCardStyles />
   {o.intro.map((paragraph) => <p>{paragraph}</p>)}
 
+  <OpenTrackButton slug={o.slug} />
+
   {
     o.sections.map((section) => (
       <>
@@ -137,6 +140,7 @@ const KIND_LABEL = { film: 'Film', series: 'Series', special: 'Special' } as con
       </p>
     )
   }
+  <OpenTrackButton slug={o.slug} />
 
   <h2>Questions people ask</h2>
   {

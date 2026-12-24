@@ -1,0 +1,59 @@
+---
+import { appTrack } from '../data/appTracks';
+
+// "Open this track in I Like Movies" on the watch orders and the checklists.
+// Renders nothing for a page whose track the app does not carry.
+//
+// The link goes to the track's page under /open, which works on every device
+// and without scripts. On Android OpenTrackScript opens the app directly.
+interface Props {
+  /** Slug of the watch order or checklist this button stands on. */
+  slug: string;
+}
+
+const track = appTrack(Astro.props.slug);
+---
+
+{
+  track && (
+    <p class="open-track">
+      <a href={`/open/${track.slug}`} data-app-path={track.appPath}>
+        <img src="/icon-180.png" alt="" width="28" height="28" />
+        Open this track in I Like Movies
+      </a>
+    </p>
+  )
+}
+
+<style is:global>
+  .article .open-track {
+    margin: 22px 0;
+  }
+
+  .article .open-track a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 20px 9px 10px;
+    border: 1px solid var(--ember);
+    border-radius: 999px;
+    background: var(--ink-raised);
+    color: var(--text);
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+
+  .article .open-track a:hover {
+    background: var(--ink-border);
+  }
+
+  .article .open-track img {
+    flex: none;
+    border-radius: 7px;
+  }
+</style>
+
+<script>
+  import '../scripts/openTrack';
+</script>

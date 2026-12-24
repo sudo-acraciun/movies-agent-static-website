@@ -81,7 +81,7 @@ export const SITE = {
   // store link without being repeated anywhere.
   //
   // Contract with the page scripts: referrer stays the LAST query param and
-  // utm_campaign%3Dwebsite stays inside it. /invite and /share append to the
+  // utm_campaign%3Dwebsite stays inside it. /invite, /share and /open append to the
   // end of the href, and the StoreSource script swaps the campaign for the
   // AI engine or social platform that sent the visitor.
   //
