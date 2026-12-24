@@ -312,11 +312,17 @@ function face(
   if (!photo) text(ctx, initials(person.name), x, y - radius, { size: across * 0.3, line: 2 * radius, weight: 700, colour: WHITE });
 }
 
-const BAR = { most: 140, stub: 3, width: 24, gap: 6 };
+const BAR = { most: 140, stub: 3, width: 24, wholeWidth: 40, gap: 6 };
 
 function ratings({ ctx, taste, palette, quiet }: PageContext): Page {
   const { rating, ratings: rated } = taste.average!;
   const most = Math.max(...taste.spread);
+  // Whoever never gave half a star gets one bar per star, not a gap between each.
+  const whole = taste.outOf === 5 && taste.spread.every((count, i) => i % 2 === 1 || count === 0);
+  const bars = taste.spread
+    .map((count, i) => ({ count, at: i / 9, label: taste.outOf === 10 ? String(i + 1) : i % 2 === 1 ? String((i + 1) / 2) : '' }))
+    .filter(({ label }) => !whole || label !== '');
+  const wide = whole ? BAR.wholeWidth : BAR.width;
   return {
     kicker: 'RATINGS',
     height: HERO.line + CAPTION.line + 12 + 28 + 24 + BAR.most + 6 + SMALL.line,
@@ -327,22 +333,20 @@ function ratings({ ctx, taste, palette, quiet }: PageContext): Page {
       at += CAPTION.line + 12;
       text(ctx, `★ ${rating.toFixed(1)} average`, MIDDLE, at, { size: 20, line: 28, weight: 700, colour: palette.accent });
       at += 28 + 24;
-      const left = MIDDLE - (10 * BAR.width + 9 * BAR.gap) / 2;
-      taste.spread.forEach((count, i) => {
-        const x = left + i * (BAR.width + BAR.gap);
+      const left = MIDDLE - (bars.length * (wide + BAR.gap) - BAR.gap) / 2;
+      bars.forEach(({ count, at: share, label }, i) => {
+        const x = left + i * (wide + BAR.gap);
         const height = count > 0 ? Math.max(BAR.stub, (BAR.most * count) / most) : BAR.stub;
-        const colour = scaleColour(palette.scale, i / 9);
+        const colour = scaleColour(palette.scale, share);
         const fill = ctx.createLinearGradient(0, at + BAR.most - height, 0, at + BAR.most);
         fill.addColorStop(0, colour);
         fill.addColorStop(1, alpha(colour, 0.45));
         // A rating nobody got keeps a stub, so the chart has its full width.
         ctx.fillStyle = count > 0 ? fill : alpha(GREY, 0.24);
         ctx.beginPath();
-        ctx.roundRect(x, at + BAR.most - height, BAR.width, height, [Math.min(6, height), Math.min(6, height), 0, 0]);
+        ctx.roundRect(x, at + BAR.most - height, wide, height, [Math.min(6, height), Math.min(6, height), 0, 0]);
         ctx.fill();
-        // Whole stars only: half of them have no name of their own.
-        const label = taste.outOf === 10 ? String(i + 1) : i % 2 === 1 ? String((i + 1) / 2) : '';
-        text(ctx, label, x + BAR.width / 2, at + BAR.most + 6, { ...SMALL, colour: quiet });
+        text(ctx, label, x + wide / 2, at + BAR.most + 6, { ...SMALL, colour: quiet });
       });
     },
   };

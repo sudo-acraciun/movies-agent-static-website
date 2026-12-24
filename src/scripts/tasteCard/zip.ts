@@ -15,7 +15,7 @@ const MAX_UNPACKED = 80 * 1024 * 1024;
 
 const DAMAGED = "That .zip can't be read. Download the export again and try the new file.";
 const OLD_BROWSER =
-  "This browser can't open a .zip here. Unpack it, then choose ratings.csv, watched.csv and diary.csv together.";
+  "This browser can't open a .zip here. Unpack it, then choose the files from inside it together.";
 
 export async function readZip(
   buffer: ArrayBuffer,
@@ -40,7 +40,7 @@ export async function readZip(
       const name = new TextDecoder().decode(new Uint8Array(buffer, at + 46, nameLength));
       at += 46 + nameLength + extraLength + commentLength;
       if (!wanted(name)) continue;
-      if (flags & 1) throw new FileProblem("That .zip has a password. Choose the file as Letterboxd gave it to you.");
+      if (flags & 1) throw new FileProblem("That .zip has a password. Unpack it first, then choose the files from inside it together.");
       const start = local + 30 + view.getUint16(local + 26, true) + view.getUint16(local + 28, true);
       const bytes = await unpack(new Uint8Array(buffer, start, packed), method, budget);
       budget -= bytes.length;
