@@ -469,6 +469,7 @@ export const ROUNDUPS: Roundup[] = [
     query: 'What are the best Letterboxd alternatives for Android?',
     published: '2026-09-01',
     modified: '2026-12-28',
+    related: { href: '/from-letterboxd', label: 'moving from Letterboxd' },
     intro: [
       'The short answer: I Like Movies, our own app, if you want TV next to your films, private, free and with no ads. Trakt for automatic tracking, Simkl for anime too. For reviews, stay on Letterboxd.',
       'Letterboxd is the film-diary social network, and nothing else matches it for reviews, lists and community. People go looking for an alternative for one of a few specific reasons: they also want to track TV, they want a more native Android app, they want statistics without a subscription, or they want something more private than a public review feed.',

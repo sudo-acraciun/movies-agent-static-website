@@ -76,7 +76,8 @@ export const COMPARISONS: Comparison[] = [
   {
     slug: 'letterboxd',
     published: '2026-08-18',
-    modified: '2026-11-17',
+    modified: '2026-12-28',
+    related: { href: '/from-letterboxd', label: 'moving from Letterboxd, what your export holds and where it can go' },
     competitor: 'Letterboxd',
     title: 'Letterboxd alternative: I Like Movies vs Letterboxd',
     metaDescription:
