@@ -50,6 +50,8 @@ export type Comparison = PageDates & {
   table: TableRow[];
   /** How an existing library moves across, or plainly that it cannot. */
   migration: string[];
+  /** The file from there that /film-taste-card draws a picture from. */
+  tasteCardFile?: string;
   verdict: string[];
   faqs: Faq[];
   /** Optional link to a guide on the same subject, rendered at the foot of the page. */
@@ -141,6 +143,7 @@ export const COMPARISONS: Comparison[] = [
       'Moving is direct: request your data export from Letterboxd, which arrives as a .zip file, and upload it in I Like Movies under Imports. Ratings, watched films and your watchlist come across together.',
       'Nothing is sent back to Letterboxd and your account there is untouched, so trying the app costs nothing but the upload.',
     ],
+    tasteCardFile: 'The Letterboxd .zip',
     verdict: [
       'If film reviews and the community around them are why you track films, stay on Letterboxd. It is the best at that, and this page will not pretend otherwise.',
       'If you want films and TV in one private library, lists you share with your watch group, and help deciding what to watch tonight, that is the problem I Like Movies is built for, and the Letterboxd import means you do not start from zero.',
@@ -236,6 +239,7 @@ export const COMPARISONS: Comparison[] = [
       'Moving is direct: export your data from Trakt (Settings, then Data, then Export now), which downloads a .zip file, and upload it in I Like Movies under Imports. Ratings, watched films, the episodes you have watched, your watchlist and your custom lists come across together, and you see what was found before anything is added.',
       'Season and episode ratings are not imported, and a film or episode watched more than once counts once, at its latest watch. It is a one-time copy rather than a sync: nothing is sent back to Trakt, your account there is untouched, and the whole import can be undone within a day.',
     ],
+    tasteCardFile: 'The Trakt .zip',
     verdict: [
       'If your watching flows through Plex, Kodi or anything that scrobbles, stay on Trakt. Manual tracking after years of automatic tracking feels like a downgrade because it is one.',
       'If you watch on streaming apps, track by hand anyway, and want the deciding half of the problem solved on your phone, with your watch group on one list, I Like Movies is built for exactly that.',
@@ -443,6 +447,7 @@ export const COMPARISONS: Comparison[] = [
       'This is the smoothest migration on the site: export your ratings or your watchlist from IMDb as a .csv file and upload it in I Like Movies under Imports. The app works out on its own whether the file is a watchlist or a custom list, and ratings come across with the titles.',
       'Your IMDb account is untouched, and there is no reason to close it: IMDb as a reference next to a tracker is a perfectly good pairing.',
     ],
+    tasteCardFile: 'The IMDb ratings .csv',
     verdict: [
       'Keep IMDb. That is not a concession, it is the point: as a reference it has no substitute, and nothing here tries to replace it.',
       'The question is only what tracks your watching. If a ratings list on IMDb has been quietly standing in for a tracker, the .csv import moves it into a real one in a few taps: watched history, episode progress, watch groups with shared lists and recommendations from your own taste.',

@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import ArticleLayout from '../layouts/ArticleLayout.astro';
 import StoreButtons from '../components/StoreButtons.astro';
-import { SITE } from '../data/site';
+import { SITE, TASTE_CARD_PREVIEW } from '../data/site';
 import { organizationRef } from '../data/schema';
 import type { FilmIndex } from '../scripts/tasteCard/films';
 
@@ -121,6 +121,8 @@ const jsonLd = [
   heading="Your film taste on one card, from I Like Movies, Letterboxd, IMDb, Trakt or TV Time"
   jsonLd={jsonLd}
   disclosure={false}
+  shareCard={TASTE_CARD_PREVIEW}
+  storeCampaign="taste-card"
   published={published}
   modified={modified}
 >

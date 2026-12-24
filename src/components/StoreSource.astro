@@ -12,9 +12,16 @@
 // Landing page only, on purpose: nothing is written to cookies or storage
 // (same rule as Analytics.astro), so a visitor who moves to a second page
 // before tapping a store button counts as "website".
+//
+// A page with a campaign of its own (the film taste card) counts as that
+// instead of "website", unless an engine or a platform sent the visitor.
+interface Props {
+  campaign?: string;
+}
+const { campaign } = Astro.props;
 ---
 
-<script is:inline>
+<script is:inline data-campaign={campaign}>
   (function () {
     var ENGINES = [
       'chatgpt.com',
@@ -37,6 +44,7 @@
         // An unparseable referrer is just "not an AI engine".
       }
     }
+    if (!source) source = document.currentScript.dataset.campaign;
     if (!source) return;
     var links = document.querySelectorAll('a[href]');
     for (var i = 0; i < links.length; i++) {

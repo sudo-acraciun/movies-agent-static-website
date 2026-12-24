@@ -45,12 +45,15 @@ interface Props {
    * than rendering a disclaimer for a claim they never make.
    */
   disclosure?: boolean;
+  /** Both forwarded to Layout. */
+  shareCard?: { path: string; alt: string };
+  storeCampaign?: string;
   /** ISO dates, forwarded to Layout for the article:* Open Graph tags. */
   published?: string;
   modified?: string;
 }
 
-const { title, description, path, heading, jsonLd = [], disclosure = true, heroImage, heroPosition, heroTall = false, breadcrumbs, published, modified } = Astro.props;
+const { title, description, path, heading, jsonLd = [], disclosure = true, heroImage, heroPosition, heroTall = false, breadcrumbs, shareCard, storeCampaign, published, modified } = Astro.props;
 
 // The hero doubles as the page's share image, one TMDB size down: a preview
 // renders small, and a lighter file unfurls faster in chat apps.
@@ -68,6 +71,8 @@ const allJsonLd = breadcrumbs && breadcrumbs.length ? [...jsonLd, breadcrumbList
   path={path}
   jsonLd={allJsonLd}
   image={shareImage}
+  shareCard={shareCard}
+  storeCampaign={storeCampaign}
   published={published}
   modified={modified}
 >
