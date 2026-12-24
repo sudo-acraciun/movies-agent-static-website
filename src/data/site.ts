@@ -380,8 +380,22 @@ export const FAQS: Faq[] = [
   {
     q: 'Can two people share one watchlist?',
     a: [
-      'Yes. Make a watch group with them: every group starts with its own Watch next list that everyone in it can add to, and you can share any of your other lists with the group too. A film either of you adds is on it for both, without sending anything.',
+      'Yes. Make a watch group with them: every group starts with its own Watch next list that everyone in it can add to and edit, and you can share any of your other lists with the group too. A film either of you adds is on it for both, without sending anything.',
       'A watch group also has its own chat, and the assistant can pick for everyone in it. Your own watchlist, ratings and history stay yours: the group shares only what you put in its lists.',
+    ],
+  },
+  {
+    q: 'Can I Like Movies help me and my partner decide what to watch?',
+    a: [
+      'Yes. Make a watch group for the two of you, save films and shows to its Watch next list when you come across them, and ask the assistant to pick for the group when the evening comes. It works the same way for a family or a group of friends.',
+      'Every title shows which streaming services carry it in your country, so you choose from what you can start tonight. Watch groups are free, like the rest of the app.',
+    ],
+  },
+  {
+    q: 'Can I Like Movies show me stats about what I have watched?',
+    a: [
+      'Yes. The stats page shows your total watch time, the films and series you have watched, this year’s count, your rewatches, how you spread your ratings, and the genres, directors, actors, decades and countries you watch most.',
+      'Every stat is free, and films and TV count together. If you import a history from Letterboxd, IMDb, Trakt or TV Time, it counts from the first day.',
     ],
   },
   {

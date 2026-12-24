@@ -52,9 +52,12 @@ export type Comparison = PageDates & {
   migration: string[];
   verdict: string[];
   faqs: Faq[];
+  /** Optional link to a guide on the same subject, rendered at the foot of the page. */
+  related?: { href: string; label: string };
 };
 
-// Rendered before any claim on every comparison page and both guides.
+// Rendered on every comparison page and both guides, after the opening paragraph
+// and before any claim about our own app.
 export const DISCLOSURE =
   'This page is written by the developer of I Like Movies. A comparison written by one side is not neutral, so it names where the other app is the better choice and does not score anything.';
 
@@ -75,9 +78,9 @@ export const COMPARISONS: Comparison[] = [
     published: '2026-08-18',
     modified: '2026-11-17',
     competitor: 'Letterboxd',
-    title: 'I Like Movies vs Letterboxd, compared by the developer',
+    title: 'Letterboxd alternative: I Like Movies vs Letterboxd',
     metaDescription:
-      'I Like Movies as a Letterboxd alternative for iPhone and Android: TV episode tracking, notes for friends vs public reviews, watch groups, imports, and where Letterboxd is still better.',
+      'A Letterboxd alternative for films and TV: I Like Movies, free with no ads, on iPhone and Android. Letterboxd is still better for reviews and community.',
     h1: 'I Like Movies vs Letterboxd',
     intro: [
       'Letterboxd is the social network for film lovers. It is where film culture happens online: reviews, lists, diaries, and the pleasure of reading what someone sharper than you thought of the film you just finished.',
@@ -173,10 +176,11 @@ export const COMPARISONS: Comparison[] = [
     slug: 'trakt',
     published: '2026-08-18',
     modified: '2026-11-17',
+    related: { href: '/from-tv-time', label: 'TV Time alternatives after the shutdown' },
     competitor: 'Trakt',
-    title: 'I Like Movies vs Trakt, compared by the developer',
+    title: 'Trakt alternative: I Like Movies vs Trakt',
     metaDescription:
-      'I Like Movies as a Trakt alternative for iPhone and Android: automatic scrobbling vs a phone-first app, ecosystems, watch groups, AI recommendations, and where Trakt is still better.',
+      'A Trakt alternative with nothing to set up: I Like Movies, free with no ads, for films and TV. Trakt is still better for automatic tracking.',
     h1: 'I Like Movies vs Trakt',
     intro: [
       'Trakt is the tracking backbone of the home-media world. It records what you watch automatically from media servers and players, and a whole ecosystem of apps is built on top of it.',
@@ -269,10 +273,11 @@ export const COMPARISONS: Comparison[] = [
     slug: 'simkl',
     published: '2026-08-18',
     modified: '2026-11-17',
+    related: { href: '/from-tv-time', label: 'TV Time alternatives after the shutdown' },
     competitor: 'Simkl',
-    title: 'I Like Movies vs Simkl, compared by the developer',
+    title: 'Simkl alternative: I Like Movies vs Simkl',
     metaDescription:
-      'I Like Movies as a Simkl alternative for iPhone and Android: anime tracking, auto-tracking extensions, watch groups, AI recommendations, and where Simkl is still better.',
+      'A Simkl alternative for films and TV: I Like Movies, free with no ads, on iPhone and Android. Simkl is still better for anime and automatic tracking.',
     h1: 'I Like Movies vs Simkl',
     intro: [
       'Simkl tracks TV, anime and films across the web and mobile, with browser extensions that can record what you watch on streaming sites automatically. It is especially strong for anime.',
@@ -377,9 +382,9 @@ export const COMPARISONS: Comparison[] = [
     published: '2026-08-26',
     modified: '2026-11-17',
     competitor: 'IMDb',
-    title: 'I Like Movies vs IMDb, compared by the developer',
+    title: 'IMDb alternative: I Like Movies vs IMDb',
     metaDescription:
-      'I Like Movies as an IMDb alternative for tracking on iPhone and Android: a reference database vs a tracking app, ratings, watchlists, the .csv import path, and where IMDb is still better.',
+      'An IMDb alternative for tracking what you watch: I Like Movies, free with no ads, reads your IMDb export. IMDb is still better for looking things up.',
     h1: 'I Like Movies vs IMDb',
     intro: [
       'IMDb is the reference. It is where the internet looks up who directed what, and its rating is the closest thing film culture has to a universal score. It also carries a watchlist and lists, which is why people reasonably ask whether it can be their tracker too.',
@@ -475,10 +480,11 @@ export const COMPARISONS: Comparison[] = [
     slug: 'serializd',
     published: '2026-08-26',
     modified: '2026-11-17',
+    related: { href: '/from-tv-time', label: 'TV Time alternatives after the shutdown' },
     competitor: 'Serializd',
-    title: 'I Like Movies vs Serializd, compared by the developer',
+    title: 'Serializd alternative: I Like Movies vs Serializd',
     metaDescription:
-      'I Like Movies as a Serializd alternative for iPhone and Android: public TV reviews vs a private films-and-TV library, communities, watch groups, and where Serializd is still better.',
+      'A Serializd alternative for TV and films together: I Like Movies, free with no ads, on iPhone and Android. Serializd is still better for public TV reviews.',
     h1: 'I Like Movies vs Serializd',
     intro: [
       'Serializd is Letterboxd for TV: a place to log shows and seasons, write reviews, and read what a community of TV watchers thought. Since TV Time closed, it is where much of that culture moved.',
@@ -567,9 +573,9 @@ export const COMPARISONS: Comparison[] = [
     published: '2026-08-31',
     modified: '2026-11-17',
     competitor: 'Maimovie',
-    title: 'I Like Movies vs Maimovie, compared by the developer',
+    title: 'Maimovie alternative: I Like Movies vs Maimovie',
     metaDescription:
-      'I Like Movies as a Maimovie alternative for iPhone and Android: an AI finder vs a library you keep, episode tracking, watch groups, imports, and where Maimovie is still better.',
+      'A Maimovie alternative that keeps your history: I Like Movies, free with no ads, tracks films and TV. Maimovie is still better as a pure film finder.',
     h1: 'I Like Movies vs Maimovie',
     intro: [
       'Maimovie is an AI finder for films and TV. You describe what you are in the mood for, and its AI, built on a large set of mood and theme prompts, comes back with titles and where they stream. It is discovery first, and good at it.',
@@ -658,9 +664,9 @@ export const COMPARISONS: Comparison[] = [
     published: '2026-09-08',
     modified: '2026-11-17',
     competitor: 'Moviebase',
-    title: 'I Like Movies vs Moviebase, compared by the developer',
+    title: 'Moviebase alternative: I Like Movies vs Moviebase',
     metaDescription:
-      'I Like Movies as a Moviebase alternative for iPhone and Android: watch groups for deciding together, recommendations from your own ratings, no ads, and where Moviebase is still better.',
+      'A Moviebase alternative for deciding together: I Like Movies, free with no ads, on iPhone and Android. Moviebase is still better for Trakt sync and stats.',
     h1: 'I Like Movies vs Moviebase',
     intro: [
       'Moviebase is an established tracker for films and TV, on iPhone and Android, built on TMDB data with a release calendar, statistics and two-way Trakt sync. It presents itself as the app that keeps your history after TV Time closed, and it does that well.',
@@ -755,9 +761,9 @@ export const COMPARISONS: Comparison[] = [
     published: '2026-09-08',
     modified: '2026-11-17',
     competitor: 'JustWatch',
-    title: 'I Like Movies vs JustWatch, compared by the developer',
+    title: 'JustWatch alternative: I Like Movies vs JustWatch',
     metaDescription:
-      'JustWatch alternative that remembers what you watched: films and TV in one private library, per episode, with watch groups for deciding together, free with no ads.',
+      'A JustWatch alternative that remembers what you watched: I Like Movies, free with no ads. JustWatch is still better for prices, and it runs on your TV.',
     h1: 'I Like Movies vs JustWatch',
     intro: [
       'JustWatch calls itself The Streaming Guide, and that is exactly what it is. It is a where-to-watch search engine with a watchlist attached, on the web, on your phone and on the TV in your living room, across more than a hundred countries. You search a film or show, it tells you where it streams, rents or buys, filtered down to the services you actually pay for, and it can alert you to price drops and new releases. It records what you want to watch, not what you have already seen.',
@@ -867,9 +873,9 @@ export const COMPARISONS: Comparison[] = [
     published: '2026-09-08',
     modified: '2026-11-26',
     competitor: 'Matinee',
-    title: 'I Like Movies vs Matinee, compared by the developer',
+    title: 'Matinee alternative: I Like Movies vs Matinee',
     metaDescription:
-      'Matinee alternative on iPhone and Android: films and TV in one private library, watch groups for deciding together, recommendations built from your own taste, no ads.',
+      'A Matinee alternative for films and TV: I Like Movies, free with no ads, with watch groups. Matinee is still better across Apple devices.',
     h1: 'I Like Movies vs Matinee',
     intro: [
       'Matinee is a movie and TV tracker for iPhone and Android, with a film diary, half-star ratings, a social feed of what your friends are watching, and streaming availability across more than 30 services. Its headline is discovery: a natural-language search, an assistant you can ask for picks, and a daily suggestion, plus a Movie Night mode where friends swipe a shared deck together. An optional Pro tier removes the ads and adds Tonight Mode and unlimited Movie Night sessions. It does that well.',
@@ -968,9 +974,9 @@ export const COMPARISONS: Comparison[] = [
     published: '2026-09-14',
     modified: '2026-11-17',
     competitor: 'Cronica',
-    title: 'I Like Movies vs Cronica, compared by the developer',
+    title: 'Cronica alternative: I Like Movies vs Cronica',
     metaDescription:
-      'I Like Movies as a Cronica alternative for iPhone and Android: watch groups, recommendations and an AI assistant, versus a minimalist iCloud tracker, and where Cronica is still better.',
+      'A Cronica alternative on iPhone and Android: I Like Movies, free with no ads, with watch groups. Cronica is still better across Apple devices.',
     h1: 'I Like Movies vs Cronica',
     intro: [
       'Cronica is a clean, open-source watchlist and tracker for the Apple ecosystem: films and TV on iPhone, iPad, Mac, Apple Watch, Apple TV and Vision Pro, synced through your own iCloud, with no account and no social layer. It is deliberately minimal, and good at that.',
@@ -1057,9 +1063,9 @@ export const COMPARISONS: Comparison[] = [
     published: '2026-09-14',
     modified: '2026-11-26',
     competitor: 'Flick',
-    title: 'I Like Movies vs Flick, compared by the developer',
+    title: 'Flick alternative: I Like Movies vs Flick',
     metaDescription:
-      'I Like Movies as a Flick alternative for iPhone and Android: a private films-and-TV library with watch groups, versus an app that picks what to watch tonight and rates with visual reviews, and where Flick is still better.',
+      'A Flick alternative for films and TV: I Like Movies, free with no ads, with watch groups. Flick is still better for playful ratings and visual reviews.',
     h1: 'I Like Movies vs Flick',
     intro: [
       'Flick, listed on the stores as Flick: What to Watch Tonight, is a movie and TV app on iPhone and Android that leads with picks for tonight: tell its Curator your mood and it suggests three titles, each with the reason it fits you. Around that sit a playful "this or that" rating that builds your all-time ranking, reviews you build with stills, clips and gifs, episode tracking, a Wrapped-style recap, and imports from Letterboxd in the app and from TV Time and IMDb on its website.',

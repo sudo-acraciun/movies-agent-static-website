@@ -105,10 +105,14 @@ const allJsonLd = breadcrumbs && breadcrumbs.length ? [...jsonLd, breadcrumbList
         )
       }
       <h1>{heading}</h1>
+      {/* The page's opening paragraph on comparison pages. It says what the
+          page is about and makes no claim about our own app. It sits above the
+          disclosure because search and answer engines quote the first lines. */}
+      <slot name="lead" />
       {/* On comparison pages the developer-conflict disclosure sits before any
-          claim, by construction: part of the layout, so a page cannot forget
-          it. Suppressed where there is no such claim to disclose against. See
-          the note on DISCLOSURE in comparisons.ts. */}
+          claim about our own app, by construction: part of the layout, so a
+          page cannot forget it. Suppressed where there is no such claim to
+          disclose against. See the note on DISCLOSURE in comparisons.ts. */}
       {disclosure && <p class="disclosure">{DISCLOSURE}</p>}
       <slot />
     </div>
@@ -211,6 +215,11 @@ const allJsonLd = breadcrumbs && breadcrumbs.length ? [...jsonLd, breadcrumbList
   .article h2 {
     font-size: clamp(1.35rem, 2.6vw, 1.7rem);
     margin: 46px 0 14px;
+  }
+
+  /* A page that opens with a section heading (/vs): one block, not two. */
+  .article h1 + h2 {
+    margin-top: 28px;
   }
 
   .article h3 {
