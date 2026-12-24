@@ -26,6 +26,7 @@ function start(tool: HTMLElement): void {
   const result = find<HTMLElement>('result');
   const preview = find<HTMLImageElement>('preview');
   const note = find<HTMLElement>('note');
+  const offer = find<HTMLElement>('offer');
   const form = find<HTMLFormElement>('look');
   const share = find<HTMLButtonElement>('share');
   const save = find<HTMLAnchorElement>('save');
@@ -41,12 +42,12 @@ function start(tool: HTMLElement): void {
     status.toggleAttribute('data-problem', problem);
   };
 
-  async function make(read: () => Promise<{ taste: Taste; name?: string; note: string }>): Promise<void> {
+  async function make(read: () => Promise<{ taste: Taste; name?: string; note: string; hasApp: boolean }>): Promise<void> {
     const mine = ++run;
     result.hidden = true;
     say('Reading your films…');
     try {
-      const { taste, name, note: words } = await read();
+      const { taste, name, note: words, hasApp } = await read();
       if (mine !== run) return;
       const pictures = await loadPictures(taste, (done, all) => {
         if (mine === run) say(`Fetching posters, ${done} of ${all}…`);
@@ -64,6 +65,7 @@ function start(tool: HTMLElement): void {
         if (choice.checked && choice.disabled) form.querySelector<HTMLInputElement>('[name="page"][value="summary"]')!.checked = true;
       }
       note.textContent = words;
+      offer.hidden = hasApp;
       await redraw();
       say('Your card is ready.');
       result.hidden = false;
@@ -102,13 +104,14 @@ function start(tool: HTMLElement): void {
     share.hidden = !navigator.canShare?.({ files: [picture] });
   }
 
-  async function fromFiles(files: File[]): Promise<{ taste: Taste; note: string }> {
+  async function fromFiles(files: File[]): Promise<{ taste: Taste; note: string; hasApp: boolean }> {
     const history = await readHistory(files.map((file) => ({ name: file.name, bytes: () => file.arrayBuffer() })));
     const { matched, ...taste } = tasteOf(history, filmFinder(await filmIndex()), usualGenres);
     if (taste.genres.length === 0) throw new FileProblem("None of the films in that file could be found, so there is nothing to draw.");
     const all = history.films.length;
     return {
       taste,
+      hasApp: history.source === 'ilikemovies',
       note:
         matched === all
           ? `Made from all ${all.toLocaleString('en-US')} films in your file.`
@@ -154,7 +157,7 @@ function start(tool: HTMLElement): void {
   const fragment = (window as { tasteCardData?: string }).tasteCardData;
   if (fragment) {
     const handed = readAppLink(fragment, usualGenres);
-    if (handed) void make(async () => ({ ...handed, note: 'Made from your history in I Like Movies.' }));
+    if (handed) void make(async () => ({ ...handed, note: 'Made from your history in I Like Movies.', hasApp: true }));
     else say('That link is incomplete. Open it from the app again.', true);
   }
 }

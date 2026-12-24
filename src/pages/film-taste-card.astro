@@ -9,7 +9,7 @@ import type { FilmIndex } from '../scripts/tasteCard/films';
 const path = '/film-taste-card';
 const title = 'Film taste card: Letterboxd, IMDb, Trakt, TV Time';
 const description =
-  'Drop in your Letterboxd, IMDb, Trakt or TV Time export and get your film taste as a picture for Stories or the feed. Free, and the file stays on your device.';
+  'Drop in your I Like Movies, Letterboxd, IMDb, Trakt or TV Time export and get your film taste as a picture. Free, and the file stays on your device.';
 // PageDates rules (src/data/schema.ts): bump `modified` with a real content edit.
 const published = '2026-12-24';
 const modified = '2026-12-24';
@@ -52,6 +52,12 @@ const faqs = [
     ],
   },
   {
+    q: 'Do I need the I Like Movies app?',
+    a: [
+      'No. An export from Letterboxd, IMDb, Trakt or TV Time works just as well, and the page asks for no account. If you track your films in I Like Movies, the export is in Settings, under Export your data.',
+    ],
+  },
+  {
     q: 'Can I see my Letterboxd taste without a paid plan?',
     a: [
       'Yes. The card is made from the data export in your Letterboxd settings, so all it needs is that file. It shows your genres, your most-watched directors, your top five and how you rate.',
@@ -60,7 +66,7 @@ const faqs = [
   {
     q: 'Does it work on a phone?',
     a: [
-      'Yes, once the file is on the phone, and the Share button then sends the picture straight to another app. Letterboxd gives out its export in a desktop browser only, so there it is often quickest to make the card on a computer and send yourself the picture.',
+      'Yes, once the file is on the phone, and the Share button then sends the picture straight to another app. I Like Movies saves its export on the phone, so there it all happens in one place. Letterboxd gives out its export in a desktop browser only, so there it is often quickest to make the card on a computer and send yourself the picture.',
     ],
   },
   {
@@ -77,7 +83,7 @@ const faqs = [
   },
   {
     q: 'Are series counted?',
-    a: ['No, the card is about films. Series and episodes in an IMDb, Trakt or TV Time export are skipped.'],
+    a: ['No, the card is about films. Series and episodes in an export are skipped.'],
   },
 ];
 
@@ -112,7 +118,7 @@ const jsonLd = [
   title={`${title} | I Like Movies`}
   description={description}
   path={path}
-  heading="Your film taste on one card, from Letterboxd, IMDb, Trakt or TV Time"
+  heading="Your film taste on one card, from I Like Movies, Letterboxd, IMDb, Trakt or TV Time"
   jsonLd={jsonLd}
   disclosure={false}
   published={published}
@@ -129,12 +135,15 @@ const jsonLd = [
   </script>
 
   <p>
-    Choose your Letterboxd, IMDb, Trakt or TV Time export and this page draws
-    your film taste as a picture: your top genre, your soft spot, your
-    most-watched director, your average rating and the films you rated highest.
-    Five more pictures go deeper, one each for your top genre, top five, genres,
-    directors and ratings. It is free, there is nothing to sign in to, and the
-    file stays on your device.
+    Choose your export and this page draws your film taste as a picture: your
+    top genre, your soft spot, your most-watched director, your average rating
+    and the films you rated highest. Five more pictures go deeper, one each for
+    your top genre, top five, genres, directors and ratings. It is free, there
+    is nothing to sign in to, and the file stays on your device.
+  </p>
+  <p>
+    It is made by <a href="/">I Like Movies</a>, the free app that keeps track of
+    what you watch and helps you decide what to watch next, alone or together.
   </p>
 
   <noscript>
@@ -146,7 +155,7 @@ const jsonLd = [
     <label class="taste-drop" data-drop>
       <input type="file" data-file accept=".zip,.csv,.json,application/zip,text/csv,application/json" multiple />
       <span class="taste-drop-button">Choose your export</span>
-      <span class="taste-drop-hint">or drop it here: the .zip from Letterboxd, Trakt or TV Time, or the ratings .csv from IMDb</span>
+      <span class="taste-drop-hint">or drop it here: the .zip from I Like Movies, Letterboxd, Trakt or TV Time, or the ratings .csv from IMDb</span>
     </label>
     <p class="taste-status" data-status role="status"></p>
 
@@ -200,6 +209,14 @@ const jsonLd = [
           <a class="taste-save" data-save download>Save picture</a>
         </div>
         <p class="taste-note" data-note></p>
+        <div class="taste-offer" data-offer hidden>
+          <p>
+            <strong>This card stops at today. I Like Movies keeps going.</strong>
+            The free app reads the same file, so your films and ratings are there
+            from the first day, and your stats grow with every film you watch.
+          </p>
+          <StoreButtons />
+        </div>
       </div>
     </div>
   </div>
@@ -211,6 +228,12 @@ const jsonLd = [
   </figure>
 
   <h2>How to get your file</h2>
+  <h3>From I Like Movies</h3>
+  <ul>
+    <li>Open Settings in the app and tap Export your data. You get one .zip, saved on your phone.</li>
+    <li>Choose that .zip here, on the same phone or on a computer.</li>
+    <li>If you unpack it, watched.csv is the file the card needs.</li>
+  </ul>
   <h3>From Letterboxd</h3>
   <ul>
     <li>Sign in to the Letterboxd website in a desktop browser. The export is not in the phone apps.</li>
@@ -255,8 +278,9 @@ const jsonLd = [
 
   <h2>Take the whole history with you</h2>
   <p>
-    The same file fills a library. <a href={SITE.url}>I Like Movies</a>, the free
-    app behind this page, reads all four exports, series included: open
+    Not in the app yet? The same file fills your library there.
+    <a href={SITE.url}>I Like Movies</a> reads the exports of Letterboxd, IMDb,
+    Trakt and TV Time, series included: open
     Settings in the app and tap "Import from Letterboxd, IMDb, Trakt or TV Time".
     Your ratings and what you watched arrive with it, you see what was found before
     anything is added, and you can undo the import within a day. The app draws a
@@ -493,6 +517,23 @@ const jsonLd = [
     margin: 18px 0 0;
     font-size: 0.9rem;
     color: var(--text-secondary);
+  }
+
+  .taste-offer {
+    margin-top: 22px;
+    padding: 16px 18px;
+    border: 1px solid var(--ink-border);
+    border-radius: 12px;
+    background: var(--ink-raised);
+  }
+
+  .taste-offer[hidden] {
+    display: none;
+  }
+
+  .article .taste-offer p {
+    margin: 0 0 14px;
+    font-size: 0.95rem;
   }
 
   .taste-examples {
