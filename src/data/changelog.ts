@@ -18,14 +18,21 @@ export type ChangelogWeek = {
    * as noise.
    */
   week: string;
-  /** Benefit lines, one per <li>. Vague on purpose. */
-  entries: string[];
+  /**
+   * Benefit lines, one per <li>. Vague on purpose. A line about a page of this
+   * website ends in a link to it.
+   */
+  entries: (string | { text: string; link: { href: string; label: string } })[];
 };
 
 export const CHANGELOG: ChangelogWeek[] = [
   {
     week: '21 December 2026',
     entries: [
+      {
+        text: 'New on this website: your film taste as a picture to share, made from your export of I Like Movies, Letterboxd, IMDb, Trakt or TV Time.',
+        link: { href: '/film-taste-card', label: 'Make your film taste card' },
+      },
       'Opening a badge you\'re still working toward now shows a button that takes you where you earn it, like Search, your lists or this week\'s theme',
       'This week\'s theme on Discover has one link under it again: browse the past weeks. Your monthly quests stay on the Badges page',
       'Sheets keep their last row above the phone\'s navigation bar, and search results stay above the keyboard',

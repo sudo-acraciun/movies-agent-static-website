@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import PressLine from '../components/PressLine.astro';
 import FeatureBlock from '../components/FeatureBlock.astro';
+import TasteCardBlock from '../components/TasteCardBlock.astro';
 import StoreButtons from '../components/StoreButtons.astro';
 import Footer from '../components/Footer.astro';
 import { SITE, FEATURES, CAPABILITIES, FAQS, MIGRATIONS } from '../data/site';
@@ -148,6 +149,8 @@ const faqLd = {
         />
       ))
     }
+
+    <TasteCardBlock />
 
     {/* Capabilities. Deliberately keyword-dense in plain language, because
         long-tail queries like "movie tracker with episode tracking" only

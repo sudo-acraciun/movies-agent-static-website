@@ -122,6 +122,12 @@ const breadcrumbs = [
 
   <h2>Moving your library</h2>
   {c.migration.map((paragraph) => <p>{paragraph}</p>)}
+  {c.tasteCardFile && (
+    <p>
+      {c.tasteCardFile} also makes a picture, with no app needed: the <a href="/film-taste-card">film taste card</a> draws
+      your top genres, directors and best-rated films from it, in your browser.
+    </p>
+  )}
 
   <h2>What I Like Movies does not do</h2>
   <ul>

@@ -6,8 +6,8 @@ import type { Taste } from './taste.ts';
 // Draws one card in the look of the app's yearly Reel (app repo,
 // src/components/yearReel and src/components/share/StoryFrame.tsx): whose it is
 // on top, a gold heading, the page in the middle of the room that is left, the
-// domain at the foot, and behind it all a dim wall of posters or a light with
-// faint lines.
+// address of this website's page at the foot, and behind it all a dim wall of
+// posters or a light with faint lines.
 export type Size = 'story' | 'feed';
 export type Background = 'posters' | 'plain';
 export type Colour = 'gold' | 'crimson' | 'green' | 'violet';
@@ -198,8 +198,11 @@ function drawLines(ctx: Paint, name: Lines, mirrored: boolean, tall: number): vo
   }
 }
 
+// The page itself, not the bare domain: whoever sees a card can make their own.
+const ADDRESS = 'ilikemovies.app/film-taste-card';
+
 function drawFooter(ctx: Paint, y: number, icon: HTMLImageElement | undefined): void {
-  const left = (WIDTH - widthOf(ctx, 'ilikemovies.app', 600, 14) - FOOTER - 8) / 2;
+  const left = (WIDTH - widthOf(ctx, ADDRESS, 600, 14) - FOOTER - 8) / 2;
   if (icon) {
     ctx.save();
     rounded(ctx, left, y, FOOTER, FOOTER, 5);
@@ -207,5 +210,5 @@ function drawFooter(ctx: Paint, y: number, icon: HTMLImageElement | undefined): 
     ctx.drawImage(icon, left, y, FOOTER, FOOTER);
     ctx.restore();
   }
-  text(ctx, 'ilikemovies.app', left + FOOTER + 8, y, { size: 14, line: FOOTER, weight: 600, colour: '#cbd5e1', align: 'left' });
+  text(ctx, ADDRESS, left + FOOTER + 8, y, { size: 14, line: FOOTER, weight: 600, colour: '#cbd5e1', align: 'left' });
 }

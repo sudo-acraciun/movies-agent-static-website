@@ -164,6 +164,26 @@ export type Feature = {
 //
 // There is no tracking block. Its substance lives in CAPABILITIES below, so
 // the page stays short without losing the words the category is searched by.
+// The film taste card's block on the homepage. The tool itself is
+// src/pages/film-taste-card.astro.
+export const TASTE_CARD = {
+  id: 'film-taste-card',
+  title: 'Your film taste on one card.',
+  body: 'Drop in your export from Letterboxd, IMDb, Trakt, TV Time or I Like Movies, and this website draws your taste as a picture to share.',
+  bullets: [
+    'Your top genre, most-watched director and the films you rated highest',
+    'Six pictures in four colors, sized for Stories or the Instagram feed',
+    'Free, with no account, and the file stays on your device',
+  ],
+  link: { href: '/film-taste-card', text: 'Make yours' },
+};
+
+// The picture a shared link to that page unfurls into, 1200 x 630.
+export const TASTE_CARD_PREVIEW = {
+  path: '/taste-card/preview.jpg',
+  alt: 'Your film taste on one card. Three example cards side by side, with posters, genres and directors.',
+};
+
 export const FEATURES: Feature[] = [
   {
     id: 'assistant',
