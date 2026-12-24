@@ -436,6 +436,7 @@ export const ROUNDUPS: Roundup[] = [
     published: '2026-09-01',
     modified: '2026-12-16',
     intro: [
+      'The short answer: I Like Movies, our own app, if you want TV next to your films, private, free and with no ads. Trakt for automatic tracking, Simkl for anime too. For reviews, stay on Letterboxd.',
       'Letterboxd is the film-diary social network, and nothing else matches it for reviews, lists and community. People go looking for an alternative for one of a few specific reasons: they also want to track TV, they want a more native Android app, they want statistics without a subscription, or they want something more private than a public review feed.',
       'This page compares the five worth knowing, and is honest about the one thing none of them replaces.',
     ],
@@ -604,6 +605,7 @@ export const ROUNDUPS: Roundup[] = [
     published: '2026-09-01',
     modified: '2026-12-16',
     intro: [
+      'The short answer: I Like Movies, our own app, for films and TV in one free library with no ads. Trakt if you want tracking that runs by itself. Letterboxd for a public film diary.',
       'A tracker’s job is to keep an honest record of what you have watched and what you mean to, films and TV, without becoming a chore. The field splits three ways: film-first social apps, all-in-one trackers, and portability layers that other apps plug into.',
       'This page compares the five worth knowing on Android, by how completely they track and how little work they ask of you.',
     ],
@@ -1539,6 +1541,7 @@ export const ROUNDUPS: Roundup[] = [
     published: '2026-09-14',
     modified: '2026-11-26',
     intro: [
+      'The short answer: I Like Movies, our own app, if you want TV next to your films, private, free and with no ads. Matinee for a public diary with TV in it. For film reviews, stay on Letterboxd.',
       'Letterboxd is the best film diary and community there is, and on iPhone it is excellent. People look for an alternative for specific reasons: they want TV tracked alongside film, they want their notes private rather than public, or they want streaming availability and recommendations Letterboxd does not do.',
       'This page compares the five worth knowing on iPhone for someone leaving or supplementing Letterboxd, and it is honest about where Letterboxd itself is still the one to keep.',
     ],
@@ -1700,6 +1703,7 @@ export const ROUNDUPS: Roundup[] = [
     published: '2026-10-18',
     modified: '2026-12-16',
     intro: [
+      'The short answer: I Like Movies, our own app, to track every episode for free, with no ads and an alert when a new one airs. Trakt or Simkl for automatic tracking. Bingers for the TV Time community.',
       "TV Time closed on 15 July 2026 and deleted its users' data, leaving millions of people who logged every episode with nowhere to log the next one. A TV show tracker's job is simple to state: remember where you are in every series, tell you when something new airs, and ask as little of you as possible.",
       'This page compares the five worth knowing in 2026, by how they track episodes, whether they read a TV Time export, and what they cost.',
     ],
@@ -2211,8 +2215,9 @@ export const ROUNDUPS: Roundup[] = [
     modified: '2026-12-28',
     related: { href: '/best/movie-stats-apps', label: 'best apps for watch stats' },
     intro: [
+      'The short answer: I Like Movies, our own app, for films and TV in one free app with no ads. Letterboxd for a film diary with reviews. Trakt if you want tracking that runs by itself.',
       'There is no single best movie tracker, because people mean different things by the word. For some it is a diary of films with reviews to share. For others it is one list of every film and episode, or a history that fills itself in while they watch.',
-      'So this page starts from the need. If you only track films and like to write about them, Letterboxd is the one to beat. If you want films and TV in one free app with no ads, and lists you can fill with other people, that is what we built I Like Movies for. If you never want to press a button, look at Trakt.',
+      'So this page starts from what you need, compares the seven worth knowing, and says plainly where another app is the better choice.',
     ],
     methodology: [
       'We compared the apps on five things: whether films and TV live together, how a title gets marked as watched, what the free version leaves out, whether the app shows ads, and whether you can take your history with you. The last one matters more since TV Time closed on 15 July 2026 and deleted what people had not exported.',
@@ -2424,6 +2429,7 @@ export const ROUNDUPS: Roundup[] = [
     modified: '2026-12-28',
     related: { href: '/best/movie-tracker-apps', label: 'best movie tracker apps' },
     intro: [
+      'The short answer: I Like Movies, our own app, for free stats on films and TV together. Trakt VIP goes deeper for films and TV, Letterboxd Pro for films alone, and both cost money.',
       'How many films did you watch this year, how many hours was that, and which director do you keep coming back to? A tracker can answer all of it, but most apps put the good part of the answer behind a paid plan.',
       'So this page looks at two things first: which stats you get for free, and whether they cover films and TV or only one of the two.',
     ],
