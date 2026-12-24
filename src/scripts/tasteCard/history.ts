@@ -1,4 +1,5 @@
 import { parseCsv, type Table } from './csv.ts';
+import { fromILikeMovies, isOwnName, isOwnTable } from './ilikemovies.ts';
 import { fromImdb } from './imdb.ts';
 import { fromLetterboxd, letterboxdName } from './letterboxd.ts';
 import { FileProblem } from './problem.ts';
@@ -18,7 +19,7 @@ export interface Film {
   rating: number | null;
   /** The latest day it was seen or rated, as YYYY-MM-DD; '' when unknown. */
   day: string;
-  /** The digits of the IMDb id, from IMDb and Trakt. */
+  /** The digits of the IMDb id, where the export has it. */
   imdb?: number;
   /** IMDb only, like the directors. */
   genres?: string[];
@@ -26,7 +27,7 @@ export interface Film {
 }
 
 export interface History {
-  source: 'letterboxd' | 'imdb' | 'trakt' | 'tvtime';
+  source: 'ilikemovies' | 'letterboxd' | 'imdb' | 'trakt' | 'tvtime';
   films: Film[];
 }
 
@@ -36,7 +37,7 @@ export interface NamedFile {
 }
 
 const NOT_AN_EXPORT =
-  "That doesn't look like an export this page can read. Choose the .zip from Letterboxd, Trakt or TV Time, or the ratings .csv from IMDb.";
+  "That doesn't look like an export this page can read. Choose the .zip from I Like Movies, Letterboxd, Trakt or TV Time, or the ratings .csv from IMDb.";
 const NO_FILMS = 'There are no watched films in that export, and the card is about films.';
 const TWO_SOURCES = 'Those files come from two different apps. Choose the export of one at a time.';
 
@@ -53,7 +54,7 @@ export async function readHistory(files: NamedFile[]): Promise<History> {
     if (isZip(bytes)) {
       const entries = await readZip(
         bytes,
-        (name) => letterboxdName(name) != null || traktFile(name) != null || isTvTimeName(name),
+        (name) => isOwnName(name) || letterboxdName(name) != null || traktFile(name) != null || isTvTimeName(name),
       );
       for (const [name, content] of entries) add(name, content);
     } else {
@@ -65,6 +66,9 @@ export async function readHistory(files: NamedFile[]): Promise<History> {
   const letterboxd = tables.filter(({ table }) => table.header.includes('Letterboxd URI'));
   const tvTime = tables.map(({ table }) => table).filter(isTvTimeTable);
   const found: { source: History['source']; read: () => Film[] }[] = [];
+  if (tables.some(({ table }) => isOwnTable(table))) {
+    found.push({ source: 'ilikemovies', read: () => fromILikeMovies(tables.map(({ table }) => table)) });
+  }
   if (letterboxd.length > 0) found.push({ source: 'letterboxd', read: () => fromLetterboxd(letterboxd) });
   if (imdb.length > 0) found.push({ source: 'imdb', read: () => fromImdb(imdb) });
   if (trakt.length > 0) found.push({ source: 'trakt', read: () => fromTrakt(trakt) });

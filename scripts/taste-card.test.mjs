@@ -103,6 +103,29 @@ test('an IMDb file keeps films and skips series, in UTF-8 or Windows-1252', asyn
   }]);
 });
 
+test("the app's own export gives its films, not its series, and is no Letterboxd file", async () => {
+  const watched = [
+    'title,year,media_type,tmdb_id,imdb_id,rating,rating_10,rated_date,watched_year',
+    'Heat,1995,movie,949,tt0113277,4.5,9,2026-05-06,2026',
+    'Severance,2022,tv,95396,,5,10,2026-05-06,2026',
+    "'-30-,1959,movie,82485,,,,,2025",
+  ].join('\n');
+  const history = [
+    'title,year,media_type,tmdb_id,imdb_id,season,rating,rating_10,watched_year,logged_date,rewatch_date,note',
+    'Heat,1995,movie,949,tt0113277,,2,4,2026,2026-05-06,2026-07-08,"long, and good"',
+    "'-30-,1959,movie,82485,,,,,2025,2025-02-03,,",
+  ].join('\n');
+  const { source, films } = await readHistory([file('i-like-movies-data-2026-12-24-200000.zip', zip({
+    'watched.csv': watched, 'watch_history.csv': history, 'watchlist.csv': 'title,year\nNot Seen,2020\n', 'profile.csv': 'field,value\nemail,not-read\n',
+  }))]);
+  assert.equal(source, 'ilikemovies');
+  assert.deepEqual(films, [
+    { title: 'Heat', year: 1995, rating: 9, day: '2026-07-08', imdb: 113277 },
+    { title: "'-30-", year: 1959, rating: null, day: '2025-02-03' },
+  ]);
+  assert.equal((await readHistory([file('watched.csv', watched)])).films.length, 2, 'watched.csv alone');
+});
+
 test('a Trakt zip gives its films, by their latest watch and rating', async () => {
   const heat = { title: 'Heat', year: 1995, ids: { trakt: 1, tmdb: 949, imdb: 'tt0113277' } };
   const alien = { title: 'Alien', year: 1979, ids: { trakt: 2, imdb: 'tt0078748' } };
