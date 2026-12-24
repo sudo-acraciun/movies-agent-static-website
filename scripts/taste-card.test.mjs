@@ -103,6 +103,52 @@ test('an IMDb file keeps films and skips series, in UTF-8 or Windows-1252', asyn
   }]);
 });
 
+test('a Trakt zip gives its films, by their latest watch and rating', async () => {
+  const heat = { title: 'Heat', year: 1995, ids: { trakt: 1, tmdb: 949, imdb: 'tt0113277' } };
+  const alien = { title: 'Alien', year: 1979, ids: { trakt: 2, imdb: 'tt0078748' } };
+  const { source, films } = await readHistory([file('export.zip', zip({
+    'trakt/watched-movies.json': JSON.stringify([{ last_watched_at: '2024-01-01T20:00:00.000Z', movie: heat }]),
+    'trakt/watched-history-2.json': JSON.stringify([
+      { watched_at: '2025-03-04T20:00:00.000Z', type: 'movie', movie: heat },
+      { watched_at: '2025-03-05T20:00:00.000Z', type: 'episode', episode: { season: 1, number: 1 }, show: { title: 'Dark' } },
+    ]),
+    'trakt/ratings-movies-10.json': `\ufeff${JSON.stringify([{ rating: 9, movie: heat }])}`,
+    'trakt/ratings-movies-2.json': JSON.stringify([{ rating: 6, movie: heat }, { rating: 11, movie: alien }, null, { rating: 5 }]),
+    'trakt/lists-watchlist.json': JSON.stringify([{ type: 'movie', movie: { title: 'Not Seen', year: 2020, ids: {} } }]),
+    'trakt/user-profile.json': 'not read',
+  }))]);
+  assert.equal(source, 'trakt');
+  assert.deepEqual(films, [
+    { title: 'Heat', year: 1995, rating: 9, day: '2025-03-04', imdb: 113277 },
+    { title: 'Alien', year: 1979, rating: null, day: '', imdb: 78748 },
+  ]);
+});
+
+test('a TV Time export gives the films seen or rated, with their votes as stars', async () => {
+  const tracking = [
+    'uuid,type,entity_type,alpha_range_key,movie_name,release_date,watch_date_range_key,created_at',
+    'u1,follow,movie,follow-alpha-space-sweepers,승리호,2021-02-05,,2022-01-01 10:00:00',
+    'u1,watch,movie,watch-alpha-space-sweepers,승리호,2021-02-05,watch-date-1649590015,2022-05-01 10:00:00',
+    'u2,watch,movie,watch-alpha-the-thing,The Thing,0001-01-01,watch-date-1649590015000,2022-01-02 20:00:00',
+    'u3,towatch,movie,towatch-alpha-heretic,Heretic,2024-11-01,,2024-01-01 10:00:00',
+    'u4,follow,movie,follow-alpha-heat,Heat,1995-12-15,,2022-01-01 10:00:00',
+    'u5,watch,episode,,,,,2022-01-01 10:00:00',
+  ].join('\n');
+  const votes = 'uuid,episode_id,vote_key\nu1,0,u1-7-29\nu4,,u4-7-3\nu2,55,u2-7-1\nu2,0,u2-7-999\n';
+  const { source, films } = await readHistory([file('gdpr.zip', zip({
+    'gdpr-data/tracking-prod-records.csv': tracking,
+    'gdpr-data/tracking-prod-records-v2.csv': 'key,s_id,series_name\nwatch-episode-1,5,Dark\n',
+    'gdpr-data/ratings-live-votes.csv': votes,
+    'gdpr-data/user.csv': 'email\nnot-read',
+  }))]);
+  assert.equal(source, 'tvtime');
+  assert.deepEqual(films, [
+    { title: '승리호', alias: 'space sweepers', year: 2021, rating: 8, day: '2022-04-10' },
+    { title: 'The Thing', alias: 'the thing', year: null, rating: null, day: '2022-01-02' },
+    { title: 'Heat', alias: 'heat', year: 1995, rating: 10, day: '' },
+  ]);
+});
+
 test('a file the card cannot use is refused with the reason', async () => {
   const refused = (files, reason) => assert.rejects(readHistory(files), { message: reason });
   await refused([file('a.csv', 'one,two\n1,2\n')], /doesn't look like/);
@@ -112,8 +158,12 @@ test('a file the card cannot use is refused with the reason', async () => {
   await refused([file('a.zip', zip({ 'ratings.csv': RATINGS }, { flags: 1 }))], /password/);
   await refused([file('watchlist.csv', `${WATCHED}2024-01-01,Heat,1995,u\n`)], /watchlist/);
   await refused([file('list.csv', 'Position,Const,Title,Your Rating\n1,tt1,Heat,\n')], /list or Watchlist/);
-  await refused([file('ratings.csv', RATINGS)], /no films/);
-  await refused([file('a.csv', `${RATINGS}2024-01-01,Heat,1995,u,5\n`), file('b.csv', `${IMDB}tt1,9,,Heat,Movie,1995,,\n`)], /one export at a time/);
+  await refused([file('ratings.csv', RATINGS)], /no watched films/);
+  await refused([file('ratings-movies.json', '{"cut": ')], /Trakt export can't be read/);
+  await refused([file('ratings-movies.json', '{}')], /Trakt export can't be read/);
+  await refused([file('trakt.zip', zip({ 'watched-history.json': '[{"type":"episode","show":{"title":"Dark"}}]' }))], /no watched films/);
+  await refused([file('tracking-prod-records-v2.csv', 'key,s_id,series_name\nwatch-episode-1,5,Dark\n')], /only series/);
+  await refused([file('a.csv', `${RATINGS}2024-01-01,Heat,1995,u,5\n`), file('b.csv', `${IMDB}tt1,9,,Heat,Movie,1995,,\n`)], /two different apps/);
 });
 
 const INDEX = {
@@ -136,6 +186,7 @@ test('a film is found by IMDb id, else by title and year with a year to spare', 
   assert.equal(find(film('Heat', 1998)), null);
   assert.equal(find(film('Heat', null)), null);
   assert.equal(find(film('Wall-E', 2008)).poster, 'walle');
+  assert.equal(find(film('異形', 1979, { alias: 'alien' })).title, 'Alien', 'by its other name');
   assert.equal(titleKey('Amélie & Me!'), 'amelieandme');
 });
 

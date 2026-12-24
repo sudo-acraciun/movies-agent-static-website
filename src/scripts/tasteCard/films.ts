@@ -24,6 +24,7 @@ export interface FilmIndex {
 }
 
 export interface KnownFilm {
+  title: string;
   genres: string[];
   directors: { name: string; photo: string }[];
   poster: string;
@@ -52,12 +53,15 @@ export function filmFinder(index: FilmIndex): (film: Film) => KnownFilm | null {
   return (film) => {
     let i = film.imdb != null ? byImdb.get(film.imdb) : undefined;
     if (i == null && film.year != null) {
-      const key = titleKey(film.title);
+      const keys = [film.title, film.alias ?? ''].map(titleKey).filter(Boolean);
       // A film shown at a festival in December opens the year after.
-      for (const year of [film.year, film.year - 1, film.year + 1]) i ??= byTitle.get(`${key}|${year}`);
+      for (const year of [film.year, film.year - 1, film.year + 1]) {
+        for (const key of keys) i ??= byTitle.get(`${key}|${year}`);
+      }
     }
     if (i == null) return null;
     return {
+      title: index.titles[i],
       genres: index.filmGenres[i].map((g) => index.genres[g]),
       directors: index.filmDirectors[i].map((p) => ({ name: index.people[p][0], photo: index.people[p][1] })),
       poster: index.posters[i],

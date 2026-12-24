@@ -15,7 +15,7 @@ export interface Taste {
   /** The genre they watch far more of than most people would. */
   softSpot: string | null;
   directors: { name: string; count: number; photo: string; posters: string[] }[];
-  /** The scale the person rated in: IMDb's 10, or 5 stars. */
+  /** The scale the person rated in: 10 on IMDb and Trakt, or 5 stars. */
   outOf: 5 | 10;
   /** In that scale. */
   average: { rating: number; ratings: number } | null;
@@ -52,6 +52,7 @@ export function tasteOf(
       const known = find(film);
       return {
         ...film,
+        title: known?.title ?? film.title,
         genres: (known?.genres ?? film.genres ?? []).filter((name) => !NOT_GENRES.includes(name)).map((name) => GENRE_NAMES[name] ?? name),
         directors: known?.directors ?? (film.directors ?? []).map((name) => ({ name, photo: '' })),
         poster: known?.poster ?? '',
@@ -74,7 +75,7 @@ export function tasteOf(
     });
 
   const spread = Array.from({ length: 10 }, (_, i) => films.filter(({ rating }) => rating === i + 1).length);
-  const outOf = source === 'imdb' ? 10 : 5;
+  const outOf = source === 'imdb' || source === 'trakt' ? 10 : 5;
   const decades = tally(films.flatMap(({ year }) => (year == null ? [] : String(year - (year % 10)))));
 
   return {

@@ -7,9 +7,9 @@ import { organizationRef } from '../data/schema';
 import type { FilmIndex } from '../scripts/tasteCard/films';
 
 const path = '/film-taste-card';
-const title = 'Film taste card from your Letterboxd or IMDb history';
+const title = 'Film taste card: Letterboxd, IMDb, Trakt, TV Time';
 const description =
-  'Drop in your Letterboxd or IMDb export and get your film taste as one picture for Stories, TikTok or the feed. Free, and the file stays on your device.';
+  'Drop in your Letterboxd, IMDb, Trakt or TV Time export and get your film taste as a picture for Stories or the feed. Free, and the file stays on your device.';
 // PageDates rules (src/data/schema.ts): bump `modified` with a real content edit.
 const published = '2026-12-24';
 const modified = '2026-12-24';
@@ -60,13 +60,13 @@ const faqs = [
   {
     q: 'Does it work on a phone?',
     a: [
-      'Yes, once the file is on the phone, and the Share button then sends the picture straight to another app. Letterboxd gives out its export in a desktop browser only, so it is often quickest to make the card on a computer and send yourself the picture.',
+      'Yes, once the file is on the phone, and the Share button then sends the picture straight to another app. Letterboxd gives out its export in a desktop browser only, so there it is often quickest to make the card on a computer and send yourself the picture.',
     ],
   },
   {
     q: 'Why does the card count fewer films than I have logged?',
     a: [
-      `A film you saw three times counts once. Letterboxd's file holds titles and years but no genres or directors, so those come from a list of the ${knownFilms} best-known films. A film outside it still counts in your total, decade and ratings, but not in the genres and directors. The page tells you how many of yours it knew.`,
+      `A film you saw three times counts once. Most exports hold titles and years but no genres or directors, so those come from a list of the ${knownFilms} best-known films. A film outside it still counts in your total, decade and ratings, but not in the genres and directors. The page tells you how many of yours it knew.`,
     ],
   },
   {
@@ -77,7 +77,7 @@ const faqs = [
   },
   {
     q: 'Are series counted?',
-    a: ['No, the card is about films. Series and episodes in an IMDb export are skipped.'],
+    a: ['No, the card is about films. Series and episodes in an IMDb, Trakt or TV Time export are skipped.'],
   },
 ];
 
@@ -112,7 +112,7 @@ const jsonLd = [
   title={`${title} | I Like Movies`}
   description={description}
   path={path}
-  heading="Your film taste on one card, from Letterboxd or IMDb"
+  heading="Your film taste on one card, from Letterboxd, IMDb, Trakt or TV Time"
   jsonLd={jsonLd}
   disclosure={false}
   published={published}
@@ -129,11 +129,12 @@ const jsonLd = [
   </script>
 
   <p>
-    Choose your Letterboxd or IMDb export and this page draws your film taste as
-    a picture: your top genre, your soft spot, your most-watched director, your
-    average rating and the films you rated highest. Five more pictures go deeper,
-    one each for your top genre, top five, genres, directors and ratings. It is
-    free, there is nothing to sign in to, and the file stays on your device.
+    Choose your Letterboxd, IMDb, Trakt or TV Time export and this page draws
+    your film taste as a picture: your top genre, your soft spot, your
+    most-watched director, your average rating and the films you rated highest.
+    Five more pictures go deeper, one each for your top genre, top five, genres,
+    directors and ratings. It is free, there is nothing to sign in to, and the
+    file stays on your device.
   </p>
 
   <noscript>
@@ -143,9 +144,9 @@ const jsonLd = [
   {/* Hidden until the script runs: without it a chosen file would do nothing. */}
   <div class="taste-tool" data-taste-tool hidden>
     <label class="taste-drop" data-drop>
-      <input type="file" data-file accept=".zip,.csv,application/zip,text/csv" multiple />
+      <input type="file" data-file accept=".zip,.csv,.json,application/zip,text/csv,application/json" multiple />
       <span class="taste-drop-button">Choose your export</span>
-      <span class="taste-drop-hint">or drop it here: the .zip from Letterboxd, or the ratings .csv from IMDb</span>
+      <span class="taste-drop-hint">or drop it here: the .zip from Letterboxd, Trakt or TV Time, or the ratings .csv from IMDb</span>
     </label>
     <p class="taste-status" data-status role="status"></p>
 
@@ -223,6 +224,17 @@ const jsonLd = [
     <li>Choose Export at the top of the page, and save the .csv when IMDb has it ready.</li>
     <li>Drop it here. The Watchlist and your lists export to a file of their own, which this page does not read.</li>
   </ul>
+  <h3>From Trakt</h3>
+  <ul>
+    <li>Sign in to Trakt in a browser and open Settings, then Data, then choose Export now.</li>
+    <li>Drop the .zip here as it is. Watched films and film ratings are read from it.</li>
+  </ul>
+  <h3>From TV Time</h3>
+  <ul>
+    <li>TV Time closed on 15 July 2026, so this works only with an export you saved before that.</li>
+    <li>Drop the .zip here. If it has a password, unpack it and choose tracking-prod-records.csv and ratings-live-votes.csv together.</li>
+    <li>Only the films in it count. If you used TV Time for series alone, there is nothing to draw.</li>
+  </ul>
 
   <h2>The six pictures</h2>
   <ul>
@@ -231,7 +243,7 @@ const jsonLd = [
     <li><strong>Top 5</strong>: the five films you rated highest. Of two with the same rating, the one you saw last comes first.</li>
     <li><strong>Genres</strong>: up to six, each circle as large as its share, with a film of yours inside.</li>
     <li><strong>Directors</strong>: the three you have watched most, from two films up.</li>
-    <li><strong>Ratings</strong>: how many films got each rating, in the stars of Letterboxd or out of ten on IMDb.</li>
+    <li><strong>Ratings</strong>: how many films got each rating, in stars out of five, or out of ten if you come from IMDb or Trakt.</li>
   </ul>
   <p>
     Behind them stand the posters you rated highest, or a plain background if you
@@ -244,9 +256,9 @@ const jsonLd = [
   <h2>Take the whole history with you</h2>
   <p>
     The same file fills a library. <a href={SITE.url}>I Like Movies</a>, the free
-    app behind this page, reads the Letterboxd .zip and the IMDb .csv: open
+    app behind this page, reads all four exports, series included: open
     Settings in the app and tap "Import from Letterboxd, IMDb, Trakt or TV Time".
-    Your ratings and watched films arrive with it, you see what was found before
+    Your ratings and what you watched arrive with it, you see what was found before
     anything is added, and you can undo the import within a day. The app draws a
     film taste picture of its own from your stats, and it keeps up as you watch.
   </p>
@@ -265,13 +277,14 @@ const jsonLd = [
   <p>More for people with a film diary:</p>
   <ul>
     <li><a href="/from-letterboxd">Moving from Letterboxd: the export and where it can go</a></li>
+    <li><a href="/from-tv-time">After TV Time: where to track now, and what your export is still good for</a></li>
     <li><a href="/list">Checklists: tick off the Oscar winners, the Palme d'Or and more</a></li>
     <li><a href="/data/most-watched-movies-2026">The most-watched films of 2026 in the app</a></li>
   </ul>
 
   <p class="taste-credit">
     Film data and pictures come from TMDB. This page is not affiliated with
-    Letterboxd or IMDb.
+    Letterboxd, IMDb, Trakt or TV Time.
   </p>
 </ArticleLayout>
 
