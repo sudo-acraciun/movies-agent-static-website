@@ -63,7 +63,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
   {
     slug: 'marvel-watch-order',
     published: '2026-08-18',
-    modified: '2026-12-16',
+    modified: '2026-12-24',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/9BBTo63ANSmhC4e6r62OJFuK2GL.jpg',
     heroPosition: 'center 35%',
     franchise: 'Marvel Cinematic Universe',
@@ -135,8 +135,10 @@ export const WATCH_ORDERS: WatchOrder[] = [
           { title: 'Eyes of Wakanda', year: 2025, tmdbId: 241388, posterPath: 'https://image.tmdb.org/t/p/w342/yuOfb1MgnaGPa4guzV0n1IFYVGN.jpg', kind: 'series' },
           { title: 'Marvel Zombies', year: 2025, tmdbId: 138505, posterPath: 'https://image.tmdb.org/t/p/w342/mwKj9ERGFXsWot0nXgQ5yMQf9I7.jpg', kind: 'series', note: 'animated, alternate universe' },
           { title: 'Wonder Man', year: 2026, tmdbId: 198178, posterPath: 'https://image.tmdb.org/t/p/w342/6yy9nQlFt2l6UVWzrfhszFCaZ5C.jpg', kind: 'series' },
+          { title: 'The Punisher: One Last Kill', year: 2026, tmdbId: 1439930, posterPath: 'https://image.tmdb.org/t/p/w342/qQclTgLMDvGBuUBFGHRipxkEwWR.jpg', kind: 'special' },
           { title: 'Spider-Man: Brand New Day', year: 2026, tmdbId: 969681, posterPath: 'https://image.tmdb.org/t/p/w342/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg', kind: 'film' },
-          { title: 'Avengers: Doomsday', year: 2026, tmdbId: 1003596, posterPath: 'https://image.tmdb.org/t/p/w342/sLYCyO58UvBuBtbHTQjPCCgJ4dG.jpg', kind: 'film', note: 'in cinemas December 2026' },
+          { title: 'VisionQuest', year: 2026, tmdbId: 213375, posterPath: 'https://image.tmdb.org/t/p/w342/WGyAyBPncfuu8MZhLY9RtfZPM0.jpg', kind: 'series', note: 'follows WandaVision' },
+          { title: 'Avengers: Doomsday', year: 2026, tmdbId: 1003596, posterPath: 'https://image.tmdb.org/t/p/w342/sLYCyO58UvBuBtbHTQjPCCgJ4dG.jpg', kind: 'film', note: 'in cinemas since December 2026' },
         ],
       },
       {
@@ -211,7 +213,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     related: [
       {
         href: '/list/dune-or-avengers-what-to-rewatch',
-        label: 'Dune or Avengers: what to rewatch before December 18',
+        label: 'Dune or Avengers: what to rewatch first',
       },
     ],
     faqs: [
@@ -222,9 +224,9 @@ export const WATCH_ORDERS: WatchOrder[] = [
         ],
       },
       {
-        q: 'When does Avengers: Doomsday come out?',
+        q: 'When did Avengers: Doomsday come out?',
         a: [
-          'December 18, 2026 in the US and Canada. It opens on December 16 in many countries, among them the UK, France, Germany, Italy, the Netherlands, Australia, Brazil and Mexico, and on December 17 or 18 in most others. Check your local cinema.',
+          'It is out now. It opened on December 18, 2026 in the US and Canada, and on December 16 in many countries, among them the UK, France, Germany, Italy, the Netherlands, Australia, Brazil and Mexico. The next one, Avengers: Secret Wars, is dated December 17, 2027 in the US.',
         ],
       },
       {
@@ -248,7 +250,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
       {
         q: 'How long does it take to watch every Marvel movie?',
         a: [
-          'The 38 MCU films before Avengers: Doomsday, from Iron Man to Spider-Man: Brand New Day, run 83 hours 14 minutes in total. The Disney+ series on this page add about 99 hours more.',
+          'The 38 MCU films before Avengers: Doomsday, from Iron Man to Spider-Man: Brand New Day, run 83 hours 14 minutes in total. Doomsday adds about two and a half hours, and the Disney+ series on this page about 106 hours more.',
         ],
       },
     ],
@@ -536,16 +538,16 @@ export const WATCH_ORDERS: WatchOrder[] = [
   {
     slug: 'dune-watch-order',
     published: '2026-08-18',
-    modified: '2026-12-16',
+    modified: '2026-12-24',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/zRKQW58MBEY078AxkHxEJzUskCl.jpg',
     heroPosition: 'center 30%',
     franchise: 'Dune',
     title: 'Dune watch order: the films and series in the right order',
     metaDescription:
-      'The Dune watch order: Denis Villeneuve\'s films, the Dune: Prophecy series, the earlier adaptations, and where each one fits. Updated as Dune: Part Three arrives.',
+      'The Dune watch order: Denis Villeneuve\'s films, the Dune: Prophecy series, the earlier adaptations, and where each one fits. Now with Dune: Part Three.',
     h1: 'Dune watch order',
     intro: [
-      'Dune is short enough to order in one paragraph and confusing enough that people still ask. The answer: start with Denis Villeneuve\'s two films in order, add the Dune: Prophecy series when you want more of the universe, and treat the earlier adaptations as optional history.',
+      'Dune is short enough to order in one paragraph and confusing enough that people still ask. The answer: watch Denis Villeneuve\'s three films in order, add the Dune: Prophecy series when you want more of the universe, and treat the earlier adaptations as optional history.',
       'The list below is the recommended path, with the older adaptations at the end for completists.',
     ],
     sections: [
@@ -561,7 +563,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
             kind: 'series',
             note: 'set around ten thousand years earlier; standalone, best enjoyed after the films',
           },
-          { title: 'Dune: Part Three', year: 2026, tmdbId: 1170608, posterPath: 'https://image.tmdb.org/t/p/w342/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg', kind: 'film', note: 'in cinemas December 2026' },
+          { title: 'Dune: Part Three', year: 2026, tmdbId: 1170608, posterPath: 'https://image.tmdb.org/t/p/w342/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg', kind: 'film', note: 'in cinemas since December 2026' },
         ],
       },
       {
@@ -583,7 +585,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
     related: [
       {
         href: '/list/dune-or-avengers-what-to-rewatch',
-        label: 'Dune or Avengers: what to rewatch before December 18',
+        label: 'Dune or Avengers: what to rewatch first',
       },
     ],
     faqs: [
@@ -600,15 +602,15 @@ export const WATCH_ORDERS: WatchOrder[] = [
         ],
       },
       {
-        q: 'When does Dune: Part Three come out?',
+        q: 'When did Dune: Part Three come out?',
         a: [
-          'December 18, 2026 in the US, Canada and the UK. It opens on December 16 in Australia, France, Italy and the Netherlands, among others, and on December 17 in Germany, Brazil, Mexico and much of Latin America. It continues directly from Dune: Part Two.',
+          'It is out now. It opened on December 18, 2026 in the US, Canada and the UK, on December 16 in Australia, France, Italy and the Netherlands, among others, and on December 17 in Germany, Brazil, Mexico and much of Latin America. It is based on Frank Herbert\'s second novel, Dune Messiah, and is set years after Part Two, so watch the first two films before it.',
         ],
       },
       {
         q: 'How long are the Dune movies?',
         a: [
-          'Dune (2021) runs 2 hours 35 minutes and Dune: Part Two 2 hours 47 minutes. With Dune: Part Three, the trilogy comes to just under 8 hours. The first season of Dune: Prophecy adds about six and a half hours.',
+          'Dune (2021) runs 2 hours 35 minutes and Dune: Part Two 2 hours 47 minutes. Dune: Part Three runs 2 hours 30 minutes, so the trilogy comes to 7 hours 52 minutes. The first season of Dune: Prophecy adds about six and a half hours.',
         ],
       },
     ],
