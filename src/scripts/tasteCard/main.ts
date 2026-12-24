@@ -1,8 +1,10 @@
 import usualGenres from '../../data/usualGenres.json';
 import { readAppLink } from './appLink.ts';
-import { drawCard, loadPictures, MIN_WALL_POSTERS, wallOf, type Look, type Pictures } from './draw.ts';
+import { drawCard, MIN_WALL_POSTERS, wallOf, type Look } from './draw.ts';
 import { filmFinder, type FilmIndex } from './films.ts';
 import { readHistory } from './history.ts';
+import { pagesFor } from './pages.ts';
+import { loadPictures, type Pictures } from './pictures.ts';
 import { FileProblem } from './problem.ts';
 import { tasteOf, type Taste } from './taste.ts';
 
@@ -56,6 +58,11 @@ function start(tool: HTMLElement): void {
       const plain = form.querySelector<HTMLInputElement>('[name="background"][value="plain"]')!;
       posters.disabled = wallOf(taste, pictures).length < MIN_WALL_POSTERS;
       (posters.disabled ? plain : posters).checked = true;
+      const pages = pagesFor(taste);
+      for (const choice of form.querySelectorAll<HTMLInputElement>('[name="page"]')) {
+        choice.disabled = !pages.some((page) => page === choice.value);
+        if (choice.checked && choice.disabled) form.querySelector<HTMLInputElement>('[name="page"][value="summary"]')!.checked = true;
+      }
       note.textContent = words;
       await redraw();
       say('Your card is ready.');
@@ -73,6 +80,7 @@ function start(tool: HTMLElement): void {
     const mine = ++run;
     const chosen = new FormData(form);
     const look: Look = {
+      page: String(chosen.get('page') ?? 'summary') as Look['page'],
       size: chosen.get('size') === 'feed' ? 'feed' : 'story',
       background: chosen.get('background') === 'plain' ? 'plain' : 'posters',
       colour: String(chosen.get('colour') ?? 'gold') as Look['colour'],
@@ -82,7 +90,7 @@ function start(tool: HTMLElement): void {
     const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.94));
     if (mine !== run) return;
     if (!blob) throw new Error('no picture');
-    picture = new File([blob], `film-taste-card-${look.size}.jpg`, { type: blob.type });
+    picture = new File([blob], `film-taste-${look.page}-${look.size}.jpg`, { type: blob.type });
     const old = preview.src;
     preview.src = URL.createObjectURL(picture);
     preview.width = canvas.width;
@@ -104,7 +112,7 @@ function start(tool: HTMLElement): void {
       note:
         matched === all
           ? `Made from all ${all.toLocaleString('en-US')} films in your file.`
-          : `Made from ${matched.toLocaleString('en-US')} of the ${all.toLocaleString('en-US')} films in your file. The others are not among the films this page knows.`,
+          : `Made from ${all.toLocaleString('en-US')} films. Genres, directors and posters come from ${matched.toLocaleString('en-US')} of them; this page doesn't know the others.`,
     };
   }
 

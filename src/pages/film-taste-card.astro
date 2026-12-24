@@ -19,6 +19,15 @@ const modified = '2026-12-24';
 const index: FilmIndex = JSON.parse(readFileSync('public/taste-card/films.json', 'utf8'));
 const knownFilms = (Math.floor(index.titles.length / 1000) * 1000).toLocaleString('en-US');
 
+// PageKey in src/scripts/tasteCard/pages.ts.
+const PAGES = [
+  { value: 'summary', name: 'In short' },
+  { value: 'taste', name: 'Top genre' },
+  { value: 'top', name: 'Top 5' },
+  { value: 'genres', name: 'Genres' },
+  { value: 'directors', name: 'Directors' },
+  { value: 'ratings', name: 'Ratings' },
+];
 const SIZES = [
   { value: 'story', name: 'Tall', use: 'Stories, Reels, TikTok' },
   { value: 'feed', name: '4:5', use: 'Instagram feed' },
@@ -45,7 +54,7 @@ const faqs = [
   {
     q: 'Can I see my Letterboxd taste without a paid plan?',
     a: [
-      'Yes. The card is made from the data export in your Letterboxd settings, so all it needs is that file. It shows your most-watched genres and directors and your average rating.',
+      'Yes. The card is made from the data export in your Letterboxd settings, so all it needs is that file. It shows your genres, your most-watched directors, your top five and how you rate.',
     ],
   },
   {
@@ -57,7 +66,7 @@ const faqs = [
   {
     q: 'Why does the card count fewer films than I have logged?',
     a: [
-      `A film you saw three times counts once. Letterboxd's file holds titles and years but no genres or directors, so those come from a list of the ${knownFilms} best-known films, and a film outside it is left out. The page tells you how many of yours it used.`,
+      `A film you saw three times counts once. Letterboxd's file holds titles and years but no genres or directors, so those come from a list of the ${knownFilms} best-known films. A film outside it still counts in your total, decade and ratings, but not in the genres and directors. The page tells you how many of yours it knew.`,
     ],
   },
   {
@@ -121,10 +130,10 @@ const jsonLd = [
 
   <p>
     Choose your Letterboxd or IMDb export and this page draws your film taste as
-    one picture: the genre you watch most, your soft spot, your most-watched
-    directors and your average rating, over a wall of the posters you rated
-    highest. It is free, there is nothing to sign in to, and the file stays on
-    your device.
+    a picture: your top genre, your soft spot, your most-watched director, your
+    average rating and the films you rated highest. Five more pictures go deeper,
+    one each for your top genre, top five, genres, directors and ratings. It is
+    free, there is nothing to sign in to, and the file stays on your device.
   </p>
 
   <noscript>
@@ -149,6 +158,15 @@ const jsonLd = [
             <input type="text" name="name" maxlength="24" autocomplete="off" placeholder="My film taste" />
           </label>
           <fieldset>
+            <legend>Picture</legend>
+            {PAGES.map(({ value, name }, i) => (
+              <label class="taste-chip">
+                <input type="radio" name="page" value={value} checked={i === 0} />
+                <span>{name}</span>
+              </label>
+            ))}
+          </fieldset>
+          <fieldset>
             <legend>Size</legend>
             {SIZES.map(({ value, name, use }, i) => (
               <label class="taste-chip">
@@ -167,7 +185,7 @@ const jsonLd = [
             ))}
           </fieldset>
           <fieldset>
-            <legend>Colour</legend>
+            <legend>Color</legend>
             {COLOURS.map(({ value, name, dot }, i) => (
               <label class="taste-chip">
                 <input type="radio" name="colour" value={value} checked={i === 0} />
@@ -186,8 +204,8 @@ const jsonLd = [
   </div>
 
   <figure class="taste-examples">
-    <img src="/taste-card/example-story.jpg" alt="Example of a tall film taste card: a wall of film posters, the top genre as a headline, three directors with their photos and the average rating" width="540" height="960" />
-    <img src="/taste-card/example-feed.jpg" alt="The same card in the 4:5 size for the Instagram feed, in violet" width="540" height="675" />
+    <img src="/taste-card/example-story.jpg" alt="Example of a tall film taste card: five posters in a fan, the number of films, average rating and favorite decade, then top genre, soft spot, top director and top pick" width="540" height="960" />
+    <img src="/taste-card/example-feed.jpg" alt="Example in the 4:5 size for the Instagram feed: three directors with their photos and three posters, in violet" width="540" height="675" />
     <figcaption>Two examples, made from an invented history.</figcaption>
   </figure>
 
@@ -206,19 +224,21 @@ const jsonLd = [
     <li>Drop it here. The Watchlist and your lists export to a file of their own, which this page does not read.</li>
   </ul>
 
-  <h2>What the card shows</h2>
+  <h2>The six pictures</h2>
   <ul>
-    <li><strong>Your top genre</strong>, with the number of films, and the ones that come next.</li>
-    <li><strong>Your soft spot</strong>: the genre you watch far more of than its share among the best-known films.</li>
-    <li><strong>Three directors</strong> you have watched most, from two films up.</li>
-    <li><strong>Your average rating</strong>, in the stars of Letterboxd or out of ten on IMDb.</li>
-    <li><strong>Your posters</strong>, best rated first, or a plain background if you prefer. There are four colours.</li>
+    <li><strong>In short</strong>: how many films, your average rating and favorite decade, then your top genre, soft spot, top director and top pick.</li>
+    <li><strong>Top genre</strong>: the genre you watch most as a headline, and the one you have a soft spot for.</li>
+    <li><strong>Top 5</strong>: the five films you rated highest. Of two with the same rating, the one you saw last comes first.</li>
+    <li><strong>Genres</strong>: up to six, each circle as large as its share, with a film of yours inside.</li>
+    <li><strong>Directors</strong>: the three you have watched most, from two films up.</li>
+    <li><strong>Ratings</strong>: how many films got each rating, in the stars of Letterboxd or out of ten on IMDb.</li>
   </ul>
   <p>
-    The tall card is 1080 by 1920 pixels, for Stories, Reels and TikTok. The 4:5
-    card is 1080 by 1350, for the Instagram feed. It is a picture on your device
-    and nothing else: no page is made for it, so nobody sees it unless you
-    share it.
+    Behind them stand the posters you rated highest, or a plain background if you
+    prefer, and there are four colors. The tall card is 1080 by 1920 pixels, for
+    Stories, Reels and TikTok. The 4:5 card is 1080 by 1350, for the Instagram
+    feed. It is a picture on your device and nothing else: no page is made for it,
+    so nobody sees it unless you share it.
   </p>
 
   <h2>Take the whole history with you</h2>

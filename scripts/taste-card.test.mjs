@@ -7,6 +7,8 @@ import { readAppLink } from '../src/scripts/tasteCard/appLink.ts';
 import { parseCsv } from '../src/scripts/tasteCard/csv.ts';
 import { filmFinder, titleKey } from '../src/scripts/tasteCard/films.ts';
 import { readHistory } from '../src/scripts/tasteCard/history.ts';
+import { genreOrbit } from '../src/scripts/tasteCard/orbit.ts';
+import { pagesFor } from '../src/scripts/tasteCard/pages.ts';
 import { softSpotOf, tasteOf } from '../src/scripts/tasteCard/taste.ts';
 
 const file = (name, content) => ({
@@ -143,6 +145,10 @@ test('the taste counts genres and directors and puts the best rated posters firs
   assert.equal(taste.matched, 2);
   assert.deepEqual(taste.posters, ['alien', 'heat']);
   assert.deepEqual(taste.average, { rating: 4, ratings: 2 });
+  assert.deepEqual(taste.spread, [0, 0, 0, 0, 0, 1, 0, 0, 0, 1]);
+  assert.deepEqual(taste.top.map(({ title }) => title), ['Alien', 'Heat'], 'only what they rated');
+  assert.equal(taste.seen, 3);
+  assert.equal(taste.decade, 1970, 'the earlier of decades seen equally often');
   assert.deepEqual(taste.directors, [], 'one film is not a taste');
   assert.equal(tasteOf({ source: 'imdb', films }, filmFinder(INDEX), {}).average.rating, 8);
 });
@@ -151,9 +157,33 @@ test('an IMDb film outside the index brings its own genres and directors', () =>
   const own = { genres: ['Sci-Fi', 'Biography'], directors: ['Someone'] };
   const films = [film('A', 2001, { imdb: 1, ...own }), film('B', 2002, { imdb: 2, ...own })];
   const taste = tasteOf({ source: 'imdb', films }, filmFinder(INDEX), {});
-  assert.deepEqual(taste.genres, [{ name: 'Science Fiction', count: 2 }]);
-  assert.deepEqual(taste.directors, [{ name: 'Someone', count: 2, photo: '' }]);
+  assert.deepEqual(taste.genres, [{ name: 'Science Fiction', count: 2, poster: '', still: '' }]);
+  assert.deepEqual(taste.directors, [{ name: 'Someone', count: 2, photo: '', posters: [] }]);
   assert.equal(taste.average, null);
+});
+
+test('each genre shows a film of its own while there are enough', () => {
+  const index = { ...INDEX, filmGenres: [[0, 1], [1], [1, 2], [2]] };
+  const films = [film('Heat', 1995, { rating: 10 }), film('Alien', 1979, { rating: 8 }), film('WALL·E', 2008, { rating: 9 })];
+  const { genres } = tasteOf({ source: 'letterboxd', films }, filmFinder(index), {});
+  assert.deepEqual(genres.map(({ name, poster }) => [name, poster]), [['Drama', 'heat'], ['Horror', 'walle'], ['Crime', 'heat']]);
+});
+
+test('the genre circles never touch and stay inside their room', () => {
+  for (const counts of [[9], [9, 8], [310, 120, 90], [40, 39, 38, 37, 36, 35], [900, 3, 2, 1, 1, 1]]) {
+    const { circles, height } = genreOrbit(counts, 296, 310, counts.map(() => 30));
+    assert.ok(height <= 310.01);
+    circles.forEach((a, i) => {
+      assert.ok(a.x - a.r >= -0.01 && a.x + a.r <= 296.01 && a.y - a.r >= -0.01 && a.y + a.r <= height + 0.01);
+      for (const b of circles.slice(i + 1)) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > a.r + b.r);
+    });
+  }
+});
+
+test('a page with nothing behind it is not offered', () => {
+  const only = (more) => pagesFor({ genres: [{}], directors: [], top: [], average: null, ...more });
+  assert.deepEqual(only({}), ['summary', 'taste']);
+  assert.deepEqual(only({ genres: [{}, {}], directors: [{}], top: [{}], average: {} }), ['summary', 'taste', 'top', 'genres', 'directors', 'ratings']);
 });
 
 test('the soft spot is the genre furthest above its usual share, never the top one', () => {
@@ -170,14 +200,19 @@ const pack = (data) => `#${Buffer.from(JSON.stringify(data)).toString('base64url
 test("the app's link is read back, and anything malformed in it is dropped", () => {
   const poster = 'bSqt9rhDZx1Q7UZ86dBPKdNomp2';
   const { name, taste } = readAppLink(pack({
-    n: 'Zoë', g: [['Drama', 12], ['Horror', 'x'], 'no'], d: [['Agnès Varda', 3, poster], ['Bad', 2, '../evil']],
-    a: [3.6, 40], p: [poster, 'https://elsewhere.example/x', 7],
+    n: 'Zoë', t: 60, y: 1990, g: [['Drama', 12, poster, '../evil'], ['Horror', 'x'], 'no'],
+    d: [['Agnès Varda', 3, poster, [poster, 'no/path']], ['Bad', 2, '../evil']],
+    r: [0, 0, 0, 0, 0, 1, 'x', 0, 0, 1], f: [['Heat', 10, poster], ['Alien', 11, poster], ['Jaws', 9, '']],
+    p: [poster, 'https://elsewhere.example/x', 7],
   }), {});
   assert.equal(name, 'Zoë');
   assert.deepEqual(taste, {
-    unit: 'title', genres: [{ name: 'Drama', count: 12 }], softSpot: null,
-    directors: [{ name: 'Agnès Varda', count: 3, photo: poster }, { name: 'Bad', count: 2, photo: '' }],
-    average: { rating: 3.6, ratings: 40 }, posters: [poster],
+    unit: 'title', seen: 60, decade: 1990, genres: [{ name: 'Drama', count: 12, poster, still: '' }], softSpot: null,
+    directors: [{ name: 'Agnès Varda', count: 3, photo: poster, posters: [poster] }, { name: 'Bad', count: 2, photo: '', posters: [] }],
+    outOf: 5, average: { rating: 4, ratings: 2 }, spread: [0, 0, 0, 0, 0, 1, 0, 0, 0, 1],
+    top: [{ title: 'Heat', rating: 10, poster }], posters: [poster],
   });
-  for (const bad of ['#what-is-this', '#', pack(null), pack({}), pack([1]), pack({ g: [] })]) assert.equal(readAppLink(bad, {}), null);
+  const g = [['Drama', 12]];
+  assert.equal(readAppLink(pack({ t: 9, y: 1995, g }), {}).taste.decade, null);
+  for (const bad of ['#what-is-this', '#', pack(null), pack({}), pack([1]), pack({ t: 9, g: [] }), pack({ g })]) assert.equal(readAppLink(bad, {}), null);
 });
