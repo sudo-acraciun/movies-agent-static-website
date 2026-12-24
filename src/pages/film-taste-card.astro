@@ -236,36 +236,38 @@ const jsonLd = [
   </figure>
 
   <h2>How to get your file</h2>
-  <h3>From I Like Movies</h3>
-  <ul>
-    <li>Open Settings in the app and tap Export your data. You get one .zip, saved on your phone.</li>
-    <li>Choose that .zip here, on the same phone or on a computer.</li>
-    <li>If you unpack it, watched.csv is the file the card needs.</li>
-  </ul>
-  <h3>From Letterboxd</h3>
-  <ul>
-    <li>Sign in to the Letterboxd website in a desktop browser. The export is not in the phone apps.</li>
-    <li>Open Settings, then the Data tab, and choose Export your data.</li>
-    <li>Drop the .zip on this page as it is.</li>
-    <li>If Safari on a Mac unpacked it into a folder, choose ratings.csv, watched.csv and diary.csv from that folder together.</li>
-  </ul>
-  <h3>From IMDb</h3>
-  <ul>
-    <li>Sign in to IMDb and open Your Ratings from your profile menu.</li>
-    <li>Choose Export at the top of the page, and save the .csv when IMDb has it ready.</li>
-    <li>Drop it here. The Watchlist and your lists export to a file of their own, which this page does not read.</li>
-  </ul>
-  <h3>From Trakt</h3>
-  <ul>
-    <li>Sign in to Trakt in a browser and open Settings, then Data, then choose Export now.</li>
-    <li>Drop the .zip here as it is. Watched films and film ratings are read from it.</li>
-  </ul>
-  <h3>From TV Time</h3>
-  <ul>
-    <li>TV Time closed on 15 July 2026, so this works only with an export you saved before that.</li>
-    <li>Drop the .zip here. If it has a password, unpack it and choose tracking-prod-records.csv and ratings-live-votes.csv together.</li>
-    <li>Only the films in it count. If you used TV Time for series alone, there is nothing to draw.</li>
-  </ul>
+  <div class="taste-sources">
+    <h3>From I Like Movies</h3>
+    <ul>
+      <li>Open Settings in the app and tap Export your data. You get one .zip, saved on your phone.</li>
+      <li>Choose that .zip here, on the same phone or on a computer.</li>
+      <li>If you unpack it, watched.csv is the file the card needs.</li>
+    </ul>
+    <h3>From Letterboxd</h3>
+    <ul>
+      <li>Sign in to the Letterboxd website in a desktop browser. The export is not in the phone apps.</li>
+      <li>Open Settings, then the Data tab, and choose Export your data.</li>
+      <li>Drop the .zip on this page as it is.</li>
+      <li>If Safari on a Mac unpacked it into a folder, choose ratings.csv, watched.csv and diary.csv from that folder together.</li>
+    </ul>
+    <h3>From IMDb</h3>
+    <ul>
+      <li>Sign in to IMDb and open Your Ratings from your profile menu.</li>
+      <li>Choose Export at the top of the page, and save the .csv when IMDb has it ready.</li>
+      <li>Drop it here. The Watchlist and your lists export to a file of their own, which this page does not read.</li>
+    </ul>
+    <h3>From Trakt</h3>
+    <ul>
+      <li>Sign in to Trakt in a browser and open Settings, then Data, then choose Export now.</li>
+      <li>Drop the .zip here as it is. Watched films and film ratings are read from it.</li>
+    </ul>
+    <h3>From TV Time</h3>
+    <ul>
+      <li>TV Time closed on 15 July 2026, so this works only with an export you saved before that.</li>
+      <li>Drop the .zip here. If it has a password, unpack it and choose tracking-prod-records.csv and ratings-live-votes.csv together.</li>
+      <li>Only the films in it count. If you used TV Time for series alone, there is nothing to draw.</li>
+    </ul>
+  </div>
 
   <h2>The six pictures</h2>
   <ul>
@@ -350,6 +352,13 @@ const jsonLd = [
 
   .taste-tool {
     margin: 28px 0;
+  }
+
+  /* A line between one service and the next. */
+  .taste-sources h3:not(:first-child) {
+    margin-top: 28px;
+    padding-top: 28px;
+    border-top: 1px solid var(--ink-border);
   }
 
   .taste-drop {
