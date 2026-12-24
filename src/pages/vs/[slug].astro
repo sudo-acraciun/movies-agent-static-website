@@ -148,6 +148,11 @@ const breadcrumbs = [
       <span>{i > 0 && ', '}<a href={`/vs/${other.slug}`}>{other.competitor}</a></span>
     ))}. Or browse <a href="/guides">every guide and watch order</a>.
   </p>
+  {c.related && (
+    <p>
+      Related: <a href={c.related.href}>{c.related.label}</a>.
+    </p>
+  )}
 
   {/* The /best roundups are the pages AI answer engines cite for discovery
       questions; without this list a comparison reaches them only through

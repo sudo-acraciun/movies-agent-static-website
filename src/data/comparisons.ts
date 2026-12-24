@@ -52,6 +52,8 @@ export type Comparison = PageDates & {
   migration: string[];
   verdict: string[];
   faqs: Faq[];
+  /** Optional link to a guide on the same subject, rendered at the foot of the page. */
+  related?: { href: string; label: string };
 };
 
 // Rendered before any claim on every comparison page and both guides.
@@ -74,6 +76,7 @@ export const COMPARISONS: Comparison[] = [
     slug: 'letterboxd',
     published: '2026-08-18',
     modified: '2026-11-17',
+    related: { href: '/from-letterboxd', label: 'moving from Letterboxd, what your export holds and where it can go' },
     competitor: 'Letterboxd',
     title: 'I Like Movies vs Letterboxd, compared by the developer',
     metaDescription:

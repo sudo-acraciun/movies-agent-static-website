@@ -536,6 +536,7 @@ export const ROUNDUPS: Roundup[] = [
         ],
       },
     ],
+    related: { href: '/from-letterboxd', label: 'moving from Letterboxd' },
     tableCols: ['I Like Movies', 'Simkl', 'Moviebase', 'Trakt'],
     table: [
       {
