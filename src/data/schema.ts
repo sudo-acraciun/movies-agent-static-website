@@ -18,7 +18,7 @@ import { SITE } from './site';
  * article:published_time / article:modified_time tags. ISO YYYY-MM-DD.
  * `published` is the day the page first went live; `modified` is its last
  * real content change, bumped by hand in the same edit (not for a new link or
- * a layout change). On-page only: the sitemap carries no lastmod.
+ * a layout change). The sitemap's lastmod is read from it (astro.config.mjs).
  */
 export type PageDates = { published: string; modified: string };
 

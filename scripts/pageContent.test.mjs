@@ -2,7 +2,7 @@
 // `node --test "scripts/*.test.mjs"`.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { inParallel, ownContent } from './pageContent.mjs';
+import { distFile, inParallel, modifiedDate, ownContent } from './pageContent.mjs';
 
 const page = ({ title = 'Horror films', nav = 'Guides', main = '<h1>Horror</h1><a href="/list">Lists</a>', css = 'a{}', data = '{"name":"Horror"}', cid = 'abc123' } = {}) =>
   `<!DOCTYPE html><html><head><title>${title}</title><meta name="description" content="Twenty films."><link rel="stylesheet" href="/_astro/x.${cid}.css"><script type="application/ld+json">${data}</script><style>${css}</style></head>` +
@@ -21,6 +21,16 @@ test('a new title, text, link or structured data is a change', () => {
 
 test('a page without a main part counts as a whole', () => {
   assert.equal(ownContent('<p>Only this</p>'), '<p>Only this</p>');
+});
+
+test('the sitemap date is the one the page states, and none when it states none', () => {
+  assert.equal(modifiedDate(page({ data: '{"datePublished":"2026-08-18","dateModified":"2026-12-16"}' })), '2026-12-16');
+  assert.equal(modifiedDate(page({ data: '{"datePublished":"2026-08-18"}' })), undefined);
+});
+
+test('a page address leads to its built file', () => {
+  assert.equal(distFile('https://ilikemovies.app'), 'dist/index.html');
+  assert.equal(distFile('https://ilikemovies.app/best/movie-stats-apps'), 'dist/best/movie-stats-apps.html');
 });
 
 test('never more than the limit at once, results in order', async () => {

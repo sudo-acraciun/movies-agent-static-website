@@ -7,7 +7,7 @@
 //   node scripts/indexnow.mjs submit < list    waits until each serves its new bytes, then submits
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { inParallel, ownContent } from './pageContent.mjs';
+import { distFile, inParallel, ownContent } from './pageContent.mjs';
 
 const SITE = 'https://ilikemovies.app';
 // Must equal the name and the content of public/<KEY>.txt, or IndexNow answers 403.
@@ -27,12 +27,6 @@ async function fetchBytes(url) {
   } catch {
     return { status: 0, bytes: null };
   }
-}
-
-// build.format 'file' (astro.config.mjs): /x/y is served from x/y.html, / from index.html.
-function distFile(url) {
-  const path = new URL(url).pathname;
-  return path === '/' ? 'dist/index.html' : `dist${decodeURIComponent(path)}.html`;
 }
 
 async function distPages() {

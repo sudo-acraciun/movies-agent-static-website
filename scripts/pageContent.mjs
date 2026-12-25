@@ -17,6 +17,20 @@ export function ownContent(html) {
   return [...tags, ...data, body].join('\n');
 }
 
+// build.format 'file' (astro.config.mjs): /x/y is served from x/y.html, / from index.html.
+export function distFile(url) {
+  const path = new URL(url).pathname;
+  return path === '/' ? 'dist/index.html' : `dist${decodeURIComponent(path)}.html`;
+}
+
+/**
+ * The day the page's structured data gives as its last content change
+ * (`modified` in src/data/), or undefined for a page that states none.
+ */
+export function modifiedDate(html) {
+  return html.match(/"dateModified":"(\d{4}-\d{2}-\d{2})"/)?.[1];
+}
+
 /** Runs `work` over `items`, at most `limit` at a time; results in order. */
 export async function inParallel(items, limit, work) {
   const results = new Array(items.length);
