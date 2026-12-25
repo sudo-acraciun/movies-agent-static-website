@@ -27,6 +27,13 @@ export const COVERAGE: Coverage[] = [
   },
   {
     quote:
+      'This tool is intended for film and series enthusiasts who wish to track what they have watched in an organised manner, while simultaneously allowing them to discover new content tailored to their personal preferences.',
+    outlet: 'Moj Kraj',
+    piece: 'Technology, 26 August 2026',
+    url: 'https://www.mojkraj.hr/en/technology/new-i-like-movies-app-offers-personalised-film-recommendations',
+  },
+  {
+    quote:
       'After too many meals where the food went cold while he and his partner picked a film, Alex Crăciun built I Like Movies.',
     outlet: 'start-up.ro',
     piece: 'interview, 28 October 2026',
