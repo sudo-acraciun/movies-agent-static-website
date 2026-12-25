@@ -84,9 +84,10 @@ if (!featured) {
     text-decoration: underline;
   }
 
-  /* Four names do not fit on one phone-width row, and a wrapped row would
-     open with a stray separator: two columns and no separators instead. */
-  @media (max-width: 540px) {
+  /* Five names do not fit on one phone-width row, and a wrapped row would
+     open with a stray separator: two columns and no separators instead. With
+     an odd number the last name stands in the middle of its own row. */
+  @media (max-width: 640px) {
     .outlets {
       display: grid;
       grid-template-columns: repeat(2, auto);
@@ -95,6 +96,10 @@ if (!featured) {
 
     .outlets li + li::before {
       content: none;
+    }
+
+    .outlets li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
     }
   }
 
