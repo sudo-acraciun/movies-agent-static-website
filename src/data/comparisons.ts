@@ -78,7 +78,7 @@ export const COMPARISONS: Comparison[] = [
   {
     slug: 'letterboxd',
     published: '2026-08-18',
-    modified: '2026-11-17',
+    modified: '2026-12-28',
     related: { href: '/from-letterboxd', label: 'moving from Letterboxd, what your export holds and where it can go' },
     competitor: 'Letterboxd',
     title: 'Letterboxd alternative: I Like Movies vs Letterboxd',
@@ -179,7 +179,7 @@ export const COMPARISONS: Comparison[] = [
   {
     slug: 'trakt',
     published: '2026-08-18',
-    modified: '2026-11-17',
+    modified: '2026-12-28',
     related: { href: '/from-tv-time', label: 'TV Time alternatives after the shutdown' },
     competitor: 'Trakt',
     title: 'Trakt alternative: I Like Movies vs Trakt',
@@ -277,7 +277,7 @@ export const COMPARISONS: Comparison[] = [
   {
     slug: 'simkl',
     published: '2026-08-18',
-    modified: '2026-11-17',
+    modified: '2026-12-28',
     related: { href: '/from-tv-time', label: 'TV Time alternatives after the shutdown' },
     competitor: 'Simkl',
     title: 'Simkl alternative: I Like Movies vs Simkl',
@@ -385,7 +385,7 @@ export const COMPARISONS: Comparison[] = [
   {
     slug: 'imdb',
     published: '2026-08-26',
-    modified: '2026-11-17',
+    modified: '2026-12-28',
     competitor: 'IMDb',
     title: 'IMDb alternative: I Like Movies vs IMDb',
     metaDescription:
@@ -485,7 +485,7 @@ export const COMPARISONS: Comparison[] = [
   {
     slug: 'serializd',
     published: '2026-08-26',
-    modified: '2026-11-17',
+    modified: '2026-12-28',
     related: { href: '/from-tv-time', label: 'TV Time alternatives after the shutdown' },
     competitor: 'Serializd',
     title: 'Serializd alternative: I Like Movies vs Serializd',
@@ -577,7 +577,7 @@ export const COMPARISONS: Comparison[] = [
   {
     slug: 'maimovie',
     published: '2026-08-31',
-    modified: '2026-11-17',
+    modified: '2026-12-28',
     competitor: 'Maimovie',
     title: 'Maimovie alternative: I Like Movies vs Maimovie',
     metaDescription:
@@ -668,7 +668,7 @@ export const COMPARISONS: Comparison[] = [
   {
     slug: 'moviebase',
     published: '2026-09-08',
-    modified: '2026-11-17',
+    modified: '2026-12-28',
     competitor: 'Moviebase',
     title: 'Moviebase alternative: I Like Movies vs Moviebase',
     metaDescription:
@@ -765,7 +765,7 @@ export const COMPARISONS: Comparison[] = [
   {
     slug: 'justwatch',
     published: '2026-09-08',
-    modified: '2026-11-17',
+    modified: '2026-12-28',
     competitor: 'JustWatch',
     title: 'JustWatch alternative: I Like Movies vs JustWatch',
     metaDescription:
@@ -877,7 +877,7 @@ export const COMPARISONS: Comparison[] = [
   {
     slug: 'matinee',
     published: '2026-09-08',
-    modified: '2026-11-26',
+    modified: '2026-12-28',
     competitor: 'Matinee',
     title: 'Matinee alternative: I Like Movies vs Matinee',
     metaDescription:
@@ -978,7 +978,7 @@ export const COMPARISONS: Comparison[] = [
   {
     slug: 'cronica',
     published: '2026-09-14',
-    modified: '2026-11-17',
+    modified: '2026-12-28',
     competitor: 'Cronica',
     title: 'Cronica alternative: I Like Movies vs Cronica',
     metaDescription:
@@ -1067,7 +1067,7 @@ export const COMPARISONS: Comparison[] = [
   {
     slug: 'flick',
     published: '2026-09-14',
-    modified: '2026-11-26',
+    modified: '2026-12-28',
     competitor: 'Flick',
     title: 'Flick alternative: I Like Movies vs Flick',
     metaDescription:
