@@ -107,20 +107,20 @@ const OUR_DISCLOSURE_TAIL =
 export const ROUNDUPS: Roundup[] = [
   {
     slug: 'movie-apps-for-couples',
-    title: 'Best apps to decide what to watch with your partner (2026) | I Like Movies',
+    title: 'Best apps to decide what to watch with your partner (2027) | I Like Movies',
     metaDescription:
       'The best apps for two people to agree on a film or show without losing the evening, compared honestly by feature, with a comparison table and where each one fits.',
-    h1: 'Best apps to decide what to watch together in 2026 (we compared 4)',
+    h1: 'Best apps to decide what to watch together in 2027 (we compared 6)',
     query: 'app to decide what to watch together with my partner',
     published: '2026-09-01',
-    modified: '2026-12-02',
+    modified: '2026-12-28',
     related: { href: '/what-to-watch-together', label: 'how to decide what to watch together' },
     intro: [
       'The problem is never a shortage of films. It is that two people want different ones, and the evening drains away in the menus before either of them presses play. A few apps exist just for this, and they solve it in genuinely different ways: some match your tastes, some let you swipe until you both land on the same title, and some just keep one shared list so the argument never starts.',
-      'This page compares the four worth knowing, by the one thing that matters here: getting two sets of taste to a single title, tonight, without a fight. Each entry says who it is for and where it falls short.',
+      'This page compares the six worth knowing, by the one thing that matters here: getting two sets of taste to a single title, tonight, without a fight. Each entry says who it is for and where it falls short.',
     ],
     methodology: [
-      'We judged each app on the specific job in the title, not on overall polish: how quickly two people reach one title they are both happy with, and whether the decision survives to next time. We looked at what each app actually ships today, from its store listing and hands-on use, and we weighed the failure modes (a dead app, a broken account link, a lopsided platform) as heavily as the features.',
+      'We judged each app on the specific job in the title, not on overall polish: how quickly two people reach one title they are both happy with, and whether the decision survives to next time. We looked at what each app actually ships today, from its store listing and hands-on use, as of December 2026, and we weighed the failure modes (a dead app, a broken account link, a lopsided platform) as heavily as the features.',
       'We make one of these apps, so this is not a neutral test and we have not pretended otherwise. Where another app is the better answer for a particular couple, we say so.',
     ],
     disclosure:
@@ -198,6 +198,39 @@ export const ROUNDUPS: Roundup[] = [
           'Built for one searcher, not two people deciding together',
         ],
       },
+      {
+        rank: 5,
+        name: 'Twonight',
+        bestFor: 'two people who like to talk about the film afterwards',
+        blurb: [
+          'Twonight is made for exactly two people. You both swipe through tonight’s picks and match on one, then keep a shared watchlist and log films and episodes together. After the film it asks each of you a few questions and shows the answers side by side once you have both replied.',
+          'It is free, with a subscription for unlimited question nights that covers both of you.',
+        ],
+        pros: [
+          'One shared watchlist and record for the two of you',
+          'One subscription covers both partners',
+        ],
+        cons: [
+          'Two people only, so it does not stretch to a family or a group',
+          'Very new, with few ratings so far',
+        ],
+      },
+      {
+        rank: 6,
+        name: 'Pickado',
+        bestFor: 'a quick swipe session on two iPhones',
+        blurb: [
+          'Pickado is a swipe app: one of you starts a session and shares a code, you each swipe through the same titles, and a match appears when you both say yes. Neither of you sees what the other liked, only the matches. Group sessions work too.',
+        ],
+        pros: [
+          'You only see the titles you both liked',
+          'Shows which service carries each match',
+        ],
+        cons: [
+          'iPhone only',
+          'Ads, a weekly limit on sessions and a paid streaming filter on the free version',
+        ],
+      },
     ],
     tableCols: ['I Like Movies', 'TasteRay', 'MatchWatch'],
     table: [
@@ -227,20 +260,20 @@ export const ROUNDUPS: Roundup[] = [
       },
     ],
     verdict: [
-      'If the two of you want the decision to last past tonight, and you would use a list you both add to and a chat to settle it, I Like Movies is the best fit because it keeps the decision in a list you both build, rather than a single pick. If you want a fast, well-argued suggestion for the two of you, TasteRay is excellent. If the swiping is the fun part, or you are on different phones or in a group, MatchWatch.',
+      'If the two of you want the decision to last past tonight, and you would use a list you both add to and a chat to settle it, I Like Movies is the best fit because it keeps the decision in a list you both build, rather than a single pick. If you want a fast, well-argued suggestion for the two of you, TasteRay is excellent. If the swiping is the fun part, or you are on different phones or in a group, MatchWatch. If the conversation after the film matters as much as the pick, Twonight, which is built for exactly two.',
       'None of them replaces the five-minute conversation, but each one shortens it, and the right choice depends on whether you want a tool for tonight or a habit for every night.',
     ],
     faqs: [
       {
         q: 'What is the best app for couples to decide what to watch?',
         a: [
-          'It depends on what you want afterwards. For couples who want a shared watchlist and a lasting record, I Like Movies fits best because a watch group gives the two of you a shared list and a chat. For a fast one-off pick with a reason attached, TasteRay is the strongest. For a swipe-to-match game that works on any phone, MatchWatch.',
+          'It depends on what you want afterwards. For couples who want a shared watchlist and a lasting record, I Like Movies fits best because a watch group gives the two of you a shared list and a chat. For a fast one-off pick with a reason attached, TasteRay is the strongest. For a swipe-to-match game that works on any phone, MatchWatch. For a shared record made for exactly two people, Twonight.',
         ],
       },
       {
         q: 'Is there a free app to pick a movie with your partner?',
         a: [
-          'Yes. Every app on this list is free to use. I Like Movies, TasteRay, MatchWatch and JustWatch all have a free tier that covers deciding what to watch together; some add paid tiers for extra features, but the core decision does not cost anything.',
+          'Yes. Every app on this list is free to use. I Like Movies and MatchWatch are free with nothing to buy. TasteRay, Twonight, Pickado and JustWatch have free versions and sell paid plans for more, and Pickado limits how many sessions you get each week for free.',
         ],
       },
       {
@@ -259,19 +292,19 @@ export const ROUNDUPS: Roundup[] = [
   },
   {
     slug: 'ai-movie-recommendation-apps',
-    title: 'Best AI movie recommendation apps in 2026 | I Like Movies',
+    title: 'Best AI movie recommendation apps in 2027 | I Like Movies',
     metaDescription:
       'The best AI apps that recommend movies and TV from your own taste, compared honestly by how they learn, whether they know what you have already seen, and where each fits.',
-    h1: 'Best AI movie recommendation apps in 2026 (we compared 5)',
+    h1: 'Best AI movie recommendation apps in 2027 (we compared 5)',
     query: 'Is there an AI app that recommends movies based on my taste?',
     published: '2026-09-01',
-    modified: '2026-12-02',
+    modified: '2026-12-28',
     intro: [
       'Every app claims AI now, so the useful question is not whether an app uses it but what it uses it on. The ones worth your time learn from what you actually watch and rate, understand a request in plain language, and only suggest things you can watch tonight, rather than reshuffling a popularity chart everyone else sees too.',
       'This page compares the five that do AI recommendation seriously, by how well they learn your taste and how actionable the answer is.',
     ],
     methodology: [
-      'We judged each app on the recommendation itself: does it learn from your own ratings rather than generic trends, can you ask in plain language, does it avoid suggesting films you have already seen, and does it tell you where the result actually streams. We assessed what each app ships today, from its listing and hands-on use.',
+      'We judged each app on the recommendation itself: does it learn from your own ratings rather than generic trends, can you ask in plain language, does it avoid suggesting films you have already seen, and does it tell you where the result actually streams. We assessed what each app ships today, from its listing and hands-on use, as of December 2026.',
       'We make one of these apps, so this is not a neutral test and we say so. Where a dedicated recommender is the better answer, we say that too.',
     ],
     disclosure:
@@ -364,6 +397,7 @@ export const ROUNDUPS: Roundup[] = [
         ],
         cons: [
           'A discovery app, not a full tracker',
+          'The app was last updated in March 2025',
           'Recommendations depend on other users’ overlap',
         ],
       },
@@ -428,16 +462,17 @@ export const ROUNDUPS: Roundup[] = [
   },
   {
     slug: 'letterboxd-alternatives-android',
-    title: 'Best Letterboxd alternatives for Android in 2026 | I Like Movies',
+    title: 'Best Letterboxd alternatives for Android in 2027 | I Like Movies',
     metaDescription:
-      'The best Letterboxd alternatives for Android, compared honestly: TV alongside film, no public reviews, imports, and where Letterboxd itself is still the better choice.',
-    h1: 'Best Letterboxd alternatives for Android in 2026 (we compared 5)',
+      'Letterboxd alternatives for Android compared: I Like Movies, Simkl, Moviebase, Trakt and two more, with TV, imports, ads, and when Letterboxd is better.',
+    h1: 'Best Letterboxd alternatives for Android in 2027 (we compared 6)',
     query: 'What are the best Letterboxd alternatives for Android?',
     published: '2026-09-01',
-    modified: '2026-12-16',
+    modified: '2026-12-28',
     intro: [
+      'The short answer: I Like Movies, our own app, if you want TV next to your films, private, free and with no ads. Trakt for automatic tracking, Simkl for anime too. For reviews, stay on Letterboxd.',
       'Letterboxd is the film-diary social network, and nothing else matches it for reviews, lists and community. People go looking for an alternative for one of a few specific reasons: they also want to track TV, they want a more native Android app, they want statistics without a subscription, or they want something more private than a public review feed.',
-      'This page compares the five worth knowing, and is honest about the one thing none of them replaces.',
+      'This page compares the six worth knowing, and is honest about the one thing none of them replaces.',
     ],
     methodology: [
       'We judged each app on what someone leaving or supplementing Letterboxd on Android actually wants: TV tracking, a native Android experience, free stats, imports of an existing library, and privacy. We looked at what each app ships today.',
@@ -535,6 +570,23 @@ export const ROUNDUPS: Roundup[] = [
           'Smaller community',
         ],
       },
+      {
+        rank: 6,
+        name: 'Cinopsys',
+        bestFor: 'one app on top of Trakt or Simkl, with no ads',
+        blurb: [
+          'Cinopsys tracks films and TV down to the episode and keeps both in step with Trakt, Simkl, MDBList or WeTrakr, or works on its own without an account. It has a calendar of episodes and films, home-screen widgets and alerts for new episodes and streaming arrivals. Google Play lists no ads.',
+          'It is made by one developer and paid for by optional subscriptions, a lifetime purchase or tips.',
+        ],
+        pros: [
+          'Syncs both ways with Trakt and Simkl',
+          'Calendar, widgets and detailed alerts',
+          'Works without an account',
+        ],
+        cons: [
+          'What you can rate and list depends on the service you connect',
+        ],
+      },
     ],
     related: { href: '/from-letterboxd', label: 'moving from Letterboxd' },
     tableCols: ['I Like Movies', 'Simkl', 'Moviebase', 'Trakt'],
@@ -565,7 +617,7 @@ export const ROUNDUPS: Roundup[] = [
       },
     ],
     verdict: [
-      'If you use Letterboxd for its community and film writing, keep it: nothing here replaces that, and the honest move is to run an alternative alongside it rather than instead of it. For an Android-native app that adds TV, keeps things private and has watch groups for deciding together, I Like Movies fits best, and it imports your Letterboxd library so nothing is lost. Simkl gives the widest coverage, Moviebase the nicest native polish, Trakt the most portable history, and Serializd the social diary for TV.',
+      'If you use Letterboxd for its community and film writing, keep it: nothing here replaces that, and the honest move is to run an alternative alongside it rather than instead of it. For an Android-native app that adds TV, keeps things private and has watch groups for deciding together, I Like Movies fits best, and it imports your Letterboxd library so nothing is lost. Simkl gives the widest coverage, Moviebase the nicest native polish, Trakt the most portable history, Serializd the social diary for TV, and Cinopsys a tracker with no ads on top of Trakt or Simkl.',
     ],
     faqs: [
       {
@@ -596,20 +648,21 @@ export const ROUNDUPS: Roundup[] = [
   },
   {
     slug: 'movie-tracker-apps-android',
-    title: 'Best movie tracker apps for Android in 2026 | I Like Movies',
+    title: 'Best movie tracker apps for Android in 2027 | I Like Movies',
     metaDescription:
-      'The best apps to track the movies and TV you watch on Android, compared honestly on one library, episode tracking, automatic scrobbling, imports and price.',
-    h1: 'Best movie tracker apps for Android in 2026 (we compared 5)',
+      'Movie and TV tracker apps for Android compared: I Like Movies, Trakt, Simkl, Moviebase and three more, by episode tracking, imports, ads and price.',
+    h1: 'Best movie tracker apps for Android in 2027 (we compared 7)',
     query: 'What is the best movie tracker app for Android?',
     linksWatchOrders: true,
     published: '2026-09-01',
-    modified: '2026-12-16',
+    modified: '2026-12-28',
     intro: [
+      'The short answer: I Like Movies, our own app, for films and TV in one free library with no ads. Trakt if you want tracking that runs by itself. Letterboxd for a public film diary.',
       'A tracker’s job is to keep an honest record of what you have watched and what you mean to, films and TV, without becoming a chore. The field splits three ways: film-first social apps, all-in-one trackers, and portability layers that other apps plug into.',
-      'This page compares the five worth knowing on Android, by how completely they track and how little work they ask of you.',
+      'This page compares the seven worth knowing on Android, by how completely they track and how little work they ask of you.',
     ],
     methodology: [
-      'We judged each app on the tracking itself: films and TV in one place, episode-level progress, how things get marked watched, whether your history is portable and survives a new phone, and price. We assessed what each app ships today.',
+      'We judged each app on the tracking itself: films and TV in one place, episode-level progress, how things get marked watched, whether your history is portable and survives a new phone, and price. We assessed what each app ships as of December 2026.',
       'We make one of these apps and say so. Where another app tracks better for a particular need, we say that.',
     ],
     disclosure:
@@ -689,6 +742,39 @@ export const ROUNDUPS: Roundup[] = [
       },
       {
         rank: 5,
+        name: 'Cinopsys',
+        bestFor: 'one app on top of Trakt or Simkl, with no ads',
+        blurb: [
+          'Cinopsys tracks films and TV down to the episode and keeps both in step with Trakt, Simkl, MDBList or WeTrakr, or works on its own without an account. It has a calendar of episodes and films, home-screen widgets and alerts for new episodes and streaming arrivals. Google Play lists no ads.',
+          'It is made by one developer and paid for by optional subscriptions, a lifetime purchase or tips.',
+        ],
+        pros: [
+          'Syncs both ways with Trakt and Simkl',
+          'Calendar, widgets and detailed alerts',
+          'Works without an account',
+        ],
+        cons: [
+          'What you can rate and list depends on the service you connect',
+        ],
+      },
+      {
+        rank: 6,
+        name: 'Showly',
+        bestFor: 'a clean, open source companion to Trakt',
+        blurb: [
+          'Showly is an open source Android tracker that works together with Trakt, and it is now published by Trakt itself. It shows your progress in each series, upcoming episodes and films, custom lists and statistics, with notifications and widgets.',
+        ],
+        pros: [
+          'Open source, and made to work with Trakt',
+          'Progress, premieres and widgets',
+        ],
+        cons: [
+          'Ads on the free version',
+          'Extras such as custom images and quick rating need Premium',
+        ],
+      },
+      {
+        rank: 7,
         name: 'Letterboxd',
         bestFor: 'tracking as a public film diary',
         blurb: [
@@ -731,7 +817,7 @@ export const ROUNDUPS: Roundup[] = [
       },
     ],
     verdict: [
-      'If you want one free, ad-free app that tracks films and TV together, keeps your history on the server and has watch groups for deciding together, I Like Movies fits best. If you want tracking to happen automatically as you watch, Trakt is the backbone to build on. Simkl is the strongest all-in-one when anime is in the mix, Moviebase has the nicest native interface, and Letterboxd is unmatched if tracking means a public film diary.',
+      'If you want one free, ad-free app that tracks films and TV together, keeps your history on the server and has watch groups for deciding together, I Like Movies fits best. If you want tracking to happen automatically as you watch, Trakt is the backbone to build on. Simkl is the strongest all-in-one when anime is in the mix, Moviebase has the nicest native interface, Cinopsys and Showly both sit neatly on top of a Trakt account, and Letterboxd is unmatched if tracking means a public film diary.',
     ],
     faqs: [
       {
@@ -749,7 +835,7 @@ export const ROUNDUPS: Roundup[] = [
       {
         q: 'Do these apps track TV episodes as well as films?',
         a: [
-          'All of them except Letterboxd track both films and TV, most down to the individual episode and season. Letterboxd is film only. If TV episode tracking matters, any of the other four covers it.',
+          'All of them except Letterboxd track both films and TV, most down to the individual episode and season. Letterboxd is film only. If TV episode tracking matters, any of the other six covers it.',
         ],
       },
       {
@@ -762,13 +848,13 @@ export const ROUNDUPS: Roundup[] = [
   },
   {
     slug: 'free-movie-apps-no-ads',
-    title: 'Best free movie apps with no ads in 2026 | I Like Movies',
+    title: 'Best free movie apps with no ads in 2027 | I Like Movies',
     metaDescription:
       'The best genuinely free movie and TV apps with no ads, compared honestly: what is free, what is behind a paywall, and which show no advertising at all.',
-    h1: 'Best free movie and TV apps with no ads in 2026 (we compared 5)',
+    h1: 'Best free movie and TV apps with no ads in 2027 (we compared 5)',
     query: 'best free movie app no ads',
     published: '2026-09-01',
-    modified: '2026-12-16',
+    modified: '2026-12-28',
     intro: [
       'Free hides a lot. Some apps are free but ad-supported, some are free until a paywall, some are free but sell your attention with sponsored rows. This page is about apps for finding, tracking and deciding what to watch that are genuinely usable for nothing, and it flags the ads and limits honestly.',
       'A note on what this is not: these are apps to organise and choose what to watch, not to stream films for free. For that, legal free services like Tubi exist and are a different category, and we do not cover piracy.',
@@ -925,13 +1011,13 @@ export const ROUNDUPS: Roundup[] = [
   },
   {
     slug: 'anime-episode-tracking-apps',
-    title: 'Best apps to track anime episodes in 2026 | I Like Movies',
+    title: 'Best apps to track anime episodes in 2027 | I Like Movies',
     metaDescription:
-      'The best apps to track anime episodes and completion, compared honestly. The anime specialists lead, and where a films-and-TV app fits if you watch anime alongside everything else.',
-    h1: 'Best apps to track anime episodes in 2026 (we compared 5)',
+      'Apps to track anime episodes compared: AniList, MyAnimeList and Simkl lead, and I Like Movies fits if you watch anime alongside films and other TV.',
+    h1: 'Best apps to track anime episodes in 2027 (we compared 5)',
     query: 'What is the best app to track anime episodes and completion?',
     published: '2026-09-01',
-    modified: '2026-11-17',
+    modified: '2026-12-28',
     intro: [
       'For serious anime tracking, the specialists win, and we are not going to pretend otherwise. AniList and MyAnimeList were built around anime specifically, with the deepest catalogues, airing calendars and communities, and Simkl covers anime alongside Western TV. This page ranks them honestly.',
       'It also says, at the end, where a general films-and-TV app fits: for people who watch some anime but would rather not run a separate app just for it.',
@@ -1080,13 +1166,13 @@ export const ROUNDUPS: Roundup[] = [
   },
   {
     slug: 'shared-household-watchlist-apps',
-    title: 'Best shared watchlist apps for households and groups in 2026 | I Like Movies',
+    title: 'Best shared watchlist apps for households and groups in 2027 | I Like Movies',
     metaDescription:
-      'The best apps for a household, a couple or a group of friends to share a watchlist, compared honestly: group lists everyone edits, collaborative lists and shared servers.',
-    h1: 'Best apps for a shared household watchlist in 2026 (we compared 4)',
+      'Shared watchlist apps compared for couples, families and friends: I Like Movies, Trakt, Simkl and Plex, by who can edit the list and what is free.',
+    h1: 'Best apps for a shared household watchlist in 2027 (we compared 4)',
     query: 'shared household watchlist app',
     published: '2026-09-01',
-    modified: '2026-11-17',
+    modified: '2026-12-28',
     related: { href: '/what-to-watch-together', label: 'how to decide what to watch together' },
     intro: [
       'Two people, two watchlists, and a film nobody can remember saving. The fix is a list everyone in the house can add to, live, without passing a phone around. Apps get there in different ways: a group with its own shared list, a collaborative list you invite people to, or one media server everyone signs in to.',
@@ -1224,13 +1310,13 @@ export const ROUNDUPS: Roundup[] = [
   },
   {
     slug: 'apps-to-decide-what-to-watch',
-    title: 'Best apps to help you decide what to watch in 2026 | I Like Movies',
+    title: 'Best apps to help you decide what to watch in 2027 | I Like Movies',
     metaDescription:
-      'The best apps for when you cannot decide what to watch, alone or with someone, compared honestly: smart shortlists, swipe matching, streaming filters and shared lists.',
-    h1: 'Best apps to help you decide what to watch in 2026 (we compared 4)',
+      'Cannot decide what to watch? I Like Movies, TasteRay, Movik and JustWatch compared: one pick for tonight, short lists, streaming filters and shared lists.',
+    h1: 'Best apps to help you decide what to watch in 2027 (we compared 4)',
     query: 'apps to decide what to watch',
     published: '2026-09-01',
-    modified: '2026-12-02',
+    modified: '2026-12-28',
     related: { href: '/what-to-watch-together', label: 'how to decide what to watch together' },
     intro: [
       'The modern problem is not finding something to watch, it is choosing, alone or with someone, before the evening drains away in the menus. Apps attack it three ways: a smart shortlist built from your taste, a shared list for deciding with someone, or a filter down to what you can actually stream tonight.',
@@ -1367,17 +1453,18 @@ export const ROUNDUPS: Roundup[] = [
   },
   {
     slug: 'movie-tracker-apps-iphone',
-    title: 'Best movie tracker apps for iPhone in 2026 | I Like Movies',
+    title: 'Best movie tracker apps for iPhone in 2027 | I Like Movies',
     metaDescription:
-      'The best apps to track the movies and TV you watch on iPhone, compared honestly on one library, episode tracking, cross-device sync, imports and price.',
-    h1: 'Best movie tracker apps for iPhone in 2026 (we compared 5)',
+      'Movie and TV tracker apps for iPhone compared: I Like Movies, Trakt, Simkl, Matinee and four more, by episode tracking, sync, imports and price.',
+    h1: 'Best movie tracker apps for iPhone in 2027 (we compared 8)',
     query: 'What is the best movie tracker app for iPhone?',
     linksWatchOrders: true,
     published: '2026-09-14',
-    modified: '2026-12-16',
+    modified: '2026-12-28',
+    related: { href: '/how-to-track-movies-on-iphone', label: 'how to track movies and TV on your iPhone' },
     intro: [
       'A tracker keeps an honest record of what you have watched and what you mean to, films and TV, without turning into a chore. On iPhone the field runs from polished single-purpose trackers to cross-platform apps that also live on the web, and they differ most in how your history is stored and synced.',
-      'This page compares the five worth knowing on iPhone, by how completely they track, how they sync across your devices, and how little work they ask of you.',
+      'This page compares the eight worth knowing on iPhone, by how completely they track, how they sync across your devices, and how little work they ask of you.',
     ],
     methodology: [
       'We judged each app on the tracking itself: films and TV in one place, episode-level progress, how things get marked watched, whether your history syncs across your devices and survives a new iPhone, and price. We assessed what each app ships today from its App Store listing and hands-on use.',
@@ -1458,6 +1545,54 @@ export const ROUNDUPS: Roundup[] = [
       },
       {
         rank: 5,
+        name: 'Letterboxd',
+        bestFor: 'tracking as a public film diary',
+        blurb: [
+          'Letterboxd is where film fans log, rate and review what they watch, in public and with friends. It is film only, its statistics are part of the paid Pro plan, and the free version shows ads.',
+        ],
+        pros: [
+          'A very large community of film diaries and reviews',
+          'Lists for almost any theme',
+        ],
+        cons: [
+          'Films only, no TV',
+          'Statistics and an ad-free app need Pro',
+        ],
+      },
+      {
+        rank: 6,
+        name: 'Sofa Time',
+        bestFor: 'a TV-first tracker on top of Trakt or Simkl',
+        blurb: [
+          'Sofa Time tracks episodes and films on iPhone and iPad, shows where titles stream across more than 500 services, and syncs with Trakt, Simkl or iCloud. Reminders and widgets keep the next premiere in view.',
+        ],
+        pros: [
+          'Syncs with Trakt, Simkl or iCloud',
+          'Reminders and widgets for what is next',
+        ],
+        cons: [
+          'Built around series first, films second',
+        ],
+      },
+      {
+        rank: 7,
+        name: 'Sequel',
+        bestFor: 'films and TV next to books and games',
+        blurb: [
+          'Sequel keeps films, TV, books, audiobooks and video games in one Apple-only library, marks episodes as you watch them, and syncs through iCloud. It brings a history across from Letterboxd, TV Time, IMDb and Goodreads.',
+          'Tracking is free and unlimited. Trakt sync, release reminders and where to watch are part of Sequel+.',
+        ],
+        pros: [
+          'Films, TV, books and games in one place',
+          'Imports Letterboxd, TV Time and IMDb',
+        ],
+        cons: [
+          'Where to watch and release reminders need Sequel+',
+          'Apple devices only',
+        ],
+      },
+      {
+        rank: 8,
         name: 'Cronica',
         bestFor: 'a minimalist iPhone tracker with iCloud sync',
         blurb: [
@@ -1501,7 +1636,7 @@ export const ROUNDUPS: Roundup[] = [
       },
     ],
     verdict: [
-      'If you want one free, ad-free app that tracks films and TV together, syncs to every device on your account and has watch groups for deciding together, I Like Movies fits best on iPhone. If you want tracking to happen automatically as you watch, Trakt is the backbone to build on. Simkl is the strongest all-in-one when anime is in the mix, Matinee is the most polished iPhone-first tracker with real discovery, and Cronica is the cleanest minimalist option with iCloud sync.',
+      'If you want one free, ad-free app that tracks films and TV together, syncs to every device on your account and has watch groups for deciding together, I Like Movies fits best on iPhone. If you want tracking to happen automatically as you watch, Trakt is the backbone to build on. Simkl is the strongest all-in-one when anime is in the mix, Matinee is the most polished iPhone-first tracker with real discovery, and Letterboxd is the place for a public film diary. Sofa Time suits series first, Sequel adds books and games, and Cronica is the cleanest minimalist option with iCloud sync.',
     ],
     faqs: [
       {
@@ -1525,23 +1660,25 @@ export const ROUNDUPS: Roundup[] = [
       {
         q: 'Do these iPhone apps track TV episodes as well as films?',
         a: [
-          'Yes. All five track both films and TV, most down to the individual episode and season. If TV episode tracking matters, any of them covers it.',
+          'All but Letterboxd track both films and TV, most down to the individual episode and season. Letterboxd is film only.',
         ],
       },
     ],
   },
   {
     slug: 'letterboxd-alternatives-iphone',
-    title: 'Best Letterboxd alternatives for iPhone in 2026 | I Like Movies',
+    title: 'Best Letterboxd alternatives for iPhone in 2027 | I Like Movies',
     metaDescription:
-      'The best Letterboxd alternatives for iPhone, compared honestly: TV alongside film, private tracking, diaries and reviews, and where Letterboxd itself is still the better choice.',
-    h1: 'Best Letterboxd alternatives for iPhone in 2026 (we compared 5)',
+      'Letterboxd alternatives for iPhone compared: I Like Movies, Matinee, Serializd, Trakt and three more, with TV, diaries, and when Letterboxd is better.',
+    h1: 'Best Letterboxd alternatives for iPhone in 2027 (we compared 7)',
     query: 'What are the best Letterboxd alternatives for iPhone?',
     published: '2026-09-14',
-    modified: '2026-11-26',
+    modified: '2026-12-28',
+    related: { href: '/iphone', label: 'I Like Movies for iPhone' },
     intro: [
+      'The short answer: I Like Movies, our own app, if you want TV next to your films, private, free and with no ads. Matinee for a public diary with TV in it. For film reviews, stay on Letterboxd.',
       'Letterboxd is the best film diary and community there is, and on iPhone it is excellent. People look for an alternative for specific reasons: they want TV tracked alongside film, they want their notes private rather than public, or they want streaming availability and recommendations Letterboxd does not do.',
-      'This page compares the five worth knowing on iPhone for someone leaving or supplementing Letterboxd, and it is honest about where Letterboxd itself is still the one to keep.',
+      'This page compares the seven worth knowing on iPhone for someone leaving or supplementing Letterboxd, and it is honest about where Letterboxd itself is still the one to keep.',
     ],
     methodology: [
       'We judged each app on what someone leaving or supplementing Letterboxd on iPhone actually wants: TV as well as film, a diary or review flow, privacy, imports of an existing Letterboxd library, and streaming and recommendation features. We assessed what each app ships today from its App Store listing.',
@@ -1603,6 +1740,38 @@ export const ROUNDUPS: Roundup[] = [
       },
       {
         rank: 4,
+        name: 'Trakt',
+        bestFor: 'a history that other apps can read',
+        blurb: [
+          'Trakt keeps films and TV in one history that many other apps can read and write, logs what you play in Plex, Infuse and similar players, and imports Letterboxd and IMDb data. Comments and ratings are public, so there is some community too.',
+        ],
+        pros: [
+          'Imports Letterboxd and IMDb',
+          'Automatic tracking from media servers and players',
+        ],
+        cons: [
+          'Ads on the free tier',
+          'Monthly and yearly reviews of your watching need VIP',
+        ],
+      },
+      {
+        rank: 5,
+        name: 'Simkl',
+        bestFor: 'films, TV and anime in one account',
+        blurb: [
+          'Simkl tracks films, TV and anime together and imports a Letterboxd history among more than 20 sources. It can also track automatically from streaming sites through a browser extension.',
+        ],
+        pros: [
+          'Films, TV and anime together',
+          'Imports from more than 20 services',
+        ],
+        cons: [
+          'Ads on the free plan',
+          'Importing custom lists needs a paid plan',
+        ],
+      },
+      {
+        rank: 6,
         name: 'Cronica',
         bestFor: 'a minimalist private tracker with iCloud sync',
         blurb: [
@@ -1618,51 +1787,52 @@ export const ROUNDUPS: Roundup[] = [
         ],
       },
       {
-        rank: 5,
-        name: 'IMDb',
-        bestFor: 'ratings and the deepest reference database',
+        rank: 7,
+        name: 'Sequel',
+        bestFor: 'films and TV next to books and games',
         blurb: [
-          'IMDb is not a diary, but it carries a watchlist and lets you rate, and its database and rating are the reference everyone knows. As a Letterboxd substitute it is a downgrade for diary culture and an upgrade for looking things up.',
+          'Sequel keeps films, TV, books, audiobooks and video games in one Apple-only library, marks episodes as you watch them, and syncs through iCloud. It brings a history across from Letterboxd, TV Time, IMDb and Goodreads.',
+          'Tracking is free and unlimited. Trakt sync, release reminders and where to watch are part of Sequel+.',
         ],
         pros: [
-          'The deepest reference database and a known rating',
-          'Free; exports ratings as .csv',
+          'Films, TV, books and games in one place',
+          'Imports Letterboxd, TV Time and IMDb',
         ],
         cons: [
-          'No real diary or private-notes flow',
-          'Ad-supported',
+          'Where to watch and release reminders need Sequel+',
+          'Apple devices only',
         ],
       },
     ],
-    tableCols: ['I Like Movies', 'Matinee', 'Serializd', 'IMDb'],
+    tableCols: ['I Like Movies', 'Matinee', 'Serializd', 'Trakt'],
     table: [
       {
         feature: 'Tracks film and TV',
-        cells: ['Yes', 'Yes', 'TV only', 'Both, as a database'],
+        cells: ['Yes', 'Yes', 'TV only', 'Yes'],
       },
       {
         feature: 'Kept off the public web',
-        cells: ['Yes, friends only', 'No, social feed', 'No, public reviews', 'Ratings are public'],
+        cells: ['Yes, friends only', 'No, social feed', 'No, public reviews', 'No, public comments'],
       },
       {
         feature: 'Public review community',
-        cells: ['No', 'Yes', 'Yes', 'Ratings and reviews'],
+        cells: ['No', 'Yes', 'Yes', 'Comments'],
       },
       {
         feature: 'Imports a Letterboxd library',
-        cells: ['Yes, the .zip', 'No', 'No', 'Its own .csv ratings'],
+        cells: ['Yes, the .zip', 'No', 'No', 'Yes'],
       },
       {
         feature: 'Streaming availability',
-        cells: ['Per country', '30+ services', 'No', 'Limited'],
+        cells: ['Per country', '30+ services', 'No', 'Yes, through JustWatch'],
       },
       {
         feature: 'Price',
-        cells: ['Free, no ads', 'Free with ads, optional Pro', 'Free', 'Free with ads'],
+        cells: ['Free, no ads', 'Free with ads, optional Pro', 'Free', 'Free with ads, optional VIP'],
       },
     ],
     verdict: [
-      'If you want a private tracker for film and TV that imports your Letterboxd library and has watch groups for deciding together, I Like Movies fits best on iPhone. If you want the public-diary feel with TV included, Matinee is the closest to Letterboxd for television, and Serializd is the place for public TV reviews. Cronica is the tidiest private option, and IMDb is the one to keep for ratings and reference. If public film reviews and the community around them are the point, the honest answer is to stay on Letterboxd, and use one of these alongside it for TV.',
+      'If you want a private tracker for film and TV that imports your Letterboxd library and has watch groups for deciding together, I Like Movies fits best on iPhone. If you want the public-diary feel with TV included, Matinee is the closest to Letterboxd for television, and Serializd is the place for public TV reviews. Trakt and Simkl keep a history other apps can use, Cronica is the tidiest private option, and Sequel adds books and games. If public film reviews and the community around them are the point, the honest answer is to stay on Letterboxd, and use one of these alongside it for TV.',
     ],
     faqs: [
       {
@@ -1674,7 +1844,7 @@ export const ROUNDUPS: Roundup[] = [
       {
         q: 'Can I import my Letterboxd history into these apps?',
         a: [
-          'I Like Movies imports a Letterboxd .zip export directly, ratings and watchlist included, so your library comes across. Most of the others start fresh, and IMDb works from its own .csv rather than a Letterboxd file. If keeping your existing library matters, that direct import is the difference.',
+          'I Like Movies imports a Letterboxd .zip export directly, ratings and watchlist included, so your library comes across. Trakt, Simkl and Sequel also bring in Letterboxd data. If keeping your existing library matters, choose one of those four.',
         ],
       },
       {
@@ -1693,16 +1863,18 @@ export const ROUNDUPS: Roundup[] = [
   },
   {
     slug: 'tv-show-tracker-apps',
-    title: 'Best TV show tracker apps in 2026 (TV Time alternatives) | I Like Movies',
+    title: 'Best TV show tracker apps in 2027 (TV Time alternatives) | I Like Movies',
     metaDescription:
-      'The best apps to track TV shows episode by episode now that TV Time has closed, compared honestly on automatic tracking, TV Time imports, alerts, ads and price.',
-    h1: 'Best TV show tracker apps in 2026: TV Time alternatives compared',
+      'TV show tracker apps compared now that TV Time has closed: I Like Movies, Trakt, Simkl, Serializd and Bingers, by automatic tracking, imports and ads.',
+    h1: 'Best TV show tracker apps in 2027: TV Time alternatives compared',
     query: 'What is the best TV show tracker app now that TV Time is gone?',
     published: '2026-10-18',
-    modified: '2026-12-16',
+    modified: '2026-12-28',
+    related: { href: '/from-tv-time', label: 'TV Time alternatives after the shutdown' },
     intro: [
+      'The short answer: I Like Movies, our own app, to track every episode for free, with no ads and an alert when a new one airs. Trakt or Simkl for automatic tracking. Bingers for the TV Time community.',
       "TV Time closed on 15 July 2026 and deleted its users' data, leaving millions of people who logged every episode with nowhere to log the next one. A TV show tracker's job is simple to state: remember where you are in every series, tell you when something new airs, and ask as little of you as possible.",
-      'This page compares the five worth knowing in 2026, by how they track episodes, whether they read a TV Time export, and what they cost.',
+      'This page compares the five worth knowing in 2027, by how they track episodes, whether they read a TV Time export, and what they cost.',
     ],
     methodology: [
       "We judged each app on the tracking itself: episode-level progress, how episodes get marked watched, alerts for new episodes, whether it imports a TV Time export, platforms and price. Facts come from each app's own site and store listings as of December 2026; we assessed what each app ships today.",
@@ -1863,20 +2035,20 @@ export const ROUNDUPS: Roundup[] = [
   },
   {
     slug: 'apps-to-pick-a-movie-together',
-    title: 'Best apps to pick a movie together tonight (2026) | I Like Movies',
+    title: 'Best apps to pick a movie together tonight (2027) | I Like Movies',
     metaDescription:
-      'The best apps for a group to agree on a film tonight, whether it is your partner, family, flatmates or friends, compared honestly: swipe matching, group picks and shared lists.',
-    h1: 'Best apps to pick a movie together tonight in 2026 (we compared 5)',
+      'Apps to pick a movie together tonight compared: I Like Movies, ReelMatch, MatchWatch, Matinee and two more, from swipe matching to shared lists.',
+    h1: 'Best apps to pick a movie together tonight in 2027 (we compared 6)',
     query: 'app to pick a movie with friends or family',
     published: '2026-11-17',
-    modified: '2026-12-02',
+    modified: '2026-12-28',
     related: { href: '/what-to-watch-together', label: 'how to decide what to watch together' },
     intro: [
       'Friday night, four people, four phones, and forty minutes of “I don’t mind, you pick”. Picking a film together gets harder the more of you there are, whether it is your partner, the family, your flatmates or friends over. A few apps are built for exactly this moment, and they work in different ways: everyone swipes until you match, one person asks a recommender for the group, or the group keeps a shared list and a chat so the decision builds on last time.',
-      'This page compares five, by the one thing that matters here: getting a group of different tastes to one title tonight.',
+      'This page compares six, by the one thing that matters here: getting a group of different tastes to one title tonight.',
     ],
     methodology: [
-      'We judged each app on the job in the title: how a group of two or more reaches one title tonight, whether everyone can take part from their own phone, and whether anything is kept for next time. We used each app’s own store listing, site and documentation as of November 2026.',
+      'We judged each app on the job in the title: how a group of two or more reaches one title tonight, whether everyone can take part from their own phone, and whether anything is kept for next time. We used each app’s own store listing, site and documentation as of December 2026.',
       'We make one of these apps, so this is not a neutral test and we have not pretended otherwise. Where another app is the better answer for a particular group, we say so.',
     ],
     disclosure:
@@ -1938,6 +2110,23 @@ export const ROUNDUPS: Roundup[] = [
       },
       {
         rank: 4,
+        name: 'Matinee',
+        bestFor: 'friends who already track what they watch',
+        blurb: [
+          'Matinee is a social film and TV tracker with a Movie Night mode: one person opens a room, friends join, and everyone swipes the same deck. It then names the strongest match, or a compromise when nothing suits everyone, and you can filter by your streaming services.',
+          'It runs on iPhone and Android. The free version shows ads, and unlimited Movie Night sessions are part of Pro.',
+        ],
+        pros: [
+          'Finds a compromise when there is no perfect match',
+          'Keeps a diary and a feed of what friends watch',
+        ],
+        cons: [
+          'Unlimited Movie Night sessions need Pro',
+          'Ads on the free version',
+        ],
+      },
+      {
+        rank: 5,
         name: 'TasteRay',
         bestFor: 'one person asking for the whole group',
         blurb: [
@@ -1954,7 +2143,7 @@ export const ROUNDUPS: Roundup[] = [
         ],
       },
       {
-        rank: 5,
+        rank: 6,
         name: 'JustWatch',
         bestFor: 'narrowing the field to what you can all stream',
         blurb: [
@@ -1999,13 +2188,13 @@ export const ROUNDUPS: Roundup[] = [
       },
     ],
     verdict: [
-      'If your group watches together often and wants the decision to build on last time, I Like Movies fits best: a watch group keeps a shared list and a chat, and the assistant picks for everyone. If you want to swipe tonight, ReelMatch works across iPhone and Android for any size of group, and MatchWatch needs no install for up to six. If one person is happy to steer, TasteRay gets you a reasoned pick quickly, and JustWatch narrows any shortlist to what you can stream.',
+      'If your group watches together often and wants the decision to build on last time, I Like Movies fits best: a watch group keeps a shared list and a chat, and the assistant picks for everyone. If you want to swipe tonight, ReelMatch works across iPhone and Android for any size of group, MatchWatch needs no install for up to six, and Matinee suits friends who also want a tracker. If one person is happy to steer, TasteRay gets you a reasoned pick quickly, and JustWatch narrows any shortlist to what you can stream.',
     ],
     faqs: [
       {
         q: 'What is the best app to pick a movie with friends?',
         a: [
-          'It depends on how often you watch together. For a group that watches together often and wants a shared list, I Like Movies with a watch group. For a one-off swipe-until-you-match night, ReelMatch or MatchWatch. For one person asking on behalf of everyone, TasteRay.',
+          'It depends on how often you watch together. For a group that watches together often and wants a shared list, I Like Movies with a watch group. For a one-off swipe-until-you-match night, ReelMatch, MatchWatch or Matinee’s Movie Night. For one person asking on behalf of everyone, TasteRay.',
         ],
       },
       {
@@ -2023,7 +2212,7 @@ export const ROUNDUPS: Roundup[] = [
       {
         q: 'Are these apps free?',
         a: [
-          'I Like Movies and MatchWatch are free. ReelMatch is free for 15 swipes a day, with paid plans for more, TasteRay is free with paid plans, and JustWatch is free with an optional paid tier.',
+          'I Like Movies and MatchWatch are free. ReelMatch is free for 15 swipes a day, with paid plans for more, TasteRay is free with paid plans, and Matinee and JustWatch are free with ads and an optional paid tier.',
         ],
       },
     ],
@@ -2032,7 +2221,7 @@ export const ROUNDUPS: Roundup[] = [
     slug: 'where-to-watch-apps',
     title: 'Best apps to see where a movie or show is streaming in 2027 | I Like Movies',
     metaDescription:
-      'Which app shows where a movie or show is streaming in your country? Five compared on country coverage, rent and buy options, alerts, tracking, ads and price.',
+      'Apps that show where a movie or show streams in your country: JustWatch, I Like Movies, Plex, IMDb and Trakt compared on coverage, alerts, ads and price.',
     h1: 'Best apps to see where a movie or show is streaming in 2027 (we compared 5)',
     query: 'Which app shows me where a movie or show is streaming in my country?',
     published: '2026-12-24',
@@ -2196,6 +2385,408 @@ export const ROUNDUPS: Roundup[] = [
         q: 'Is there a free app with no ads that shows where to stream?',
         a: [
           'I Like Movies is free, with no ads and nothing to buy. JustWatch is free with ads, and its paid Pro version removes them.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'movie-tracker-apps',
+    title: 'Best movie tracker apps in 2027 | I Like Movies',
+    metaDescription:
+      'Movie tracker apps compared by what you need: I Like Movies, Letterboxd, Trakt, Moviebase and three more, for films, TV episodes, stats and no ads.',
+    h1: 'Best movie tracker apps in 2027 (we compared 7)',
+    query: 'What is the best movie tracker app?',
+    linksWatchOrders: true,
+    published: '2026-12-28',
+    modified: '2026-12-28',
+    related: { href: '/best/movie-stats-apps', label: 'best apps for watch stats' },
+    intro: [
+      'The short answer: I Like Movies, our own app, for films and TV in one free app with no ads. Letterboxd for a film diary with reviews. Trakt if you want tracking that runs by itself.',
+      'There is no single best movie tracker, because people mean different things by the word. For some it is a diary of films with reviews to share. For others it is one list of every film and episode, or a history that fills itself in while they watch.',
+      'So this page starts from what you need, compares the seven worth knowing, and says plainly where another app is the better choice.',
+    ],
+    methodology: [
+      'We compared the apps on five things: whether films and TV live together, how a title gets marked as watched, what the free version leaves out, whether the app shows ads, and whether you can take your history with you. The last one matters more since TV Time closed on 15 July 2026 and deleted what people had not exported.',
+      'Facts come from each app’s own site, help pages and store listings, read in December 2026. We did not score the apps, and we make one of them.',
+    ],
+    disclosure:
+      'This roundup is published by the makers of I Like Movies, which ' + OUR_DISCLOSURE_TAIL,
+    apps: [
+      {
+        rank: 1,
+        name: 'I Like Movies',
+        isUs: true,
+        bestFor: 'films and TV in one free app with no ads, shared with the people you watch with',
+        blurb: [
+          'I Like Movies is a movie and TV tracker for iPhone and Android. It keeps films and series in one library, down to the episode, with ratings, notes, rewatches and a stats page. It reads an export from Letterboxd, IMDb, Trakt or TV Time, so an old history does not have to be typed in again.',
+          'What sets it apart is what happens around the record. A watch group gives your partner, family or friends a chat and lists you can all edit, and the assistant suggests titles from your own ratings that you have not seen yet. Nothing is held back for a paid version, because there is none.',
+        ],
+        pros: [
+          'Films and TV in one library, tracked by episode',
+          'Free, with no ads and no paid tier',
+          'Watch groups with shared lists and a chat',
+          'Exports everything as a zip of spreadsheet files',
+        ],
+        cons: [
+          'No automatic tracking: you mark things watched yourself',
+          'No web app, and no public reviews',
+        ],
+      },
+      {
+        rank: 2,
+        name: 'Letterboxd',
+        bestFor: 'a film diary with a large community around it',
+        blurb: [
+          'Letterboxd is where people who love film keep their diary: log it, rate it, review it, make lists, follow others. Films, diary entries, reviews and lists are unlimited on a free account.',
+          'It covers films only. The New York Times Company agreed to buy it in December 2026, and TV is planned but not part of it yet. Stats pages, filtering by your streaming services and an ad-free app come with a paid plan.',
+        ],
+        pros: [
+          'The strongest community and reviews of any film app',
+          'Unlimited diary, reviews and lists for free',
+          'Works on the web, iPhone and Android',
+        ],
+        cons: [
+          'No TV series yet',
+          'Ads on the free version, and stats need a paid plan',
+        ],
+      },
+      {
+        rank: 3,
+        name: 'Trakt',
+        bestFor: 'tracking that happens by itself',
+        blurb: [
+          'Trakt can log what you play in Plex, Kodi and other players without you doing anything, and many other apps read and write the same history. It tracks films and episodes, has a calendar, and imports from IMDb, Letterboxd, Plex and TV Time.',
+          'A free account limits how much your lists and watchlist can hold. All-time stats and a year in review are part of VIP.',
+        ],
+        pros: [
+          'Automatic tracking from players and media servers',
+          'Works together with many other apps',
+          'Films and TV, on phones, the web and TVs',
+        ],
+        cons: [
+          'Free accounts have limits on lists and the watchlist',
+          'More to set up than a simple tracker',
+        ],
+      },
+      {
+        rank: 4,
+        name: 'Moviebase',
+        bestFor: 'a release calendar that syncs with Trakt',
+        blurb: [
+          'Moviebase tracks films and episodes on Android and iPhone, with a release calendar and reminders. It syncs both ways with Trakt and imports from TV Time, Letterboxd, IMDb, Simkl and SeriesGuide.',
+          'The free version shows ads. Removing them, the statistics and a backup file are part of Premium.',
+        ],
+        pros: [
+          'Two-way Trakt sync',
+          'Imports from six other trackers',
+          'Calendar and reminders for films and episodes',
+        ],
+        cons: [
+          'Ads on the free version',
+          'Statistics need Premium',
+        ],
+      },
+      {
+        rank: 5,
+        name: 'Simkl',
+        bestFor: 'films, TV and anime in one place',
+        blurb: [
+          'Simkl gives anime a place of its own, next to films and TV. A browser extension can log what you watch on streaming sites. It imports from Trakt, Letterboxd, IMDb, MyAnimeList, Netflix and others, and puts no limit on how many titles you track.',
+          'Much of it lives on the website; the phone app is a companion to it. The free plan shows occasional ads, and downloading your history as a file is for paying members.',
+        ],
+        pros: [
+          'Films, TV and anime together',
+          'Automatic tracking through a browser extension',
+          'Imports from more than 20 services',
+        ],
+        cons: [
+          'Occasional ads on the free plan',
+          'A backup file of your history needs a paid plan',
+        ],
+      },
+      {
+        rank: 6,
+        name: 'Bingers',
+        bestFor: 'people who miss TV Time',
+        blurb: [
+          'Bingers was launched in August 2026 by a co-founder of TV Time. It tracks films as well as shows, with episode ratings, votes on characters and spoiler-free comments, and it imports a TV Time export.',
+          'It is free, and says it will stay free. Optional supporter plans add extras such as automatic tracking from Plex.',
+        ],
+        pros: [
+          'Ratings, votes and comments around every episode',
+          'Films and TV, free',
+        ],
+        cons: [
+          'New: it launched in August 2026',
+          'Built around series first, films second',
+        ],
+      },
+      {
+        rank: 7,
+        name: 'Sofa Time',
+        bestFor: 'iPhone and iPad owners who want widgets',
+        blurb: [
+          'Sofa Time tracks films and episodes on iPhone and iPad, shows where titles stream, and syncs through iCloud, Trakt or Simkl. Widgets and reminders keep the next premiere in view.',
+        ],
+        pros: [
+          'Syncs through iCloud, Trakt or Simkl',
+          'Widgets and reminders',
+        ],
+        cons: [
+          'Apple devices only, no Android app',
+          'Built around series first, films second',
+        ],
+      },
+    ],
+    tableCols: ['I Like Movies', 'Letterboxd', 'Trakt', 'Moviebase', 'Simkl'],
+    table: [
+      {
+        feature: 'Films and TV together',
+        cells: ['Yes, per episode', 'Films only', 'Yes, per episode', 'Yes, per episode', 'Yes, plus anime'],
+      },
+      {
+        feature: 'Tracks by itself',
+        cells: ['No, you mark it', 'No, you mark it', 'Yes, from players', 'Through Trakt', 'Yes, in the browser'],
+      },
+      {
+        feature: 'Stats on what you watched',
+        cells: ['Free', 'Paid plan, plus a free yearly email', 'Basic free, full with VIP', 'Premium', 'Basic free'],
+      },
+      {
+        feature: 'Your history as a file',
+        cells: ['Yes, free', 'Yes', 'Yes', 'Backup with Premium', 'With a paid plan'],
+      },
+      {
+        feature: 'Ads',
+        cells: ['None', 'On the free version', 'On the free version', 'On the free version', 'On the free version'],
+      },
+    ],
+    verdict: [
+      'For films only, with reviews and a community, choose Letterboxd. For films and TV in one free app with no ads, with lists you fill together, choose I Like Movies. For tracking that runs by itself, choose Trakt, and add Moviebase if you want its release calendar on top. Simkl is the pick when anime is a big part of what you watch, Bingers is the closest to the old TV Time, and Sofa Time suits people who live on Apple devices.',
+      'We also have separate pages for Android and for iPhone, linked below, with the apps that exist on only one of them.',
+    ],
+    faqs: [
+      {
+        q: 'What is the best movie tracker app?',
+        a: [
+          'For a film diary with reviews, Letterboxd. For films and TV together in a free app with no ads, I Like Movies. For automatic tracking, Trakt. Those three cover what most people mean by a movie tracker.',
+        ],
+      },
+      {
+        q: 'What is the best free movie tracker with no ads?',
+        a: [
+          'I Like Movies is free on iPhone and Android, shows no ads and has no paid version, so the stats, shared lists and imports are open to everyone. Letterboxd, Trakt, Moviebase and Simkl are free to use too, and all four sell a plan that removes ads.',
+        ],
+      },
+      {
+        q: 'Which app tracks both movies and TV shows?',
+        a: [
+          'I Like Movies, Trakt, Moviebase, Simkl, Bingers and Sofa Time all track films and individual episodes. Letterboxd is films only for now.',
+        ],
+      },
+      {
+        q: 'Can I move my history from one tracker to another?',
+        a: [
+          'Usually, through an export file. I Like Movies reads exports from Letterboxd, IMDb, Trakt and TV Time, shows you everything before it is added, and lets you undo an import within a day. Moviebase and Simkl read a longer list of services.',
+        ],
+      },
+      {
+        q: 'What happens to my history if a tracker shuts down?',
+        a: [
+          'It can disappear. TV Time closed on 15 July 2026, and only people who had saved an export kept theirs. Whatever app you choose, export a copy now and then. In I Like Movies it is in Settings and saves a zip of spreadsheet files with your ratings, watched titles, watchlist, lists and notes.',
+        ],
+      },
+      {
+        q: 'Is there a movie tracker I can use with my partner?',
+        a: [
+          'Yes. In I Like Movies you make a watch group with your partner, family or friends. It has its own chat and a Watch next list that everyone in it can edit, while your own ratings and watchlist stay yours. Trakt members can invite others to edit one of their lists.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'movie-stats-apps',
+    title: 'Best apps for movie and TV watch stats in 2027 | I Like Movies',
+    metaDescription:
+      'Which app shows stats on what you have watched? I Like Movies, Trakt, Letterboxd and three more compared: what each counts, and what is free or paid.',
+    h1: 'Best apps for movie and TV watch stats in 2027 (we compared 6)',
+    query: 'Which app shows stats about the movies and shows I have watched?',
+    published: '2026-12-28',
+    modified: '2026-12-28',
+    related: { href: '/best/movie-tracker-apps', label: 'best movie tracker apps' },
+    intro: [
+      'The short answer: I Like Movies, our own app, for free stats on films and TV together. Trakt VIP goes deeper for films and TV, Letterboxd Pro for films alone, and both cost money.',
+      'How many films did you watch this year, how many hours was that, and which director do you keep coming back to? A tracker can answer all of it, but most apps put the good part of the answer behind a paid plan.',
+      'So this page looks at two things first: which stats you get for free, and whether they cover films and TV or only one of the two.',
+    ],
+    methodology: [
+      'We compared what each app says it counts, whether films and series are both included, which stats need a paid plan, and whether you can bring an old history with you, since stats are only as good as the record behind them.',
+      'Facts come from each app’s own site, help pages and store listings, read in December 2026, and for Bingers also from a TechRadar review of August 2026. We make one of these apps. Others go deeper if you pay, and we say which.',
+    ],
+    disclosure:
+      'This roundup is published by the makers of I Like Movies, which ' + OUR_DISCLOSURE_TAIL,
+    apps: [
+      {
+        rank: 1,
+        name: 'I Like Movies',
+        isUs: true,
+        bestFor: 'free stats on films and TV together',
+        blurb: [
+          'I Like Movies is a free movie and TV tracker for iPhone and Android with a stats page open to everyone. It shows your total watch time, films and series watched, this year’s count, rewatches, how you spread your ratings and how your average compares with everyone else’s, and the genres, directors, actors, decades and countries you watch most.',
+          'You do not have to start from zero. Import a Letterboxd, IMDb, Trakt or TV Time export and the page fills in from the history you already have.',
+        ],
+        pros: [
+          'Every stat is free, with no ads',
+          'Films and TV in one set of numbers',
+          'Works on an imported history from day one',
+        ],
+        cons: [
+          'Lighter than Trakt VIP or Letterboxd Pro for people who love charts',
+          'Counts only what you mark or import, with no automatic tracking',
+          'In the app only, not in a browser',
+        ],
+      },
+      {
+        rank: 2,
+        name: 'Trakt',
+        bestFor: 'the most detailed record of films and TV',
+        blurb: [
+          'Trakt logs what you play in Plex, Kodi and other players by itself, so its numbers can be more complete than any you keep by hand. Free accounts get personal stats about their watching habits.',
+          'The big pages are for VIP members: all-time stats, a year in review for each year you have tracked, and a month in review.',
+        ],
+        pros: [
+          'Automatic tracking makes the numbers complete',
+          'All-time, yearly and monthly reviews',
+        ],
+        cons: [
+          'The detailed stats need VIP',
+          'Ads on the free version',
+        ],
+      },
+      {
+        rank: 3,
+        name: 'Letterboxd',
+        bestFor: 'the best stats if you only watch films',
+        blurb: [
+          'Letterboxd Pro turns your film diary into yearly and all-time stats pages, with the directors, actors, countries and genres behind them. For films, it goes further than anything else here.',
+          'It does not cover TV, and the stats pages come with the paid plans. Free members who logged at least ten films in a year can get a summary by email in January, if they accept its news emails.',
+        ],
+        pros: [
+          'Yearly and all-time pages for films',
+          'A free yearly email for members who log enough',
+        ],
+        cons: [
+          'Stats pages need Pro or Patron',
+          'Films only',
+        ],
+      },
+      {
+        rank: 4,
+        name: 'Moviebase',
+        bestFor: 'watch time and habits next to a Trakt account',
+        blurb: [
+          'Moviebase shows how much you have watched, your total watch time and your favorite genres, for films and TV. It syncs with Trakt in both directions, so the numbers can include what other apps logged.',
+          'By its own description, the statistics are part of Premium, as is removing ads.',
+        ],
+        pros: [
+          'Films and TV, with watch time and genres',
+          'Includes your Trakt history',
+        ],
+        cons: [
+          'Statistics need Premium',
+          'Ads on the free version',
+        ],
+      },
+      {
+        rank: 5,
+        name: 'Simkl',
+        bestFor: 'stats that keep anime separate',
+        blurb: [
+          'Simkl tracks films, TV and anime as three kinds of watching, and its website has profile statistics and charts. The free plan includes what it calls basic statistics.',
+          'The charts are on the website rather than in the phone app.',
+        ],
+        pros: [
+          'Films, TV and anime in one profile',
+          'Basic statistics for free',
+        ],
+        cons: [
+          'Occasional ads on the free plan',
+          'You need the website for the charts',
+        ],
+      },
+      {
+        rank: 6,
+        name: 'Bingers',
+        bestFor: 'a few numbers with a community around them',
+        blurb: [
+          'Bingers, from a co-founder of TV Time, shows your total watched time and number of episodes, and how your votes on characters compare with other people’s. It tracks films too.',
+          'TechRadar’s reviewer liked the app and asked for more stats. It launched in August 2026, so that may change.',
+        ],
+        pros: [
+          'Free, films and TV',
+          'Compare your votes with other fans',
+        ],
+        cons: [
+          'Few stats so far',
+          'New: it launched in August 2026',
+        ],
+      },
+    ],
+    tableCols: ['I Like Movies', 'Trakt', 'Letterboxd', 'Moviebase', 'Simkl'],
+    table: [
+      {
+        feature: 'Covers',
+        cells: ['Films and TV', 'Films and TV', 'Films only', 'Films and TV', 'Films, TV and anime'],
+      },
+      {
+        feature: 'Free stats',
+        cells: ['All of them', 'Basic', 'Yearly email', 'Not without Premium', 'Basic'],
+      },
+      {
+        feature: 'Paid stats',
+        cells: ['None, there is no paid plan', 'All-time, yearly, monthly', 'Yearly and all-time pages', 'Statistics are Premium', 'More with a paid plan'],
+      },
+      {
+        feature: 'Fills in by itself',
+        cells: ['No, you mark it', 'Yes, from players', 'No, you mark it', 'Through Trakt', 'Yes, in the browser'],
+      },
+      {
+        feature: 'Ads',
+        cells: ['None', 'On the free version', 'On the free version', 'On the free version', 'On the free version'],
+      },
+    ],
+    verdict: [
+      'If you want to see your watch time, top genres, directors and actors across films and TV without paying, I Like Movies does it for free and can start from a history you import. If stats are the reason you track, and you are happy to pay, Trakt VIP is the most complete for films and TV together, and Letterboxd Pro is the best for films alone. Moviebase makes sense if you already use it with Trakt, Simkl if you watch a lot of anime.',
+    ],
+    faqs: [
+      {
+        q: 'Which app shows stats about the movies and shows I have watched?',
+        a: [
+          'I Like Movies, Trakt, Moviebase, Simkl and Bingers show stats for both films and TV. In I Like Movies all of them are free. Trakt and Moviebase keep their detailed stats for paying members. Letterboxd has excellent stats for films only, on its paid plans.',
+        ],
+      },
+      {
+        q: 'Can I see my movie stats for free?',
+        a: [
+          'Yes. I Like Movies has a free stats page with watch time, counts, rating spread, genres, directors, actors, decades and countries, and no ads. Trakt and Simkl have basic stats on their free plans, and Letterboxd emails free members a yearly summary if they logged at least ten films.',
+        ],
+      },
+      {
+        q: 'How do I see how many hours of movies and TV I have watched?',
+        a: [
+          'You need an app that knows what you have seen. Mark titles as you go, or import an export file from Letterboxd, IMDb, Trakt or a saved TV Time archive into I Like Movies, and your profile shows the total watch time.',
+        ],
+      },
+      {
+        q: 'Can I get Letterboxd stats without Pro?',
+        a: [
+          'Not the stats pages on Letterboxd itself. You can export your Letterboxd history and import the .zip into I Like Movies, which shows genres, directors, actors, decades, countries and your rating spread for free. It is a copy made once, not a sync.',
+        ],
+      },
+      {
+        q: 'Does Netflix show how many hours I have watched?',
+        a: [
+          'Not as a stats page. Netflix lets you see and download a list of what a profile has watched, but it does not add up the hours, and it knows nothing about your other services. A separate tracker covers everything you watch, wherever you watch it.',
         ],
       },
     ],

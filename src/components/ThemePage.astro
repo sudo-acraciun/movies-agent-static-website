@@ -1,7 +1,7 @@
 ---
 import ArticleLayout from '../layouts/ArticleLayout.astro';
 import { SITE } from '../data/site';
-import { WEEKLY_THEMES, formatWeek, type WeeklyTheme } from '../data/themes';
+import { WEEKLY_THEMES, type WeeklyTheme } from '../data/themes';
 import { HOME, SECTIONS, shortName } from '../data/nav';
 import StoreButtons from './StoreButtons.astro';
 import PosterCardStyles from './PosterCardStyles.astro';
@@ -74,8 +74,6 @@ const jsonLd = [
   modified={t.modified}
 >
   <PosterCardStyles />
-  <p class="theme-week">Weekly collection in the app for the week of {formatWeek(t.weekOf)}.</p>
-
   {t.intro.map((paragraph) => <p>{paragraph}</p>)}
 
   <h2>The collection</h2>
@@ -160,11 +158,6 @@ const jsonLd = [
 </ArticleLayout>
 
 <style is:global>
-  .article .theme-week {
-    color: var(--text-secondary);
-    font-size: 0.92rem;
-  }
-
   /* Director surname above the blurb, muted, as it read in the old list. */
   .article .card-director {
     display: block;
