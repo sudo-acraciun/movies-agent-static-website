@@ -1,8 +1,8 @@
 ---
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import PosterCardStyles from '../../components/PosterCardStyles.astro';
 import StoreButtons from '../../components/StoreButtons.astro';
-import { SITE } from '../../data/site';
-import { organizationNode, organizationRef, appStubNode, appRef, webSiteRef } from '../../data/schema';
+import { appStubNode, articleNode, faqNode, filmListNode, organizationNode } from '../../data/schema';
 import { HOME, SECTIONS } from '../../data/nav';
 
 // A data page, not an editorial one: the ranking is a straight tally pulled from
@@ -102,41 +102,16 @@ const faqs = [
 // the /best pages. No Review or aggregateRating: the page reports a count, it
 // does not score the films.
 const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
+  articleNode({
+    path,
     headline: h1,
     description: metaDescription,
-    datePublished: published,
-    dateModified: modified,
+    dates: { published, modified },
     image: HERO_BACKDROP,
-    author: organizationRef,
-    publisher: organizationRef,
-    about: appRef,
-    isPartOf: webSiteRef,
-    mainEntityOfPage: new URL(path, SITE.url).href,
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: h1,
-    itemListOrder: 'https://schema.org/ItemListOrderAscending',
-    numberOfItems: ITEMS.length,
-    itemListElement: ITEMS.map((film) => ({
-      '@type': 'ListItem',
-      position: film.rank,
-      name: `${film.title} (${film.year})`,
-    })),
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.q,
-      acceptedAnswer: { '@type': 'Answer', text: faq.a.join(' ') },
-    })),
-  },
+    aboutApp: true,
+  }),
+  filmListNode(h1, ITEMS, { ranked: true }),
+  faqNode(faqs),
   organizationNode,
   appStubNode,
 ];
@@ -160,6 +135,7 @@ const breadcrumbs = [
   published={published}
   modified={modified}
 >
+  <PosterCardStyles />
   <p>
     Everyone using I Like Movies keeps a watchlist: the films they mean to get
     to. Put {MEMBER_COUNT} of those watchlists together and a picture forms of
@@ -252,11 +228,8 @@ const breadcrumbs = [
 </ArticleLayout>
 
 <style is:global>
-  /* Prefixed .article like the layout's own rules, since the content arrives
-     through the <slot> and scoped styles cannot reach it. This block ships only
-     on this data page. The card reproduces the app's MovieGridCard: dark tile,
-     2:3 poster, rank numeral over the poster, title/year/IMDb below, plus the
-     one fact this page exists for, the watchlist count, as a gold chip. */
+  /* Prefixed .article like the layout's own rules (slot content is out of
+     reach of scoped styles). Only what PosterCardStyles does not carry. */
   /* Nudge THIS page's hero crop upward so the two figures' heads clear the top
      edge (the default centre crop clips them). Scoped past the layout's shared
      `.article-hero img` rule via the extra `body` specificity, so the /themes
@@ -269,130 +242,6 @@ const breadcrumbs = [
     color: var(--text-muted);
     font-size: 0.85rem;
     margin-top: -8px;
-  }
-
-  .article .poster-grid {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 1.5rem;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-  }
-
-  /* The app is always three columns; the narrowest phones cannot hold three
-     legible 2:3 posters under the article wrap, so they drop to two. */
-  @media (max-width: 460px) {
-    .article .poster-grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-  }
-
-  .article .poster-grid li {
-    margin: 0;
-  }
-
-  .article .poster-card {
-    display: flex;
-    flex-direction: column;
-    background: #141822;
-    border: 1px solid #1e2535;
-    border-radius: 10px;
-    overflow: hidden;
-    transition:
-      border-color 0.2s ease,
-      transform 0.2s ease;
-  }
-
-  .article .poster-card:hover {
-    border-color: rgba(245, 197, 24, 0.4);
-    transform: translateY(-3px);
-  }
-
-  .article .poster-wrap {
-    position: relative;
-  }
-
-  .article .poster {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 2 / 3;
-    object-fit: cover;
-    background: #0f131c;
-  }
-
-  /* Letterboxd-style numeral, same treatment as the app's rankBadge: a dark
-     scrim disc with a thin white outline so it reads on any poster. */
-  .article .rank-badge {
-    position: absolute;
-    top: 6px;
-    left: 6px;
-    min-width: 24px;
-    height: 24px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 6px;
-    border-radius: 12px;
-    background: rgba(0, 0, 0, 0.78);
-    border: 1.5px solid rgba(255, 255, 255, 0.9);
-    color: #fff;
-    font-size: 0.8rem;
-    font-weight: 800;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-  }
-
-  .article .card-info {
-    padding: 8px 10px 10px;
-  }
-
-  /* One line with ellipsis, like the app card, so every card in a row keeps the
-     same height regardless of title length. */
-  .article .card-title {
-    display: block;
-    color: #fff;
-    font-weight: 600;
-    font-size: 0.95rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .article .card-year {
-    display: block;
-    color: var(--text-muted);
-    font-size: 0.8rem;
-    margin-top: 1px;
-  }
-
-  .article .card-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 10px;
-    margin-top: 8px;
-  }
-
-  .article .imdb {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    color: var(--text-secondary);
-    font-size: 0.8rem;
-    font-weight: 600;
-  }
-
-  /* The IMDb gold wordmark, same as the app's RatingSourceLogo badge. */
-  .article .imdb-badge {
-    background: #f5c518;
-    color: #000;
-    font-weight: 800;
-    font-size: 0.62rem;
-    letter-spacing: 0.02em;
-    padding: 1px 4px;
-    border-radius: 3px;
   }
 
   .article .wl-chip {
