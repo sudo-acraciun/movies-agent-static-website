@@ -24,8 +24,13 @@
   // emits events. posthog-js is loaded with a dynamic import so its payload is
   // fetched only when a key is present in a production build: never in dev, and
   // never during the interim before the PostHog project key is filled in.
+  //
+  // The slim build is about half the download. It leaves out the parts this
+  // site has no use for (session replay, surveys, heatmaps, web vitals) and
+  // still sends page views, page leaves and the store clicks. Turning one of
+  // those parts on in PostHog does nothing here without the full build.
   if (import.meta.env.PROD && KEY && location.hostname === LIVE_HOST) {
-    import('posthog-js')
+    import('posthog-js/dist/module.slim.js')
       .then(({ default: posthog }) => {
         posthog.init(KEY, {
           api_host: HOST,
