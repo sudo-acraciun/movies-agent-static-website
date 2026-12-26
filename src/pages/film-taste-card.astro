@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import ArticleLayout from '../layouts/ArticleLayout.astro';
 import StoreButtons from '../components/StoreButtons.astro';
 import { SITE, TASTE_CARD_PREVIEW } from '../data/site';
-import { organizationRef } from '../data/schema';
+import { faqNode, organizationNode, organizationRef } from '../data/schema';
 import type { FilmIndex } from '../scripts/tasteCard/films';
 
 const path = '/film-taste-card';
@@ -102,15 +102,8 @@ const jsonLd = [
     dateModified: modified,
     publisher: organizationRef,
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.q,
-      acceptedAnswer: { '@type': 'Answer', text: faq.a.join(' ') },
-    })),
-  },
+  faqNode(faqs),
+  organizationNode,
 ];
 ---
 

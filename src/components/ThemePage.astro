@@ -1,12 +1,12 @@
 ---
 import ArticleLayout from '../layouts/ArticleLayout.astro';
-import { SITE } from '../data/site';
 import { WEEKLY_THEMES, formatWeek, type WeeklyTheme } from '../data/themes';
 import { HOME, SECTIONS, shortName } from '../data/nav';
 import StoreButtons from './StoreButtons.astro';
 import PosterCardStyles from './PosterCardStyles.astro';
 import RoundupLinks from './RoundupLinks.astro';
 import SharedFilms from './SharedFilms.astro';
+import { articleNode, faqNode, filmListNode, organizationNode } from '../data/schema';
 
 interface Props {
   theme: WeeklyTheme;
@@ -25,38 +25,16 @@ const later = index > 0 ? WEEKLY_THEMES[index - 1] : undefined;
 // exactly: same order, same titles. Curated order is not a ranking, so no
 // itemListOrder claim, same as the unranked /list pages.
 const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
+  articleNode({
+    path,
     headline: t.h1,
     description: t.metaDescription,
-    datePublished: t.published,
-    dateModified: t.modified,
+    dates: t,
     image: t.heroBackdropUrl,
-    author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
-    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
-    mainEntityOfPage: new URL(path, SITE.url).href,
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: t.h1,
-    numberOfItems: t.items.length,
-    itemListElement: t.items.map((item, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      name: `${item.title} (${item.year})`,
-    })),
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: t.faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.q,
-      acceptedAnswer: { '@type': 'Answer', text: faq.a.join(' ') },
-    })),
-  },
+  }),
+  filmListNode(t.h1, t.items),
+  faqNode(t.faqs),
+  organizationNode,
 ];
 ---
 
