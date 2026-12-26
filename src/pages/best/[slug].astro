@@ -1,11 +1,18 @@
 ---
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import StoreButtons from '../../components/StoreButtons.astro';
+import PhoneFrame from '../../components/PhoneFrame.astro';
 import { ROUNDUPS, shortHeading } from '../../data/roundups';
 import { COMPARISONS } from '../../data/comparisons';
 import { WATCH_ORDERS } from '../../data/watchOrders';
 import { HOME, SECTIONS } from '../../data/nav';
 import { appStubNode, articleNode, faqNode, organizationNode } from '../../data/schema';
+
+// Attached here, not in roundups.ts: that module is also read by plain Node
+// scripts, which cannot import a picture.
+import whichServicesShot from '../../assets/screenshots/which-services.png';
+
+const SHOTS: Record<string, ImageMetadata> = { 'which-services': whichServicesShot };
 
 export function getStaticPaths() {
   return ROUNDUPS.map((roundup) => ({
@@ -94,6 +101,12 @@ const reviewed = new Date(`${r.modified}T00:00:00Z`).toLocaleDateString('en-US',
         <h3>{app.rank}. {app.name}</h3>
         <p class="best-for">Best for {app.bestFor}.</p>
         {app.blurb.map((paragraph) => <p>{paragraph}</p>)}
+        {app.shot && (
+          <figure class="shot">
+            <PhoneFrame src={SHOTS[app.shot.file]} alt={app.shot.alt} />
+            <figcaption>{app.shot.caption}</figcaption>
+          </figure>
+        )}
         <div class="proscons">
           <div>
             <p class="proscons-head">Strengths</p>
@@ -268,6 +281,19 @@ const reviewed = new Date(`${r.modified}T00:00:00Z`).toLocaleDateString('en-US',
     font-weight: 700;
     color: var(--text);
     margin: 0 0 4px;
+  }
+
+  .article .pick .shot {
+    margin: 24px 0;
+  }
+
+  .article .pick .shot figcaption {
+    /* Above the shadow the phone casts. */
+    position: relative;
+    margin-top: 14px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    text-align: center;
   }
 
   .article .pick .cta-button {

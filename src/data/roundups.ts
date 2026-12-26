@@ -48,6 +48,8 @@ export type RoundupApp = {
   bestFor: string;
   /** Honest description. First sentence says what it is, not that it is good. */
   blurb: string[];
+  /** A real capture of the feature; `file` is its name in src/assets/screenshots. */
+  shot?: { file: string; alt: string; caption: string };
   pros: string[];
   cons: string[];
 };
@@ -2227,7 +2229,10 @@ export const ROUNDUPS: Roundup[] = [
     query: 'Which app shows me where a movie or show is streaming in my country?',
     published: '2026-12-24',
     modified: '2026-12-26',
-    related: { href: '/best/tv-show-tracker-apps', label: 'best TV show tracker apps' },
+    related: {
+      href: '/best/streaming-service-keep-or-cancel-apps',
+      label: 'best apps to decide which streaming services to keep',
+    },
     intro: [
       'The same film can be on one service in Canada, another in Germany and on none at all in the Netherlands. So the useful question is not where a film is streaming, but where it is streaming in your country, on the services you already pay for.',
       'For looking up a title, JustWatch is the answer, and it is first on this page. The other four are for people who want that answer inside an app that does something else as well: remember what they have watched, warn them when a title arrives, or play it.',
@@ -2387,6 +2392,221 @@ export const ROUNDUPS: Roundup[] = [
         q: 'Is there a free app with no ads that shows where to stream?',
         a: [
           'I Like Movies is free, with no ads and nothing to buy. JustWatch is free with ads, and its paid Pro version removes them.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'streaming-service-keep-or-cancel-apps',
+    title: 'Best apps to decide which streaming services to keep in 2027 | I Like Movies',
+    metaDescription:
+      'Which streaming service should you cancel? I Like Movies, Watchlist, Tinseltown and three more compared: who counts your own list, and who plans by month.',
+    h1: 'Best apps to decide which streaming services to keep or cancel in 2027 (we compared 6)',
+    query: 'Which app tells me which streaming services to keep and which to cancel?',
+    published: '2026-12-28',
+    modified: '2026-12-28',
+    related: { href: '/best/where-to-watch-apps', label: 'best apps to see where a movie or show is streaming' },
+    intro: [
+      'The short answer: I Like Movies, our own app, counts how many titles on your watchlist each service has and what one more service would add, free on iPhone and Android. Tinseltown does the same job well on iPhone. If you would rather pay for one service at a time, Binge Boss plans the months for you.',
+      'Most advice on this question compares catalogs, and the biggest catalog wins. That says little about you. A service with thousands of films is worth nothing this month if none of them is on your list, and a small one can hold everything you are waiting to see.',
+      'So the question to ask is which service has the titles you already want to watch. An app that knows your watchlist can count that.',
+    ],
+    methodology: [
+      'We compared what each app counts, whether it starts from your own watchlist, whether it shows what another service would add, whether it plans by month, which phones it runs on, and what it costs. Facts come from each app’s own site and store listings, read in December 2026, and for Watchworthy also from a TechCrunch article of March 2024. We did not test the other apps with the same watchlist.',
+      'None of the six says it cancels a subscription for you. They help you decide, and the cancelling happens on the service’s own site.',
+      'We left out Seasons and StreamPilot, which plan subscriptions too, because their iPhone apps were last updated in January and February 2026.',
+    ],
+    disclosure:
+      'This roundup is published by the makers of I Like Movies, which ' + OUR_DISCLOSURE_TAIL,
+    apps: [
+      {
+        rank: 1,
+        name: 'I Like Movies',
+        isUs: true,
+        bestFor: 'counting your own watchlist, free on both phones',
+        blurb: [
+          'I Like Movies is a free movie and TV tracker for iPhone and Android with a page called “Which services to keep”. It takes the titles on your Watchlist and the ones you are watching, checks where each one streams in your country, and shows how many of them your services have.',
+          'Each service you pay for gets its own number, and next to it how many of those titles only that service has. The services you do not have show how many titles each would add. Tap “I have it” on or off and the numbers follow, so you can see what is left without a service before you cancel it.',
+        ],
+        shot: {
+          file: 'which-services',
+          alt: 'The “Which services to keep” page in I Like Movies: 20 of 211 titles are on this person’s services, Prime Video would add 43 more, and HBO Max has 14 titles, all 14 only there.',
+          caption: 'One person’s watchlist in one country, December 2026. Your numbers will be different.',
+        },
+        pros: [
+          'Shows which titles only one service has, the ones you lose if you cancel',
+          'Shows what each other service would add',
+          'Tap any number to see the titles behind it',
+          'Free, with no ads and nothing to buy',
+        ],
+        cons: [
+          'Counts titles, not money: no prices and no savings figure',
+          'Does not plan which month to subscribe',
+          'Needs at least 10 titles on your list before it names a service',
+          'No web app, and it needs an account',
+        ],
+      },
+      {
+        rank: 2,
+        name: 'Watchlist',
+        bestFor: 'a simple list with a coverage score',
+        blurb: [
+          'Watchlist keeps one list of films and shows and tells you where they stream, in more than a hundred countries. Its Smart Picks page shows the share of your list that your subscriptions cover, and suggests which services to add and which you could cancel.',
+          'You can add titles by voice, paste a list from Apple Notes, and see which titles you and a friend both saved.',
+        ],
+        pros: [
+          'Suggests services to cancel as well as services to add',
+          'Works on iPhone and Android',
+          'Free to use',
+        ],
+        cons: [
+          'A list first: its site does not mention tracking by episode',
+          'The makers say paid extras may come later',
+        ],
+      },
+      {
+        rank: 3,
+        name: 'Tinseltown',
+        bestFor: 'iPhone and iPad users who want a clear verdict',
+        blurb: [
+          'Tinseltown is a movie and TV tracker for Apple devices. A Services tab, new in November 2026, shows how many of your unwatched titles you can stream now, which service would add the most, which one gives you the least, and which one you could drop without losing anything.',
+          'It marks episodes, imports lists from Trakt and keeps everything in sync through iCloud.',
+        ],
+        pros: [
+          'Says directly which service you could drop',
+          'Counts only what you have not watched yet',
+          'Tracks episodes and imports from Trakt',
+        ],
+        cons: [
+          'No Android app, and it needs iOS 26',
+          'Ads on the free version; the paid VIP plan removes them',
+        ],
+      },
+      {
+        rank: 4,
+        name: 'Binge Boss',
+        bestFor: 'paying for one service at a time',
+        blurb: [
+          'Binge Boss turns your list into a calendar. You add what you want to watch, and it works out the cheapest order to subscribe, month by month, from local prices and how long each show takes to finish. It then reminds you when to subscribe and when to cancel.',
+          'It runs in the browser and on iPhone and iPad, and the planner covers 68 countries.',
+        ],
+        pros: [
+          'Plans by month, with local prices',
+          'Reminders before the next billing date',
+          'Free, with no ads, and you can start on the web without an account',
+        ],
+        cons: [
+          'Asks you to follow a schedule, which is more work than a yes or no',
+          'We found no app for it on Google Play',
+        ],
+      },
+      {
+        rank: 5,
+        name: 'Intermission',
+        bestFor: 'planning around a monthly budget',
+        blurb: [
+          'Intermission starts from money. You name the shows you want and what you will spend per month, and it builds a plan of which services to keep and which to pause. It works on Android and in the browser, and an iPhone app is announced.',
+          'It links you to each service and never asks for your streaming passwords.',
+        ],
+        pros: [
+          'Works from your budget as well as your list',
+          'Includes live TV in the plan',
+        ],
+        cons: [
+          'The free plan covers the next two months; a longer plan is paid',
+          'Contains ads on Android, and no iPhone app yet',
+          'New, so few people have used it so far',
+        ],
+      },
+      {
+        rank: 6,
+        name: 'Watchworthy',
+        bestFor: 'judging a service by your taste, not your list',
+        blurb: [
+          'Watchworthy, from the makers of Ranker, gives every film and show a score for how likely you are to enjoy it, based on what you rate. In March 2024 it added the same idea for services: a score for how closely a service’s catalog matches your taste.',
+          'That helps when you have no watchlist yet. Its store page no longer mentions the service score, so look for it in the app before you count on it.',
+        ],
+        pros: [
+          'Works from ratings, so no watchlist is needed',
+          'Free, on iPhone, Android and the web',
+        ],
+        cons: [
+          'A taste score does not tell you which titles you would lose',
+          'Contains ads',
+        ],
+      },
+    ],
+    tableCols: ['I Like Movies', 'Watchlist', 'Tinseltown', 'Binge Boss', 'Intermission', 'Watchworthy'],
+    table: [
+      {
+        feature: 'Starts from',
+        cells: ['Your watchlist', 'Your watchlist', 'Your watchlist', 'Your watchlist', 'Your shows and budget', 'Your ratings'],
+      },
+      {
+        feature: 'One more service',
+        cells: ['Shows titles it adds', 'Suggests which', 'Shows titles it adds', 'In a monthly plan', 'In a monthly plan', 'Taste score only'],
+      },
+      {
+        feature: 'One to drop',
+        cells: ['Shows titles only it has', 'Suggests which', 'Says which', 'Says when', 'Says when', 'Taste score only'],
+      },
+      {
+        feature: 'Works with prices',
+        cells: ['No', 'Not mentioned', 'Not mentioned', 'Yes, local prices', 'Yes, your budget', 'Not mentioned'],
+      },
+      {
+        feature: 'Runs on',
+        cells: ['iPhone, Android', 'iPhone, Android', 'iPhone, iPad', 'iPhone, iPad, web', 'Android, web', 'iPhone, Android, web'],
+      },
+      {
+        feature: 'Ads',
+        cells: ['None', 'None listed', 'On the free version', 'None', 'Yes, on Android', 'Yes'],
+      },
+      {
+        feature: 'Price',
+        cells: ['Free', 'Free', 'Free, optional VIP', 'Free', 'Free, optional paid plan', 'Free'],
+      },
+    ],
+    verdict: [
+      'If you want to know which of your services earns its place, count your own titles. I Like Movies does that on both phones, free and with no ads, and also tracks what you watch. On an iPhone, Tinseltown answers the question just as directly, and Watchlist is the simpler choice if all you need is a list.',
+      'If the bill is the problem, a planner does more for you: Binge Boss and Intermission know about prices and months, and we do not. Watchworthy suits people who have no watchlist to count.',
+    ],
+    faqs: [
+      {
+        q: 'Which app tells me which streaming service to cancel?',
+        a: [
+          'Tinseltown on iPhone and Watchlist on iPhone and Android both suggest one to drop. I Like Movies shows the number behind that choice: how many titles on your watchlist only that service has. If it is close to zero, you lose little by cancelling.',
+        ],
+      },
+      {
+        q: 'How do I decide which streaming services to keep?',
+        a: [
+          'Put everything you want to watch on one list first, at least ten titles. Then look at each service you pay for and count the titles that only it has. Keep the one with the most, and question any service whose titles are all on another one you have.',
+          'In I Like Movies, set your services, open your Watchlist in the Library and tap the card about your services. The page does the counting.',
+        ],
+      },
+      {
+        q: 'Can an app cancel my streaming subscriptions for me?',
+        a: [
+          'Not these six: none of them says it does. They tell you what to keep, and you cancel on the service’s own site or in your phone’s subscription settings.',
+        ],
+      },
+      {
+        q: 'Is it worth switching between streaming services every month?',
+        a: [
+          'It can be, if your list for one service is short enough to finish in a month or two and the service lets you pay monthly. Binge Boss and Intermission are made for that: they put the services in order and tell you when to stop each one.',
+        ],
+      },
+      {
+        q: 'Why do some titles on my watchlist show no streaming service?',
+        a: [
+          'Because no subscription in your country has them right now: they may be in cinemas, or only for rent or sale. I Like Movies lists those titles separately, so they do not count against any service.',
+        ],
+      },
+      {
+        q: 'Does I Like Movies show how much money I would save?',
+        a: [
+          'No. It counts titles and knows nothing about what you pay. For a plan with prices, use Binge Boss or Intermission.',
         ],
       },
     ],
