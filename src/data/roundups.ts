@@ -1316,7 +1316,7 @@ export const ROUNDUPS: Roundup[] = [
     h1: 'Best apps to help you decide what to watch in 2027 (we compared 4)',
     query: 'apps to decide what to watch',
     published: '2026-09-01',
-    modified: '2027-01-02',
+    modified: '2026-12-28',
     related: { href: '/what-to-watch-together', label: 'how to decide what to watch together' },
     intro: [
       'The modern problem is not finding something to watch, it is choosing, alone or with someone, before the evening drains away in the menus. Apps attack it three ways: a smart shortlist built from your taste, a shared list for deciding with someone, or a filter down to what you can actually stream tonight.',
@@ -2614,7 +2614,7 @@ export const ROUNDUPS: Roundup[] = [
     h1: 'Best apps for movie and TV watch stats in 2027 (we compared 6)',
     query: 'Which app shows stats about the movies and shows I have watched?',
     published: '2026-12-28',
-    modified: '2027-01-02',
+    modified: '2026-12-28',
     related: { href: '/best/movie-tracker-apps', label: 'best movie tracker apps' },
     intro: [
       'The short answer: I Like Movies, our own app, for free stats on films and TV together. Trakt VIP goes deeper for films and TV, Letterboxd Pro for films alone, and both cost money.',
