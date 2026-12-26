@@ -19,7 +19,7 @@ import { HOME, SECTIONS } from '../../data/nav';
 // Presentation reproduces the app's MovieGridCard (poster + rank numeral +
 // title/year + IMDb chip) so web and app read as one product. Posters and the
 // hero backdrop are the prod poster_url / backdrop_url, served at TMDB w342 /
-// w1280. imdb is null for the two unreleased tentpoles; the chip is omitted
+// w1280. imdb is null for the two films not yet out at the count; the chip is omitted
 // there rather than shown blank.
 const UPDATED = 'November 2026';
 
@@ -69,21 +69,21 @@ const path = '/data/most-watchlisted-2026';
 // PageDates rules (src/data/schema.ts): a data refresh is a content edit, so it
 // bumps `modified` along with UPDATED.
 const published = '2026-09-21';
-const modified = '2026-11-11';
+const modified = '2026-12-26';
 const title = 'The most-watchlisted films of 2026, from 1,000+ watchlists | I Like Movies';
 const metaDescription =
-  'The films I Like Movies members are queuing up for 2026, ranked by how many separate watchlists each one sits on. A live snapshot from the app, refreshed as it moves.';
+  'The films I Like Movies members were queuing up in 2026, ranked by how many separate watchlists each one was on. Counted in the app in November 2026.';
 const h1 = '1,000+ film fans, one watchlist: the most-tracked movies of 2026';
 
 const faqs = [
   {
     q: 'How is this measured?',
     a: [
-      'For every film we counted how many separate members currently keep it on their watchlist, and ranked by that number. Nothing is weighted and nothing is paid: it is a straight tally of what people have saved to watch, taken across the app and excluding our own two developer accounts.',
+      'For every film we counted how many separate members had it on their watchlist in November 2026, and ranked by that number. Nothing is weighted and nothing is paid: it is a straight tally of what people have saved to watch, taken across the app and excluding our own two developer accounts.',
     ],
   },
   {
-    q: 'Why are films that are not out yet on the list?',
+    q: 'Why does the list hold films that were not out yet?',
     a: [
       'A watchlist is where you save what you mean to watch, so the most-anticipated releases of the year rise to the top long before they open. That is the point of tracking them, and it is why a 2026 slate leads a 2026 ranking.',
     ],
@@ -163,17 +163,17 @@ const breadcrumbs = [
   <p>
     Everyone using I Like Movies keeps a watchlist: the films they mean to get
     to. Put {MEMBER_COUNT} of those watchlists together and a picture forms of
-    what film fans are actually queuing up for the year ahead. This is that
-    ranking, drawn straight from the app and refreshed as it moves.
+    what film fans were queuing up in 2026. This is that ranking, drawn
+    straight from the app.
   </p>
   <p>
     Two things stand out. The most-tracked titles are the big 2026 releases
-    people are waiting on, from Spider-Man: Brand New Day to Dune: Part Three.
+    people were waiting for, from Spider-Man: Brand New Day to Dune: Part Three.
     Underneath them sit the modern classics that keep landing on new watchlists,
     the films people hear about and save for later.
   </p>
 
-  <p class="updated">Snapshot from {UPDATED}.</p>
+  <p class="updated">Counted in {UPDATED}.</p>
 
   <h2>The ranking</h2>
   <ol class="poster-grid">
@@ -211,8 +211,8 @@ const breadcrumbs = [
 
   <h2>How we counted</h2>
   <p>
-    For every film we counted how many separate members currently have it on
-    their watchlist, and ranked by that number. Nothing is weighted and nothing
+    For every film we counted how many separate members had it on their
+    watchlist in {UPDATED}, and ranked by that number. Nothing is weighted and nothing
     is paid: it is a straight tally of what people have saved to watch. The
     count runs across the app's members and leaves out our own two developer
     accounts.

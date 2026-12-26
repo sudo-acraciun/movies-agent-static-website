@@ -2225,7 +2225,7 @@ export const ROUNDUPS: Roundup[] = [
     h1: 'Best apps to see where a movie or show is streaming in 2027 (we compared 5)',
     query: 'Which app shows me where a movie or show is streaming in my country?',
     published: '2026-12-24',
-    modified: '2026-12-24',
+    modified: '2026-12-26',
     related: { href: '/best/tv-show-tracker-apps', label: 'best TV show tracker apps' },
     intro: [
       'The same film can be on one service in Canada, another in Germany and on none at all in the Netherlands. So the useful question is not where a film is streaming, but where it is streaming in your country, on the services you already pay for.',
@@ -2269,6 +2269,7 @@ export const ROUNDUPS: Roundup[] = [
         pros: [
           'Alerts when a watchlist title arrives on, or leaves, your services',
           'Browse your own services by IMDb rating',
+          'Shows which services have the most of your watchlist',
           'Tracks films and episodes in the same app',
           'Free, with no ads',
         ],
