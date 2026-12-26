@@ -11,15 +11,18 @@ sponsored recommendations.
 
 ## What it does
 
-- **AI discovery**: collections generated for each user every month by an AI
-  model reading their ratings, most-watched genre and most-watched director or
-  actor, rather than a general popularity chart. Plus curated collections that
-  group films by franchise or series in watch order.
+- **AI discovery**: "Your taste", up to three collections generated for each
+  user every month by an AI model reading their ratings, most-watched genre and
+  most-watched director or actor, rather than a general popularity chart. Plus
+  curated collections that group films by franchise or series in watch order.
 - **AI assistant**: an in-app chat you can ask for a film in plain language, by
   mood, by a fragment of a plot, or by something you liked. It reads your watch
   history so it does not suggest what you have already seen, and it answers
   with titles available in your country. It also accepts voice messages and
   photos of a list of titles.
+- **Friday picks**: every Friday the assistant sends three titles for the
+  weekend, each with a short reason, from the user's watchlist and streaming
+  services first. It goes to people who picked their services in the app.
 - **Profile and stats**: the profile shows total watch time, average rating,
   titles watched, top genres and a pinned top four. A stats page adds films
   and series watched, this year's count, rewatches, notes written, the rating
@@ -27,6 +30,10 @@ sponsored recommendations.
   genres, directors, actors, decades and countries of origin you watch most.
   The stats are free, like the rest of the app. There are badges to earn for
   what you watch and do, and new quests every month.
+- **Monthly Reel**: after each month, a free recap of what you watched: films
+  and series against the month before, your highest-rated title, your genres,
+  the days you watched, hours of film, episodes and finished seasons, with a
+  picture to share. Imported history does not count towards it.
 - **Watch groups**: make a group with your partner, family, flatmates or
   friends. Each group has a chat and lists everyone in it can edit, starting
   with its own Watch next list, and the assistant can pick for the group. You
@@ -50,6 +57,8 @@ sponsored recommendations.
   popularity or release date, and filter by genre or by what you have already
   watched. Another page shows which services have the most of your watchlist,
   so you can see which ones to keep.
+- **More to browse**: films now in cinemas in your country, films and series
+  by country of origin, and a mark for the titles you own on disc or digitally.
 - **Imports**: a Letterboxd .zip, an IMDb .csv, a Trakt .zip or a TV Time
   export saved before TV Time closed uploads directly, bringing ratings,
   watched history, watchlist and lists across, with episode history from Trakt

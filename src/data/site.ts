@@ -182,7 +182,7 @@ export const FEATURES: Feature[] = [
     title: 'Stop scrolling. Start watching.',
     body: 'The hard part was never finding a film. It is deciding on one before the evening is gone. I Like Movies reads what you actually finish and builds the shortlist from there.',
     bullets: [
-      'AI collections drawn from your own ratings, rebuilt every month',
+      'Your taste, new every month: up to three AI collections drawn from your own ratings',
       'Curated tracks for franchises and long-running series, in watch order',
       'See exactly where a title is streaming in your country before you commit',
     ],
@@ -297,7 +297,7 @@ export const CAPABILITIES = [
     // Every claim below maps to a field on ProfileStats, CountryStats or
     // watchStats, or to the Badges page, that renders today.
     title: 'Your profile and stats',
-    body: "Your profile pins your top four and shows your watch time and what you are watching now. The stats page adds this year's count, your rating spread, a breakdown by country and the decades, genres, directors and actors you return to most. There are badges to earn, and new quests every month.",
+    body: "Your profile pins your top four and shows your watch time and what you are watching now. The stats page adds this year's count, your rating spread and the countries, decades, genres, directors and actors you return to most. A Reel sums up every month, and there are badges to earn and new quests to do.",
   },
   {
     title: 'No ads, ever',
@@ -414,6 +414,7 @@ export const FAQS: Faq[] = [
     a: [
       'Yes. The stats page shows your total watch time, the films and series you have watched, this year’s count, your rewatches, how you spread your ratings, and the genres, directors, actors, decades and countries you watch most.',
       'Every stat is free, and films and TV count together. If you import a history from Letterboxd, IMDb, Trakt or TV Time, it counts from the first day.',
+      'After every month you also get your Reel: how much you watched against the month before, your highest-rated title, your genres, hours of film and episodes, with a picture to share. The Reel counts what you log during the month, not what you import.',
     ],
   },
   {
@@ -444,6 +445,7 @@ export const FAQS: Faq[] = [
       'It is an AI chat you can ask for recommendations in your own words, by mood, by a fragment of a plot, or by naming a film you liked.',
       'It reads your watch history, so it does not suggest something you have already seen, and it answers with titles that are actually available in your region.',
       'You can also send it a voice message, or a photo of a list of titles, and it will read them.',
+      'On Fridays it writes to you first, with three titles for the weekend and a short reason for each. It looks at your watchlist and your streaming services first, so you need to pick your services in the app to get them.',
     ],
   },
   {
