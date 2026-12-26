@@ -29,6 +29,15 @@ export const CHANGELOG: ChangelogWeek[] = [
   {
     week: '21 December 2026',
     entries: [
+      'Your taste on Discover now shows each collection as one large poster with its name on it',
+      'A new page shows what each of your streaming services gives you, so you can see which ones are worth keeping. You reach it from Library, from Search and from Your services',
+      'January brings its own quests and new tickets to collect: rate movies and shows, and invite a friend straight from Social',
+      'Comments appear the moment you send them',
+      'Your 2026 Reel and Settings now have a button that makes your film taste card',
+      'When your phone blocks notifications, the Notifications page now says so and takes you to the right setting',
+      'A new post from a friend no longer moves the Feed while you are reading',
+      'Library and Watchlist show their first posters sooner',
+      'Tapping the microphone now tells you to hold it to talk',
       {
         text: 'New on this website: your film taste as a picture to share, made from your export of I Like Movies, Letterboxd, IMDb, Trakt or TV Time.',
         link: { href: '/film-taste-card', label: 'Make your film taste card' },
