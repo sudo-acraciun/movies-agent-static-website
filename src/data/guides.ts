@@ -52,6 +52,6 @@ export const DATA_PAGES: PageCard[] = [
     href: '/data/most-watchlisted-2026',
     name: 'The most-watchlisted films of 2026',
     blurb:
-      'What more than 1,000 film fans are queuing up for the year, ranked by how many watchlists each film sits on. A live snapshot from the app.',
+      'What more than 1,000 film fans were queuing up in 2026, ranked by how many watchlists each film was on. Counted in November 2026.',
   },
 ];

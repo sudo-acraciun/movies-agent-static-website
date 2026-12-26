@@ -25,7 +25,8 @@ sponsored recommendations.
   and series watched, this year's count, rewatches, notes written, the rating
   spread with your average against everyone's, your five-star titles, and the
   genres, directors, actors, decades and countries of origin you watch most.
-  The stats are free, like the rest of the app.
+  The stats are free, like the rest of the app. There are badges to earn for
+  what you watch and do, and new quests every month.
 - **Watch groups**: make a group with your partner, family, flatmates or
   friends. Each group has a chat and lists everyone in it can edit, starting
   with its own Watch next list, and the assistant can pick for the group. You
@@ -47,7 +48,8 @@ sponsored recommendations.
 - **Streaming browse**: a Streaming tab in Search lists the best films and
   series on the services you choose, in your country. Sort by IMDb rating,
   popularity or release date, and filter by genre or by what you have already
-  watched.
+  watched. Another page shows which services have the most of your watchlist,
+  so you can see which ones to keep.
 - **Imports**: a Letterboxd .zip, an IMDb .csv, a Trakt .zip or a TV Time
   export saved before TV Time closed uploads directly, bringing ratings,
   watched history, watchlist and lists across, with episode history from Trakt
@@ -209,6 +211,7 @@ the date their first season aired.
 - New Year's Eve movies to watch before midnight: https://ilikemovies.app/list/new-years-eve-movies
 - Robert Pattinson, the next Bond: where to start with his films: https://ilikemovies.app/list/robert-pattinson-movies
 - Dune or Avengers: what to rewatch first: https://ilikemovies.app/list/dune-or-avengers-what-to-rewatch
+- Golden Globes 2027 nominees, every nominated film: https://ilikemovies.app/list/golden-globes-2027-nominees
 - Christmas movies to watch together: https://ilikemovies.app/list/christmas-movies-to-watch-together
 - Michael Caine: 21 films to remember him by: https://ilikemovies.app/list/michael-caine-movies
 - The best horror films to watch this Hooptober, ranked: https://ilikemovies.app/list/best-horror-movies-hooptober
@@ -221,6 +224,7 @@ the date their first season aired.
 - Every Golden Lion winner since 1990, as a checklist: https://ilikemovies.app/list/golden-lion-winners
 - Every Golden Bear winner since 1990, as a checklist: https://ilikemovies.app/list/golden-bear-winners
 - The 100 greatest films of all time in the 2022 Sight and Sound critics' poll, as a checklist: https://ilikemovies.app/list/sight-and-sound-greatest-films
+- Roger Ebert's Great Movies, all 368 films, as a checklist: https://ilikemovies.app/list/roger-ebert-great-movies
 
 ## Roundups, comparisons and guides
 

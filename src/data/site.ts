@@ -232,6 +232,7 @@ export const FEATURES: Feature[] = [
       'Pick your services once, then browse the best films and series on each',
       'Sort by IMDb rating, popularity or release date, and filter by genre',
       'Hide what you have already watched, so the list is only new to you',
+      'See which services have the most of your watchlist, so you know which ones to keep',
     ],
     screenshotAlt:
       'The Streaming tab in I Like Movies search, browsing the best films on one streaming service sorted by IMDb rating',
@@ -293,13 +294,10 @@ export const CAPABILITIES = [
     body: 'Build lists for a marathon, a genre or an evening, on your own or with friends who add, remove and reorder titles with you.',
   },
   {
-    // No mention of badges. The badge code, the /badges route and GET_BADGES
-    // all still exist, but SHOW_BADGES_ENTRY is false in the mobile app, so
-    // there is no way for a user to reach the screen. Every claim below maps
-    // to a field on ProfileStats, CountryStats or watchStats that renders
-    // today.
+    // Every claim below maps to a field on ProfileStats, CountryStats or
+    // watchStats, or to the Badges page, that renders today.
     title: 'Your profile and stats',
-    body: "Your profile pins your top four and shows your watch time and what you are watching now. The stats page adds this year's count, your rating spread, a breakdown by country and the decades, genres, directors and actors you return to most.",
+    body: "Your profile pins your top four and shows your watch time and what you are watching now. The stats page adds this year's count, your rating spread, a breakdown by country and the decades, genres, directors and actors you return to most. There are badges to earn, and new quests every month.",
   },
   {
     title: 'No ads, ever',
