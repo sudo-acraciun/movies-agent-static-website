@@ -11,7 +11,7 @@
 // build, and never Review or aggregateRating, which with no real reviews reads
 // as spam a parser can catch.
 
-import { SITE } from './site';
+import { SITE, type Faq } from './site';
 
 /**
  * The two dates a content page states in its Article node and its
@@ -78,8 +78,12 @@ export const organizationNode = {
 };
 
 // A bare {@id} pointer to the Organization, for author/publisher fields that
-// must resolve to the node above rather than mint a new anonymous one.
+// must resolve to the node above rather than mint a new anonymous one. A page
+// that uses it also emits organizationNode, so the pointer has a target.
 export const organizationRef = { '@id': ENTITY_IDS.org };
+
+/** The person who builds the app and signs the blog posts. */
+export const makerNode = { '@type': 'Person', name: 'Alexandru Craciun' };
 
 // The one MobileApplication node. MobileApplication rather than the broader
 // SoftwareApplication because the product is a phone app and the subtype says
@@ -110,14 +114,18 @@ export const mobileApplicationNode = {
     'Watch groups with a group chat and shared lists',
     'Streaming availability by country',
     'Browse the best films and series on your streaming services',
+    'Shows which streaming services have the most of your watchlist',
+    'Three picks for the weekend every Friday',
+    'A Reel of every month you watched',
+    'Badges and monthly quests',
+    'Films now in cinemas in your country',
+    'Browse films and series by country of origin',
+    'Mark the films and series you own',
     'TV episode level progress tracking',
     'Viewing statistics by genre and country of origin',
     'Import from Letterboxd, IMDb, Trakt and TV Time',
   ],
-  author: {
-    '@type': 'Person',
-    name: 'Alexandru Craciun',
-  },
+  author: makerNode,
   publisher: organizationRef,
   sameAs: SAME_AS,
 };
@@ -150,8 +158,9 @@ export const webSiteNode = {
   publisher: organizationRef,
 };
 
-// A bare {@id} pointer to the WebSite, for an Article's `isPartOf` field.
-export const webSiteRef = { '@id': ENTITY_IDS.website };
+// The WebSite for an Article's `isPartOf` field. The full node is only on the
+// homepage, so this carries a type, name and address of its own.
+export const webSiteRef = { '@type': 'WebSite', '@id': ENTITY_IDS.website, name: SITE.name, url: SITE.url };
 
 export type Crumb = { label: string; href?: string };
 
@@ -168,6 +177,68 @@ export function breadcrumbList(items: Crumb[]) {
       position: index + 1,
       name: item.label,
       ...(item.href ? { item: new URL(item.href, SITE.url).href } : {}),
+    })),
+  };
+}
+
+type Article = {
+  path: string;
+  headline: string;
+  description: string;
+  dates: PageDates;
+  image?: string;
+  /** Left out: the page is by I Like Movies itself. */
+  author?: typeof makerNode;
+  /** The page is about the app; it must also emit appStubNode. */
+  aboutApp?: boolean;
+};
+
+/** The Article node of a content page. The page must also emit organizationNode. */
+export function articleNode({ path, headline, description, dates, image, author, aboutApp }: Article) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline,
+    description,
+    datePublished: dates.published,
+    dateModified: dates.modified,
+    ...(image ? { image } : {}),
+    author: author ?? organizationRef,
+    publisher: organizationRef,
+    ...(aboutApp ? { about: appRef, isPartOf: webSiteRef } : {}),
+    mainEntityOfPage: new URL(path, SITE.url).href,
+  };
+}
+
+/** The films or series a page lists, in the page's order. `ranked` only when that order is a ranking. */
+export function filmListNode(
+  name: string,
+  films: readonly { title: string; year: number }[],
+  { ranked = false }: { ranked?: boolean } = {},
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name,
+    ...(ranked ? { itemListOrder: 'https://schema.org/ItemListOrderAscending' } : {}),
+    numberOfItems: films.length,
+    itemListElement: films.map((film, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: `${film.title} (${film.year})`,
+    })),
+  };
+}
+
+/** The questions of a page, from the same array the page shows them from. */
+export function faqNode(faqs: readonly Faq[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: { '@type': 'Answer', text: faq.a.join(' ') },
     })),
   };
 }

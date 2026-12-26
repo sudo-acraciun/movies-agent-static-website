@@ -1,12 +1,12 @@
 ---
 import ArticleLayout from '../layouts/ArticleLayout.astro';
-import { SITE } from '../data/site';
 import { HOME, SECTIONS } from '../data/nav';
 import { MAIN_WATCH_ORDERS, WATCH_ORDERS, WATCH_ORDER_GROUPS, type WatchOrder } from '../data/watchOrders';
 import OpenTrackButton from './OpenTrackButton.astro';
 import StoreButtons from './StoreButtons.astro';
 import PosterCardStyles from './PosterCardStyles.astro';
 import RoundupLinks from './RoundupLinks.astro';
+import { articleNode, faqNode, filmListNode, organizationNode } from '../data/schema';
 
 interface Props {
   order: WatchOrder;
@@ -46,39 +46,16 @@ const others = mainOrders
 // Article + FAQPage as on the /vs pages, plus ItemList for the primary
 // (first) order, which is the list this page exists to answer with.
 const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
+  articleNode({
+    path,
     headline: o.h1,
     description: o.metaDescription,
-    datePublished: o.published,
-    dateModified: o.modified,
-    ...(o.heroBackdrop ? { image: o.heroBackdrop } : {}),
-    author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
-    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
-    mainEntityOfPage: new URL(path, SITE.url).href,
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: `${o.franchise} watch order`,
-    itemListOrder: 'https://schema.org/ItemListOrderAscending',
-    numberOfItems: o.sections[0].items.length,
-    itemListElement: o.sections[0].items.map((item, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      name: `${item.title} (${item.year})`,
-    })),
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: o.faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.q,
-      acceptedAnswer: { '@type': 'Answer', text: faq.a.join(' ') },
-    })),
-  },
+    dates: o,
+    image: o.heroBackdrop,
+  }),
+  filmListNode(`${o.franchise} watch order`, o.sections[0].items, { ranked: true }),
+  faqNode(o.faqs),
+  organizationNode,
 ];
 
 const KIND_LABEL = { film: 'Film', series: 'Series', special: 'Special' } as const;
@@ -165,7 +142,7 @@ const KIND_LABEL = { film: 'Film', series: 'Series', special: 'Special' } as con
 
   <RoundupLinks
     label="Tracking a franchise"
-    slugs={['movie-tracker-apps-android', 'movie-tracker-apps-iphone']}
+    slugs={['movie-tracker-apps', 'movie-tracker-apps-android', 'movie-tracker-apps-iphone', 'free-movie-apps-no-ads']}
   />
 
   {/* A list, not a comma-run sentence, same shape as the listicles' "More

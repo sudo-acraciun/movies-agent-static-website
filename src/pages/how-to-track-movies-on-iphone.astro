@@ -3,6 +3,7 @@ import ArticleLayout from '../layouts/ArticleLayout.astro';
 import StoreButtons from '../components/StoreButtons.astro';
 import { SITE } from '../data/site';
 import { HOME, SECTIONS } from '../data/nav';
+import { articleNode, faqNode, organizationNode } from '../data/schema';
 
 // Evergreen how-to guide targeting informational iPhone intent ("how to track
 // movies on iphone", "movie tracker iphone"). Distinct from the /best roundups,
@@ -44,26 +45,14 @@ const faqs = [
 ];
 
 const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
+  articleNode({
+    path,
     headline: title,
     description,
-    datePublished: published,
-    dateModified: modified,
-    author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
-    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
-    mainEntityOfPage: new URL(path, SITE.url).href,
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.q,
-      acceptedAnswer: { '@type': 'Answer', text: faq.a.join(' ') },
-    })),
-  },
+    dates: { published, modified },
+  }),
+  faqNode(faqs),
+  organizationNode,
 ];
 ---
 
@@ -156,7 +145,7 @@ const jsonLd = [
 
   <h2>Doing this in I Like Movies</h2>
   <p>
-    I Like Movies is a free, ad-free way to do all of the above on iPhone: films
+    <a href="/iphone">I Like Movies for iPhone</a> is a free, ad-free way to do all of the above on iPhone: films
     and TV in one library tracked per episode, ratings and notes for friends, not the public,
     per-country streaming availability, monthly recommendations built from your
     own taste and an assistant you can ask in plain language, a library that

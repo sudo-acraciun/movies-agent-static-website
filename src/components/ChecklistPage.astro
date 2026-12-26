@@ -1,12 +1,12 @@
 ---
 import ArticleLayout from '../layouts/ArticleLayout.astro';
-import { SITE } from '../data/site';
 import { CHECKLISTS, type Checklist, type ChecklistItem } from '../data/checklists';
 import { HOME, SECTIONS, shortName } from '../data/nav';
 import { SYNOPSES } from '../data/synopses';
 import OpenTrackButton from './OpenTrackButton.astro';
 import SharedFilms from './SharedFilms.astro';
 import StoreButtons from './StoreButtons.astro';
+import { articleNode, faqNode, filmListNode, organizationNode } from '../data/schema';
 
 interface Props {
   list: Checklist;
@@ -35,38 +35,16 @@ for (const item of c.items) {
 // Same shapes as ListiclePage: Article, an ItemList mirroring the visible
 // rows (no itemListOrder: a checklist does not rank), and the FAQPage.
 const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
+  articleNode({
+    path,
     headline: c.h1,
     description: c.metaDescription,
-    datePublished: c.published,
-    dateModified: c.modified,
-    ...(c.heroBackdrop ? { image: c.heroBackdrop } : {}),
-    author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
-    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
-    mainEntityOfPage: new URL(path, SITE.url).href,
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: c.h1,
-    numberOfItems: c.items.length,
-    itemListElement: c.items.map((item, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      name: `${item.title} (${item.year})`,
-    })),
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: c.faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.q,
-      acceptedAnswer: { '@type': 'Answer', text: faq.a.join(' ') },
-    })),
-  },
+    dates: c,
+    image: c.heroBackdrop,
+  }),
+  filmListNode(c.h1, c.items),
+  faqNode(c.faqs),
+  organizationNode,
 ];
 ---
 

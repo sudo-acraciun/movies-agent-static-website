@@ -3,6 +3,7 @@ import ArticleLayout from '../layouts/ArticleLayout.astro';
 import StoreButtons from '../components/StoreButtons.astro';
 import { SITE } from '../data/comparisons';
 import { HOME, SECTIONS } from '../data/nav';
+import { articleNode, faqNode, organizationNode } from '../data/schema';
 
 const path = '/from-tv-time';
 const title = 'TV Time alternatives: where to track your shows now';
@@ -47,26 +48,14 @@ const faqs = [
 ];
 
 const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
+  articleNode({
+    path,
     headline: title,
     description,
-    datePublished: published,
-    dateModified: modified,
-    author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
-    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
-    mainEntityOfPage: new URL(path, SITE.url).href,
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.q,
-      acceptedAnswer: { '@type': 'Answer', text: faq.a.join(' ') },
-    })),
-  },
+    dates: { published, modified },
+  }),
+  faqNode(faqs),
+  organizationNode,
 ];
 ---
 
@@ -80,7 +69,7 @@ const jsonLd = [
   published={published}
   modified={modified}
 >
-  <p>
+  <p slot="lead">
     TV Time shut down on 15 July 2026, and years of episode check-ins went with
     it. If you are reading this, you probably kept a habit alive in that app
     for a long time and would like somewhere sensible to continue it. This
@@ -166,7 +155,7 @@ const jsonLd = [
 
   <p>
     Every option side by side:
-    <a href="/best/tv-show-tracker-apps">the best TV show tracker apps in 2026</a>.
+    <a href="/best/tv-show-tracker-apps">the best TV show tracker apps in 2027</a>.
   </p>
 
   <p>
