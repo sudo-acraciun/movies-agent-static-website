@@ -13,7 +13,7 @@ Operational guide for AI agents (and humans) working in this repo. Why the site 
 | Tests (taste card, navbar, IndexNow check) | `node --test "scripts/*.test.mjs"` |
 | Which pages a publish would change | `npm run build && node scripts/indexnow.mjs diff` |
 
-CI runs `npm run check` and `npm run build` on every pull request and on pushes to `staging`.
+CI runs the script tests, `npm run check` and `npm run build` on every pull request and on pushes to `staging`.
 
 ## Branches
 
