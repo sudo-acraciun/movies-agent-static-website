@@ -5,6 +5,7 @@ import { SITE } from '../../data/site';
 import { blogPost } from '../../data/blog';
 import { HOME, SECTIONS } from '../../data/nav';
 import PostDate from '../../components/PostDate.astro';
+import { articleNode, makerNode, organizationNode } from '../../data/schema';
 
 // The iPhone launch announcement. Dated post, listed on /blog. Its job is a
 // timely, shareable URL for the launch (Reddit, X, press) and a freshness
@@ -16,17 +17,14 @@ const description =
 const post = blogPost(path);
 
 const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
+  articleNode({
+    path,
     headline: title,
     description,
-    datePublished: post.published,
-    dateModified: post.modified,
-    author: { '@type': 'Person', name: 'Alexandru Craciun' },
-    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
-    mainEntityOfPage: new URL(path, SITE.url).href,
-  },
+    dates: post,
+    author: makerNode,
+  }),
+  organizationNode,
 ];
 ---
 

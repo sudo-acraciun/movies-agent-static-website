@@ -8,7 +8,7 @@ import TasteCardBlock from '../components/TasteCardBlock.astro';
 import StoreButtons from '../components/StoreButtons.astro';
 import Footer from '../components/Footer.astro';
 import { SITE, FEATURES, CAPABILITIES, FAQS, MIGRATIONS } from '../data/site';
-import { mobileApplicationNode, webSiteNode, organizationNode } from '../data/schema';
+import { faqNode, mobileApplicationNode, webSiteNode, organizationNode } from '../data/schema';
 import { LISTICLES } from '../data/listicles';
 import { SECTIONS, shortName } from '../data/nav';
 import { WATCH_ORDERS } from '../data/watchOrders';
@@ -91,15 +91,7 @@ const EXPLORE = [
 // string here. The joined text is word-for-word identical to what renders on
 // screen, which is the requirement: structured data that does not match the
 // visible page is a violation, not a shortcut.
-const faqLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: FAQS.map((faq) => ({
-    '@type': 'Question',
-    name: faq.q,
-    acceptedAnswer: { '@type': 'Answer', text: faq.a.join('\n\n') },
-  })),
-};
+const faqLd = faqNode(FAQS);
 ---
 
 {/*

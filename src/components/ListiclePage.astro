@@ -1,12 +1,12 @@
 ---
 import ArticleLayout from '../layouts/ArticleLayout.astro';
-import { SITE } from '../data/site';
 import { LISTICLES, type Listicle, type ListEntry } from '../data/listicles';
 import { HOME, SECTIONS, shortName } from '../data/nav';
 import StoreButtons from './StoreButtons.astro';
 import PosterCardStyles from './PosterCardStyles.astro';
 import RoundupLinks from './RoundupLinks.astro';
 import SharedFilms from './SharedFilms.astro';
+import { articleNode, faqNode, filmListNode, organizationNode } from '../data/schema';
 
 interface Props {
   list: Listicle;
@@ -40,39 +40,16 @@ for (const item of l.items) {
 // exactly: same order, same titles. itemListOrder only claims an ordering
 // when the page actually ranks.
 const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
+  articleNode({
+    path,
     headline: l.h1,
     description: l.metaDescription,
-    datePublished: l.published,
-    dateModified: l.modified,
-    ...(l.heroBackdrop ? { image: l.heroBackdrop } : {}),
-    author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
-    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
-    mainEntityOfPage: new URL(path, SITE.url).href,
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: l.h1,
-    ...(l.ranked ? { itemListOrder: 'https://schema.org/ItemListOrderAscending' } : {}),
-    numberOfItems: l.items.length,
-    itemListElement: l.items.map((item, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      name: `${item.title} (${item.year})`,
-    })),
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: l.faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.q,
-      acceptedAnswer: { '@type': 'Answer', text: faq.a.join(' ') },
-    })),
-  },
+    dates: l,
+    image: l.heroBackdrop,
+  }),
+  filmListNode(l.h1, l.items, { ranked: l.ranked }),
+  faqNode(l.faqs),
+  organizationNode,
 ];
 ---
 
