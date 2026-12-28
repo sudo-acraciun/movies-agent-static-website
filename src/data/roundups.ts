@@ -2488,7 +2488,7 @@ export const ROUNDUPS: Roundup[] = [
         bestFor: 'paying for one service at a time',
         blurb: [
           'Binge Boss turns your list into a calendar. You add what you want to watch, and it works out the cheapest order to subscribe, month by month, from local prices and how long each show takes to finish. It then reminds you when to subscribe and when to cancel.',
-          'It runs in the browser and on iPhone and iPad, and the planner covers 68 countries.',
+          'It runs in the browser and on iPhone, iPad and Android, and the planner covers 68 countries.',
         ],
         pros: [
           'Plans by month, with local prices',
@@ -2497,7 +2497,7 @@ export const ROUNDUPS: Roundup[] = [
         ],
         cons: [
           'Asks you to follow a schedule, which is more work than a yes or no',
-          'We found no app for it on Google Play',
+          'The Android app is new, with few downloads so far',
         ],
       },
       {
@@ -2556,7 +2556,7 @@ export const ROUNDUPS: Roundup[] = [
       },
       {
         feature: 'Runs on',
-        cells: ['iPhone, Android', 'iPhone, Android', 'iPhone, iPad', 'iPhone, iPad, web', 'Android, web', 'iPhone, Android, web'],
+        cells: ['iPhone, Android', 'iPhone, Android', 'iPhone, iPad', 'iPhone, Android, web', 'Android, web', 'iPhone, Android, web'],
       },
       {
         feature: 'Ads',
@@ -2746,16 +2746,16 @@ export const ROUNDUPS: Roundup[] = [
       {
         rank: 7,
         name: 'Sofa Time',
-        bestFor: 'iPhone and iPad owners who want widgets',
+        bestFor: 'series first, with widgets for what is next',
         blurb: [
-          'Sofa Time tracks films and episodes on iPhone and iPad, shows where titles stream, and syncs through iCloud, Trakt or Simkl. Widgets and reminders keep the next premiere in view.',
+          'Sofa Time tracks films and episodes on iPhone, iPad and Android, shows where titles stream, and syncs with Trakt or Simkl. Widgets and reminders keep the next premiere in view.',
         ],
         pros: [
-          'Syncs through iCloud, Trakt or Simkl',
+          'Syncs with Trakt or Simkl',
           'Widgets and reminders',
         ],
         cons: [
-          'Apple devices only, no Android app',
+          'On Android, widgets and full statistics need Premium',
           'Built around series first, films second',
         ],
       },
@@ -2784,7 +2784,7 @@ export const ROUNDUPS: Roundup[] = [
       },
     ],
     verdict: [
-      'For films only, with reviews and a community, choose Letterboxd. For films and TV in one free app with no ads, with lists you fill together, choose I Like Movies. For tracking that runs by itself, choose Trakt, and add Moviebase if you want its release calendar on top. Simkl is the pick when anime is a big part of what you watch, Bingers is the closest to the old TV Time, and Sofa Time suits people who live on Apple devices.',
+      'For films only, with reviews and a community, choose Letterboxd. For films and TV in one free app with no ads, with lists you fill together, choose I Like Movies. For tracking that runs by itself, choose Trakt, and add Moviebase if you want its release calendar on top. Simkl is the pick when anime is a big part of what you watch, Bingers is the closest to the old TV Time, and Sofa Time suits people who watch more series than films.',
       'We also have separate pages for Android and for iPhone, linked below, with the apps that exist on only one of them.',
     ],
     faqs: [
