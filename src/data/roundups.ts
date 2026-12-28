@@ -2405,7 +2405,7 @@ export const ROUNDUPS: Roundup[] = [
     query: 'Which app tells me which streaming services to keep and which to cancel?',
     published: '2026-12-28',
     modified: '2026-12-28',
-    related: { href: '/best/where-to-watch-apps', label: 'best apps to see where a movie or show is streaming' },
+    related: { href: '/keep-or-cancel', label: 'our free tool: pick your services and ten titles, see which to keep' },
     intro: [
       'The short answer: I Like Movies, our own app, counts how many titles on your watchlist each service has and what one more service would add, free on iPhone and Android. Tinseltown does the same job well on iPhone. If you would rather pay for one service at a time, Binge Boss plans the months for you.',
       'Most advice on this question compares catalogs, and the biggest catalog wins. That says little about you. A service with thousands of films is worth nothing this month if none of them is on your list, and a small one can hold everything you are waiting to see.',

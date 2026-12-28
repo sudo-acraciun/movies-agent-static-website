@@ -1,0 +1,524 @@
+---
+import { readFileSync } from 'node:fs';
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import StoreButtons from '../components/StoreButtons.astro';
+import { fmtDate } from '../data/blog';
+import { COUNTRIES } from '../data/keepOrCancel';
+import { SITE } from '../data/site';
+import { faqNode, organizationNode, organizationRef } from '../data/schema';
+import type { TitleIndex } from '../scripts/keepOrCancel/data';
+
+const path = '/keep-or-cancel';
+const title = 'Which streaming service should I cancel? Free tool';
+const description =
+  'Pick your streaming services and ten things you want to watch. I Like Movies shows which services to keep and which to cancel. Free, no account.';
+// PageDates rules (src/data/schema.ts): bump `modified` with a real content edit.
+const published = '2026-12-29';
+const modified = '2026-12-29';
+
+const index: TitleIndex = JSON.parse(readFileSync('public/keep-or-cancel/titles.json', 'utf8'));
+const readOn = fmtDate(index.asOf);
+const known = (Math.floor(index.names.length / 100) * 100).toLocaleString('en-US');
+
+const faqs = [
+  {
+    q: 'How do I decide which streaming service to cancel?',
+    a: [
+      'Write down about ten things you want to watch next, and look up which of your services has each one. A service that has nothing on the list can go. So can one whose titles are all on another service you keep. A service with a single title you want is worth one month, not a year.',
+      'That is the whole method, and this page does the looking up.',
+    ],
+  },
+  {
+    q: 'What does “One month” mean?',
+    a: [
+      'Exactly one title on your list needs that service, because none of the services you keep has it. Most services sell by the month, so you can subscribe, watch it and cancel again. A long series may need more than one.',
+    ],
+  },
+  {
+    q: 'Does it take prices into account?',
+    a: [
+      'No. Prices depend on the country, the plan and the offer of the week, so the page leaves them out. It finds the fewest services that still have everything your services have now. If two answers are equally short, it prefers the services with more of your titles.',
+    ],
+  },
+  {
+    q: 'How fresh is the streaming information?',
+    a: [
+      `It was read on ${readOn}, for ${COUNTRIES.length} countries, from JustWatch through TMDB. Films and series move between services every week, so check a title on the service itself before you cancel.`,
+    ],
+  },
+  {
+    q: 'Why is a title or a service missing?',
+    a: [
+      `The page knows about ${known} titles, the best-known films and series and what is popular now, and up to twelve subscriptions in each country. Renting, buying and free services with ads are not counted.`,
+    ],
+  },
+  {
+    q: 'Do you see what I pick?',
+    a: [
+      'No. The page works the answer out in your browser, sends your picks nowhere and forgets them when you close it. The posters are loaded from the image server of TMDB, the film database.',
+    ],
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Keep or cancel, by I Like Movies',
+    url: new URL(path, SITE.url).href,
+    description,
+    applicationCategory: 'EntertainmentApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript',
+    isAccessibleForFree: true,
+    datePublished: published,
+    dateModified: modified,
+    publisher: organizationRef,
+  },
+  faqNode(faqs),
+  organizationNode,
+];
+---
+
+<ArticleLayout
+  title={`${title} | I Like Movies`}
+  description={description}
+  path={path}
+  heading="Which streaming services should you keep?"
+  jsonLd={jsonLd}
+  disclosure={false}
+  storeCampaign="keep-or-cancel"
+  published={published}
+  modified={modified}
+>
+  <p class="koc-lead">
+    Tick the services you pay for and pick about ten things you want to watch.
+    You see which services to keep, which to cancel, and which are worth just one month.
+  </p>
+
+  <noscript>
+    <p class="koc-small">Your browser has JavaScript turned off, and the tool needs it. The questions below explain how to do the same by hand.</p>
+  </noscript>
+
+  {/* Hidden until the script has its data: without it nothing here works. */}
+  <div class="koc" data-koc hidden>
+    <p class="koc-problem" data-problem role="status" hidden>The streaming data didn't load. Check your connection and open the page again.</p>
+
+    <div class="koc-head">
+      <h2 id="koc-services">What do you pay for?</h2>
+      <label class="koc-country">
+        <span class="koc-hidden">Country</span>
+        <select data-country>
+          {COUNTRIES.map(({ code, name }) => <option value={code}>{name}</option>)}
+        </select>
+      </label>
+    </div>
+    <div class="koc-services" data-services role="group" aria-labelledby="koc-services"></div>
+
+    <div class="koc-head">
+      <h2 id="koc-titles">What do you want to watch?</h2>
+      <span class="koc-count" data-count aria-live="polite"></span>
+    </div>
+    <input class="koc-search" data-search type="search" placeholder="Search a film or series" aria-label="Search a film or series" autocomplete="off" />
+    <div class="koc-wall" data-wall role="group" aria-labelledby="koc-titles"></div>
+    <p class="koc-small" data-none hidden>We don't know that title. The list holds about {known} of the best-known ones.</p>
+    <button type="button" class="koc-more" data-more>Show more</button>
+
+    <section class="koc-answer" data-answer aria-label="Your answer" hidden>
+      <p class="koc-headline" data-headline aria-live="polite"></p>
+      <p class="koc-under" data-under></p>
+      <p class="koc-small" data-few hidden>Pick a few more titles for an answer you can act on.</p>
+      <div data-rows></div>
+      <div data-adds hidden>
+        <h2>What another service would add</h2>
+        <div data-adds-list></div>
+      </div>
+      <div data-nowhere hidden>
+        <h2>On no subscription here</h2>
+        <p class="koc-small">Rent it, buy it or wait. No service on this page has it in your country.</p>
+        <div data-nowhere-list></div>
+      </div>
+      <p class="koc-small">Read on {readOn}. Check a title on the service itself before you cancel.</p>
+      <div class="koc-app">
+        <h2>Ten titles today, your whole watchlist in the app</h2>
+        <p>
+          I Like Movies has a page called “Which services to keep”. It counts every title on
+          your Watchlist the same way, and it follows along as services gain and lose films.
+        </p>
+        <StoreButtons />
+      </div>
+    </section>
+
+    <div class="koc-bar" data-bar hidden>
+      <span data-bar-count></span>
+      <button type="button">See the answer</button>
+    </div>
+  </div>
+
+  <h2>Questions people ask</h2>
+  {
+    faqs.map((faq) => (
+      <details>
+        <summary>{faq.q}</summary>
+        {faq.a.map((paragraph) => <p>{paragraph}</p>)}
+      </details>
+    ))
+  }
+
+  <p>Go on from here:</p>
+  <ul>
+    <li><a href="/best/streaming-service-keep-or-cancel-apps">Apps that decide which services to keep, compared</a></li>
+    <li><a href="/best/where-to-watch-apps">Apps that show where a film streams, compared</a></li>
+  </ul>
+
+  <p class="koc-small">
+    Streaming data by JustWatch, titles and posters by TMDB. This page uses the TMDB API but is
+    not endorsed or certified by TMDB, and it is not affiliated with any streaming service.
+  </p>
+</ArticleLayout>
+
+<script>
+  import '../scripts/keepOrCancel/main.ts';
+</script>
+
+<style is:global>
+  .article .koc-lead {
+    font-size: 1.12rem;
+  }
+
+  .article .koc-small {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+  }
+
+  .article .koc-problem {
+    color: var(--gold);
+  }
+
+  .koc-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .koc-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 44px 0 14px;
+  }
+
+  .article .koc-head h2 {
+    margin: 0;
+  }
+
+  .koc-country select {
+    padding: 6px 0;
+    border: 0;
+    background: var(--ink);
+    color: var(--text-secondary);
+    /* Under 16px iOS zooms the page when the box is tapped. */
+    font: inherit;
+    font-size: 16px;
+    field-sizing: content;
+    cursor: pointer;
+  }
+
+  .koc-count {
+    flex: none;
+    color: var(--text-secondary);
+  }
+
+  .koc-services {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 28px;
+  }
+
+  .koc-service {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 52px;
+    border-bottom: 1px solid var(--ink-border);
+    color: var(--text-secondary);
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+  }
+
+  .koc-service input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  .koc-service::after {
+    content: '';
+    flex: none;
+    width: 7px;
+    height: 13px;
+    margin: 0 4px 4px 12px;
+    border: solid transparent;
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+  }
+
+  .koc-service:has(:checked) {
+    border-bottom-color: var(--gold);
+    color: var(--text);
+  }
+
+  .koc-service:has(:checked)::after {
+    border-color: var(--gold);
+  }
+
+  .koc-service:has(:focus-visible) {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  .koc-search {
+    width: 100%;
+    margin: 0 0 18px;
+    padding: 13px 16px;
+    border: 1px solid var(--ink-border);
+    border-radius: 10px;
+    background: var(--ink-raised);
+    color: var(--text);
+    font: inherit;
+  }
+
+  .koc-search:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  .koc-wall {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .koc-wall[data-found] {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .koc-title {
+    position: relative;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 0.82rem;
+    line-height: 1.3;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .koc-title img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    background: var(--ink-raised);
+  }
+
+  .koc-title[aria-pressed='true'] img {
+    outline: 3px solid var(--gold);
+    outline-offset: -3px;
+  }
+
+  .koc-title[aria-pressed='true']::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 0 6px 0 8px;
+    background: var(--gold);
+  }
+
+  .koc-title[aria-pressed='true']::after {
+    content: '';
+    position: absolute;
+    top: 6px;
+    right: 10px;
+    width: 7px;
+    height: 12px;
+    border: solid var(--ink);
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+  }
+
+  .koc-name {
+    display: none;
+    margin-top: 6px;
+  }
+
+  .koc-wall[data-found] .koc-name {
+    display: block;
+  }
+
+  .koc-more {
+    display: block;
+    margin: 18px auto 0;
+    padding: 8px 12px;
+    border: 0;
+    background: none;
+    color: var(--link);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .koc-more[hidden],
+  .koc-bar[hidden] {
+    display: none;
+  }
+
+  .koc-answer {
+    margin-top: 56px;
+    scroll-margin-top: 96px;
+  }
+
+  .article .koc-headline {
+    margin: 0 0 10px;
+    color: var(--text);
+    font-size: clamp(2.5rem, 9vw, 4.2rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+  }
+
+  .article .koc-under {
+    max-width: 34em;
+    margin-bottom: 26px;
+    font-size: 1.12rem;
+  }
+
+  .koc-row {
+    padding: 22px 0;
+    border-top: 1px solid var(--ink-border);
+  }
+
+  .koc-row-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .article .koc-row h3 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+
+  .article .koc-row p {
+    margin: 4px 0 0;
+    color: var(--text-secondary);
+  }
+
+  .koc-verdict {
+    flex: none;
+    font-size: 1.1rem;
+  }
+
+  .koc-keep .koc-verdict {
+    color: var(--gold);
+  }
+
+  .koc-cancel .koc-verdict {
+    color: var(--ember);
+  }
+
+  .koc-cancel h3,
+  .koc-cancel .koc-strip {
+    opacity: 0.45;
+  }
+
+  .koc-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .koc-strip img {
+    width: 58px;
+    height: 87px;
+    border-radius: 5px;
+    background: var(--ink-raised);
+  }
+
+  .koc-app {
+    margin-top: 40px;
+    padding-top: 4px;
+    border-top: 1px solid var(--ink-border);
+  }
+
+  .article .koc-app h2 {
+    margin-top: 32px;
+  }
+
+  .koc-bar {
+    position: fixed;
+    z-index: 20;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 12px 24px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--ink-border);
+    background: var(--ink-raised);
+    font-weight: 600;
+  }
+
+  .koc-bar button {
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--gold), var(--ember));
+    color: var(--ink);
+    font: inherit;
+    font-weight: 700;
+    line-height: 1.15;
+    cursor: pointer;
+  }
+
+  @media (max-width: 640px) {
+    .koc-head {
+      flex-wrap: wrap;
+      row-gap: 0;
+    }
+
+    .koc-country select {
+      /* The browser's own inset, so the name starts where the heading does. */
+      margin-left: -4px;
+    }
+
+    .koc-services {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 20px;
+    }
+
+    .koc-wall {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .koc-wall[data-found] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px 10px;
+    }
+
+    .koc-bar {
+      justify-content: space-between;
+    }
+  }
+</style>

@@ -32,6 +32,14 @@ export const GUIDES: PageCard[] = [
   },
 ];
 
+/** Under Compare apps, beside the guides. */
+export const KEEP_OR_CANCEL_PAGE: PageCard = {
+  href: '/keep-or-cancel',
+  name: 'Which streaming services should you keep?',
+  blurb:
+    'Tick the services you pay for and pick about ten titles you want to watch. The page says which services to keep, which to cancel and which are worth one month.',
+};
+
 /** Under Compare apps, beside the guides on moving a film history. */
 export const TASTE_CARD_PAGE: PageCard = {
   href: '/film-taste-card',
