@@ -1341,6 +1341,7 @@ export const ROUNDUPS: Roundup[] = [
         pros: [
           'Assistant that suggests from your taste and skips what you have seen',
           'Watch groups for deciding together',
+          'Three picks for the weekend every Friday, from your watchlist and services first',
           'Shows where each pick streams; free, no ads',
         ],
         cons: [
@@ -2639,6 +2640,7 @@ export const ROUNDUPS: Roundup[] = [
         pros: [
           'Every stat is free, with no ads',
           'Films and TV in one set of numbers',
+          'A free Reel of every month: top pick, genres, hours of film and episodes',
           'Works on an imported history from day one',
         ],
         cons: [
@@ -2741,7 +2743,7 @@ export const ROUNDUPS: Roundup[] = [
       },
       {
         feature: 'Free stats',
-        cells: ['All of them', 'Basic', 'Yearly email', 'Not without Premium', 'Basic'],
+        cells: ['All of them, and a monthly Reel', 'Basic', 'Yearly email', 'Not without Premium', 'Basic'],
       },
       {
         feature: 'Paid stats',
@@ -2770,6 +2772,12 @@ export const ROUNDUPS: Roundup[] = [
         q: 'Can I see my movie stats for free?',
         a: [
           'Yes. I Like Movies has a free stats page with watch time, counts, rating spread, genres, directors, actors, decades and countries, and no ads. Trakt and Simkl have basic stats on their free plans, and Letterboxd emails free members a yearly summary if they logged at least ten films.',
+        ],
+      },
+      {
+        q: 'Which app gives a monthly recap of what I watched?',
+        a: [
+          'I Like Movies makes one for free, called your Reel. It shows how many films and series you watched against the month before, your highest-rated title, your genres, the days you watched, your hours of film, and the episodes and seasons you finished, with a picture to share. It counts what you log during the month, not what you import. Trakt has a month in review for VIP members.',
         ],
       },
       {
