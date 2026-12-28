@@ -4,6 +4,7 @@ import { SITE } from '../../data/site';
 import { blogPost } from '../../data/blog';
 import { HOME, SECTIONS } from '../../data/nav';
 import PostDate from '../../components/PostDate.astro';
+import { articleNode, makerNode, organizationNode } from '../../data/schema';
 
 const path = '/blog/how-i-built-i-like-movies';
 const title = 'How I built an AI movie tracker as a solo dev';
@@ -19,17 +20,14 @@ const description =
 const post = blogPost(path);
 
 const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
+  articleNode({
+    path,
     headline: title,
     description,
-    datePublished: post.published,
-    dateModified: post.modified,
-    author: { '@type': 'Person', name: 'Alexandru Craciun' },
-    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
-    mainEntityOfPage: new URL(path, SITE.url).href,
-  },
+    dates: post,
+    author: makerNode,
+  }),
+  organizationNode,
 ];
 ---
 

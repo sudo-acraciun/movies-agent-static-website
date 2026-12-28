@@ -5,8 +5,7 @@ import { ROUNDUPS, shortHeading } from '../../data/roundups';
 import { COMPARISONS } from '../../data/comparisons';
 import { WATCH_ORDERS } from '../../data/watchOrders';
 import { HOME, SECTIONS } from '../../data/nav';
-import { SITE } from '../../data/site';
-import { organizationNode, organizationRef, appStubNode, appRef, webSiteRef } from '../../data/schema';
+import { appStubNode, articleNode, faqNode, organizationNode } from '../../data/schema';
 
 export function getStaticPaths() {
   return ROUNDUPS.map((roundup) => ({
@@ -30,19 +29,13 @@ const otherRoundups = ROUNDUPS.filter((other) => other.slug !== r.slug);
 // is a claim a parser flags, and the roundup's own disclosure says as much. The
 // ItemList carries names and positions only, no rating values.
 const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
+  articleNode({
+    path,
     headline: r.h1,
     description: r.metaDescription,
-    datePublished: r.published,
-    dateModified: r.modified,
-    author: organizationRef,
-    publisher: organizationRef,
-    about: appRef,
-    isPartOf: webSiteRef,
-    mainEntityOfPage: new URL(path, SITE.url).href,
-  },
+    dates: r,
+    aboutApp: true,
+  }),
   {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
@@ -54,15 +47,7 @@ const jsonLd = [
       name: app.name,
     })),
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: r.faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.q,
-      acceptedAnswer: { '@type': 'Answer', text: faq.a.join(' ') },
-    })),
-  },
+  faqNode(r.faqs),
   organizationNode,
   appStubNode,
 ];

@@ -2,8 +2,7 @@
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import PosterCardStyles from '../../components/PosterCardStyles.astro';
 import StoreButtons from '../../components/StoreButtons.astro';
-import { SITE } from '../../data/site';
-import { organizationNode, organizationRef, appStubNode, appRef, webSiteRef } from '../../data/schema';
+import { appStubNode, articleNode, faqNode, filmListNode, organizationNode } from '../../data/schema';
 import { HOME, SECTIONS } from '../../data/nav';
 
 // A data page like /data/most-watchlisted-2026: straight tallies from the
@@ -118,41 +117,16 @@ const faqs = [
 // aggregateRating: the members' average is reported, not offered as a review
 // score for the film.
 const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
+  articleNode({
+    path,
     headline: h1,
     description: metaDescription,
-    datePublished: published,
-    dateModified: modified,
+    dates: { published, modified },
     image: HERO_BACKDROP,
-    author: organizationRef,
-    publisher: organizationRef,
-    about: appRef,
-    isPartOf: webSiteRef,
-    mainEntityOfPage: new URL(path, SITE.url).href,
-  },
-  ...LISTS.map((list) => ({
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: `${list.heading} on I Like Movies`,
-    itemListOrder: 'https://schema.org/ItemListOrderAscending',
-    numberOfItems: list.films.length,
-    itemListElement: list.films.map((film, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      name: `${film.title} (${film.year})`,
-    })),
-  })),
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.q,
-      acceptedAnswer: { '@type': 'Answer', text: faq.a.join(' ') },
-    })),
-  },
+    aboutApp: true,
+  }),
+  ...LISTS.map((list) => filmListNode(`${list.heading} on I Like Movies`, list.films, { ranked: true })),
+  faqNode(faqs),
   organizationNode,
   appStubNode,
 ];

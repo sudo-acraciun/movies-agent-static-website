@@ -1,10 +1,10 @@
 ---
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import StoreButtons from '../../components/StoreButtons.astro';
-import { COMPARISONS, NOT_DO, SITE } from '../../data/comparisons';
+import { COMPARISONS, NOT_DO } from '../../data/comparisons';
 import { HOME, SECTIONS } from '../../data/nav';
 import { ROUNDUPS, shortHeading } from '../../data/roundups';
-import { organizationNode, organizationRef, appStubNode, appRef, webSiteRef } from '../../data/schema';
+import { appStubNode, articleNode, faqNode, organizationNode } from '../../data/schema';
 
 export function getStaticPaths() {
   return COMPARISONS.map((comparison) => ({
@@ -27,28 +27,14 @@ const article = /^[AEIOU]/i.test(c.competitor) ? 'an' : 'a';
 // be a lie a parser can read, and the disclosure at the top says as much.
 // The BreadcrumbList is added by ArticleLayout from the breadcrumbs prop.
 const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
+  articleNode({
+    path,
     headline: c.h1,
     description: c.metaDescription,
-    datePublished: c.published,
-    dateModified: c.modified,
-    author: organizationRef,
-    publisher: organizationRef,
-    about: appRef,
-    isPartOf: webSiteRef,
-    mainEntityOfPage: new URL(path, SITE.url).href,
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: c.faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.q,
-      acceptedAnswer: { '@type': 'Answer', text: faq.a.join(' ') },
-    })),
-  },
+    dates: c,
+    aboutApp: true,
+  }),
+  faqNode(c.faqs),
   organizationNode,
   appStubNode,
 ];
