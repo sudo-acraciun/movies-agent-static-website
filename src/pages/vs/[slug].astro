@@ -15,6 +15,7 @@ export function getStaticPaths() {
 
 const { comparison: c } = Astro.props;
 const path = `/vs/${c.slug}`;
+const article = /^[AEIOU]/i.test(c.competitor) ? 'an' : 'a';
 
 // Article + FAQPage on the page's own content, plus the shared Organization and
 // a compact MobileApplication node (same @id as the homepage's full node, so an
@@ -73,9 +74,14 @@ const breadcrumbs = [
   {/* The exact non-brand query for these pages is "<competitor> alternative",
       not "vs" or "comparison", so the phrase leads the body in an H2. The
       balanced view follows immediately in the intro and the "where <competitor>
-      is better" section, so the heading frames the page without overclaiming. */}
-  <h2>I Like Movies as a {c.competitor} alternative</h2>
-  {c.intro.map((paragraph) => <p>{paragraph}</p>)}
+      is better" section, so the heading frames the page without overclaiming.
+      The first paragraph describes the other app, so it can sit above the
+      disclosure; everything about our own app comes after it. */}
+  <Fragment slot="lead">
+    <h2>I Like Movies as {article} {c.competitor} alternative</h2>
+    <p>{c.intro[0]}</p>
+  </Fragment>
+  {c.intro.slice(1).map((paragraph) => <p>{paragraph}</p>)}
 
   <h2>Where {c.competitor} is better</h2>
   {
