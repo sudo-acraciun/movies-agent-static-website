@@ -278,14 +278,14 @@ export const WATCH_ORDERS: WatchOrder[] = [
   {
     slug: 'x-men-watch-order',
     published: '2026-11-25',
-    modified: '2026-12-16',
+    modified: '2026-12-26',
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/s8ftvFvafWWEhApISamHx32bx6h.jpg',
     heroPosition: 'center 12%',
     franchise: 'X-Men',
     group: 'superhero',
     title: 'X-Men movies in order, before Avengers: Doomsday',
     metaDescription:
-      'All 14 X-Men films and X-Men \'97 in release order, plus what to watch before Avengers: Doomsday on December 18.',
+      'All 14 X-Men films and X-Men \'97 in release order, and the ones to watch before Avengers: Doomsday, in cinemas since December 18.',
     h1: 'X-Men movies in order',
     intro: [
       'Fourteen films and one animated series make up the X-Men story on screen. Release order is the one to follow: later films lean on faces and endings from earlier ones, and the dates in the story jump back and forth.',
@@ -4747,14 +4747,14 @@ export const WATCH_ORDERS: WatchOrder[] = [
   {
     slug: 'jumanji-watch-order',
     published: '2026-12-16',
-    modified: '2026-12-16',
+    modified: '2026-12-26',
     hasAppTrack: false,
     heroBackdrop: 'https://image.tmdb.org/t/p/w1280/vaYfhMuwFwsMqyMnu9amtS9hUHE.jpg',
     heroPosition: 'center 8%',
     franchise: 'Jumanji',
     group: 'action',
-    title: 'Jumanji movies in order, before Jumanji: Open World',
-    metaDescription: 'The Jumanji movies in order, from the 1995 original with Robin Williams to Jumanji: Open World, and which ones to watch before the new film.',
+    title: 'Jumanji movies in order: all four films',
+    metaDescription: 'The Jumanji movies in order, from the 1995 original with Robin Williams to Jumanji: Open World, in cinemas since December 2026, and which ones to watch before it.',
     h1: 'Jumanji movies in order',
     intro: [
       'Four Jumanji films from 1995 to 2026. Release order is also story order.',
@@ -4768,7 +4768,7 @@ export const WATCH_ORDERS: WatchOrder[] = [
           { title: 'Jumanji', year: 1995, tmdbId: 8844, posterPath: 'https://image.tmdb.org/t/p/w342/bdHG5Mo83VPobeZZdlSz0Y7HQHB.jpg', kind: 'film', note: 'Robin Williams; the board game' },
           { title: 'Jumanji: Welcome to the Jungle', year: 2017, tmdbId: 353486, posterPath: 'https://image.tmdb.org/t/p/w342/pSgXKPU5h6U89ipF7HBYajvYt7j.jpg', kind: 'film', note: 'the video game; new players' },
           { title: 'Jumanji: The Next Level', year: 2019, tmdbId: 512200, posterPath: 'https://image.tmdb.org/t/p/w342/2RyMYPKmlUcT4BkVmPIOUV4X2iC.jpg', kind: 'film', note: 'follows straight on from Welcome to the Jungle' },
-          { title: 'Jumanji: Open World', year: 2026, tmdbId: 1260649, posterPath: 'https://image.tmdb.org/t/p/w342/ntjF2gemedf3ZcWzARGt6cuZlnJ.jpg', kind: 'film', note: 'in cinemas December 2026' },
+          { title: 'Jumanji: Open World', year: 2026, tmdbId: 1260649, posterPath: 'https://image.tmdb.org/t/p/w342/ntjF2gemedf3ZcWzARGt6cuZlnJ.jpg', kind: 'film', note: 'in cinemas since December 2026' },
         ],
       },
     ],
@@ -4780,9 +4780,9 @@ export const WATCH_ORDERS: WatchOrder[] = [
         ],
       },
       {
-        q: 'When does Jumanji: Open World come out?',
+        q: 'When did Jumanji: Open World come out?',
         a: [
-          'In US cinemas on December 25, 2026, and in the UK on December 23.',
+          'It is out now. It opened in the UK on December 23, 2026, and in the US on December 25.',
         ],
       },
       {

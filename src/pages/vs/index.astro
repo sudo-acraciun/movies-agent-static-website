@@ -11,7 +11,7 @@ import { SECTIONS } from '../../data/nav';
   heading="I Like Movies compared"
   breadcrumbs={[SECTIONS.apps, { label: SECTIONS.comparisons.label }]}
   intro={[
-    'Each comparison is written by the developer of I Like Movies, so it opens by saying so. It names where the other app is the better choice, and it scores nothing.',
+    'Each comparison is written by the developer of I Like Movies, and says so near the top. It names where the other app is the better choice, and it scores nothing.',
   ]}
   groups={[{ items: COMPARISONS.map((c) => ({ href: `/vs/${c.slug}`, name: c.h1, blurb: c.metaDescription })) }]}
 />

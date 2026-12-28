@@ -22,10 +22,12 @@ npm run build    # static build into dist/
 npm run preview  # serve dist/ locally
 npm run check    # astro check (types + template diagnostics)
 npm run assets   # regenerate og-image.png and app icons from the brand SVGs
+node --test "scripts/*.test.mjs"  # the tests; they need no build
+node scripts/press-kit.mjs        # rebuild the press kit zip after a screenshot, the icon or the factsheet changes
 ```
 
 Work lands on `staging` through pull requests; `.github/workflows/ci.yml` runs
-`npm run check` and `npm run build` on each one. `main` is the live site and
+the tests, `npm run check` and `npm run build` on each one. `main` is the live site and
 moves only by fast-forward from `staging`.
 
 Deployment is automatic: any push to `main` runs `.github/workflows/deploy.yml`,

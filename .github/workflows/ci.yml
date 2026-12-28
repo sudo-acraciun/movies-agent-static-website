@@ -32,6 +32,9 @@ jobs:
       # Same install as deploy.yml: the lockfile is authoritative.
       - run: npm ci
 
+      # The tests need nothing built, so they answer first.
+      - run: node --test "scripts/*.test.mjs"
+
       # Type and template errors (astro check), then the same build that
       # deploy.yml publishes.
       - run: npm run check
