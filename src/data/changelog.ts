@@ -27,6 +27,24 @@ export type ChangelogWeek = {
 
 export const CHANGELOG: ChangelogWeek[] = [
   {
+    week: '28 December 2026',
+    entries: [
+      'My 2027: set how many films you want to watch in the year, and choose one film for each month from a few picked for you. You find it on Profile',
+      'New filters: how long a title is, the decade it is from, and genres you want to leave out. They work in your Library, on Streaming and on studio and country pages',
+      'The Watching tab shows the next episode of each show, how far you are and how much time is left, and marks it as watched with one tap',
+      'Discover has a new look: this week\'s theme as one wide scene, larger posters, and what you follow higher up on the page',
+      'Profile has a new look too, with your four favorites from edge to edge and calmer rows for your notes and tracks',
+      'The Social feed shows wide scenes for what friends watched and rated, and lists show four posters and how many titles they hold',
+      'Friends now have a page of their own, one tap from Social, Chats and Profile',
+      'Can\'t remember a title? Ask the Assistant "What was that movie or show?" and describe what you remember',
+      'The filter and sort sheets are simpler, with the choices you use most on top',
+      'Importing from another app is easier to follow, one app at a time',
+      'Settings is shorter and easier to read, and new features can be switched off as a notification',
+      'Removing several titles at once now asks first, so nothing disappears by accident',
+      'When signing in doesn\'t work, the app now tells you in plain words what to do',
+    ],
+  },
+  {
     week: '21 December 2026',
     entries: [
       'Your taste on Discover now shows each collection as one large poster with its name on it',
