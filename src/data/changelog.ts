@@ -29,6 +29,12 @@ export const CHANGELOG: ChangelogWeek[] = [
   {
     week: '28 December 2026',
     entries: [
+      'A calendar of the coming episodes: every show you are watching, with large posters and the day of the next episode. You open it from the Watching tab',
+      'The page of a title now also shows where it is free, and where you can rent or buy it in your country',
+      'Your own stars now stand on the posters of Streaming, of a country and of a studio too',
+      'A title you have already seen can be taken off your Watchlist, and adding several at once leaves out the ones you have seen',
+      'A title now wears the same poster wherever you meet it in the app',
+      'When a friend\'s post holds several titles, a tap on any poster opens the whole list',
       'All posters in the app now look the same way, and a green eye marks what you have watched',
       'The page of a title is easier to read, and its name stays on top while you scroll',
       'Your lists show who is on them, and a list opens with its name, its people and what you can do with it',
