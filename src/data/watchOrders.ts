@@ -6373,6 +6373,376 @@ export const WATCH_ORDERS: WatchOrder[] = [
       },
     ],
   },
+  {
+    slug: 'rambo-watch-order',
+    published: '2027-01-02',
+    modified: '2027-01-02',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/dJrYUXjgYAD95Ho67t7Utdqv8At.jpg',
+    heroPosition: 'center 32%',
+    franchise: 'Rambo',
+    group: 'action',
+    title: 'Rambo movies in order, and which title is which',
+    metaDescription: 'All five Rambo movies in order, from First Blood (1982) to Last Blood (2019), which title is which, and where the prequel John Rambo fits in 2027.',
+    h1: 'Rambo movies in order',
+    intro: [
+      'Five films from 1982 to 2019 follow John Rambo, a Vietnam veteran played by Sylvester Stallone. Release order is also story order, so there is only one way to watch them.',
+      'The titles are the hard part. The first film has no Rambo in its name, the second has both names, and the fourth is simply called Rambo. A prequel, John Rambo, is due in June 2027.',
+    ],
+    sections: [
+      {
+        heading: 'Release and story order',
+        blurb: 'One order for both.',
+        items: [
+          { title: 'First Blood', year: 1982, tmdbId: 1368, posterPath: 'https://image.tmdb.org/t/p/w342/a9sa6ERZCpplbPEO7OMWE763CLD.jpg', kind: 'film', note: 'the first film, without Rambo in its name' },
+          { title: 'Rambo: First Blood Part II', year: 1985, tmdbId: 1369, posterPath: 'https://image.tmdb.org/t/p/w342/fVwRtWqEPdsCH21BVDGqgkAQcff.jpg', kind: 'film', note: 'the second film, back in Vietnam' },
+          { title: 'Rambo III', year: 1988, tmdbId: 1370, posterPath: 'https://image.tmdb.org/t/p/w342/pTVm2HrqV5kOt8tG4ZURNuhrmAq.jpg', kind: 'film', note: 'the third film, in Afghanistan' },
+          { title: 'Rambo', year: 2008, tmdbId: 7555, posterPath: 'https://image.tmdb.org/t/p/w342/3mInub5c8o00H7EJ1TrjAqOzIuc.jpg', kind: 'film', note: 'the fourth film, in Burma' },
+          { title: 'Rambo: Last Blood', year: 2019, tmdbId: 522938, posterPath: 'https://image.tmdb.org/t/p/w342/kTQ3J8oTTKofAVLYnds2cHUz9KO.jpg', kind: 'film', note: 'the fifth film, in Arizona and Mexico' },
+        ],
+      },
+      {
+        heading: 'The prequel',
+        blurb: 'Set before First Blood, with a new actor as Rambo.',
+        items: [
+          { title: 'John Rambo', year: 2027, tmdbId: 1150369, posterPath: 'https://image.tmdb.org/t/p/w342/mTwztXEVTs4WbI3Felv7nUb8MWp.jpg', kind: 'film', note: 'set during the Vietnam War' },
+        ],
+      },
+      {
+        heading: 'A cartoon',
+        blurb: 'Separate from the films, made for children.',
+        items: [
+          { title: 'Rambo: The Force of Freedom', year: 1986, tmdbId: 2762, posterPath: 'https://image.tmdb.org/t/p/w342/6VxKeCxPZBQhfzy4FyixKtxhlbU.jpg', kind: 'series', note: '65 episodes' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'What is the first Rambo movie called?',
+        a: [
+          'First Blood, from 1982, after the novel by David Morrell. The name Rambo came into the title with the second film, Rambo: First Blood Part II.',
+        ],
+      },
+      {
+        q: 'Do I need to watch the Rambo movies in order?',
+        a: [
+          'Start with First Blood, because the second film opens with what happened to him after it. Every later film is a mission of its own, and Last Blood goes best after the fourth film.',
+        ],
+      },
+      {
+        q: 'When does John Rambo come out?',
+        a: [
+          'It is planned for June 4, 2027 in the United States. Noah Centineo plays the young Rambo and Jalmari Helander, who made Sisu, is the director.',
+        ],
+      },
+      {
+        q: 'How long are the Rambo movies?',
+        a: [
+          'The five films run 7 hours 52 minutes in total, each about an hour and a half.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'evil-dead-watch-order',
+    published: '2027-01-02',
+    modified: '2027-01-02',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/dOvEJK2u0slAGTfhdZOjnNgCQet.jpg',
+    heroPosition: 'center 28%',
+    franchise: 'Evil Dead',
+    group: 'horror',
+    title: 'Evil Dead movies in order, with Ash vs Evil Dead',
+    metaDescription: 'All six Evil Dead movies and the series in order: which ones follow Ash, which ones you can watch alone, where Evil Dead Burn fits, and what comes next.',
+    h1: 'Evil Dead movies in order',
+    intro: [
+      'Six films from 1981 to 2026 and one series, all started by Sam Raimi. Three of the films and the series follow Ash, played by Bruce Campbell. The other three films have new people in them.',
+      'So there are two ways in: The Evil Dead if you want the story of Ash, or the 2013 film or Evil Dead Rise if you want a newer film that needs nothing before it.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'Everything, in the order it came out.',
+        items: [
+          { title: 'The Evil Dead', year: 1981, tmdbId: 764, posterPath: 'https://image.tmdb.org/t/p/w342/54C1qdaiSijIU5NeNb4WsPJdNkG.jpg', kind: 'film', note: 'the first film' },
+          { title: 'Evil Dead II', year: 1987, tmdbId: 765, posterPath: 'https://image.tmdb.org/t/p/w342/4zqCKJVHUolGs6C5AZwAZqLWixW.jpg', kind: 'film', note: 'opens with a short retelling of the first film' },
+          { title: 'Army of Darkness', year: 1992, tmdbId: 766, posterPath: 'https://image.tmdb.org/t/p/w342/xsgTuAtR2zSH8Umg3jWZcZjlDpe.jpg', kind: 'film', note: 'the third film, without Evil Dead in its name' },
+          { title: 'Evil Dead', year: 2013, tmdbId: 109428, posterPath: 'https://image.tmdb.org/t/p/w342/1gDV0Lm9y8ufIKzyf0h0GBgb9Zj.jpg', kind: 'film', note: 'new characters' },
+          { title: 'Ash vs Evil Dead', year: 2015, tmdbId: 62264, posterPath: 'https://image.tmdb.org/t/p/w342/9tNtSk46s3f1ePr59p0JG6uacc8.jpg', kind: 'series', note: 'three seasons' },
+          { title: 'Evil Dead Rise', year: 2023, tmdbId: 713704, posterPath: 'https://image.tmdb.org/t/p/w342/5ik4ATKmNtmJU6AYD0bLm56BCVM.jpg', kind: 'film', note: 'new characters' },
+          { title: 'Evil Dead Burn', year: 2026, tmdbId: 1212763, posterPath: 'https://image.tmdb.org/t/p/w342/uRxrNXQWkHoENm3nwVOZDYSCx2F.jpg', kind: 'film', note: 'follows Evil Dead Rise, new characters' },
+        ],
+      },
+      {
+        heading: 'Only the story of Ash',
+        blurb: 'Three films and the series, one character from start to end.',
+        items: [
+          { title: 'The Evil Dead', year: 1981, tmdbId: 764, posterPath: 'https://image.tmdb.org/t/p/w342/54C1qdaiSijIU5NeNb4WsPJdNkG.jpg', kind: 'film' },
+          { title: 'Evil Dead II', year: 1987, tmdbId: 765, posterPath: 'https://image.tmdb.org/t/p/w342/4zqCKJVHUolGs6C5AZwAZqLWixW.jpg', kind: 'film' },
+          { title: 'Army of Darkness', year: 1992, tmdbId: 766, posterPath: 'https://image.tmdb.org/t/p/w342/xsgTuAtR2zSH8Umg3jWZcZjlDpe.jpg', kind: 'film', note: 'set in the year 1300' },
+          { title: 'Ash vs Evil Dead', year: 2015, tmdbId: 62264, posterPath: 'https://image.tmdb.org/t/p/w342/9tNtSk46s3f1ePr59p0JG6uacc8.jpg', kind: 'series', note: 'about 30 years later' },
+        ],
+      },
+      {
+        heading: 'The next film',
+        blurb: 'A prequel to all of them.',
+        items: [
+          { title: 'Evil Dead Wrath', year: 2028, tmdbId: 1280608, posterPath: 'https://image.tmdb.org/t/p/w342/r10fSbmxDipJG6VOyt9nkX3zEbx.jpg', kind: 'film', note: 'set in 1972' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is Evil Dead (2013) a remake?',
+        a: [
+          'It starts like the first film, with a group of friends in a cabin, but it has its own characters and counts as a separate sequel. You can watch it without the others.',
+        ],
+      },
+      {
+        q: 'Do I need Evil Dead Rise before Evil Dead Burn?',
+        a: [
+          'It helps. Burn has a new family and a story of its own, but a character from Evil Dead Rise sets it in motion. The Ash films are not needed for either.',
+        ],
+      },
+      {
+        q: 'Is Army of Darkness an Evil Dead movie?',
+        a: [
+          'Yes, it is the third one. It picks up where Evil Dead II ends and sends Ash to the Middle Ages, with more comedy than horror.',
+        ],
+      },
+      {
+        q: 'What is the next Evil Dead movie?',
+        a: [
+          'Evil Dead Wrath, planned for April 7, 2028. It takes place in 1972, before the first film, and Francis Galluppi directs it.',
+        ],
+      },
+      {
+        q: 'How long are the Evil Dead movies?',
+        a: [
+          'The six films run 9 hours 15 minutes in total. Ash vs Evil Dead adds 30 episodes.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'kingsman-watch-order',
+    published: '2027-01-02',
+    modified: '2027-01-02',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/nFpP9OxR4PKFUGyjpXCdNXDNV5q.jpg',
+    heroPosition: 'center 14%',
+    franchise: 'Kingsman',
+    group: 'action',
+    title: 'Kingsman movies in order: release and story order',
+    metaDescription: 'The three Kingsman movies in release order and story order, when to watch the prequel The King\'s Man, how Argylle is connected, and if a new one is coming.',
+    h1: 'Kingsman movies in order',
+    intro: [
+      'Three films from 2015 to 2021 about a secret service that hides behind a tailor shop in London, all directed by Matthew Vaughn. Two of them follow Eggsy, played by Taron Egerton.',
+      'The third, The King\'s Man, goes back about a hundred years to show how the service began. Watch it last the first time: it means more once you know what the service became.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'The best order for a first watch.',
+        items: [
+          { title: 'Kingsman: The Secret Service', year: 2015, tmdbId: 207703, posterPath: 'https://image.tmdb.org/t/p/w342/r6q9wZK5a2K51KFj4LWVID6Ja1r.jpg', kind: 'film', note: 'Eggsy is recruited' },
+          { title: 'Kingsman: The Golden Circle', year: 2017, tmdbId: 343668, posterPath: 'https://image.tmdb.org/t/p/w342/34xBL6BXNYFqtHO9zhcgoakS4aP.jpg', kind: 'film' },
+          { title: 'The King\'s Man', year: 2021, tmdbId: 476669, posterPath: 'https://image.tmdb.org/t/p/w342/iMjSfMUuCkCE7z5fzGtjeDusPD3.jpg', kind: 'film', note: 'the prequel' },
+        ],
+      },
+      {
+        heading: 'Story order',
+        blurb: 'For a rewatch. Only the prequel moves.',
+        items: [
+          { title: 'The King\'s Man', year: 2021, tmdbId: 476669, posterPath: 'https://image.tmdb.org/t/p/w342/iMjSfMUuCkCE7z5fzGtjeDusPD3.jpg', kind: 'film', note: 'set around the First World War' },
+          { title: 'Kingsman: The Secret Service', year: 2015, tmdbId: 207703, posterPath: 'https://image.tmdb.org/t/p/w342/r6q9wZK5a2K51KFj4LWVID6Ja1r.jpg', kind: 'film' },
+          { title: 'Kingsman: The Golden Circle', year: 2017, tmdbId: 343668, posterPath: 'https://image.tmdb.org/t/p/w342/34xBL6BXNYFqtHO9zhcgoakS4aP.jpg', kind: 'film' },
+        ],
+      },
+      {
+        heading: 'A spin-off',
+        blurb: 'A story of its own, by the same director.',
+        items: [
+          { title: 'Argylle', year: 2024, tmdbId: 848538, posterPath: 'https://image.tmdb.org/t/p/w342/siduVKgOnABO4WH4lOwPQwaGwJp.jpg', kind: 'film', note: 'linked to Kingsman in a scene during the credits' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can I watch The King\'s Man first?',
+        a: [
+          'Yes. It has its own characters and a complete story, and it spoils nothing in the other two. Its tone is more serious than theirs.',
+        ],
+      },
+      {
+        q: 'Is Argylle a Kingsman movie?',
+        a: [
+          'It is a spin-off. The story stands alone, and a scene during the credits connects it to the Kingsman service.',
+        ],
+      },
+      {
+        q: 'Will there be another Kingsman movie?',
+        a: [
+          'There is no date for one. Matthew Vaughn planned a last film about Eggsy and Harry, called Kingsman: The Blue Blood, but in October 2024 the studio said it had no plans for more Kingsman films.',
+        ],
+      },
+      {
+        q: 'How long are the Kingsman movies?',
+        a: [
+          'The three films run 6 hours 41 minutes in total, each a little over two hours.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'the-purge-watch-order',
+    published: '2027-01-02',
+    modified: '2027-01-02',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/2nTg2mph9C96ClCtiQCALaWZWwI.jpg',
+    heroPosition: 'center 38%',
+    franchise: 'The Purge',
+    group: 'horror',
+    title: 'The Purge movies in order, with the series',
+    metaDescription: 'The five Purge movies and the series in release order and story order, with the year each one is set in, where to start, and if a sixth film is coming.',
+    h1: 'The Purge movies in order',
+    intro: [
+      'Five films from 2013 to 2021 and a series in two seasons share one idea: in a future America, all crime is legal for 12 hours, once a year.',
+      'The fourth film, The First Purge, comes first in the story, and the series sits in the middle. Most of them have new characters, so the order matters little, with one exception: see Anarchy before Election Year, because both follow Leo Barnes.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'The best order for a first watch.',
+        items: [
+          { title: 'The Purge', year: 2013, tmdbId: 158015, posterPath: 'https://image.tmdb.org/t/p/w342/x6hwbnR2nGacSzljqYaXY25w1Me.jpg', kind: 'film', note: 'one family, one house' },
+          { title: 'The Purge: Anarchy', year: 2014, tmdbId: 238636, posterPath: 'https://image.tmdb.org/t/p/w342/kFQFUBujj2XZxyOFJ1cEL13O9Ao.jpg', kind: 'film', note: 'out on the streets' },
+          { title: 'The Purge: Election Year', year: 2016, tmdbId: 316727, posterPath: 'https://image.tmdb.org/t/p/w342/gg7tlp45xqGWMra0sqQVPvybje2.jpg', kind: 'film' },
+          { title: 'The First Purge', year: 2018, tmdbId: 442249, posterPath: 'https://image.tmdb.org/t/p/w342/2slvblTroiT1lY9bYLK7Amigo1k.jpg', kind: 'film', note: 'the prequel' },
+          { title: 'The Purge', year: 2018, tmdbId: 80213, posterPath: 'https://image.tmdb.org/t/p/w342/9CaS2XFd0Db42grzzVBnWcSkrbg.jpg', kind: 'series', note: 'two seasons' },
+          { title: 'The Forever Purge', year: 2021, tmdbId: 602223, posterPath: 'https://image.tmdb.org/t/p/w342/lB068qa6bQ0QKYKyC2xnYGvYjl7.jpg', kind: 'film' },
+        ],
+      },
+      {
+        heading: 'Story order',
+        blurb: 'By the year each one is set in.',
+        items: [
+          { title: 'The First Purge', year: 2018, tmdbId: 442249, posterPath: 'https://image.tmdb.org/t/p/w342/2slvblTroiT1lY9bYLK7Amigo1k.jpg', kind: 'film', note: 'set in 2016, on Staten Island' },
+          { title: 'The Purge', year: 2013, tmdbId: 158015, posterPath: 'https://image.tmdb.org/t/p/w342/x6hwbnR2nGacSzljqYaXY25w1Me.jpg', kind: 'film', note: 'set in 2022' },
+          { title: 'The Purge: Anarchy', year: 2014, tmdbId: 238636, posterPath: 'https://image.tmdb.org/t/p/w342/kFQFUBujj2XZxyOFJ1cEL13O9Ao.jpg', kind: 'film', note: 'set in 2023' },
+          { title: 'The Purge', year: 2018, tmdbId: 80213, posterPath: 'https://image.tmdb.org/t/p/w342/9CaS2XFd0Db42grzzVBnWcSkrbg.jpg', kind: 'series', note: 'first season set in 2027, second in 2036 and 2037' },
+          { title: 'The Purge: Election Year', year: 2016, tmdbId: 316727, posterPath: 'https://image.tmdb.org/t/p/w342/gg7tlp45xqGWMra0sqQVPvybje2.jpg', kind: 'film', note: 'set in 2040' },
+          { title: 'The Forever Purge', year: 2021, tmdbId: 602223, posterPath: 'https://image.tmdb.org/t/p/w342/lB068qa6bQ0QKYKyC2xnYGvYjl7.jpg', kind: 'film', note: 'set eight years after Election Year' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Where should I start with The Purge?',
+        a: [
+          'With the first film from 2013, or with Anarchy if you want to see the whole city and not one house. The prequel works as a start too, because it explains how the Purge began.',
+        ],
+      },
+      {
+        q: 'What date is the Purge in the movies?',
+        a: [
+          'It starts at 7 in the evening on March 21 and ends at 7 in the morning on March 22, every year. The first season of the series is set on the Purge night of 2027.',
+        ],
+      },
+      {
+        q: 'Do I need to watch the Purge series?',
+        a: [
+          'No. It has its own characters, and no film depends on it.',
+        ],
+      },
+      {
+        q: 'Will there be another Purge movie?',
+        a: [
+          'There is no date for one. James DeMonaco, who created The Purge, has written a sixth film that brings back Frank Grillo as Leo Barnes.',
+        ],
+      },
+      {
+        q: 'How long are the Purge movies?',
+        a: [
+          'The five films run 8 hours 17 minutes in total. The series adds 20 episodes.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'underworld-watch-order',
+    published: '2027-01-02',
+    modified: '2027-01-02',
+    hasAppTrack: false,
+    heroBackdrop: 'https://image.tmdb.org/t/p/w1280/pvVkWJZYsUoCgnvpkd62pgnet7r.jpg',
+    heroPosition: 'center 0%',
+    franchise: 'Underworld',
+    group: 'horror',
+    title: 'Underworld movies in order: release and story order',
+    metaDescription: 'The five Underworld movies in release order and story order, when to watch the prequel Rise of the Lycans, and where the animated Endless War fits.',
+    h1: 'Underworld movies in order',
+    intro: [
+      'Five films from 2003 to 2016 about a war between vampires and werewolves, called lycans, that has gone on for centuries. Kate Beckinsale leads four of them as Selene, a vampire who hunts lycans.',
+      'Watch in release order the first time. The third film, Rise of the Lycans, is a prequel, and it shows the past that the first film keeps as a surprise.',
+    ],
+    sections: [
+      {
+        heading: 'Release order',
+        blurb: 'The best order for a first watch.',
+        items: [
+          { title: 'Underworld', year: 2003, tmdbId: 277, posterPath: 'https://image.tmdb.org/t/p/w342/zsnQ41UZ3jo1wEeemF0eA9cAIU0.jpg', kind: 'film', note: 'the first film' },
+          { title: 'Underworld: Evolution', year: 2006, tmdbId: 834, posterPath: 'https://image.tmdb.org/t/p/w342/4yoynvNuQtK3g5RfCuaQMvujSoL.jpg', kind: 'film', note: 'continues straight from the first' },
+          { title: 'Underworld: Rise of the Lycans', year: 2009, tmdbId: 12437, posterPath: 'https://image.tmdb.org/t/p/w342/yW9gF7rGn8EoV8B8rxOx1xjxVZf.jpg', kind: 'film', note: 'the prequel' },
+          { title: 'Underworld: Awakening', year: 2012, tmdbId: 52520, posterPath: 'https://image.tmdb.org/t/p/w342/jN0uuc8U6M3sTg9zEaliJV60Stf.jpg', kind: 'film' },
+          { title: 'Underworld: Blood Wars', year: 2016, tmdbId: 346672, posterPath: 'https://image.tmdb.org/t/p/w342/v1ciDCWMG47gdT4kMyjyQbnLQQn.jpg', kind: 'film' },
+        ],
+      },
+      {
+        heading: 'Story order',
+        blurb: 'For a rewatch. Only the prequel moves.',
+        items: [
+          { title: 'Underworld: Rise of the Lycans', year: 2009, tmdbId: 12437, posterPath: 'https://image.tmdb.org/t/p/w342/yW9gF7rGn8EoV8B8rxOx1xjxVZf.jpg', kind: 'film', note: 'how the war began' },
+          { title: 'Underworld', year: 2003, tmdbId: 277, posterPath: 'https://image.tmdb.org/t/p/w342/zsnQ41UZ3jo1wEeemF0eA9cAIU0.jpg', kind: 'film' },
+          { title: 'Underworld: Evolution', year: 2006, tmdbId: 834, posterPath: 'https://image.tmdb.org/t/p/w342/4yoynvNuQtK3g5RfCuaQMvujSoL.jpg', kind: 'film' },
+          { title: 'Underworld: Awakening', year: 2012, tmdbId: 52520, posterPath: 'https://image.tmdb.org/t/p/w342/jN0uuc8U6M3sTg9zEaliJV60Stf.jpg', kind: 'film' },
+          { title: 'Underworld: Blood Wars', year: 2016, tmdbId: 346672, posterPath: 'https://image.tmdb.org/t/p/w342/v1ciDCWMG47gdT4kMyjyQbnLQQn.jpg', kind: 'film' },
+        ],
+      },
+      {
+        heading: 'An animated extra',
+        blurb: 'Three short films in one, and not needed for the rest.',
+        items: [
+          { title: 'Underworld: Endless War', year: 2011, tmdbId: 161337, posterPath: 'https://image.tmdb.org/t/p/w342/4yNXdOfieIw4ZNdvOuHr1iuLGV.jpg', kind: 'special', note: '18 minutes, starts in 1890 and leads up to Awakening' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Should I watch Rise of the Lycans first?',
+        a: [
+          'Not the first time. It tells in full what the first film only reveals near its end. On a rewatch it makes a good start.',
+        ],
+      },
+      {
+        q: 'Is Selene in Rise of the Lycans?',
+        a: [
+          'The prequel is not her story. It is about Lucian, the first of the lycans, and Sonja, the daughter of the vampire Viktor.',
+        ],
+      },
+      {
+        q: 'Will there be another Underworld movie?',
+        a: [
+          'None has been announced with a date. Len Wiseman, one of its creators, said in 2023 that the series would return in some form.',
+        ],
+      },
+      {
+        q: 'How long are the Underworld movies?',
+        a: [
+          'The five films run 8 hours 19 minutes in total. The first is the longest, at just over two hours.',
+        ],
+      },
+    ],
+  },
 ];
 
 /**
