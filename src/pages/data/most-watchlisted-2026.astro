@@ -5,28 +5,31 @@ import StoreButtons from '../../components/StoreButtons.astro';
 import { appStubNode, articleNode, faqNode, filmListNode, organizationNode } from '../../data/schema';
 import { HOME, SECTIONS } from '../../data/nav';
 
-// A data page, not an editorial one: the ranking is a straight tally pulled from
-// the production database (distinct members with each film on their live
-// watchlist), hardcoded here the same way the /themes copy hardcodes its
-// prod-sourced backdrop. Refresh = re-run the SELECT and replace ITEMS +
-// MEMBER_COUNT + UPDATED. There is no build-time DB access in this repo by
-// design, so the numbers are a snapshot, and the copy says so.
+// A data page, not an editorial one: straight tallies pulled from the
+// production database, hardcoded because this repo has no build-time DB access.
+// These are the year's final numbers, read on 2 January 2027 with the rules
+// below; the page does not change again.
 //
-// The onboarding step suggests a few starter titles, so those carry a head
-// start; they are left in (they really are on people's lists) and the
-// methodology says so plainly rather than quietly dropping them.
+// Counting rules (the copy states them, keep both in step):
+// - saved by the end of 2026 and still on the watchlist on 2 January 2027, one
+//   count per member per film, films only;
+// - members: everyone but the two developer accounts and the .invalid
+//   store-review and test accounts;
+// - SAVED counts every save. The signup screen shows nine titles to start a
+//   watchlist with (none ticked in advance), and all sixteen films here were
+//   among them at some point in 2026: 2,893 of their 3,050 saves were made in a
+//   member's first hour. The ranking is therefore mostly a ranking of that
+//   screen, and the copy has to say so;
+// - ADDED_LATER counts only saves made after the member's first hour, imports
+//   left out. Every film tied with 10th place is shown, ties ordered by title.
 //
 // Presentation reproduces the app's MovieGridCard (poster + rank numeral +
-// title/year + IMDb chip) so web and app read as one product. Posters and the
-// hero backdrop are the prod poster_url / backdrop_url, served at TMDB w342 /
-// w1280. imdb is null for the two films not yet out at the count; the chip is omitted
-// there rather than shown blank.
-const UPDATED = 'November 2026';
+// title/year + IMDb chip) so web and app read as one product. Posters are the
+// prod poster_url, served at TMDB w342.
+const UPDATED = 'January 2, 2027';
 
-// The member count (here, in the title and in the H1) is anchored to total
-// members, not to watchlist holders. Kept as a rounded phrase, not the exact
-// number, so a refresh does not require a re-count of the headline every time.
-const MEMBER_COUNT = 'more than 1,000';
+// 1,514 members had at least one film saved. Kept as a rounded phrase.
+const MEMBER_COUNT = 'more than 1,500';
 
 // A top-tracked 2026 film's TMDB backdrop, same source the app's Discover tab
 // and the /themes pages use for their hero. Decorative (empty alt in the
@@ -37,55 +40,89 @@ const HERO_BACKDROP = 'https://image.tmdb.org/t/p/w1280/i5E9H7Ik0u61ylDDTbmUpTL3
 
 const POSTER = 'https://image.tmdb.org/t/p/w342';
 
-type Film = { rank: number; title: string; year: number; watchers: number; imdb: number | null; poster: string };
+// IMDb: IMDb's own ratings dataset of 2 January 2027, shown with 1,000+ votes.
+type Film = { title: string; year: number; watchers: number; imdb: number | null; poster: string };
 
-// Distinct non-internal members with the film on their live watchlist, Nov 2026.
-// Equal counts keep DB order (by title); the visible chip shows the tie honestly.
-const ITEMS: Film[] = [
-  { rank: 1, title: 'Spider-Man: Brand New Day', year: 2026, watchers: 245, imdb: 8.0, poster: `${POSTER}/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg` },
-  { rank: 2, title: 'The Odyssey', year: 2026, watchers: 211, imdb: 8.4, poster: `${POSTER}/krVa7rKCQb4OBfsr2LTJv4rTz5q.jpg` },
-  { rank: 3, title: 'Dune: Part Three', year: 2026, watchers: 206, imdb: null, poster: `${POSTER}/glt0v4I89rMWstDNCaFXc5SNyO1.jpg` },
-  { rank: 4, title: '2001: A Space Odyssey', year: 1968, watchers: 153, imdb: 8.3, poster: `${POSTER}/ve72VxNqjGM69Uky4WTo2bK6rfq.jpg` },
-  { rank: 5, title: 'Obsession', year: 2026, watchers: 151, imdb: 7.8, poster: `${POSTER}/bRwnj8WEKBCvmfeUNOukJPwB43K.jpg` },
-  { rank: 6, title: 'Ford v Ferrari', year: 2019, watchers: 149, imdb: 8.1, poster: `${POSTER}/dR1Ju50iudrOh3YgfwkAU1g2HZe.jpg` },
-  { rank: 7, title: 'The Drama', year: 2026, watchers: 117, imdb: 7.1, poster: `${POSTER}/rnIOUhzwJDfgQakx8EjoNyItKgs.jpg` },
-  { rank: 8, title: 'Top Gun: Maverick', year: 2022, watchers: 108, imdb: 8.2, poster: `${POSTER}/n0YuM4f5lvGAP6MAW2kBIzugXnc.jpg` },
-  { rank: 9, title: 'Sinners', year: 2025, watchers: 99, imdb: 7.5, poster: `${POSTER}/fWPgbnt2LSqkQ6cdQc0SZN9CpLm.jpg` },
-  { rank: 10, title: 'No Country for Old Men', year: 2007, watchers: 49, imdb: 8.2, poster: `${POSTER}/6d5XOczc226jECq0LIX0siKtgHR.jpg` },
-  { rank: 11, title: 'Parasite', year: 2019, watchers: 40, imdb: 8.5, poster: `${POSTER}/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg` },
-  { rank: 12, title: 'Avengers: Doomsday', year: 2026, watchers: 37, imdb: null, poster: `${POSTER}/9jlZ59UALLLOE279HMT19rP9XQs.jpg` },
-  { rank: 13, title: 'Before Sunrise', year: 1995, watchers: 29, imdb: 8.1, poster: `${POSTER}/kf1Jb1c2JAOqjuzA3H4oDM263uB.jpg` },
-  { rank: 14, title: 'Project Hail Mary', year: 2026, watchers: 28, imdb: 8.2, poster: `${POSTER}/iOb2fjXLbpJgyQXe46n1WtGCnaa.jpg` },
-  { rank: 15, title: 'Spirited Away', year: 2001, watchers: 27, imdb: 8.6, poster: `${POSTER}/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg` },
-  { rank: 16, title: 'Se7en', year: 1995, watchers: 23, imdb: 8.6, poster: `${POSTER}/191nKfP0ehp3uIvWqgPbFmI4lv9.jpg` },
-  { rank: 17, title: 'Digger', year: 2026, watchers: 22, imdb: 8.6, poster: `${POSTER}/1ATXKrIPJyKNwnJ6lcG088Sa6zi.jpg` },
-  { rank: 18, title: 'Oppenheimer', year: 2023, watchers: 22, imdb: 8.2, poster: `${POSTER}/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg` },
-  { rank: 19, title: 'Everything Everywhere All at Once', year: 2022, watchers: 21, imdb: 7.7, poster: `${POSTER}/u68AjlvlutfEIcpmbYpKcdi09ut.jpg` },
-  { rank: 20, title: 'Clayface', year: 2026, watchers: 19, imdb: 7.5, poster: `${POSTER}/9l1NuFjel2j89hiuiJbsxfblqjy.jpg` },
-  { rank: 21, title: 'City of God', year: 2002, watchers: 18, imdb: 8.6, poster: `${POSTER}/k7eYdWvhYQyRQoU2TB2A2Xu2TfD.jpg` },
+const SAVED: Film[] = [
+  { title: 'Dune: Part Three', year: 2026, watchers: 453, imdb: 7.7, poster: `${POSTER}/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg` },
+  { title: 'The Odyssey', year: 2026, watchers: 407, imdb: 8.3, poster: `${POSTER}/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg` },
+  { title: 'Avengers: Doomsday', year: 2026, watchers: 354, imdb: 6.5, poster: `${POSTER}/bh2OuKvq19jBHsloUVCfPSZZw81.jpg` },
+  { title: 'Spider-Man: Brand New Day', year: 2026, watchers: 253, imdb: 7.8, poster: `${POSTER}/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg` },
+  { title: '2001: A Space Odyssey', year: 1968, watchers: 164, imdb: 8.3, poster: `${POSTER}/ve72VxNqjGM69Uky4WTo2bK6rfq.jpg` },
+  { title: 'Obsession', year: 2026, watchers: 157, imdb: 7.8, poster: `${POSTER}/bRwnj8WEKBCvmfeUNOukJPwB43K.jpg` },
+  { title: 'Clayface', year: 2026, watchers: 156, imdb: 7.3, poster: `${POSTER}/9l1NuFjel2j89hiuiJbsxfblqjy.jpg` },
+  { title: 'Ford v Ferrari', year: 2019, watchers: 153, imdb: 8.1, poster: `${POSTER}/dR1Ju50iudrOh3YgfwkAU1g2HZe.jpg` },
+  { title: 'Project Hail Mary', year: 2026, watchers: 138, imdb: 8.2, poster: `${POSTER}/kWZ7RkvFqxjgmSzveIF4NwOG9qW.jpg` },
+  { title: 'Resident Evil', year: 2026, watchers: 136, imdb: 7.4, poster: `${POSTER}/gAgWJhUSQWCgtKR8170nMkYlBda.jpg` },
+  { title: 'Se7en', year: 1995, watchers: 122, imdb: 8.6, poster: `${POSTER}/191nKfP0ehp3uIvWqgPbFmI4lv9.jpg` },
+  { title: "Narnia: The Magician's Nephew", year: 2027, watchers: 121, imdb: null, poster: `${POSTER}/DuNa7LRXtUKaokpMUYTQX77lE7.jpg` },
+  { title: 'The Drama', year: 2026, watchers: 120, imdb: 7.1, poster: `${POSTER}/rnIOUhzwJDfgQakx8EjoNyItKgs.jpg` },
+  { title: 'Top Gun: Maverick', year: 2022, watchers: 112, imdb: 8.2, poster: `${POSTER}/n0YuM4f5lvGAP6MAW2kBIzugXnc.jpg` },
+  { title: 'Sinners', year: 2025, watchers: 103, imdb: 7.5, poster: `${POSTER}/fWPgbnt2LSqkQ6cdQc0SZN9CpLm.jpg` },
+  { title: 'Digger', year: 2026, watchers: 101, imdb: 7.4, poster: `${POSTER}/1ATXKrIPJyKNwnJ6lcG088Sa6zi.jpg` },
+];
+
+const ADDED_LATER: Film[] = [
+  { title: 'Project Hail Mary', year: 2026, watchers: 20, imdb: 8.2, poster: `${POSTER}/kWZ7RkvFqxjgmSzveIF4NwOG9qW.jpg` },
+  { title: 'The Odyssey', year: 2026, watchers: 19, imdb: 8.3, poster: `${POSTER}/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg` },
+  { title: 'Dune: Part Three', year: 2026, watchers: 16, imdb: 7.7, poster: `${POSTER}/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg` },
+  { title: 'Dune: Part Two', year: 2024, watchers: 16, imdb: 8.4, poster: `${POSTER}/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg` },
+  { title: 'You Can See Everything', year: 2026, watchers: 14, imdb: 8.5, poster: `${POSTER}/1CfIdJEAm3m1bgZ0jgjmZRxiCi5.jpg` },
+  { title: '2001: A Space Odyssey', year: 1968, watchers: 13, imdb: 8.3, poster: `${POSTER}/ve72VxNqjGM69Uky4WTo2bK6rfq.jpg` },
+  { title: 'Se7en', year: 1995, watchers: 13, imdb: 8.6, poster: `${POSTER}/191nKfP0ehp3uIvWqgPbFmI4lv9.jpg` },
+  { title: 'Grave of the Fireflies', year: 1988, watchers: 12, imdb: 8.5, poster: `${POSTER}/k9tv1rXZbOhH7eiCk378x61kNQ1.jpg` },
+  { title: 'Memento', year: 2000, watchers: 12, imdb: 8.4, poster: `${POSTER}/nzlv62aC0octS5AklAiWpXLX9Z0.jpg` },
+  { title: 'Oldboy', year: 2003, watchers: 12, imdb: 8.3, poster: `${POSTER}/pWDtjs568ZfOTMbURQBYuT4Qxka.jpg` },
+  { title: 'Oppenheimer', year: 2023, watchers: 12, imdb: 8.2, poster: `${POSTER}/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg` },
+  { title: 'The Hunger Games: Sunrise on the Reaping', year: 2026, watchers: 12, imdb: 7.3, poster: `${POSTER}/5ffVOGY3x3Sn3jovzvycJeizpks.jpg` },
+];
+
+const LISTS = [
+  {
+    id: 'most-watchlisted',
+    heading: 'On the most watchlists',
+    intro:
+      'Every film that was on more than 100 watchlists when the year ended. All sixteen were on the signup screen at some point in 2026, and about 19 in 20 of these saves were made in a member’s first hour. Nothing on that screen is ticked in advance, but a film people are shown is saved far more often than one they have to look for.',
+    unit: 'watchlists',
+    films: SAVED,
+  },
+  {
+    id: 'added-later',
+    heading: 'Added later, film by film',
+    intro:
+      'Ranked by how many members saved the film after their first hour, with imported watchlists left out. The numbers are much smaller, and they say more about what people go looking for. Five of the twelve were never on the signup screen: Dune: Part Two, You Can See Everything, Memento, Oldboy and Oppenheimer. Films with the same count are listed by title, and every film level with tenth place is shown.',
+    unit: 'members',
+    films: ADDED_LATER,
+  },
 ];
 
 const path = '/data/most-watchlisted-2026';
 // PageDates rules (src/data/schema.ts): a data refresh is a content edit, so it
 // bumps `modified` along with UPDATED.
 const published = '2026-09-21';
-const modified = '2026-12-26';
-const title = 'The most-watchlisted films of 2026, from 1,000+ watchlists | I Like Movies';
+const modified = '2027-01-02';
+const title = 'The most-watchlisted films of 2026, from 1,500+ watchlists | I Like Movies';
 const metaDescription =
-  'The films I Like Movies members were queuing up in 2026, ranked by how many separate watchlists each one was on. Counted in the app in November 2026.';
-const h1 = '1,000+ film fans, one watchlist: the most-tracked movies of 2026';
+  'The final count of 2026 from more than 1,500 watchlists in I Like Movies: Dune: Part Three leads with 453, ahead of The Odyssey and Avengers: Doomsday.';
+const h1 = '1,500+ film fans, one watchlist: the most-tracked movies of 2026';
 
 const faqs = [
   {
     q: 'How is this measured?',
     a: [
-      'For every film we counted how many separate members had it on their watchlist in November 2026, and ranked by that number. Nothing is weighted and nothing is paid: it is a straight tally of what people have saved to watch, taken across the app and excluding our own two developer accounts.',
+      'For every film we counted how many separate members had it on their watchlist when 2026 ended. More than 1,500 members had at least one film saved. Nothing is weighted and nothing is paid, and our own developer accounts are left out.',
     ],
   },
   {
-    q: 'Why does the list hold films that were not out yet?',
+    q: 'Why are there two rankings?',
     a: [
-      'A watchlist is where you save what you mean to watch, so the most-anticipated releases of the year rise to the top long before they open. That is the point of tracking them, and it is why a 2026 slate leads a 2026 ranking.',
+      'When you join, the app shows nine titles and asks which ones you want to save. Those nine end up on far more watchlists than anything else. The first ranking counts every save. The second counts only films members added after their first hour, so it is closer to what people go looking for themselves.',
+    ],
+  },
+  {
+    q: 'Why is there a 2027 film on a 2026 list?',
+    a: [
+      'A watchlist is where you save what you mean to watch, so films rise on it long before they open. Narnia: The Magician’s Nephew comes out in 2027 and was already on 121 watchlists when 2026 ended.',
     ],
   },
   {
@@ -96,8 +133,8 @@ const faqs = [
   },
 ];
 
-// Article on the page's own content, plus an ItemList that IS the ranking (a
-// genuine order by watchlist count, so itemListOrder is claimed), plus the
+// Article on the page's own content, plus one ItemList per ranking (a genuine
+// order by count, so itemListOrder is claimed), plus the
 // FAQPage and the shared Organization + compact app node by @id, same shape as
 // the /best pages. No Review or aggregateRating: the page reports a count, it
 // does not score the films.
@@ -110,7 +147,7 @@ const jsonLd = [
     image: HERO_BACKDROP,
     aboutApp: true,
   }),
-  filmListNode(h1, ITEMS, { ranked: true }),
+  ...LISTS.map((list) => filmListNode(`${list.heading} on I Like Movies in 2026`, list.films, { ranked: true })),
   faqNode(faqs),
   organizationNode,
   appStubNode,
@@ -138,67 +175,74 @@ const breadcrumbs = [
   <PosterCardStyles />
   <p>
     Everyone using I Like Movies keeps a watchlist: the films they mean to get
-    to. Put {MEMBER_COUNT} of those watchlists together and a picture forms of
-    what film fans were queuing up in 2026. This is that ranking, drawn
-    straight from the app.
+    to. Put {MEMBER_COUNT} of those watchlists together and you can see what
+    film fans wanted to watch in 2026. This is the final count of the year,
+    drawn straight from the app.
   </p>
   <p>
-    Two things stand out. The most-tracked titles are the big 2026 releases
-    people were waiting for, from Spider-Man: Brand New Day to Dune: Part Three.
-    Underneath them sit the modern classics that keep landing on new watchlists,
-    the films people hear about and save for later.
+    Dune: Part Three ends the year first. It was on 453 watchlists, three in
+    every ten, ahead of The Odyssey and Avengers: Doomsday. Spider-Man: Brand
+    New Day led our count in November and finishes fourth.
+  </p>
+  <p>
+    There are two rankings below, because the total alone would mislead. Most
+    people save their first films when they join, from a screen that shows nine
+    titles. The second ranking counts only what members added after that, and a
+    different film leads it: Project Hail Mary.
   </p>
 
-  <p class="updated">Counted in {UPDATED}.</p>
+  <p class="updated">The final count of 2026, made on {UPDATED}.</p>
 
-  <h2>The ranking</h2>
-  <ol class="poster-grid">
-    {
-      ITEMS.map((film) => (
-        <li class="poster-card">
-          <div class="poster-wrap">
-            <span class="rank-badge">{film.rank}</span>
-            <img
-              class="poster"
-              src={film.poster}
-              alt={`${film.title} poster`}
-              width="342"
-              height="513"
-              loading="lazy"
-            />
-          </div>
-          <div class="card-info">
-            <span class="card-title">{film.title}</span>
-            <span class="card-year">{film.year}</span>
-            <span class="card-meta">
-              {film.imdb != null && (
-                <span class="imdb">
-                  <span class="imdb-badge">IMDb</span>
-                  {film.imdb.toFixed(1)}
+  {
+    LISTS.map((list) => (
+      <>
+        <h2 id={list.id}>{list.heading}</h2>
+        <p>{list.intro}</p>
+        <ol class="poster-grid">
+          {list.films.map((film, i) => (
+            <li class="poster-card">
+              <div class="poster-wrap">
+                <span class="rank-badge">{i + 1}</span>
+                <img
+                  class="poster"
+                  src={film.poster}
+                  alt={`${film.title} poster`}
+                  width="342"
+                  height="513"
+                  loading="lazy"
+                />
+              </div>
+              <div class="card-info">
+                <span class="card-title">{film.title}</span>
+                <span class="card-year">{film.year}</span>
+                <span class="card-meta">
+                  {film.imdb != null && (
+                    <span class="imdb">
+                      <span class="imdb-badge">IMDb</span>
+                      {film.imdb.toFixed(1)}
+                    </span>
+                  )}
+                  <span class="wl-chip">{film.watchers} {list.unit}</span>
                 </span>
-              )}
-              <span class="wl-chip">{film.watchers} watchlists</span>
-            </span>
-          </div>
-        </li>
-      ))
-    }
-  </ol>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </>
+    ))
+  }
 
   <h2>How we counted</h2>
   <p>
-    For every film we counted how many separate members had it on their
-    watchlist in {UPDATED}, and ranked by that number. Nothing is weighted and nothing
-    is paid: it is a straight tally of what people have saved to watch. The
-    count runs across the app's members and leaves out our own two developer
-    accounts.
+    Every number comes from the app's own records. A film counts when a member
+    saved it by the end of 2026 and still had it on their watchlist on
+    {UPDATED}. Each member counts once per film. Series are left out: this page
+    is about films. Nothing is weighted and nothing is paid.
   </p>
   <p>
-    One honest caveat. When you first set up the app it suggests a handful of
-    titles to start your watchlist, so those carry a head start over films
-    people found on their own. We have left them in rather than quietly drop
-    them, because they really are on people's lists. Everything past the first
-    several entries is unprompted.
+    Our own two developer accounts and the test accounts store reviewers use
+    are left out of both rankings. The second one also leaves out watchlists
+    brought in from another app, and anything saved in a member's first hour.
   </p>
 
   <h2>Questions people ask</h2>
