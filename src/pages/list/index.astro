@@ -12,17 +12,18 @@ const card = (l: Listicle) => ({ href: `/list/${l.slug}`, name: l.h1, blurb: l.m
 
 <HubIndexPage
   path="/list"
-  title="Film lists: films for the season, where to start, rankings and checklists | I Like Movies"
-  description="Film lists for the moment: Christmas and New Year's Eve films, where to start with Michael Caine and Robert Pattinson, Studio Ghibli and Christopher Nolan ranked, and checklists of award winners."
+  title="Film lists: where to start, awards, rankings and checklists | I Like Movies"
+  description="Film lists: 24 films to start with in 2027, the Golden Globes nominees, where to start with Robert Pattinson and Michael Caine, rankings, and checklists of award winners."
   heading="Film lists"
   breadcrumbs={[{ label: SECTIONS.lists.label }]}
   intro={[
-    'Lists for the season and the moment, newest first: films for the holidays, where to start with an actor or a director, and rankings by viewer score.',
-    'After them come the weekly themes from the app, checklists of award winners and great films, and what our members watch and save.',
+    'Where to start if you are new to films or to an actor, the films nominated for awards this season, and rankings by viewer score.',
+    'After them come the films for the holidays, the weekly themes from the app, checklists of award winners and great films, and what our members watch and save.',
   ]}
   groups={[
-    { heading: 'For the season and where to start', items: LISTICLES.filter((l) => !l.ranked).map(card) },
+    { heading: 'Where to start, and what is on now', items: LISTICLES.filter((l) => !l.ranked && !l.holiday).map(card) },
     { heading: 'Ranked by viewer score', items: LISTICLES.filter((l) => l.ranked).map(card) },
+    { heading: 'For the holidays', items: LISTICLES.filter((l) => l.holiday).map(card) },
     {
       heading: 'Weekly themes',
       intro: 'Every Thursday the app gets a new collection of 21 hand-picked films around one idea. These are the latest.',
