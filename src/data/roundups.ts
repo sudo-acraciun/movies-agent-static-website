@@ -1730,7 +1730,7 @@ export const ROUNDUPS: Roundup[] = [
         name: 'Serializd',
         bestFor: 'public TV reviews, a Letterboxd for television',
         blurb: [
-          'Serializd is Letterboxd for TV: log shows and seasons, write public reviews, and read a community of TV watchers. Since TV Time closed, much of that culture moved here.',
+          'Serializd is Letterboxd for TV: log shows, seasons and episodes, write public reviews, and read a community of TV watchers. Since TV Time closed, much of that culture moved here.',
         ],
         pros: [
           'A real public TV-review community',

@@ -78,7 +78,7 @@ export const COMPARISONS: Comparison[] = [
   {
     slug: 'letterboxd',
     published: '2026-08-18',
-    modified: '2026-12-28',
+    modified: '2027-01-02',
     related: { href: '/from-letterboxd', label: 'moving from Letterboxd, what your export holds and where it can go' },
     competitor: 'Letterboxd',
     title: 'Letterboxd alternative: I Like Movies vs Letterboxd',
@@ -134,7 +134,7 @@ export const COMPARISONS: Comparison[] = [
       { feature: 'TV and episode tracking', ilm: 'Yes, per episode', other: 'No, films only' },
       { feature: 'Public reviews', ilm: 'No, notes go to friends or stay private', other: 'Yes, the core of the app' },
       { feature: 'Community and lists culture', ilm: 'Friends and watch groups', other: 'The largest film community online' },
-      { feature: 'Watch groups (chat and shared lists)', ilm: 'Yes', other: 'No, lists are edited by one member' },
+      { feature: 'Watch groups (chat and shared lists)', ilm: 'Yes', other: 'No, lists to publish or share' },
       { feature: 'AI recommendations', ilm: 'Yes, from your own ratings', other: 'No' },
       { feature: 'Streaming availability', ilm: 'Yes, per country', other: 'Yes, on film pages' },
       { feature: 'Import', ilm: 'Letterboxd, IMDb, Trakt and TV Time exports', other: 'Letterboxd is the source here' },
@@ -159,7 +159,7 @@ export const COMPARISONS: Comparison[] = [
       {
         q: 'Does Letterboxd track TV shows?',
         a: [
-          'No. Letterboxd is built for films and does not track TV series. I Like Movies tracks films and TV in one library, at episode level.',
+          'Not as a tracker. Letterboxd is built for films; some limited series can be logged there, as one title, without episodes. I Like Movies tracks films and TV in one library, at episode level.',
         ],
       },
       {
@@ -179,7 +179,7 @@ export const COMPARISONS: Comparison[] = [
   {
     slug: 'trakt',
     published: '2026-08-18',
-    modified: '2026-12-28',
+    modified: '2027-01-02',
     related: { href: '/from-tv-time', label: 'TV Time alternatives after the shutdown' },
     competitor: 'Trakt',
     title: 'Trakt alternative: I Like Movies vs Trakt',
@@ -215,11 +215,11 @@ export const COMPARISONS: Comparison[] = [
       },
       {
         title: 'Built for deciding, not just recording',
-        body: 'AI collections rebuilt monthly from your own ratings, an assistant you can ask in plain language, and streaming availability per country. Trakt records what you watched; this is mostly about what you watch next.',
+        body: 'AI collections rebuilt monthly from your own ratings, an assistant you can ask in plain language, and streaming availability per country. Trakt has personal recommendations and Up Next as well, but its heart is the record; this app spends most of its weight on what you watch next.',
       },
       {
         title: 'Watch groups for the people you watch with',
-        body: "Make a watch group with your partner, family or friends: a group chat and lists everyone in it can edit, starting with Watch next, plus assistant picks for the whole group. Trakt accounts are personal; VIP members can invite others to edit a list.",
+        body: "Make a watch group with your partner, family or friends: a group chat and lists everyone in it can edit, starting with Watch next, plus assistant picks for the whole group. Trakt accounts are personal; the owner of a list can add collaborators to it.",
       },
       {
         title: 'No ads at any tier',
@@ -230,8 +230,8 @@ export const COMPARISONS: Comparison[] = [
       { feature: 'Platforms', ilm: 'iPhone, Android', other: 'Web, iOS, Android, many third-party apps' },
       { feature: 'Automatic scrobbling', ilm: 'No', other: 'Yes, from media servers and players' },
       { feature: 'TV and episode tracking', ilm: 'Yes, per episode', other: 'Yes, per episode' },
-      { feature: 'AI recommendations', ilm: 'Yes, from your own ratings', other: 'No' },
-      { feature: 'Watch groups (chat and shared lists)', ilm: 'Yes', other: 'Collaborative lists for VIP members' },
+      { feature: 'AI recommendations', ilm: 'Yes, from your own ratings', other: 'Personalized recommendations' },
+      { feature: 'Watch groups (chat and shared lists)', ilm: 'Yes', other: 'Lists with collaborators' },
       { feature: 'Streaming availability', ilm: 'Yes, per country', other: 'Yes' },
       { feature: 'Third-party app ecosystem', ilm: 'No', other: 'Yes, a large one' },
       { feature: 'Import', ilm: 'Letterboxd, IMDb, Trakt and TV Time exports', other: 'Several importers' },
@@ -277,7 +277,7 @@ export const COMPARISONS: Comparison[] = [
   {
     slug: 'simkl',
     published: '2026-08-18',
-    modified: '2026-12-28',
+    modified: '2027-01-02',
     related: { href: '/from-tv-time', label: 'TV Time alternatives after the shutdown' },
     competitor: 'Simkl',
     title: 'Simkl alternative: I Like Movies vs Simkl',
@@ -329,7 +329,7 @@ export const COMPARISONS: Comparison[] = [
       { feature: 'Anime-specific tracking', ilm: 'As ordinary TV and films', other: 'Yes, first-class' },
       { feature: 'Automatic tracking', ilm: 'No', other: 'Yes, via browser extensions' },
       { feature: 'TV and episode tracking', ilm: 'Yes, per episode', other: 'Yes, per episode' },
-      { feature: 'AI recommendations', ilm: 'Yes, from your own ratings', other: 'Limited suggestions' },
+      { feature: 'AI recommendations', ilm: 'Yes, from your own ratings', other: 'From your history, for paying members' },
       { feature: 'Watch groups (chat and shared lists)', ilm: 'Yes', other: 'Collaborative lists for VIP members' },
       { feature: 'Streaming availability', ilm: 'Yes, per country', other: 'Yes' },
       { feature: 'Import', ilm: 'Letterboxd, IMDb, Trakt and TV Time exports', other: 'Many sources' },
@@ -385,15 +385,15 @@ export const COMPARISONS: Comparison[] = [
   {
     slug: 'imdb',
     published: '2026-08-26',
-    modified: '2026-12-28',
+    modified: '2027-01-02',
     competitor: 'IMDb',
     title: 'IMDb alternative: I Like Movies vs IMDb',
     metaDescription:
       'An IMDb alternative for tracking what you watch: I Like Movies, free with no ads, reads your IMDb export. IMDb is still better for looking things up.',
     h1: 'I Like Movies vs IMDb',
     intro: [
-      'IMDb is the reference. It is where the internet looks up who directed what, and its rating is the closest thing film culture has to a universal score. It also carries a watchlist and lists, which is why people reasonably ask whether it can be their tracker too.',
-      'I Like Movies is a tracker first: built for deciding what to watch tonight and keeping the record afterwards. The honest framing is that these two are different tools that happen to overlap on the watchlist, and this page lays out the overlap.',
+      'IMDb is the reference. It is where the internet looks up who directed what, and its rating is the closest thing film culture has to a universal score. It also carries a watchlist, lists and a watch history only you can see, which is why people reasonably ask whether it can be their tracker too.',
+      'I Like Movies is a tracker first: built for deciding what to watch tonight and keeping the record afterwards. The honest framing is that these two are different tools that overlap on the watchlist and the watch history, and this page lays out the overlap.',
     ],
     betterThere: [
       {
@@ -416,7 +416,7 @@ export const COMPARISONS: Comparison[] = [
     differences: [
       {
         title: 'Built for tracking, not looking up',
-        body: 'IMDb records what you rate; it is not built around what you have watched. I Like Movies keeps a watched history for films and TV in one library, tracks series at episode level, and can tell a show that has ended from one between seasons.',
+        body: 'IMDb has a button to mark a film or a show as watched, and a rating puts it on your watch history too. I Like Movies is built around that record: films and TV in one library, every series followed episode by episode, with how far you are in a season, and a show that has ended told from one between seasons.',
       },
       {
         title: 'Watch groups for the people you watch with',
@@ -424,7 +424,7 @@ export const COMPARISONS: Comparison[] = [
       },
       {
         title: 'Recommendations from your own taste',
-        body: 'Monthly collections are generated from your ratings, and an assistant answers plain-language requests, filtered against what you have seen. IMDb recommends from broad popularity.',
+        body: 'Monthly collections are generated from your ratings, and an assistant answers plain-language requests, filtered against what you have seen. IMDb has Top picks, drawn from your ratings and watchlist and from people with similar taste; here you can also ask for a film in your own words, alone or for a watch group.',
       },
       {
         title: 'Streaming availability for your country',
@@ -438,11 +438,11 @@ export const COMPARISONS: Comparison[] = [
     table: [
       { feature: 'What it is', ilm: 'A tracking app', other: 'A reference database' },
       { feature: 'Platforms', ilm: 'iPhone, Android', other: 'Web, iOS, Android' },
-      { feature: 'Watched history', ilm: 'Yes, films and TV', other: 'No, ratings and lists' },
-      { feature: 'TV episode progress', ilm: 'Yes, per episode', other: 'Episodes can be rated, not tracked' },
+      { feature: 'Watched history', ilm: 'Yes, films and TV', other: 'Yes, films and shows' },
+      { feature: 'TV episode progress', ilm: 'Yes, per episode', other: 'Episodes can be rated and checked in' },
       { feature: 'Cast, crew and trivia depth', ilm: 'Enough to choose a film', other: 'The deepest there is' },
       { feature: 'Watch groups (chat and shared lists)', ilm: 'Yes', other: 'Lists you can share by link' },
-      { feature: 'AI recommendations', ilm: 'Yes, from your own ratings', other: 'No, popularity-based' },
+      { feature: 'AI recommendations', ilm: 'Yes, from your own ratings, plus an assistant', other: 'Top picks, from your ratings and watchlist' },
       { feature: 'Export and import', ilm: 'Imports IMDb .csv, plus Letterboxd, Trakt and TV Time exports', other: 'Exports ratings and lists as .csv' },
       { feature: 'Price', ilm: 'Free, no ads', other: 'Free with ads' },
     ],
@@ -453,7 +453,7 @@ export const COMPARISONS: Comparison[] = [
     tasteCardFile: 'The IMDb ratings .csv',
     verdict: [
       'Keep IMDb. That is not a concession, it is the point: as a reference it has no substitute, and nothing here tries to replace it.',
-      'The question is only what tracks your watching. If a ratings list on IMDb has been quietly standing in for a tracker, the .csv import moves it into a real one in a few taps: watched history, episode progress, watch groups with shared lists and recommendations from your own taste.',
+      'The question is only what tracks your watching. If your IMDb ratings have been standing in for a tracker, the .csv import brings them over in a few taps, and around them come episode progress, watch groups with shared lists, an assistant you can ask, and no ads.',
     ],
     faqs: [
       {
@@ -465,7 +465,7 @@ export const COMPARISONS: Comparison[] = [
       {
         q: 'Does IMDb track TV episodes?',
         a: [
-          'You can rate individual episodes on IMDb, but there is no progress tracking: nothing records which episodes you have seen or how far into a season you are. I Like Movies tracks that per episode, and marking a whole season watched takes a tap.',
+          'In part. You can rate single episodes on IMDb and check in to them, and you can mark a show as watched. Its help pages say nothing about progress through a season. I Like Movies keeps that per episode: what you have seen, what is next, and a whole season marked as watched in a tap.',
         ],
       },
       {
@@ -485,7 +485,7 @@ export const COMPARISONS: Comparison[] = [
   {
     slug: 'serializd',
     published: '2026-08-26',
-    modified: '2026-12-28',
+    modified: '2027-01-02',
     related: { href: '/from-tv-time', label: 'TV Time alternatives after the shutdown' },
     competitor: 'Serializd',
     title: 'Serializd alternative: I Like Movies vs Serializd',
@@ -493,17 +493,17 @@ export const COMPARISONS: Comparison[] = [
       'A Serializd alternative for TV and films together: I Like Movies, free with no ads, on iPhone and Android. Serializd is still better for public TV reviews.',
     h1: 'I Like Movies vs Serializd',
     intro: [
-      'Serializd is Letterboxd for TV: a place to log shows and seasons, write reviews, and read what a community of TV watchers thought. Since TV Time closed, it is where much of that culture moved.',
+      'Serializd is Letterboxd for TV: a place to log shows, seasons and single episodes, write reviews, and read what a community of TV watchers thought. Since TV Time closed, it is where much of that culture moved.',
       'I Like Movies tracks TV too, but privately and alongside films, with watch groups for deciding together. The two apps overlap on logging and part ways on everything social, and this page lays the split out honestly.',
     ],
     betterThere: [
       {
         title: 'TV reviews and the community',
-        body: 'Reviews are the product on Serializd: per season, per show, in public, with a community that reads and responds. I Like Movies has notes for your friends, or just for you, and no public reviews at all. If you want your take on a finale read by strangers who care, Serializd is the place built for that.',
+        body: 'Reviews are the product on Serializd: per episode, per season, per show, in public, with a community that reads and responds. I Like Movies has notes for your friends, or just for you, and no public reviews at all. If you want your take on a finale read by strangers who care, Serializd is the place built for that.',
       },
       {
         title: 'TV-first culture',
-        body: 'Serializd is made by and for people whose main medium is television, and the whole product reflects it. TV in I Like Movies shares one library with films rather than owning the app.',
+        body: 'Serializd is made by and for people whose main medium is television, and the whole product reflects it, down to a next-episode tracker, release alerts and statistics for series alone. TV in I Like Movies shares one library with films rather than owning the app.',
       },
       {
         title: 'Reach',
@@ -513,7 +513,7 @@ export const COMPARISONS: Comparison[] = [
     differences: [
       {
         title: 'Films and TV in one library',
-        body: 'Serializd tracks television. I Like Movies keeps films and TV series in a single library with one watched history and one watchlist, tracked to the episode.',
+        body: 'Both apps track series to the episode and tell you what is next. Serializd does it for television only; I Like Movies keeps films and TV series in a single library with one watched history and one watchlist.',
       },
       {
         title: 'Friends, not strangers',
@@ -530,14 +530,14 @@ export const COMPARISONS: Comparison[] = [
     ],
     table: [
       { feature: 'Films', ilm: 'Yes, same library as TV', other: 'No, TV only' },
-      { feature: 'TV episode progress', ilm: 'Yes, per episode', other: 'Logging by season and show' },
+      { feature: 'TV episode progress', ilm: 'Yes, per episode', other: 'Yes, per episode' },
       { feature: 'Public reviews', ilm: 'No, notes go to friends or stay private', other: 'Yes, the core of the app' },
       { feature: 'Community', ilm: 'Friends and watch groups', other: 'The TV-review community' },
       { feature: 'Platforms', ilm: 'iPhone, Android', other: 'Web, iOS, Android' },
       { feature: 'Watch groups (chat and shared lists)', ilm: 'Yes', other: 'Public lists and discussions' },
-      { feature: 'AI recommendations', ilm: 'Yes, from your own ratings', other: 'No' },
-      { feature: 'Streaming availability', ilm: 'Yes, per country', other: 'No' },
-      { feature: 'Price', ilm: 'Free, no ads', other: 'Free to use' },
+      { feature: 'AI recommendations', ilm: 'Yes, from your own ratings', other: 'None listed' },
+      { feature: 'Streaming availability', ilm: 'Yes, per country', other: 'None listed' },
+      { feature: 'Price', ilm: 'Free, no ads', other: 'Free to use, optional supporter plans' },
     ],
     migration: [
       'There is no Serializd import: I Like Movies reads Letterboxd, IMDb, Trakt and TV Time exports, and a Serializd export is none of them. A TV library starts fresh here, unless your shows are also on Trakt or in a TV Time export you saved.',
@@ -563,7 +563,7 @@ export const COMPARISONS: Comparison[] = [
       {
         q: 'Which is better after TV Time shut down?',
         a: [
-          'It depends on what you used TV Time for. If it was the community and the reviews, Serializd continues that culture best. If it was episode-level progress tracking on your phone, I Like Movies covers it with films in the same library and watch groups to decide with.',
+          'It depends on what you used TV Time for. If it was the community and the reviews, Serializd continues that culture best, and it keeps your place in a series too. If you want your episodes next to your films, and watch groups to decide with, that is I Like Movies. Both read a TV Time export.',
         ],
       },
       {
@@ -577,7 +577,7 @@ export const COMPARISONS: Comparison[] = [
   {
     slug: 'maimovie',
     published: '2026-08-31',
-    modified: '2026-12-28',
+    modified: '2027-01-02',
     competitor: 'Maimovie',
     title: 'Maimovie alternative: I Like Movies vs Maimovie',
     metaDescription:
@@ -600,7 +600,7 @@ export const COMPARISONS: Comparison[] = [
     differences: [
       {
         title: 'A library you keep, not just a search',
-        body: 'I Like Movies records what you have watched, films and TV in one library, tracked to the episode, and tells a series that has ended from one between seasons. Maimovie points you at a title; keeping the history afterwards is not what it is for.',
+        body: 'I Like Movies records what you have watched, films and TV in one library, tracked to the episode, and tells a series that has ended from one between seasons. Maimovie points you at a title; its store page describes search and recommendations, and no watched history.',
       },
       {
         title: 'Recommendations from your own ratings',
@@ -628,7 +628,7 @@ export const COMPARISONS: Comparison[] = [
       { feature: 'Watch groups (chat and shared lists)', ilm: 'Yes', other: 'No, personal' },
       { feature: 'Streaming availability', ilm: 'Yes, per country', other: 'Yes, across many providers' },
       { feature: 'Import', ilm: 'Letterboxd, IMDb, Trakt and TV Time exports', other: 'Not a library to import' },
-      { feature: 'Price', ilm: 'Free, no ads', other: 'Free to use' },
+      { feature: 'Price', ilm: 'Free, no ads', other: 'Free, with a paid plan for its AI writer' },
     ],
     migration: [
       'There is no Maimovie import, and usually little to move: Maimovie is a finder rather than a library, so there is normally no watched history or ratings export to bring across.',
@@ -648,7 +648,7 @@ export const COMPARISONS: Comparison[] = [
       {
         q: 'Can I import my Maimovie history into I Like Movies?',
         a: [
-          'There is usually nothing to import: Maimovie is a finder rather than a tracker, so it does not keep a watched history or ratings to export, and there is no Maimovie import path. If your ratings live on Letterboxd, IMDb or Trakt, or in a TV Time export you saved, import those instead.',
+          'There is usually nothing to import: Maimovie is a finder rather than a tracker, its store page lists no watched history and no export, and there is no Maimovie import path. If your ratings live on Letterboxd, IMDb or Trakt, or in a TV Time export you saved, import those instead.',
         ],
       },
       {
@@ -660,7 +660,7 @@ export const COMPARISONS: Comparison[] = [
       {
         q: 'Is I Like Movies free?',
         a: [
-          'Yes, free with no advertising. Maimovie is also free to use.',
+          'Yes, free with no advertising. Maimovie is free to use as well, with a paid plan for unlimited use of its AI writer.',
         ],
       },
     ],
@@ -668,7 +668,7 @@ export const COMPARISONS: Comparison[] = [
   {
     slug: 'moviebase',
     published: '2026-09-08',
-    modified: '2026-12-28',
+    modified: '2027-01-02',
     competitor: 'Moviebase',
     title: 'Moviebase alternative: I Like Movies vs Moviebase',
     metaDescription:
@@ -695,11 +695,11 @@ export const COMPARISONS: Comparison[] = [
     differences: [
       {
         title: 'Watch groups for the people you watch with',
-        body: 'Make a watch group with your partner, family or friends: a group chat and lists everyone in it can edit, starting with Watch next, plus assistant picks for the whole group. A Moviebase account is personal, backed up to a personal Trakt account.',
+        body: 'Make a watch group with your partner, family or friends: a group chat and lists everyone in it can edit, starting with Watch next, plus assistant picks for the whole group. On Moviebase you can share a list as a public link; the library itself is one person’s.',
       },
       {
         title: 'Recommendations from your own ratings',
-        body: 'Discover collections are rebuilt monthly from your ratings, your most-watched genre and the director or actor you return to, and an assistant answers plain-language requests filtered against what you have already seen. Moviebase discovers through TMDB and Trakt; here the suggestions are drawn from your own history.',
+        body: 'Discover collections are rebuilt monthly from your ratings, your most-watched genre and the director or actor you return to, and an assistant answers plain-language requests filtered against what you have already seen. Moviebase also suggests titles from your watch history and ratings; here you can ask for one in your own words, alone or for a watch group.',
       },
       {
         title: 'Built for the decision, not only the record',
@@ -715,8 +715,8 @@ export const COMPARISONS: Comparison[] = [
       { feature: 'TV and episode tracking', ilm: 'Yes, per episode', other: 'Yes, per episode' },
       { feature: 'Two-way Trakt sync', ilm: 'No', other: 'Yes' },
       { feature: 'Watch statistics', ilm: 'Yes, lighter', other: 'Yes, detailed' },
-      { feature: 'Watch groups (chat and shared lists)', ilm: 'Yes', other: 'No, personal account' },
-      { feature: 'AI recommendations', ilm: 'Yes, from your own ratings', other: 'Discovery via TMDB and Trakt' },
+      { feature: 'Watch groups (chat and shared lists)', ilm: 'Yes', other: 'Lists you can share by link' },
+      { feature: 'AI recommendations', ilm: 'Yes, from your own ratings', other: 'Suggestions from your history and ratings' },
       { feature: 'Streaming availability', ilm: 'Yes, per country', other: 'Yes' },
       { feature: 'Import', ilm: 'Letterboxd, IMDb, Trakt and TV Time exports', other: 'TV Time, Trakt, Letterboxd, IMDb' },
       { feature: 'Price', ilm: 'Free, no ads', other: 'Free with ads; premium upgrade' },
@@ -765,15 +765,15 @@ export const COMPARISONS: Comparison[] = [
   {
     slug: 'justwatch',
     published: '2026-09-08',
-    modified: '2026-12-28',
+    modified: '2027-01-02',
     competitor: 'JustWatch',
     title: 'JustWatch alternative: I Like Movies vs JustWatch',
     metaDescription:
-      'A JustWatch alternative that remembers what you watched: I Like Movies, free with no ads. JustWatch is still better for prices, and it runs on your TV.',
+      'A JustWatch alternative built around your own library: I Like Movies, free with no ads. JustWatch is still better for prices, and it runs on your TV.',
     h1: 'I Like Movies vs JustWatch',
     intro: [
-      'JustWatch calls itself The Streaming Guide, and that is exactly what it is. It is a where-to-watch search engine with a watchlist attached, on the web, on your phone and on the TV in your living room, across more than a hundred countries. You search a film or show, it tells you where it streams, rents or buys, filtered down to the services you actually pay for, and it can alert you to price drops and new releases. It records what you want to watch, not what you have already seen.',
-      'I Like Movies is a phone app built for the record after you press play as much as the search before it, films and TV together, tracked per episode, private, with watch groups for deciding together. The two overlap on the watchlist and on the where-to-watch line under a title, and part ways on almost everything else. This page lays the split out.',
+      'JustWatch calls itself The Streaming Guide, and that is exactly what it is. It is a where-to-watch search engine with a watchlist attached, on the web, on your phone and on the TV in your living room, across more than a hundred countries. You search a film or show, it tells you where it streams, rents or buys, filtered down to the services you actually pay for, and it can alert you to price drops and new releases. It can also follow a show for you: you mark the episodes and seasons you have seen, and it tells you when new ones come out.',
+      'I Like Movies is a phone app built around the library you keep: films and TV together, with your ratings, notes and statistics, shared with friends rather than strangers, and with watch groups for deciding together. The two overlap on the watchlist, on ticking off episodes and on the where-to-watch line under a title, and part ways on most of the rest. This page lays the split out.',
     ],
     betterThere: [
       {
@@ -795,57 +795,57 @@ export const COMPARISONS: Comparison[] = [
     ],
     differences: [
       {
-        title: 'It remembers what you watched',
-        body: 'This is the real split. JustWatch keeps a watchlist of titles you mean to get to, and does not record your viewing history or which episodes you have seen. I Like Movies keeps a watched library and tracks TV per episode, so it knows a series that has ended from one that is waiting between seasons.',
+        title: 'A library, not only a list',
+        body: 'JustWatch lets you follow a show, mark its episodes and seasons as seen, and moves it to your Seen list once the show has ended and you have seen it all. In I Like Movies that record is the centre of the app: ratings, notes, rewatches, watch time and statistics, and a series that has ended is told from one that is waiting between seasons.',
       },
       {
         title: 'Films and TV in one library',
-        body: 'Films and shows sit in one place, each show tracked episode by episode rather than marked watched as a single lump. JustWatch is a finder, not a library you fill, so there is no watched shelf to keep in the first place.',
+        body: 'Films and shows sit in one place, with one watched history and one watchlist, each show tracked episode by episode. JustWatch is a finder first: its list is there so that you can find the title again and hear when it arrives.',
       },
       {
         title: 'Watch groups for the people you watch with',
-        body: 'Make a watch group with your partner, family or friends: a group chat and lists everyone in it can edit, starting with Watch next, plus assistant picks for the whole group. A JustWatch watchlist belongs to one personal account.',
+        body: 'Make a watch group with your partner, family or friends: a group chat and lists everyone in it can edit, starting with Watch next, plus assistant picks for the whole group. On JustWatch you can share a custom list with friends and family; the watchlist belongs to one account.',
       },
       {
         title: 'Friends, not strangers',
-        body: 'Your ratings and notes reach the friends you follow and nobody else, there are no public reviews, and no feed of strangers. JustWatch surfaces outside ratings from IMDb, and Rotten Tomatoes on the web, as decision signals, but it is not a place you rate or review.',
+        body: 'Your ratings and notes reach the friends you follow and nobody else, there are no public reviews, and no feed of strangers. JustWatch shows outside ratings, from IMDb and on the web from Rotten Tomatoes, to help you decide.',
       },
       {
         title: 'Recommendations from your own ratings',
-        body: 'Each month I Like Movies rebuilds Discover collections from your ratings, your most-watched genre and a director or actor you keep returning to, and you can ask an assistant in plain language for something to watch, filtered against what you have already seen. JustWatch organizes suggestions by streaming service and popularity, its What’s Hot rows.',
+        body: 'Each month I Like Movies rebuilds Discover collections from your ratings, your most-watched genre and a director or actor you keep returning to, and you can ask an assistant in plain language for something to watch, filtered against what you have already seen. JustWatch shows what is new and what is popular on each service.',
       },
     ],
     table: [
       { feature: 'Platforms', ilm: 'iPhone, Android, phone only', other: 'Web, iOS, Android, TV (Fire TV, Samsung, LG, Apple TV, Xbox)' },
       { feature: 'Price', ilm: 'Free, no ads', other: 'Free with ads; optional Pro removes ads' },
-      { feature: 'Watched history', ilm: 'Yes, films and TV', other: 'No, records intent not history' },
-      { feature: 'Per-episode tracking', ilm: 'Yes', other: 'No' },
-      { feature: 'Ratings and notes', ilm: 'Yes, for friends or just you', other: 'No (shows external ratings)' },
+      { feature: 'Watched history', ilm: 'Yes, films and TV', other: 'Seen marks and a Seen list' },
+      { feature: 'Per-episode tracking', ilm: 'Yes', other: 'Yes, episodes and seasons marked as seen' },
+      { feature: 'Ratings and notes', ilm: 'Yes, for friends or just you', other: 'Shows ratings from IMDb and others' },
       { feature: 'Watch groups (chat and shared lists)', ilm: 'Yes', other: 'Lists you can share' },
       { feature: 'Streaming availability', ilm: 'Per country, on every title', other: 'Core product, thousands of providers, 100+ countries' },
       { feature: 'Prices and deals', ilm: 'No', other: 'Yes, rent/buy prices and daily Price Drops' },
-      { feature: 'AI recommendations', ilm: 'Yes, from your ratings, plus an assistant', other: 'No (What’s Hot by service and popularity)' },
-      { feature: 'Imports', ilm: 'Letterboxd, IMDb, Trakt and TV Time exports', other: 'Not applicable, no library to import' },
+      { feature: 'AI recommendations', ilm: 'Yes, from your ratings, plus an assistant', other: 'New and popular titles by service' },
+      { feature: 'Imports', ilm: 'Letterboxd, IMDb, Trakt and TV Time exports', other: 'None listed' },
     ],
     migration: [
-      'There is nothing to move across. JustWatch keeps a list of titles you mean to watch, not a history of what you have seen or how you rated it, so there is no export to carry over. Your watched library starts fresh in I Like Movies.',
+      'There is no JustWatch import. I Like Movies reads exports from Letterboxd, IMDb, Trakt and TV Time, so a JustWatch list starts fresh here; marking a whole season as watched takes a tap.',
       'If your history happens to live on Letterboxd, IMDb or Trakt, or in a TV Time export you saved, that is the part you can bring in, from that service’s export file, and nothing else. Anything that is only on JustWatch you would add here as you go.',
     ],
     verdict: [
       'If the question you keep asking is where can I watch this tonight, JustWatch is the better tool and this page will not pretend otherwise. It reaches the web and the TV in your living room, not just your phone, it covers more providers in more countries than any tracker’s built-in availability line, and it tells you when a title lands on a service you have or drops in price. As a where-to-watch finder it is hard to beat.',
-      'I Like Movies is for the other half of the habit, remembering what you watched and what you thought of it. Films and TV in one library, tracked per episode, seen by friends rather than strangers, with watch groups for deciding together and monthly recommendations rebuilt from your own ratings and an assistant you can ask in plain language. The two are not really rivals, plenty of people keep a finder and a tracker side by side. It is on iPhone and Android.',
+      'I Like Movies is for the other half of the habit, the library of what you watched and what you thought of it. Films and TV in one library, tracked per episode, seen by friends rather than strangers, with watch groups for deciding together and monthly recommendations rebuilt from your own ratings and an assistant you can ask in plain language. The two are not really rivals, plenty of people keep a finder and a tracker side by side. It is on iPhone and Android.',
     ],
     faqs: [
       {
         q: 'What is JustWatch?',
         a: [
-          'JustWatch is a streaming-availability search engine with a watchlist attached, which it calls The Streaming Guide. It works on the web, on iPhone and Android, and on living-room TV, in more than a hundred countries. You search a title and it shows where to stream, rent or buy it, filtered to the services you subscribe to, with price-drop and new-release alerts. It is a where-to-watch finder, not a diary of what you have seen.',
+          'JustWatch is a streaming-availability search engine with a watchlist attached, which it calls The Streaming Guide. It works on the web, on iPhone and Android, and on living-room TV, in more than a hundred countries. You search a title and it shows where to stream, rent or buy it, filtered to the services you subscribe to, with price-drop and new-release alerts. It is a where-to-watch finder first, and it can also keep track of the episodes of a show you follow.',
         ],
       },
       {
         q: 'Does JustWatch track what I have watched?',
         a: [
-          'No. JustWatch keeps a watchlist of titles you intend to watch and does not record your viewing history or your progress through a season. If you want a watched history for films and TV, tracked per episode, that is what I Like Movies does.',
+          'Yes, for shows. You follow a show, mark the episodes or seasons you have seen, and it moves to your Seen list once the show has ended and you have seen it all. If you want that record with your own ratings, notes, rewatches and statistics, for films and TV in one library, that is what I Like Movies does.',
         ],
       },
       {
@@ -857,7 +857,7 @@ export const COMPARISONS: Comparison[] = [
       {
         q: 'Can I import my JustWatch list?',
         a: [
-          'No. JustWatch has no watched-history export, and I Like Movies imports only Letterboxd, IMDb, Trakt and TV Time exports. Your library starts fresh here, and you add titles as you go.',
+          'No. I Like Movies imports only Letterboxd, IMDb, Trakt and TV Time exports. Your library starts fresh here, and you add titles as you go.',
         ],
       },
       {
@@ -978,7 +978,7 @@ export const COMPARISONS: Comparison[] = [
   {
     slug: 'cronica',
     published: '2026-09-14',
-    modified: '2026-12-28',
+    modified: '2027-01-02',
     competitor: 'Cronica',
     title: 'Cronica alternative: I Like Movies vs Cronica',
     metaDescription:
@@ -1009,7 +1009,7 @@ export const COMPARISONS: Comparison[] = [
       },
       {
         title: 'Recommendations and an AI assistant',
-        body: 'Discover collections are rebuilt monthly from your ratings, and an assistant answers plain-language requests filtered against what you have already seen. Cronica is a tracker and a watchlist; recommending what is next is not what it is for.',
+        body: 'Discover collections are rebuilt monthly from your ratings, and an assistant answers plain-language requests filtered against what you have already seen. Cronica is a tracker and a watchlist first, with Up Next for the next episode; its store page lists no assistant to ask.',
       },
       {
         title: 'On Android as well, on one account',
@@ -1017,7 +1017,7 @@ export const COMPARISONS: Comparison[] = [
       },
       {
         title: 'Imports your existing library',
-        body: 'A Letterboxd, IMDb, Trakt or TV Time export imports your ratings and watchlist directly, so years of history come across. Cronica builds up from search rather than importing those files.',
+        body: 'A Letterboxd, IMDb, Trakt or TV Time export imports your ratings and watchlist directly, so years of history come across. Cronica can sync with a Simkl or TMDB account instead, and takes single titles from a shared link.',
       },
     ],
     table: [
@@ -1025,9 +1025,9 @@ export const COMPARISONS: Comparison[] = [
       { feature: 'Films and TV in one library', ilm: 'Yes', other: 'Yes' },
       { feature: 'Episode-level tracking', ilm: 'Yes, per episode', other: 'Yes, per episode' },
       { feature: 'Watch groups (chat and shared lists)', ilm: 'Yes', other: 'No, personal via iCloud' },
-      { feature: 'AI recommendations', ilm: 'Yes, from your own ratings', other: 'No' },
+      { feature: 'AI recommendations', ilm: 'Yes, from your own ratings', other: 'Not its focus' },
       { feature: 'Streaming availability', ilm: 'Yes, per country', other: 'Yes, via JustWatch' },
-      { feature: 'Import', ilm: 'Letterboxd, IMDb, Trakt and TV Time exports', other: 'None; builds from search' },
+      { feature: 'Import', ilm: 'Letterboxd, IMDb, Trakt and TV Time exports', other: 'Syncs with Simkl or TMDB' },
       { feature: 'Price', ilm: 'Free, no ads', other: 'Free, open source' },
     ],
     migration: [
@@ -1041,7 +1041,7 @@ export const COMPARISONS: Comparison[] = [
       {
         q: 'Is there a Cronica alternative with recommendations?',
         a: [
-          'I Like Movies covers the same tracking and adds recommendations from your own ratings and an assistant you can ask in plain language, on iPhone and Android. Cronica is a deliberately minimal tracker and watchlist, so if you want suggestions of what to watch next as well as a record of what you have seen, that is the difference.',
+          'I Like Movies covers the same tracking and adds recommendations from your own ratings and an assistant you can ask in plain language, on iPhone and Android. Cronica is a deliberately minimal tracker and watchlist. If you want suggestions built from your ratings, and something to ask, as well as the record, that is the difference.',
         ],
       },
       {

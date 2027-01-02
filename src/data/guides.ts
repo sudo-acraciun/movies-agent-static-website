@@ -46,7 +46,7 @@ export const DATA_PAGES: PageCard[] = [
     href: '/data/most-watched-movies-2026',
     name: 'The most-watched and most-rated films of 2026',
     blurb:
-      'What members actually watched and rated this year, counted from the app: nearly 20,000 film logs and more than 12,500 ratings.',
+      'What members actually watched and rated in 2026, the final count from the app: nearly 26,000 film logs and more than 17,000 ratings.',
   },
   {
     href: '/data/most-watchlisted-2026',
