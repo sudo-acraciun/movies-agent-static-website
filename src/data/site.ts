@@ -143,6 +143,9 @@ export type Feature = {
    */
   link?: { href: string; text: string };
   screenshotAlt: string;
+  // The screen opens on a picture that runs to its top edge, so the phone frame
+  // adds no strip of background above it.
+  fullBleed?: boolean;
 };
 
 // There is no `screenshot` field. Every capture is a real file now, imported
@@ -175,7 +178,7 @@ export const FEATURES: Feature[] = [
       'Send a voice message or a photo of a list and it reads the titles for you',
     ],
     screenshotAlt:
-      'The AI chat assistant in I Like Movies answering a request for a film recommendation with real titles',
+      'The AI chat assistant in I Like Movies answering a request for three movies like Black Swan, each with its poster, IMDb score and the reason it fits',
   },
   {
     id: 'discover',
@@ -188,7 +191,7 @@ export const FEATURES: Feature[] = [
     ],
     link: { href: '/guides', text: 'Browse the free watch order and comparison guides' },
     screenshotAlt:
-      "The I Like Movies discover screen showing AI-generated movie collections built from the viewer's own ratings",
+      "The I Like Movies discover screen with this week's theme, Coming-of-Age, above three collections built from the viewer's own ratings",
   },
   {
     id: 'household',
@@ -208,7 +211,8 @@ export const FEATURES: Feature[] = [
     ],
     link: { href: '/what-to-watch-together', text: 'How to decide what to watch together, with or without an app' },
     screenshotAlt:
-      'A watch group called Family in I Like Movies, with its four members, a button that opens the group chat and the group’s Watch next list',
+      'A watch group called Family in I Like Movies, with its four members, a button that opens the group chat and the group’s lists, Watch next and Owned titles',
+    fullBleed: true,
   },
   {
     id: 'friends',
@@ -220,7 +224,7 @@ export const FEATURES: Feature[] = [
       'Share any title straight into a chat, and it opens in their app',
     ],
     screenshotAlt:
-      'The I Like Movies social feed showing one friend who watched six films and another who rated A Quiet Place, each with likes and a comment underneath',
+      'The I Like Movies social feed showing a friend’s four stars for Moonrise Kingdom, with likes and comments from other friends',
   },
   {
     id: 'streaming',
@@ -235,7 +239,7 @@ export const FEATURES: Feature[] = [
       'See which services have the most of your watchlist, so you know which ones to keep',
     ],
     screenshotAlt:
-      'The Streaming tab in I Like Movies search, browsing the best films on one streaming service sorted by IMDb rating',
+      'The Streaming tab in I Like Movies search, showing the films on Disney+ sorted by IMDb score, under a line that says which service would add more of the watchlist',
   },
 ];
 
