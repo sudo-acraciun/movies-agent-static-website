@@ -175,7 +175,7 @@ export const FEATURES: Feature[] = [
       'Send a voice message or a photo of a list and it reads the titles for you',
     ],
     screenshotAlt:
-      'The AI chat assistant in I Like Movies answering a request for a film recommendation with real titles',
+      'The AI chat assistant in I Like Movies answering “What should I watch tonight?” with three films, each with its poster, IMDb score and the reason it fits',
   },
   {
     id: 'discover',
@@ -188,7 +188,7 @@ export const FEATURES: Feature[] = [
     ],
     link: { href: '/guides', text: 'Browse the free watch order and comparison guides' },
     screenshotAlt:
-      "The I Like Movies discover screen showing AI-generated movie collections built from the viewer's own ratings",
+      "The I Like Movies discover screen with this week's theme, Coming-of-Age, above three collections built from the viewer's own ratings",
   },
   {
     id: 'household',
@@ -220,7 +220,7 @@ export const FEATURES: Feature[] = [
       'Share any title straight into a chat, and it opens in their app',
     ],
     screenshotAlt:
-      'The I Like Movies social feed showing one friend who watched six films and another who rated A Quiet Place, each with likes and a comment underneath',
+      'The I Like Movies social feed showing one friend who wants to watch three films and another who gave Moonrise Kingdom four stars',
   },
   {
     id: 'streaming',
@@ -235,7 +235,7 @@ export const FEATURES: Feature[] = [
       'See which services have the most of your watchlist, so you know which ones to keep',
     ],
     screenshotAlt:
-      'The Streaming tab in I Like Movies search, browsing the best films on one streaming service sorted by IMDb rating',
+      'The Streaming tab in I Like Movies search, showing the films on HBO Max sorted by IMDb score, under a card that says which service would add more of the watchlist',
   },
 ];
 
