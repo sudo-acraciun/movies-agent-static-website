@@ -79,10 +79,10 @@ sponsored recommendations.
   criticism. I Like Movies has no public reviews, shows activity to friends
   only, and is built around deciding what to watch, and it adds TV episode tracking, per-country streaming availability,
   watch groups, and an AI assistant answering in plain language.
-- **IMDb** is a reference database with a watchlist attached. I Like Movies is
-  built for choosing what to watch and recording it afterwards, with
-  recommendations drawn from the user's own ratings, per-country streaming
-  availability, and watch groups for deciding together. IMDb ratings and watchlists
+- **IMDb** is a reference database with a watchlist and a watch history. I Like
+  Movies is built for choosing what to watch and recording it afterwards: films
+  and TV in one library with progress per episode, an assistant to ask,
+  watch groups for deciding together, and no ads. IMDb ratings and watchlists
   import directly as a .csv.
 - **Trakt** centres on automatic scrobbling from media servers and players. I
   Like Movies needs no server or plugin chain; it is a phone app for choosing
