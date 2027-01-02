@@ -175,7 +175,7 @@ export const FEATURES: Feature[] = [
       'Send a voice message or a photo of a list and it reads the titles for you',
     ],
     screenshotAlt:
-      'The AI chat assistant in I Like Movies answering “What should I watch tonight?” with three films, each with its poster, IMDb score and the reason it fits',
+      'The AI chat assistant in I Like Movies answering a request for three movies like Black Swan, each with its poster, IMDb score and the reason it fits',
   },
   {
     id: 'discover',
@@ -220,7 +220,7 @@ export const FEATURES: Feature[] = [
       'Share any title straight into a chat, and it opens in their app',
     ],
     screenshotAlt:
-      'The I Like Movies social feed showing one friend who wants to watch three films and another who gave Moonrise Kingdom four stars',
+      'The I Like Movies social feed showing a friend’s four stars for Moonrise Kingdom, with likes and comments from other friends',
   },
   {
     id: 'streaming',
@@ -235,7 +235,7 @@ export const FEATURES: Feature[] = [
       'See which services have the most of your watchlist, so you know which ones to keep',
     ],
     screenshotAlt:
-      'The Streaming tab in I Like Movies search, showing the films on HBO Max sorted by IMDb score, under a card that says which service would add more of the watchlist',
+      'The Streaming tab in I Like Movies search, showing the films on Disney+ sorted by IMDb score, under a line that says which service would add more of the watchlist',
   },
 ];
 
