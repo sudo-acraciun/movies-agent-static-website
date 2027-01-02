@@ -7,8 +7,8 @@ import { HOME, SECTIONS } from '../../data/nav';
 
 // A data page like /data/most-watchlisted-2026: straight tallies from the
 // production database, hardcoded because this repo has no build-time DB
-// access. Refresh = re-run the read in plans/data-2026-on-ilm and replace
-// WATCHED, RATED, the headline phrases and UPDATED.
+// access. These are the year's final numbers, read on 2 January 2027 with the
+// rules below; the page does not change again.
 //
 // Counting rules (the "How we counted" copy states them, keep both in step):
 // - watched: a viewing with watched_year 2026, logged or re-logged in 2026
@@ -19,50 +19,49 @@ import { HOME, SECTIONS } from '../../data/nav';
 // - left out: import writes, and anything done in the member's first hour.
 //   Onboarding marks a fixed set of classics watched and a fixed set of
 //   upcoming films watchlisted at signup; counted, those taps were most of
-//   the raw totals (Forrest Gump 207 ratings raw, 25 after the first hour).
+//   the raw totals (in December, Forrest Gump: 207 ratings raw, 25 after the
+//   first hour).
 // Every film tied with 10th place is shown, ties ordered by title, so a tie
 // is never cut in half. Films only, 5+ members.
-const UPDATED = 'December 8, 2026';
+const UPDATED = 'January 2, 2027';
 
-// Interstellar, the most-watched film of the year on the app.
-const HERO_BACKDROP = 'https://image.tmdb.org/t/p/w1280/8sNiAPPYU14PUepFNeSNGUTiHW.jpg';
+// The Odyssey, the film most members rated in 2026. Project Hail Mary was watched
+// by more, but its picture has the title written in it, cut in half on a phone.
+const HERO_BACKDROP = 'https://image.tmdb.org/t/p/w1280/sdkZMG32J5aG0us2zoLbnD7Kd26.jpg';
+const HERO_POSITION = 'center 10%';
 
 const POSTER = 'https://image.tmdb.org/t/p/w342';
 
-// IMDb: IMDb's own ratings dataset of 8 December 2026, shown with 1,000+ votes.
+// IMDb: IMDb's own ratings dataset of 2 January 2027, shown with 1,000+ votes.
 type Film = { title: string; year: number; members: number; imdb: number; poster: string; stars?: number };
 
 const WATCHED: Film[] = [
-  { title: 'Interstellar', year: 2014, members: 38, imdb: 8.7, poster: `${POSTER}/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg` },
-  { title: 'Fight Club', year: 1999, members: 34, imdb: 8.8, poster: `${POSTER}/jSziioSwPVrOy9Yow3XhWIBDjq1.jpg` },
-  { title: 'Project Hail Mary', year: 2026, members: 33, imdb: 8.2, poster: `${POSTER}/iOb2fjXLbpJgyQXe46n1WtGCnaa.jpg` },
-  { title: 'Spider-Man: Brand New Day', year: 2026, members: 33, imdb: 7.8, poster: `${POSTER}/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg` },
-  { title: 'The Odyssey', year: 2026, members: 33, imdb: 8.3, poster: `${POSTER}/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg` },
-  { title: 'Guardians of the Galaxy', year: 2014, members: 31, imdb: 8.0, poster: `${POSTER}/r7vmZjiyZw9rpJMQJdXpjgiCOk9.jpg` },
-  { title: 'Inception', year: 2010, members: 31, imdb: 8.8, poster: `${POSTER}/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg` },
-  { title: 'Gladiator', year: 2000, members: 30, imdb: 8.5, poster: `${POSTER}/aDb548BOkFfI4nFm0kx8A3Ezh7H.jpg` },
-  { title: 'Obsession', year: 2026, members: 30, imdb: 7.8, poster: `${POSTER}/bRwnj8WEKBCvmfeUNOukJPwB43K.jpg` },
-  { title: 'Avengers: Infinity War', year: 2018, members: 29, imdb: 8.4, poster: `${POSTER}/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg` },
-  { title: 'Ratatouille', year: 2007, members: 29, imdb: 8.1, poster: `${POSTER}/t3vaWRPSf6WjDSamIkKDs1iQWna.jpg` },
-  { title: 'The Lord of the Rings: The Return of the King', year: 2003, members: 29, imdb: 9.0, poster: `${POSTER}/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg` },
-  { title: 'Titanic', year: 1997, members: 29, imdb: 8.0, poster: `${POSTER}/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg` },
-  { title: 'WALL·E', year: 2008, members: 29, imdb: 8.4, poster: `${POSTER}/hbhFnRzzg6ZDmm8YAmxBnQpQIPh.jpg` },
+  { title: 'Project Hail Mary', year: 2026, members: 48, imdb: 8.2, poster: `${POSTER}/kWZ7RkvFqxjgmSzveIF4NwOG9qW.jpg` },
+  { title: 'Spider-Man: Brand New Day', year: 2026, members: 46, imdb: 7.8, poster: `${POSTER}/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg` },
+  { title: 'The Odyssey', year: 2026, members: 46, imdb: 8.3, poster: `${POSTER}/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg` },
+  { title: 'Fight Club', year: 1999, members: 44, imdb: 8.8, poster: `${POSTER}/jSziioSwPVrOy9Yow3XhWIBDjq1.jpg` },
+  { title: 'Titanic', year: 1997, members: 42, imdb: 8.0, poster: `${POSTER}/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg` },
+  { title: 'Interstellar', year: 2014, members: 41, imdb: 8.7, poster: `${POSTER}/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg` },
+  { title: 'Guardians of the Galaxy', year: 2014, members: 40, imdb: 8.0, poster: `${POSTER}/r7vmZjiyZw9rpJMQJdXpjgiCOk9.jpg` },
+  { title: 'Obsession', year: 2026, members: 40, imdb: 7.8, poster: `${POSTER}/bRwnj8WEKBCvmfeUNOukJPwB43K.jpg` },
+  { title: 'Avengers: Infinity War', year: 2018, members: 39, imdb: 8.4, poster: `${POSTER}/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg` },
+  { title: 'Dune', year: 2021, members: 39, imdb: 8.0, poster: `${POSTER}/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg` },
+  { title: 'Inception', year: 2010, members: 39, imdb: 8.8, poster: `${POSTER}/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg` },
+  { title: 'The Silence of the Lambs', year: 1991, members: 39, imdb: 8.6, poster: `${POSTER}/uS9m8OBk1A8eM9I042bx8XXpqAq.jpg` },
+  { title: 'WALL·E', year: 2008, members: 39, imdb: 8.4, poster: `${POSTER}/hbhFnRzzg6ZDmm8YAmxBnQpQIPh.jpg` },
 ];
 
 const RATED: Film[] = [
-  { title: 'The Odyssey', year: 2026, members: 34, stars: 4.3, imdb: 8.3, poster: `${POSTER}/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg` },
-  { title: 'Project Hail Mary', year: 2026, members: 30, stars: 4.2, imdb: 8.2, poster: `${POSTER}/iOb2fjXLbpJgyQXe46n1WtGCnaa.jpg` },
-  { title: 'Spider-Man: Brand New Day', year: 2026, members: 29, stars: 4.3, imdb: 7.8, poster: `${POSTER}/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg` },
-  { title: 'Fight Club', year: 1999, members: 28, stars: 4.2, imdb: 8.8, poster: `${POSTER}/jSziioSwPVrOy9Yow3XhWIBDjq1.jpg` },
-  { title: 'Guardians of the Galaxy', year: 2014, members: 26, stars: 4.2, imdb: 8.0, poster: `${POSTER}/r7vmZjiyZw9rpJMQJdXpjgiCOk9.jpg` },
-  { title: 'Interstellar', year: 2014, members: 26, stars: 4.5, imdb: 8.7, poster: `${POSTER}/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg` },
-  { title: 'Forrest Gump', year: 1994, members: 25, stars: 4.1, imdb: 8.8, poster: `${POSTER}/Cw4hIUIAmSYfK9QfaUW5igp9La.jpg` },
-  { title: 'Obsession', year: 2026, members: 24, stars: 3.9, imdb: 7.8, poster: `${POSTER}/bRwnj8WEKBCvmfeUNOukJPwB43K.jpg` },
-  { title: 'Avengers: Infinity War', year: 2018, members: 23, stars: 4.4, imdb: 8.4, poster: `${POSTER}/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg` },
-  { title: 'Gone Girl', year: 2014, members: 23, stars: 4.1, imdb: 8.1, poster: `${POSTER}/ts996lKsxvjkO2yiYG0ht4qAicO.jpg` },
-  { title: 'The Matrix', year: 1999, members: 23, stars: 4.0, imdb: 8.7, poster: `${POSTER}/dXNAPwY7VrqMAo51EKhhCJfaGb5.jpg` },
-  { title: 'The Silence of the Lambs', year: 1991, members: 23, stars: 4.2, imdb: 8.6, poster: `${POSTER}/uS9m8OBk1A8eM9I042bx8XXpqAq.jpg` },
-  { title: 'Titanic', year: 1997, members: 23, stars: 4.2, imdb: 8.0, poster: `${POSTER}/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg` },
+  { title: 'The Odyssey', year: 2026, members: 42, stars: 4.3, imdb: 8.3, poster: `${POSTER}/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg` },
+  { title: 'Project Hail Mary', year: 2026, members: 40, stars: 4.1, imdb: 8.2, poster: `${POSTER}/kWZ7RkvFqxjgmSzveIF4NwOG9qW.jpg` },
+  { title: 'Spider-Man: Brand New Day', year: 2026, members: 38, stars: 4.2, imdb: 7.8, poster: `${POSTER}/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg` },
+  { title: 'Fight Club', year: 1999, members: 35, stars: 4.1, imdb: 8.8, poster: `${POSTER}/jSziioSwPVrOy9Yow3XhWIBDjq1.jpg` },
+  { title: 'The Silence of the Lambs', year: 1991, members: 35, stars: 4.2, imdb: 8.6, poster: `${POSTER}/uS9m8OBk1A8eM9I042bx8XXpqAq.jpg` },
+  { title: 'Guardians of the Galaxy', year: 2014, members: 34, stars: 4.2, imdb: 8.0, poster: `${POSTER}/r7vmZjiyZw9rpJMQJdXpjgiCOk9.jpg` },
+  { title: 'Gladiator', year: 2000, members: 32, stars: 4.3, imdb: 8.5, poster: `${POSTER}/aDb548BOkFfI4nFm0kx8A3Ezh7H.jpg` },
+  { title: 'Obsession', year: 2026, members: 31, stars: 3.9, imdb: 7.8, poster: `${POSTER}/bRwnj8WEKBCvmfeUNOukJPwB43K.jpg` },
+  { title: 'Avengers: Infinity War', year: 2018, members: 30, stars: 4.4, imdb: 8.4, poster: `${POSTER}/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg` },
+  { title: 'Interstellar', year: 2014, members: 30, stars: 4.4, imdb: 8.7, poster: `${POSTER}/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg` },
 ];
 
 const LISTS = [
@@ -70,31 +69,31 @@ const LISTS = [
     id: 'most-watched',
     heading: 'Most watched in 2026',
     intro:
-      'Ranked by how many members logged the film as watched this year. Films with the same count share it and are listed by title, and every film level with tenth place is shown.',
+      'Ranked by how many members logged the film as watched in 2026. Films with the same count share it and are listed by title, and every film level with tenth place is shown.',
     films: WATCHED,
   },
   {
     id: 'most-rated',
     heading: 'Most rated in 2026',
     intro:
-      'Ranked by how many members rated the film this year, with their average shown in stars out of five. Ties are listed by title, as above.',
+      'Ranked by how many members rated the film in 2026, with their average shown in stars out of five. Ties are listed by title, as above.',
     films: RATED,
   },
 ];
 
 const path = '/data/most-watched-movies-2026';
 const published = '2026-12-08';
-const modified = '2026-12-08';
+const modified = '2027-01-02';
 const title = 'The most-watched and most-rated films of 2026 | I Like Movies';
 const metaDescription =
-  'The films I Like Movies members actually watched and rated in 2026, counted from the app itself: nearly 20,000 film logs and more than 12,500 ratings.';
+  'The films I Like Movies members actually watched and rated in 2026, the final count of the year: nearly 26,000 film logs and more than 17,000 ratings.';
 const h1 = '2026 on I Like Movies: the most-watched and most-rated films';
 
 const faqs = [
   {
-    q: 'Why does a film from 2014 top a 2026 list?',
+    q: 'Why are there older films on a 2026 list?',
     a: [
-      'The list counts when people watched a film, not when it came out. Interstellar was logged by more members this year than any new release. Good films do not expire: people keep finding them, and keep coming back to them.',
+      'The list counts when people watched a film, not when it came out. Nine of these thirteen films are older than 2026: Fight Club, from 1999, was logged by more members than any film but three. Good films do not expire: people keep finding them, and keep coming back to them.',
     ],
   },
   {
@@ -147,25 +146,26 @@ const breadcrumbs = [
   jsonLd={jsonLd}
   disclosure={false}
   heroImage={HERO_BACKDROP}
+  heroPosition={HERO_POSITION}
   published={published}
   modified={modified}
 >
   <PosterCardStyles />
   <p>
-    A year in film is easiest to see in what people chose to watch. More than
-    2,000 people have joined I Like Movies to keep track of their films, and
-    this page counts what they did with it in 2026: nearly 20,000 film logs
-    across more than 6,500 different films, and more than 12,500 ratings.
+    A year in film is easiest to see in what people chose to watch. Nearly
+    2,900 people had joined I Like Movies to keep track of their films, and
+    this page counts what they did with it in 2026: nearly 26,000 film logs
+    across more than 7,400 different films, and more than 17,000 ratings.
   </p>
   <p>
-    The year did not care much about release dates. Three new films, Project
-    Hail Mary, Spider-Man: Brand New Day and The Odyssey, sit at the top of the
-    watched list beside Interstellar and Fight Club. The ratings tell the same
-    story: The Odyssey is the film members rated most often, at 4.3 stars on
-    average, with older favourites close behind.
+    Three new films lead the year. Project Hail Mary is the one most members
+    watched, with Spider-Man: Brand New Day and The Odyssey level behind it.
+    Right after them come Fight Club, Titanic and Interstellar, none of them
+    younger than twelve years. The ratings put The Odyssey first: no film was
+    rated by more members, and they gave it 4.3 stars on average.
   </p>
 
-  <p class="updated">Counted on {UPDATED}. The year is not over, so the numbers keep moving until December 31.</p>
+  <p class="updated">The final count of 2026, made on {UPDATED}.</p>
 
   {
     LISTS.map((list) => (
@@ -208,7 +208,7 @@ const breadcrumbs = [
   <h2>How we counted</h2>
   <p>
     Every number comes from the app's own records, counted on {UPDATED}. A film
-    counts as watched in 2026 when a member logged it as seen this year, the
+    counts as watched in 2026 when a member logged it as seen that year, the
     same rule the app's Your 2026 Reel uses. A rating counts when it was given
     in 2026. Each member counts once per film, however often they rewatched or
     re-rated it. Series are left out: this page is about films, and a film
@@ -217,7 +217,7 @@ const breadcrumbs = [
   <p>
     Three things are left out on purpose. Our own two developer accounts and
     the test accounts store reviewers use. Histories brought in from another
-    app, because an import records the past rather than a choice made this
+    app, because an import records the past rather than a choice made that
     year. And anything done in a member's first hour: when you join, the app
     asks which well-known films you have already seen and which upcoming ones
     you want to keep, and those first taps would otherwise fill both lists with
