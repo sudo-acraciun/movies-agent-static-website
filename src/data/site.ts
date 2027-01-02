@@ -143,6 +143,9 @@ export type Feature = {
    */
   link?: { href: string; text: string };
   screenshotAlt: string;
+  // The screen opens on a picture that runs to its top edge, so the phone frame
+  // adds no strip of background above it.
+  fullBleed?: boolean;
 };
 
 // There is no `screenshot` field. Every capture is a real file now, imported
@@ -208,7 +211,8 @@ export const FEATURES: Feature[] = [
     ],
     link: { href: '/what-to-watch-together', text: 'How to decide what to watch together, with or without an app' },
     screenshotAlt:
-      'A watch group called Family in I Like Movies, with its four members, a button that opens the group chat and the group’s Watch next list',
+      'A watch group called Family in I Like Movies, with its four members, a button that opens the group chat and the group’s lists, Watch next and Owned titles',
+    fullBleed: true,
   },
   {
     id: 'friends',

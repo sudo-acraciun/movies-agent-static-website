@@ -58,7 +58,7 @@ const { feature, screenshot, flipped = false } = Astro.props;
     </div>
 
     <div class="art">
-      <PhoneFrame src={screenshot} alt={feature.screenshotAlt} />
+      <PhoneFrame src={screenshot} alt={feature.screenshotAlt} topInset={!feature.fullBleed} />
     </div>
   </div>
 </section>
